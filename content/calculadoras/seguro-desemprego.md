@@ -4,6 +4,7 @@ tituloSeo: "Calculadora seguro-desemprego 2026 online: valor e parcelas"
 descricao: "Calculadora do seguro-desemprego 2026: digite os 3 últimos salários e veja o valor da parcela (até R$ 2.518,65), quantas parcelas recebe e o total."
 categoria: trabalho
 publicadoEm: 2026-10-19
+atualizadoEm: 2026-11-28
 faq:
   - pergunta: "A calculadora usa o salário bruto ou o líquido?"
     resposta: "O **bruto**, o valor da carteira antes dos descontos de INSS e imposto de renda. A lei manda usar a média dos salários dos 3 meses antes da demissão, e o governo pega esses valores dos registros oficiais (CNIS e eSocial)."
@@ -16,6 +17,8 @@ faq:
   - pergunta: "Qual o valor máximo do seguro-desemprego em 2026?"
     resposta: "**R$ 2.518,65** por parcela, para quem tinha salário médio acima de R$ 3.703,99. Com 5 parcelas, o total máximo é de R$ 12.593,25."
 fontes:
+  - nome: "Ministério do Trabalho: MTE reajusta valores do benefício seguro-desemprego (tabela de 2026, 12/01/2026)"
+    url: "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego"
   - nome: "Lei nº 7.998/1990 (seguro-desemprego), artigos 3º a 5º, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/1990/lei-7998-11-janeiro-1990-366029-normaatualizada-pl.pdf"
   - nome: "Agência Brasil: teto do seguro-desemprego sobe para R$ 2.518,65 (tabela do Ministério do Trabalho, 12/01/2026)"
@@ -39,7 +42,7 @@ Digite os salários brutos dos 3 meses antes da demissão e os meses trabalhados
 ## Como a calculadora faz a conta do seguro-desemprego
 
 1. **Tira a média dos 3 últimos salários brutos** antes da demissão ([Lei nº 7.998/1990, artigo 5º](https://www2.camara.leg.br/legin/fed/lei/1990/lei-7998-11-janeiro-1990-366029-normaatualizada-pl.pdf)). Se você preencher só 1 ou 2 salários, ela usa a média dos que houver, como faz o governo quando falta informação de algum mês ([Resolução Codefat nº 957/2022, artigo 39](https://www.in.gov.br/web/dou/-/resolucao-codefat-n-957-de-21-de-setembro-de-2022-431328890)).
-2. **Aplica a tabela de 2026**, em vigor desde 11 de janeiro ([tabela do Ministério do Trabalho, publicada pela Agência Brasil](https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/teto-do-seguro-desemprego-sobe-para-r-251865-apos-reajuste)):
+2. **Aplica a tabela de 2026**, em vigor desde 11 de janeiro ([tabela do Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego)):
 
 | Salário médio | Valor da parcela |
 | --- | --- |
@@ -88,6 +91,6 @@ A tabela é reajustada todo mês de janeiro, e o piso acompanha o salário míni
 | 2025 | R$ 1.518,00 | R$ 2.424,11 |
 | 2024 | R$ 1.412,00 | R$ 2.313,74 |
 
-Fontes: [Agência Brasil](https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/teto-do-seguro-desemprego-sobe-para-r-251865-apos-reajuste) (2026 e 2025) e [Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-formal) (2024). Quem foi demitido em 2025 e ainda recebia parcelas em 2026 passou a receber pela tabela nova.
+Fontes: [Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego) (2026), [Agência Brasil](https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/teto-do-seguro-desemprego-sobe-para-r-251865-apos-reajuste) (2025) e [Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-formal) (2024). Quem foi demitido em 2025 e ainda recebia parcelas em 2026 passou a receber pela tabela nova.
 
 Se você ainda vai sair da empresa, veja também quanto recebe na rescisão com a [calculadora de rescisão trabalhista](/calculadoras/rescisao).

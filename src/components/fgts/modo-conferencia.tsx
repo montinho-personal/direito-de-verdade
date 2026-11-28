@@ -137,6 +137,11 @@ export function ModoConferencia({
 
       {grandeDemais ? (
         <p className="text-sm text-red-700">O período tem {periodo.length} meses. Escolha até {MAXIMO} meses por vez.</p>
+      ) : periodo.length === 0 ? (
+        // Antes, a tabela ficava em branco sem explicação (auditoria de 28/11/2026)
+        <p className="text-sm text-red-700">
+          Não há meses para conferir: o fim do período ficou antes do início ou da admissão. Confira os meses escolhidos.
+        </p>
       ) : (
         <ol className="space-y-3">
           {(r?.linhas ?? []).map((l) => {
@@ -147,7 +152,7 @@ export function ModoConferencia({
                 <fieldset className={`rounded-xl border px-4 py-3 ${COR_DO_STATUS[l.status]}`}>
                   <legend className="sr-only">{nomeDaCompetencia(l.competencia)}</legend>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-medium capitalize">{nomeDaCompetencia(l.competencia)}</span>
+                    <span className="font-medium first-letter:uppercase">{nomeDaCompetencia(l.competencia)}</span>
                     <span className="text-xs text-muted">
                       Esperado {reais(l.esperado)} · vence {dataBr(l.vencimento)}
                     </span>
@@ -187,6 +192,9 @@ export function ModoConferencia({
                     <strong>{NOME_DO_STATUS[l.status]}</strong>
                     {l.diferenca !== null && l.status !== "confere" && (
                       <>: diferença de {l.diferenca < 0 ? "− " : "+ "}{reais(Math.abs(l.diferenca))}</>
+                    )}
+                    {l.adiantamentoDo13 && (
+                      <> (somando novembro e dezembro: o FGTS da 1ª parcela do 13º sai na folha em que ela é paga)</>
                     )}
                   </p>
                 </fieldset>
@@ -281,7 +289,7 @@ function Resumo({
         texto={resumoBase([
           `Conferência dos depósitos de FGTS de ${nomeDaCompetencia(primeiro)} a ${nomeDaCompetencia(ultimo)}`,
           `Vínculo: ${NOME_DO_VINCULO[contrato.vinculo]}`,
-          `Esperado nos meses conferidos: ${reais(r.esperadoConferido)}; informado: ${reais(r.informadoConferido)}; diferença: ${reais(r.diferenca)}`,
+          `Esperado nos meses conferidos: ${reais(r.esperadoConferido)}; informado: ${reais(r.informadoConferido)}; diferença: ${r.diferenca < 0 ? "− " : r.diferenca > 0 ? "+ " : ""}${reais(Math.abs(r.diferenca))}`,
           `Meses conferidos: ${r.conferidas}; com possível divergência: ${r.divergentes}; sem informação: ${r.pendentes}`,
           ...divergentes.map((l) => `- ${nomeDaCompetencia(l.competencia)}: esperado ${reais(l.esperado)}, informado ${reais(l.esperado + l.diferenca!)}`),
           "Uma diferença calculada não comprova irregularidade: confira a remuneração e o extrato oficial.",

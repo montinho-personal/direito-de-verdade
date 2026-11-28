@@ -487,12 +487,12 @@
     "contratoEncerrado": true
    },
    "esperado": {
-    "depositos": 384480,
+    "depositos": 379680,
     "juros": 11329,
     "saques": 0,
-    "saldo": 395809,
-    "baseDaMulta": 395809,
-    "indenizacaoDomestico": 153792,
+    "saldo": 391009,
+    "baseDaMulta": 391009,
+    "indenizacaoDomestico": 151872,
     "meses": [
      [
       "2024-10",
@@ -714,10 +714,10 @@
       "2026-10",
       54000,
       135000,
-      60000,
-      19920,
+      0,
+      15120,
       925,
-      395809
+      391009
      ]
     ]
    }
@@ -2174,7 +2174,22 @@
    "esperado": {
     "base": 1280245,
     "multa": 512098,
-    "valorSacavel": 1312098
+    "valorSacavel": 1357776
+   }
+  },
+  {
+   "nome": "acordo: 80% limitado ao que está na conta",
+   "entrada": {
+    "vinculo": "clt",
+    "motivo": "acordo",
+    "base": 1234567,
+    "depositosDaRescisao": 43210,
+    "saldoAtual": 900000
+   },
+   "esperado": {
+    "base": 1277777,
+    "multa": 255555,
+    "valorSacavel": 1198765
    }
   },
   {

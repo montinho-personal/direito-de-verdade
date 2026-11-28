@@ -57,7 +57,10 @@ export function ModoMulta({
   const domestico = contrato.vinculo === "domestico";
   const leituras = { base: lerReais(base), rescisao: lerReais(rescisao), saldo: lerReais(saldo), indenizacao: lerReais(indenizacao) };
   const erros: Record<string, string> = {};
-  for (const [k, l] of Object.entries(leituras)) if (l.tipo === "invalido") erros[k] = l.mensagem;
+  // Só os campos que estão na tela: um campo escondido com erro bloqueava o resultado
+  // sem mensagem visível (auditoria de 28/11/2026)
+  const visiveis = domestico ? ["indenizacao", "saldo"] : ["base", "rescisao", "saldo"];
+  for (const [k, l] of Object.entries(leituras)) if (visiveis.includes(k) && l.tipo === "invalido") erros[k] = l.mensagem;
   // Sem a simulação do saldo aberta, estima da admissão até hoje
   const propria =
     !estimativa.r && contrato.salario > 0 && contrato.admissao
@@ -219,7 +222,9 @@ export function ModoMulta({
         </div>
       ) : (
         <Vazio>
-          {domestico
+          {Object.keys(erros).length
+            ? "Corrija o campo marcado em vermelho para ver o resultado."
+            : domestico
             ? "Digite o saldo dos 3,2% ou preencha o salário e a admissão acima para estimar."
             : "Digite o valor para fins rescisórios do extrato, ou preencha o salário e a admissão acima para estimar."}
         </Vazio>

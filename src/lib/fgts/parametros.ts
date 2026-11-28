@@ -19,7 +19,7 @@
 //   os saques (art. 18, § 1º; Decreto 99.684/1990, art. 9º, § 1º); 20% na culpa recíproca
 //   ou força maior (art. 18, § 2º) e no acordo (CLT, art. 484-A, com saque de até 80%).
 // - Saque-aniversário: tabela do Anexo da Lei 8.036 (Lei 13.932/2019); saque até o último
-//   dia útil do 2º mês seguinte (art. 20, § 23); volta ao saque-rescisão no 1º dia do 25º
+//   dia útil do 2º mês seguinte (art. 20, § 24); volta ao saque-rescisão no 1º dia do 25º
 //   mês seguinte ao pedido (art. 20-C, § 1º, I).
 import { REGRAS_DA_RESCISAO } from "../trabalhista/parametros.ts";
 

@@ -103,7 +103,7 @@ export function ModoDeposito({
                 <Linha key={p.nome} nome={p.nome} valor={reais(p.valor)} />
               ))}
               <Linha nome="Remuneração-base" valor={reais(r.base)} />
-              <Linha nome={`Alíquota (${NOME_DO_VINCULO[contrato.vinculo].toLowerCase()})`} valor={percentualPorMil(r.aliquotaPorMil)} />
+              <Linha nome={`Alíquota (${NOME_DO_VINCULO[contrato.vinculo].replace(/^./, (l) => l.toLowerCase())})`} valor={percentualPorMil(r.aliquotaPorMil)} />
               <Linha nome="Depósito de FGTS" valor={reais(r.deposito)} destaque />
               {domestico && <Linha nome="Mais 3,2% de indenização (conta separada)" valor={reais(r.indenizacaoDomestico)} />}
               <Linha nome="Prazo do depósito" valor={dataBr(r.vencimento.data)} />
@@ -114,8 +114,16 @@ export function ModoDeposito({
               {r.vencimento.regra === "dia-20"
                 ? `Desde a competência de março de 2024, o depósito vence no dia 20 do mês seguinte${r.vencimento.antecipado ? "; como o dia 20 não é dia útil, o prazo é antecipado" : ""}.`
                 : "Até a competência de fevereiro de 2024, o prazo era o dia 7 do mês seguinte."}{" "}
-              Feriados estaduais e municipais podem antecipar a data.
+              Só feriados nacionais e bancários antecipam a data; os estaduais e municipais, não (FAQ do FGTS Digital,
+              03.20).
             </li>
+            {(extras.aviso > 0 || extras.decimo > 0) && (
+              <li>
+                <strong>No mês da saída, o prazo é outro:</strong> o FGTS das verbas da rescisão (aviso prévio, 13º
+                proporcional e o saldo do mês) vence em até 10 dias contados do fim do contrato (CLT, art. 477, § 6º; FAQ
+                do FGTS Digital, 03.01). Se você está calculando a rescisão, use essa data, não a do dia 20.
+              </li>
+            )}
             {contrato.vinculo === "aprendiz" && <li>No contrato de aprendizagem, a alíquota é de 2% (Lei 8.036, art. 15, § 7º).</li>}
             {domestico && (
               <li>
@@ -150,7 +158,11 @@ export function ModoDeposito({
           />
         </div>
       ) : (
-        <Vazio>Digite o salário bruto acima para ver o depósito do mês.</Vazio>
+        <Vazio>
+          {Object.keys(erros).length
+            ? "Corrija o campo marcado em vermelho para ver o resultado."
+            : "Digite o salário bruto acima para ver o depósito do mês."}
+        </Vazio>
       )}
     </div>
   );

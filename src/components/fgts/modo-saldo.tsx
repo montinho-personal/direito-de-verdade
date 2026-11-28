@@ -59,7 +59,8 @@ export function ModoSaldo({
   const dataFinal = fim || hoje;
   const leituras = { variaveis: lerReais(variaveis), saldoInicial: lerReais(saldoInicial) };
   const erros: Record<string, string> = {};
-  for (const [k, l] of Object.entries(leituras)) if (l.tipo === "invalido") erros[k] = l.mensagem;
+  // "Saldo inicial" só vale no cálculo detalhado: escondido, não bloqueia (auditoria de 28/11/2026)
+  for (const [k, l] of Object.entries(leituras)) if (l.tipo === "invalido" && (k !== "saldoInicial" || detalhado)) erros[k] = l.mensagem;
   const lerItens = (itens: ItemComValor[], campo: string) =>
     itens.map((i) => {
       const l = lerReais(i.valor);
@@ -110,10 +111,10 @@ export function ModoSaldo({
           id={`${idBase}-fim`}
           rotulo="Data final da simulação"
           tipo="date"
-          valor={dataFinal}
+          valor={fim}
           aoMudar={setFim}
           erro={erro("fim")}
-          dica="Hoje, ou o último dia do contrato."
+          dica="Em branco, a conta vai até hoje. Ou digite o último dia do contrato."
         />
         <Campo
           id={`${idBase}-variaveis-saldo`}
@@ -205,7 +206,11 @@ export function ModoSaldo({
       {r ? (
         <Resultado r={r} contrato={contrato} dataFinal={dataFinal} Sub={Sub} idBase={idBase} registrar={registrar} resumoBase={resumoBase} />
       ) : (
-        <Vazio>Digite o salário e a data de admissão acima para ver o FGTS acumulado.</Vazio>
+        <Vazio>
+          {Object.keys(erros).length || errosDoMotor.length
+            ? "Corrija o campo marcado em vermelho para ver o resultado."
+            : "Digite o salário e a data de admissão acima para ver o FGTS acumulado."}
+        </Vazio>
       )}
     </div>
   );

@@ -32,6 +32,19 @@ próprio com `src/lib/seguro-desemprego.ts`.
 
 ## Pendente
 
+- **Auditoria de 28/11/2026 (dúvidas sem fonte que decida, não mexidas):**
+  - arredondamento no teto: a Lei 7.998, art. 4º, § 4º, manda arredondar para o real
+    de cima, mas o MTE publica o teto como "invariável de R$ 2.518,65"; a ferramenta
+    arredonda tudo menos o teto (leitura do MTE);
+  - a média é arredondada para centavos antes da conta (R$ 2.100 / 2.100 / 2.100,01
+    dá R$ 1.680; sem arredondar daria R$ 1.681): sem regra oficial lida;
+  - onde o doméstico pede: a página do MTE diz "unidades de atendimento do MTE ou
+    órgãos autorizados" e o FAQ do gov.br diz "apenas nas Superintendências"; o texto
+    fala em "MTE ou Sine";
+  - carência medida pelos meses dos 36 (a lei mede em 18, 12 e cada um dos 6): a
+    tela avisa a exigência; pedir um segundo campo fica para decisão do Renato;
+  - Resolução Codefat 957/2022 não abriu (in.gov.br com erro 502); as mudanças das
+    Resoluções 1.027/2025 e 1.043/2026 não foram lidas.
 - Prints em arquivo (reenvio).
 - Faixas completas de 2025: não conferidas; a tabela mostra só piso e teto.
 - INSS sobre a parcela: sem norma em vigor que mande descontar (a MP

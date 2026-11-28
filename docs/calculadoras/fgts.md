@@ -106,6 +106,25 @@ Pesquisa de 21–22/10/2026; downloads em `scratchpad/fgts/` da sessão (INDEX.t
 
 ## Pendente
 
+- **Auditoria de 28/11/2026 (sem fonte que decida ou baixa prioridade, não mexidos):**
+  - juros: pelo art. 13, o depósito da competência entra no dia 21 do mês seguinte e
+    rende a partir do outro; a simulação conta o mês da data final e um mês a mais de
+    juros. A frase "um pouco menos que o extrato" depende da TR e da distribuição;
+  - doméstico: o valor sacável não soma os 3,2% (LC 150, art. 22, § 3º: mesma conta, em
+    variação distinta) e o rótulo "conta separada, sem juros" pode confundir;
+  - acordo com saque-aniversário (art. 20-D, § 7º fala só de dispensa sem justa causa)
+    e a base dos 80% (saldo ou depósitos): a tela avisa; o saque agora nunca passa do
+    saldo + depósitos da rescisão;
+  - arredondamento de meio centavo e início da janela (1º dia ou 1º dia útil);
+  - não conferidos por bloqueio: fgts.gov.br (403; regras da antecipação), Decreto
+    99.684, Lei 14.438, MPs 1.290 e 1.331; "não há liberação extraordinária em vigor
+    em outubro de 2026" continua datado de outubro;
+  - uso (QA): itens de reajuste e saque sem aria-invalid próprio; itens fora do
+    contrato ignorados sem aviso (reajuste antes da admissão troca o salário inicial);
+    "Não sei" no saque mostra as duas regras, mas o destaque usa a sem
+    saque-aniversário; conferência com o mês inicial recortado pela admissão sem
+    refletir no seletor; salário "0" sem mensagem no campo; resultado em
+    aria-live="off".
 - **TR e distribuição de lucros no saldo:** precisam da série da TR (Banco Central) e
   dos índices anuais (2024: 0,02693258, oficial; 2025 e 2026 só em notícia). Pode virar
   uma "estimativa com TR" depois.
@@ -117,7 +136,10 @@ Pesquisa de 21–22/10/2026; downloads em `scratchpad/fgts/` da sessão (INDEX.t
 - **Acordo no saque-aniversário e no doméstico:** a lei não diz expressamente se a
   multa de 20% é sacável no saque-aniversário nem o destino dos 3,2% no acordo do
   doméstico; a tela avisa.
-- **Feriados estaduais e municipais** no vencimento: não conferidos.
+- ~~Feriados estaduais e municipais no vencimento~~: não mudam o prazo (FAQ do FGTS
+  Digital, 03.20); o texto da tela foi corrigido em 28/11/2026. Falta o calendário de
+  feriados bancários de data móvel (Carnaval, Sexta-feira Santa, Corpus Christi; FAQ
+  03.14): hoje não muda nenhuma data de 2024 a 2027, mas o motor só tem os fixos.
 
 ## Decisões
 

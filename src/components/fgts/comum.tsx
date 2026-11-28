@@ -89,7 +89,9 @@ export function SeletorDeCompetencia({
           onChange={(e) => aoMudar({ ...valor, ano: Number(e.target.value) })}
           className={estiloDoCampo}
         >
-          {anos.map((a) => (
+          {/* O ano em uso fica sempre na lista: antes, quando a lista encolhia, o select
+              mostrava outro ano e a conta seguia com o antigo (auditoria de 28/11/2026) */}
+          {(anos.includes(valor.ano) ? anos : [...anos, valor.ano].sort((x, y) => x - y)).map((a) => (
             <option key={a} value={a}>
               {a}
             </option>
@@ -162,7 +164,7 @@ export function Destaque({ rotulo, valor, detalhe }: { rotulo: string; valor: st
   return (
     <div className="px-4 pb-4 pt-5">
       <p className="text-sm text-muted">{rotulo}</p>
-      <p className="mt-1 font-serif text-4xl tabular-nums sm:text-5xl">{valor}</p>
+      <p className="mt-1 font-serif text-3xl tabular-nums [overflow-wrap:anywhere] min-[400px]:text-4xl sm:text-5xl">{valor}</p>
       {detalhe && <p className="mt-1 text-sm text-muted">{detalhe}</p>}
     </div>
   );

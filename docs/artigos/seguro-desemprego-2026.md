@@ -50,9 +50,9 @@ seguro-desemprego" (17h27) ficam para a página da calculadora.
 
 ## Pendente
 
-- **Notícia do MTE com a tabela 2026** pede login no gov.br (provável
-  restrição eleitoral); a fonte do texto é a Agência Brasil. Trocar o link
-  quando a notícia do MTE voltar.
+- ~~Notícia do MTE com a tabela 2026 pede login~~: abre sem login (conferido em
+  28/11/2026, auditoria da calculadora); virou a fonte da tabela no texto e nas
+  fontes, no lugar da Agência Brasil (que segue só para os valores de 2025).
 - **Biometria:** portaria conjunta MGI/MDS/MPS nº 23/2026 parece dispensar
   quem pede o seguro até 31/12/2026; a regra para 2027 não foi encontrada.
   Ficou fora do texto; acompanhar.

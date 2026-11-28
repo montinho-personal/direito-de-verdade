@@ -157,7 +157,13 @@ export function simularSaldo(e: EntradaDoSaldo): ResultadoDoSaldo | ErroDoSaldo 
 
     const fechaO13 = c.mes === 12 || (e.contratoEncerrado && indice(c) === indice(ultima));
     const decimoTerceiro = incluir13 && fechaO13 ? dividirArredondando(mensal * (avosDoAno.get(c.ano) ?? 0), 12) : 0;
-    const tercoDeFerias = incluirTerco && fechamentoDeFerias.has(indice(c)) ? dividirArredondando(mensal, 3) : 0;
+    // Sem 1/3 quando as férias do período são indenizadas na saída (Lei 8.036, art. 15,
+    // § 6º) ou no mês de afastamento, que não tem depósito (auditoria de 28/11/2026)
+    const feriasIndenizadas = Boolean(e.contratoEncerrado) && indice(c) === indice(ultima);
+    const tercoDeFerias =
+      incluirTerco && !estaAfastado && !feriasIndenizadas && fechamentoDeFerias.has(indice(c))
+        ? dividirArredondando(mensal, 3)
+        : 0;
     const base = remuneracao + decimoTerceiro + tercoDeFerias;
     const deposito = dividirArredondando(base * aliquota, 1000);
     const indenizacaoDomestico = e.vinculo === "domestico" ? dividirArredondando(base * P.indenizacaoDomesticoPorMil, 1000) : 0;

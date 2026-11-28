@@ -58,8 +58,12 @@ export type Seguro = {
 
 export function calcularSeguro(entrada: EntradaSeguro): Seguro | null {
   const salarios = entrada.salarios.filter((valor) => valor > 0).slice(0, 3);
-  if (salarios.length === 0 || !(entrada.meses >= 0)) return null;
-  const salarioMedio = centavos(salarios.reduce((soma, valor) => soma + valor, 0) / salarios.length);
+  if (!(entrada.meses >= 0)) return null;
+  // O doméstico recebe sempre um salário mínimo: não precisa dos salários
+  // (auditoria de 28/11/2026)
+  if (salarios.length === 0 && !entrada.domestico) return null;
+  const salarioMedio =
+    salarios.length === 0 ? 0 : centavos(salarios.reduce((soma, valor) => soma + valor, 0) / salarios.length);
 
   // Doméstico: 3 parcelas de um salário mínimo, com 15 meses nos últimos 24
   // (Lei Complementar 150/2015, arts. 26 e 28)

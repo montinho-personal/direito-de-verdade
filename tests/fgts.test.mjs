@@ -10,7 +10,7 @@ import { calcularDeposito } from "../src/lib/fgts/deposito.ts";
 import { simularSaldo } from "../src/lib/fgts/saldo.ts";
 import { conferirDepositos } from "../src/lib/fgts/conferencia.ts";
 import { calcularMulta } from "../src/lib/fgts/multa.ts";
-import { HIPOTESES, janelaDoSaqueAniversario, retornoAoSaqueRescisao, saqueAniversario } from "../src/lib/fgts/saque.ts";
+import { HIPOTESES, janelaAtualOuProxima, janelaDoSaqueAniversario, retornoAoSaqueRescisao, saqueAniversario } from "../src/lib/fgts/saque.ts";
 import { paraTexto } from "../src/lib/trabalhista/datas.ts";
 
 const ref = JSON.parse(fs.readFileSync(new URL("./referencia/fgts.json", import.meta.url), "utf8"));
@@ -121,4 +121,42 @@ test("entradas inválidas e históricos incompletos", () => {
   assert.deepEqual(r.meses.map((m) => m.deposito), [16000, 20000, 16000]);
   assert.equal(r.saqueMaiorQueOSaldo, false);
   assert.equal(simularSaldo({ vinculo: "clt", admissao: "2026-01-01", fim: "2026-04-30", salario: 200000, saques: [{ competencia: "2026-02", valor: 999999 }] }).saqueMaiorQueOSaldo, true);
+});
+
+// Auditoria de 28/11/2026 (perito trabalhista)
+test("janela do saque-aniversário: a que ainda está aberta hoje (art. 20, § 24)", () => {
+  const hoje = { ano: 2026, mes: 11, dia: 28 };
+  const outubro = janelaAtualOuProxima(hoje, 10);
+  assert.equal(paraTexto(outubro.inicio), "2026-10-01");
+  assert.equal(paraTexto(outubro.fim), "2026-12-31");
+  assert.equal(paraTexto(janelaAtualOuProxima(hoje, 9).fim), "2026-11-30");
+  assert.equal(paraTexto(janelaAtualOuProxima(hoje, 8).inicio), "2027-08-01");
+  assert.equal(paraTexto(janelaAtualOuProxima({ ano: 2027, mes: 1, dia: 10 }, 11).inicio), "2026-11-01");
+});
+
+test("saída no fim do 1º ano: as férias são indenizadas e o 1/3 não tem FGTS (art. 15, § 6º)", () => {
+  const r = simularSaldo({ vinculo: "clt", admissao: "2025-01-01", fim: "2025-12-31", salario: 200000, contratoEncerrado: true });
+  assert.equal(r.ok, true);
+  assert.equal(r.depositos, 208000);
+});
+
+test("afastamento pelo INSS: sem depósito, nem do 1/3 de férias", () => {
+  const r = simularSaldo({
+    vinculo: "clt", admissao: "2022-01-01", fim: "2026-12-31", salario: 200000,
+    afastamentos: [{ inicio: "2021-01", fim: "2027-12" }],
+  });
+  assert.equal(r.ok, true);
+  assert.equal(r.depositos, 0);
+});
+
+test("conferência: 1ª parcela do 13º depositada em novembro confere com dezembro (FAQ 02.08)", () => {
+  const linha = (mes, remuneracao, informado) => ({ competencia: { ano: 2025, mes }, remuneracao, situacao: "valor", informado });
+  const r = conferirDepositos(
+    "clt",
+    [linha(9, 200000, 16000), linha(10, 200000, 16000), linha(11, 200000, 24000), linha(12, 400000, 24000)],
+    { ano: 2026, mes: 11, dia: 28 },
+  );
+  assert.deepEqual(r.linhas.map((l) => l.status), ["confere", "confere", "confere", "confere"]);
+  assert.equal(r.divergentes, 0);
+  assert.equal(r.diferenca, 0);
 });

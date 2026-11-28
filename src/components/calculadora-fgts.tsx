@@ -59,10 +59,11 @@ export function CalculadoraFgts({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }
     () => P.revisadoEm,
   );
   const hoje: Data = lerData(hojeEmTexto) ?? DATA_DA_REVISAO;
-  const [estimativa, setEstimativa] = useState<{ r: ResultadoDoSaldo | null; fim: string; encerrado: boolean }>({
+  const [estimativa, setEstimativa] = useState<{ r: ResultadoDoSaldo | null; fim: string; encerrado: boolean; chave: string }>({
     r: null,
     fim: "",
     encerrado: false,
+    chave: "",
   });
 
   // Eventos do Analytics só com categorias fixas, nunca com valores digitados
@@ -91,6 +92,11 @@ export function CalculadoraFgts({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }
     admissao: dataDeAdmissao && !erroDaAdmissao ? admissao : "",
     hoje,
   };
+  // A estimativa do saldo só vale para o mesmo salário, admissão e vínculo: antes, a
+  // multa seguia com o saldo antigo depois que esses campos mudavam (auditoria de 28/11/2026)
+  const chaveDoContrato = `${contrato.vinculo}|${contrato.salario}|${contrato.admissao}`;
+  const estimativaAtual =
+    estimativa.chave === chaveDoContrato ? estimativa : { r: null, fim: "", encerrado: false, chave: "" };
   const primeiroAno = Math.min(dataDeAdmissao && !erroDaAdmissao ? dataDeAdmissao.ano : hoje.ano - 5, hoje.ano - 5);
   const anos = Array.from({ length: hoje.ano + 2 - primeiroAno }, (_, i) => primeiroAno + i);
 
@@ -181,13 +187,13 @@ export function CalculadoraFgts({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }
             Sub="h4"
             registrar={registrar}
             resumoBase={resumoBase}
-            aoCalcular={(r, fim, encerrado) => setEstimativa({ r, fim, encerrado })}
+            aoCalcular={(r, fim, encerrado) => setEstimativa({ r, fim, encerrado, chave: chaveDoContrato })}
           />
         )}
         {modo === "conferencia" && (
           <ModoConferencia idBase={id} contrato={contrato} anos={anos} Sub="h4" registrar={registrar} resumoBase={resumoBase} />
         )}
-        {modo === "multa" && <ModoMulta idBase={id} contrato={contrato} estimativa={estimativa} registrar={registrar} resumoBase={resumoBase} />}
+        {modo === "multa" && <ModoMulta idBase={id} contrato={contrato} estimativa={estimativaAtual} registrar={registrar} resumoBase={resumoBase} />}
         {modo === "saque" && <ModoSaque idBase={id} contrato={contrato} registrar={registrar} resumoBase={resumoBase} />}
       </div>
 

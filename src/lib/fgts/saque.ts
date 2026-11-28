@@ -2,7 +2,7 @@
 // (Anexo da Lei 8.036, incluído pela Lei 13.932/2019). Não promete liberação: a Caixa
 // confere os requisitos e os documentos de cada caso.
 import { dividirArredondando } from "../tributos/calculo.ts";
-import type { Data } from "../trabalhista/datas.ts";
+import { compararDatas, type Data } from "../trabalhista/datas.ts";
 import { type Competencia, somarMesesNaCompetencia, ultimoDiaUtil } from "./competencias.ts";
 import { FGTS_2026 as P } from "./parametros.ts";
 
@@ -21,10 +21,21 @@ export function saqueAniversario(saldo: number): ValorDoSaqueAniversario {
 }
 
 // Janela do saque-aniversário: do 1º dia do mês do aniversário até o último dia útil do
-// 2º mês seguinte (art. 20, § 23). Feriados estaduais e municipais não são conferidos.
+// 2º mês seguinte (art. 20, § 24). Feriados estaduais e municipais não são conferidos.
 export function janelaDoSaqueAniversario(ano: number, mesDoAniversario: number): { inicio: Data; fim: Data } {
   const ate = somarMesesNaCompetencia({ ano, mes: mesDoAniversario }, 2);
   return { inicio: { ano, mes: mesDoAniversario, dia: 1 }, fim: ultimoDiaUtil(ate.ano, ate.mes) };
+}
+
+// A janela que ainda está aberta hoje ou a próxima: em 28/11/2026, quem faz aniversário
+// em outubro ainda pode sacar até 31/12/2026 (antes, a tela pulava para 2027;
+// auditoria de 28/11/2026)
+export function janelaAtualOuProxima(hoje: Data, mesDoAniversario: number): { inicio: Data; fim: Data } {
+  for (const ano of [hoje.ano - 1, hoje.ano, hoje.ano + 1]) {
+    const j = janelaDoSaqueAniversario(ano, mesDoAniversario);
+    if (compararDatas(j.fim, hoje) >= 0) return j;
+  }
+  return janelaDoSaqueAniversario(hoje.ano + 1, mesDoAniversario);
 }
 
 // Pedido de volta ao saque-rescisão: vale no 1º dia do 25º mês seguinte ao do pedido

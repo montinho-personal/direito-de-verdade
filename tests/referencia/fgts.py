@@ -2,7 +2,7 @@
 Lei 8.036/1990 (art. 15: 8%, aprendiz 2%, prazo dia 20 desde a competência 03/2024, antes
 dia 7; art. 13: juros de 3% ao ano; art. 18: multa de 40% sobre depósitos corrigidos, sem
 descontar saques; 20% na culpa recíproca; art. 20-D e Anexo: saque-aniversário; art. 20,
-§ 23: janela do saque; art. 20-C: volta ao saque-rescisão no 25º mês); LC 150/2015 (3,2%
+§ 24: janela do saque; art. 20-C: volta ao saque-rescisão no 25º mês); LC 150/2015 (3,2%
 do doméstico); CLT, art. 484-A (acordo: 20%, saque de 80%); Decreto 10.854/2021, art. 76
 (13º: mês com 15 dias ou mais). FAQ do FGTS Digital: vencimento antecipado quando o dia
 20 não é útil (competência 03/2024 vence em 19/04/2024).
@@ -115,7 +115,10 @@ def simular(c):
         dec = 0
         if c.get("incluir13", True) and (m == 12 or (c.get("contratoEncerrado") and (a, m) == ultima)):
             dec = rd(D(mensal) * avos.get(a, 0) / 12)
-        terco = rd(D(mensal) / 3) if c.get("incluirTercoDeFerias", True) and (a, m) in fechamentos else 0
+        # Férias indenizadas na saída (Lei 8.036, art. 15, § 6º) e mês de afastamento: sem 1/3
+        indenizadas = bool(c.get("contratoEncerrado")) and (a, m) == ultima
+        terco = (rd(D(mensal) / 3) if c.get("incluirTercoDeFerias", True) and (a, m) in fechamentos
+                 and not afastado and not indenizadas else 0)
         base = rem + dec + terco
         dep = rd(base * aliq)
         dom = rd(base * D("0.032")) if c["vinculo"] == "domestico" else 0
@@ -154,14 +157,16 @@ def multa(c):
     mul = rd(base * PCT[c["motivo"]])
     sacavel = None
     if "saldoAtual" in c:
+        # Na conta: saldo + depósitos da rescisão (art. 18, caput); o saque não passa dela
+        conta = c["saldoAtual"] + c.get("depositosDaRescisao", 0)
         if c.get("saqueAniversario"):
             sacavel = mul
         elif c["motivo"] in ("pedido", "justa-causa"):
             sacavel = 0
         elif c["motivo"] == "acordo":
-            sacavel = rd(base * D("0.8")) + mul
+            sacavel = min(rd(base * D("0.8")), conta) + mul
         else:
-            sacavel = c["saldoAtual"] + mul
+            sacavel = conta + mul
     return {"base": base, "multa": mul, "valorSacavel": sacavel}
 
 
@@ -201,6 +206,7 @@ def mult(nome, entrada):
 
 
 mult("sem justa causa, base do extrato + rescisão", {"vinculo": "clt", "motivo": "sem-justa-causa", "base": 1234567, "depositosDaRescisao": 45678, "saldoAtual": 800000})
+mult("acordo: 80% limitado ao que está na conta", {"vinculo": "clt", "motivo": "acordo", "base": 1234567, "depositosDaRescisao": 43210, "saldoAtual": 900000})
 mult("acordo: 20% e saque de 80%", {"vinculo": "clt", "motivo": "acordo", "base": 1000000, "saldoAtual": 1000000})
 mult("culpa recíproca: 20%", {"vinculo": "clt", "motivo": "culpa-reciproca", "base": 333333, "saldoAtual": 333333})
 mult("pedido de demissão: nada", {"vinculo": "clt", "motivo": "pedido", "base": 500000, "saldoAtual": 500000})

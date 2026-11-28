@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Campo, Compartilhar, Escolha, Linha } from "@/components/partes-da-calculadora";
 import { lerReais, percentualPorMil, reais } from "@/lib/dinheiro";
 import { MESES } from "@/lib/fgts/competencias.ts";
-import { HIPOTESES, janelaDoSaqueAniversario, retornoAoSaqueRescisao, saqueAniversario, type Situacao } from "@/lib/fgts/saque.ts";
+import { HIPOTESES, janelaAtualOuProxima, retornoAoSaqueRescisao, saqueAniversario, type Situacao } from "@/lib/fgts/saque.ts";
 import { aviso, type Contrato, caixa, dataBr, Destaque, Detalhes, lista, link, Pilulas } from "./comum";
 
 type Opcao = "nao" | "sim" | "nao-sei";
@@ -31,8 +31,7 @@ export function ModoSaque({
   const centavos = leitura.tipo === "valido" ? leitura.centavos : null;
   const anual = centavos !== null ? saqueAniversario(centavos) : null;
   const mes = Number(mesDoAniversario);
-  const anoDaJanela = mes >= contrato.hoje.mes ? contrato.hoje.ano : contrato.hoje.ano + 1;
-  const janela = janelaDoSaqueAniversario(anoDaJanela, mes);
+  const janela = janelaAtualOuProxima(contrato.hoje, mes);
   const retorno = retornoAoSaqueRescisao({ ano: contrato.hoje.ano, mes: contrato.hoje.mes });
   const comAniversario = aderiu === "sim";
 

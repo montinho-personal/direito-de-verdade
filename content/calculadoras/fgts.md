@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de FGTS 2026: Saldo, Depósitos e Multa"
 descricao: "Calculadora de FGTS 2026: calcule o depósito de 8% do mês, estime o saldo, confira os depósitos da empresa e simule a multa de 40% ou 20%."
 categoria: trabalho
 publicadoEm: 2026-10-22
-atualizadoEm: 2026-10-22
+atualizadoEm: 2026-11-28
 faq:
   - pergunta: "Quem ganha R$ 2.000 paga quanto de FGTS?"
     resposta: "Nada: o FGTS não é descontado do salário. Quem paga é a empresa, que deposita R$ 160 por mês (8% de R$ 2.000) na conta do trabalhador, mais R$ 160 sobre o 13º no fim do ano."
@@ -96,7 +96,7 @@ Durante a licença-maternidade, o afastamento por acidente de trabalho, os prime
 
 ## Trabalhei 1 ano, quanto vou receber de FGTS?
 
-Com salário de R$ 2.000 de janeiro a dezembro de 2025, a empresa deposita **R$ 2.133,33**: 12 × R$ 160, mais R$ 160 do 13º e R$ 53,33 do 1/3 das férias. Com os juros de 3% ao ano, o saldo estimado chega a cerca de **R$ 2.159,57**, um pouco menos que o extrato, que tem também a TR e a distribuição de lucros. Se a saída for uma demissão sem justa causa, a multa de 40% fica em torno de **R$ 863,83**, e dá para sacar tudo.
+Com salário de R$ 2.000 de janeiro a dezembro de 2025, a empresa deposita **R$ 2.133,33**: 12 × R$ 160, mais R$ 160 do 13º e R$ 53,33 do 1/3 das férias. Com os juros de 3% ao ano, o saldo estimado chega a cerca de **R$ 2.159,57**, um pouco menos que o extrato, que tem também a TR e a distribuição de lucros. Se o contrato terminar aí, numa demissão sem justa causa, a conta muda: as férias desse ano são pagas na rescisão e o 1/3 delas não tem FGTS, mas entram os 8% do aviso prévio e do 13º proporcional. A multa de 40% é calculada sobre todos esses depósitos, e dá para sacar tudo; a [calculadora de rescisão](/calculadoras/rescisao) faz a conta completa da saída.
 
 No mês de entrada e no de saída, o FGTS é sobre o salário proporcional aos **dias trabalhados**: admitido em 16 de março, com salário de R$ 3.000, o depósito de março é sobre R$ 1.600 (16 dias), ou R$ 128.
 
@@ -189,11 +189,11 @@ Além da demissão sem justa causa e do acordo, a lei permite o saque na **apose
 ## Como esta calculadora funciona
 
 - **Depósito do mês:** remuneração × 8% (2% para aprendiz), com o prazo pela regra da competência: dia 7 até fevereiro de 2024, dia 20 depois, antecipado em fim de semana e feriado nacional.
-- **Saldo acumulado:** soma os depósitos mês a mês, com salário proporcional no mês de entrada e de saída, 13º em dezembro, 1/3 de férias uma vez por ano, reajustes, afastamentos e saques informados, e juros de 3% ao ano. **Não tem a TR nem a distribuição de lucros**: é uma estimativa, não o saldo oficial.
-- **Conferência:** compara 8% da remuneração de cada mês com o depósito que você viu no extrato. Campo em branco não vale zero; mês que ainda não venceu fica de fora; diferença de até R$ 1,00 conta como arredondamento. Uma diferença não prova irregularidade.
-- **Multa:** usa o valor para fins rescisórios do extrato ou, sem ele, a estimativa do saldo; soma os depósitos da rescisão que ainda não estejam no extrato.
+- **Saldo acumulado:** soma os depósitos mês a mês, com salário proporcional no mês de entrada e de saída, 13º em dezembro, 1/3 de férias uma vez por ano (menos nas férias pagas na saída e nos meses de afastamento), reajustes, afastamentos e saques informados, e juros de 3% ao ano. **Não tem a TR nem a distribuição de lucros**: é uma estimativa, não o saldo oficial.
+- **Conferência:** compara 8% da remuneração de cada mês com o depósito que você viu no extrato. Campo em branco não vale zero; mês que ainda não venceu fica de fora; diferença de até R$ 1,00 conta como arredondamento; novembro acima e dezembro abaixo no mesmo valor conferem juntos, porque o FGTS da 1ª parcela do 13º sai na folha em que ela é paga. Uma diferença não prova irregularidade.
+- **Multa:** usa o valor para fins rescisórios do extrato ou, sem ele, a estimativa do saldo; soma os depósitos da rescisão que ainda não estejam no extrato, também no valor que dá para sacar, que nunca passa do saldo da conta mais a multa.
 - **Saque:** as hipóteses do artigo 20 da Lei 8.036 e a tabela do saque-aniversário.
 - **Testes:** o motor é conferido por uma conta de referência feita à parte e por exemplos oficiais, como o vencimento da competência de março de 2024 (19/04/2024) e a tabela do saque-aniversário.
-- **Fica de fora:** feriados estaduais e municipais nos prazos, a TR, os encargos de depósitos atrasados, contratos anteriores na mesma conta e regras de convenção coletiva.
+- **Fica de fora:** feriados bancários de data móvel nos prazos (os estaduais e municipais não mudam o vencimento, segundo o FAQ do FGTS Digital), a TR, os encargos de depósitos atrasados, contratos anteriores na mesma conta e regras de convenção coletiva.
 
 Regras conferidas em 22/10/2026.

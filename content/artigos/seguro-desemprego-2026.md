@@ -4,7 +4,7 @@ tituloSeo: "Seguro-desemprego 2026: valor, tabela e quantas parcelas"
 descricao: "Seguro-desemprego 2026 paga de R$ 1.621 a R$ 2.518,65 por parcela, de 3 a 5 parcelas. Veja a tabela, quem tem direito e calcule o seu valor exato."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-10-19
+atualizadoEm: 2026-11-28
 faq:
   - pergunta: "Quem pede demissão recebe seguro-desemprego?"
     resposta: "Não. O seguro-desemprego é para quem é dispensado sem justa causa, inclusive na rescisão indireta (quando a empresa comete falta grave e o trabalhador vai à Justiça). Pedido de demissão, justa causa, acordo com a empresa e plano de demissão voluntária não dão direito."
@@ -17,6 +17,8 @@ faq:
   - pergunta: "MEI pode receber seguro-desemprego?"
     resposta: "Pode. Ter um MEI aberto, por si só, não prova que você tem renda suficiente para se manter. O seguro só é negado se a declaração anual do MEI mostrar renda suficiente (Lei nº 7.998/1990, artigo 3º, § 4º)."
 fontes:
+  - nome: "Ministério do Trabalho: MTE reajusta valores do benefício seguro-desemprego (tabela de 2026, 12/01/2026)"
+    url: "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego"
   - nome: "Lei nº 7.998/1990 (seguro-desemprego), texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/1990/lei-7998-11-janeiro-1990-366029-normaatualizada-pl.pdf"
   - nome: "Agência Brasil: teto do seguro-desemprego sobe para R$ 2.518,65 (tabela do Ministério do Trabalho, 12/01/2026)"
@@ -45,7 +47,7 @@ O seguro-desemprego de 2026 paga de **R$ 1.621** (um salário mínimo) a **R$ 2.
 
 ## Qual o valor do seguro-desemprego em 2026?
 
-A tabela vale desde **11 de janeiro de 2026**. Ela foi reajustada em 3,90%, a inflação de 2025 medida pelo INPC ([tabela do Ministério do Trabalho, publicada pela Agência Brasil](https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/teto-do-seguro-desemprego-sobe-para-r-251865-apos-reajuste)):
+A tabela vale desde **11 de janeiro de 2026**. Ela foi reajustada em 3,90%, a inflação de 2025 medida pelo INPC ([tabela do Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego)):
 
 | Salário médio dos 3 últimos meses | Valor da parcela |
 | --- | --- |
@@ -69,7 +71,7 @@ Exemplo: salário médio de R$ 3.000. Passa R$ 777,83 da primeira faixa; metade 
 
 | Salário médio | Valor da parcela |
 | --- | --- |
-| R$ 1.621 a R$ 2.026 | R$ 1.621 (salário mínimo) |
+| até R$ 2.026,25 | R$ 1.621 (salário mínimo) |
 | R$ 2.200 | R$ 1.760 |
 | R$ 2.500 | R$ 1.917 |
 | R$ 3.000 | R$ 2.167 |
@@ -114,7 +116,7 @@ Tem direito quem cumpre **todos** estes requisitos ([Lei nº 7.998/1990, artigo 
 | 2º | 9 meses nos últimos 12 meses |
 | 3º em diante | cada um dos 6 meses antes da demissão |
 
-- não recebe outro benefício contínuo do INSS, como aposentadoria ou auxílio por incapacidade (pensão por morte e auxílio-acidente não atrapalham);
+- não recebe outro benefício contínuo do INSS, como aposentadoria ou auxílio por incapacidade (pensão por morte e auxílio-acidente não atrapalham, segundo o [Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego));
 - não tem **renda própria suficiente** para se manter e manter a família.
 
 **Não tem direito** quem pede demissão, quem é demitido por justa causa, quem adere a plano de demissão voluntária e quem faz **acordo com a empresa**: a lei do acordo proíbe o seguro ([CLT, artigo 484-A, § 2º](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html)). Para ver tudo o que entra na conta da saída, use a [calculadora de rescisão](/calculadoras/rescisao).

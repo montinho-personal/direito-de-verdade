@@ -1,28 +1,16 @@
 "use client";
 
 import { useId, useState } from "react";
-import { CARENCIA, calcularSeguro, type Pedido } from "@/lib/seguro-desemprego";
+import { Campo, estiloDoCampo } from "@/components/partes-da-calculadora";
+import { lerQuantidade, lerReais } from "@/lib/dinheiro";
+import { SALARIO_MINIMO_2026, calcularSeguro, type Pedido } from "@/lib/seguro-desemprego";
 
 const real = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
-// Aceita "2.500,50", "2500,50", "2500.50" e "2500"
-function lerValor(texto: string) {
-  const limpo = texto.replace(/[^\d,.]/g, "");
-  if (!limpo) return 0;
-  const normalizado = limpo.includes(",")
-    ? limpo.replace(/\./g, "").replace(",", ".")
-    : limpo.replace(/\.(?=\d{3}(\.|$))/g, "");
-  const valor = Number(normalizado);
-  return Number.isFinite(valor) ? valor : 0;
-}
-
-const estiloDoCampo =
-  "mt-1.5 w-full rounded-lg border border-border bg-white px-3 py-2.5 text-base text-foreground focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40";
-
-const PEDIDOS: { valor: Pedido; nome: string; janela: string }[] = [
-  { valor: 1, nome: "1º pedido", janela: "nos últimos 18 meses" },
-  { valor: 2, nome: "2º pedido", janela: "nos últimos 12 meses" },
-  { valor: 3, nome: "3º pedido ou mais", janela: "nos 6 meses antes da dispensa" },
+const PEDIDOS: { valor: Pedido; nome: string; exigencia: string }[] = [
+  { valor: 1, nome: "1º pedido", exigencia: "trabalhado pelo menos 12 meses nos últimos 18 meses" },
+  { valor: 2, nome: "2º pedido", exigencia: "trabalhado pelo menos 9 meses nos últimos 12 meses" },
+  { valor: 3, nome: "3º pedido ou mais", exigencia: "trabalhado em cada um dos 6 meses antes da dispensa" },
 ];
 
 const MESES_DOS_SALARIOS = ["Último salário", "Penúltimo salário", "Antepenúltimo salário"];
@@ -36,15 +24,30 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
   const [pedido, setPedido] = useState<Pedido>(1);
   const [domestico, setDomestico] = useState(false);
 
+  // Leitura com os mesmos limites das outras calculadoras (auditoria de 28/11/2026):
+  // antes, "-2000" virava 2000, "1e5" virava 15 e letras sumiam sem aviso
+  const leituras = salarios.map(lerReais);
+  const errosDosSalarios = leituras.map((l) => (l.tipo === "invalido" ? l.mensagem : undefined));
+  const maximoDeMeses = domestico ? 24 : 36;
+  const leituraDosMeses = meses.trim() === "" ? null : lerQuantidade(meses, maximoDeMeses);
+  const erroDosMeses = leituraDosMeses?.tipo === "invalido" ? leituraDosMeses.mensagem : undefined;
+  const valores = leituras.map((l) => (l.tipo === "valido" ? l.centavos / 100 : 0));
+  const temSalario = valores.some((v) => v > 0);
+  const temErro = errosDosSalarios.some(Boolean) || Boolean(erroDosMeses);
+
   const resultado =
-    meses.trim() === ""
+    temErro || leituraDosMeses?.tipo !== "valido" || (!temSalario && !domestico)
       ? null
       : calcularSeguro({
-          salarios: salarios.map(lerValor),
-          meses: Math.floor(lerValor(meses)),
+          salarios: valores,
+          meses: leituraDosMeses.quantidade,
           pedido,
           domestico,
         });
+  const faltando = [
+    !temSalario && !domestico ? "pelo menos um salário" : null,
+    meses.trim() === "" ? "os meses trabalhados" : null,
+  ].filter(Boolean);
   const regra = PEDIDOS.find((item) => item.valor === pedido)!;
 
   return (
@@ -62,22 +65,17 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {MESES_DOS_SALARIOS.map((nome, indice) => (
-          <label key={nome} className="block text-sm font-medium">
-            {nome} bruto (R$)
-            <input
-              type="text"
-              inputMode="decimal"
-              autoComplete="off"
-              placeholder="Ex.: 2.500,00"
-              value={salarios[indice]}
-              onChange={(evento) =>
-                setSalarios((atuais) =>
-                  atuais.map((valor, i) => (i === indice ? evento.target.value : valor)),
-                )
-              }
-              className={estiloDoCampo}
-            />
-          </label>
+          <Campo
+            key={nome}
+            id={`${id}-salario-${indice}`}
+            rotulo={`${nome} bruto (R$)`}
+            exemplo="Ex.: 2.500,00"
+            valor={salarios[indice]}
+            erro={errosDosSalarios[indice]}
+            aoMudar={(texto) =>
+              setSalarios((atuais) => atuais.map((valor, i) => (i === indice ? texto : valor)))
+            }
+          />
         ))}
       </div>
 
@@ -109,26 +107,27 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
             </select>
           </label>
         )}
-        <label className="block text-sm font-medium">
-          {domestico
-            ? "Meses trabalhados nos últimos 24 meses"
-            : "Meses trabalhados com carteira nos últimos 36 meses"}
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="off"
-            placeholder="Ex.: 18"
-            value={meses}
-            onChange={(evento) => setMeses(evento.target.value)}
-            className={estiloDoCampo}
-          />
-        </label>
+        <Campo
+          id={`${id}-meses`}
+          rotulo={
+            domestico
+              ? "Meses trabalhados nos últimos 24 meses"
+              : "Meses trabalhados com carteira nos últimos 36 meses"
+          }
+          modo="numeric"
+          dica="Só números inteiros. Fração de 15 dias ou mais conta como mês inteiro."
+          exemplo="Ex.: 18"
+          valor={meses}
+          erro={erroDosMeses}
+          aoMudar={setMeses}
+        />
       </div>
 
       <div aria-live="polite" className="mt-6">
         {resultado ? (
           resultado.temDireito ? (
-            <dl className="divide-y divide-border rounded-xl border border-border bg-white text-sm sm:text-base">
+            <>
+              <dl className="divide-y divide-border rounded-xl border border-border bg-white text-sm sm:text-base">
               {!domestico && (
                 <Linha nome="Salário médio dos últimos meses" valor={real.format(resultado.salarioMedio)} />
               )}
@@ -136,17 +135,27 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
               <Linha nome="Número de parcelas" valor={String(resultado.parcelas)} destaque />
               <Linha nome="Total do seguro-desemprego" valor={real.format(resultado.total)} />
             </dl>
+              {!domestico && resultado.salarioMedio < SALARIO_MINIMO_2026 && (
+                <p className="mt-2 text-sm text-muted">
+                  A média ficou abaixo do salário mínimo de 2026 (R$ 1.621): a parcela nunca
+                  é menor que o mínimo. Confira se digitou os salários certos.
+                </p>
+              )}
+              </>
           ) : (
             <p className="rounded-xl border border-border bg-white px-4 py-5 text-sm">
               {domestico
                 ? "O empregado doméstico precisa de pelo menos 15 meses de trabalho nos últimos 24 meses para ter o seguro-desemprego."
-                : `No ${regra.nome.replace(" ou mais", "")}, é preciso ter trabalhado pelo menos ${CARENCIA[pedido]} meses ${regra.janela}.`}
+                : `${pedido === 3 ? "A partir do 3º pedido" : `No ${regra.nome}`}, é preciso ter ${regra.exigencia}.`}
             </p>
           )
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
-            Digite os seus últimos salários e os meses trabalhados para ver o valor e as
-            parcelas do seguro-desemprego.
+            {temErro
+              ? "Corrija o campo marcado em vermelho para ver o resultado."
+              : faltando.length === 2
+                ? "Digite os seus últimos salários e os meses trabalhados para ver o valor e as parcelas do seguro-desemprego."
+                : `Falta digitar ${faltando[0]}.`}
           </p>
         )}
       </div>
@@ -156,7 +165,7 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
         sem justa causa.{" "}
         {domestico
           ? "Para o doméstico, a parcela é sempre de um salário mínimo."
-          : `Para ter direito no ${regra.nome.replace(" ou mais", "")}, conte também ${CARENCIA[pedido]} meses trabalhados ${regra.janela}.`}{" "}
+          : `Para ter direito ${pedido === 3 ? "a partir do 3º pedido" : `no ${regra.nome}`}, é preciso ter ${regra.exigencia}.`}{" "}
         O valor exato sai no pedido, pela Carteira de Trabalho Digital.
       </p>
     </section>
@@ -176,7 +185,7 @@ function Linha({
     <div className="flex items-baseline justify-between gap-4 px-4 py-3">
       <dt className={`min-w-0 ${destaque ? "font-semibold" : "text-muted"}`}>{nome}</dt>
       <dd
-        className={`shrink-0 whitespace-nowrap text-right tabular-nums ${destaque ? "font-semibold" : ""}`}
+        className={`min-w-0 text-right tabular-nums [overflow-wrap:anywhere] ${destaque ? "font-semibold" : ""}`}
       >
         {valor}
       </dd>

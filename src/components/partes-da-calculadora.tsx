@@ -142,7 +142,7 @@ export function Linha({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-4 px-4 py-3">
-      <dt className={`min-w-0 ${destaque ? "font-semibold" : "text-muted"}`}>{nome}</dt>
+      <dt className={`min-w-0 [overflow-wrap:anywhere] ${destaque ? "font-semibold" : "text-muted"}`}>{nome}</dt>
       <dd
         className={`shrink-0 whitespace-nowrap text-right tabular-nums ${destaque ? "font-semibold" : ""}`}
       >

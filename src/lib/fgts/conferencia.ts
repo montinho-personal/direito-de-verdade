@@ -27,6 +27,9 @@ export type LinhaConferida = LinhaParaConferir & {
   vencimento: Data;
   diferenca: number | null;
   status: StatusDaLinha;
+  // Novembro e dezembro que se compensam: a 1ª parcela do 13º tem FGTS na folha em que é
+  // paga (FAQ do FGTS Digital, 02.08), não em dezembro
+  adiantamentoDo13?: boolean;
 };
 
 export type ResultadoDaConferencia = {
@@ -63,6 +66,19 @@ export function conferirDepositos(vinculo: Vinculo, linhas: LinhaParaConferir[],
     const conta = status !== "nao-informado" && status !== "nao-venceu";
     return { ...l, esperado, vencimento, diferenca: conta && informado !== null ? informado - esperado : null, status };
   });
+  // A 1ª parcela do 13º é paga até novembro (Lei 4.749, art. 2º) e o FGTS dela sai na
+  // folha do pagamento (FAQ do FGTS Digital, 02.08). Novembro acima e dezembro abaixo no
+  // mesmo valor conferem juntos (antes, os dois apareciam como divergentes; auditoria de
+  // 28/11/2026)
+  for (const nov of conferidas) {
+    if (nov.competencia.mes !== 11 || nov.rotulo || nov.status !== "acima") continue;
+    const dez = conferidas.find((l) => !l.rotulo && l.competencia.ano === nov.competencia.ano && l.competencia.mes === 12);
+    if (!dez || dez.status !== "abaixo" || Math.abs((nov.diferenca ?? 0) + (dez.diferenca ?? 0)) > TOLERANCIA) continue;
+    for (const l of [nov, dez]) {
+      l.status = "confere";
+      l.adiantamentoDo13 = true;
+    }
+  }
   const contadas = conferidas.filter((l) => l.diferenca !== null);
   const esperadoConferido = contadas.reduce((s, l) => s + l.esperado, 0);
   const informadoConferido = contadas.reduce((s, l) => s + l.esperado + (l.diferenca ?? 0), 0);

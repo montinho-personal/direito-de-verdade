@@ -83,7 +83,7 @@ export function calcularMulta(e: EntradaDaMulta): ResultadoDaMulta | ErroDaMulta
   let saque = SAQUE[e.motivo];
   if (e.saqueAniversario && saque !== "nada") {
     // No saque-aniversário, a rescisão não libera o saldo (art. 20-A, § 2º, II); a multa da
-    // dispensa sem justa causa, sim (art. 20-D, § 6º)
+    // dispensa sem justa causa, sim (art. 20-D, § 7º)
     saque = percentualPorMil > 0 ? "so-multa" : "nada";
     restricoes.push(
       "Quem aderiu ao saque-aniversário não saca o saldo na saída: ele fica na conta. Dá para sacar a multa, quando ela existe, e continuar com os saques anuais.",
@@ -98,14 +98,19 @@ export function calcularMulta(e: EntradaDaMulta): ResultadoDaMulta | ErroDaMulta
     restricoes.push("No contrato a prazo encerrado antes pela empresa, há também a indenização da CLT, art. 479: metade dos salários até o fim previsto.");
   }
 
-  const saldo = e.saldoAtual;
+  // Na conta: o saldo informado mais os depósitos da rescisão que ainda vão entrar
+  // (art. 18, caput). O saque nunca passa do que existe na conta, mais a multa
+  // (art. 20, § 1º; CLT, art. 484-A, § 1º). Antes, os depósitos da rescisão ficavam de
+  // fora e, no acordo, os 80% da base podiam passar do saldo (auditoria de 28/11/2026).
+  const saldo = e.saldoAtual === undefined ? undefined : e.saldoAtual + (domestico ? 0 : (e.depositosDaRescisao ?? 0));
+  const oitentaPorCento = (valor: number) => dividirArredondando(valor * P.saqueNoAcordoPorMil, 1000);
   const valorSacavel =
     saldo === undefined
       ? null
       : saque === "tudo"
         ? saldo + multa
         : saque === "80%"
-          ? dividirArredondando(base * P.saqueNoAcordoPorMil, 1000) + multa
+          ? Math.min(domestico ? oitentaPorCento(saldo) : oitentaPorCento(base), saldo) + multa
           : saque === "so-multa"
             ? multa
             : 0;
