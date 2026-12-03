@@ -14,7 +14,7 @@ faq:
   - pergunta: "O DSR das horas extras entra na rescisão?"
     resposta: "Entra. As horas extras do último período e o DSR delas são pagos no acerto, e a média das horas extras habituais entra no aviso prévio indenizado, no 13º e nas férias proporcionais. A [calculadora de rescisão](/calculadoras/rescisao) faz essa conta."
   - pergunta: "A calculadora serve para a escala 12x36?"
-    resposta: "Em parte. Na 12x36, o salário já paga o descanso semanal e os feriados (CLT, artigo 59-A), e o TST tem usado o divisor 220 para achar a hora. Use a jornada de 44 horas e confira o que a sua convenção diz sobre as horas além da escala e o DSR delas."
+    resposta: "Em parte. Na 12x36, o salário já paga o descanso semanal e os feriados (CLT, artigo 59-A). O divisor da 12x36 não está em lei nem em súmula: use o da sua convenção ou do holerite, na opção \"Outro divisor\", e confira o que a convenção diz sobre as horas além da escala e o DSR delas."
 fontes:
   - nome: "Constituição Federal, artigo 7º, incisos XVI (adicional de 50%) e XXIX (prazo de 5 anos) (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"

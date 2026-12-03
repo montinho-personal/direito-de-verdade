@@ -94,6 +94,23 @@ Pesquisa de 21/10/2026 (22/10 UTC), downloads em `scratchpad/he/` e
 - **Feriados automáticos:** a pessoa informa a quantidade; um calendário de
   feriados nacionais por ano pode entrar depois, com fonte.
 
+- **Auditoria de 03/12/2026 (sem fonte que decida; avisar o Renato):**
+  - hora reduzida (52min30s) nas horas prorrogadas depois das 5h: a Súmula 60, II, dá o
+    adicional, mas nenhuma fonte lida diz se a hora é reduzida;
+  - FGTS do mês sobre o DSR antes de 20/03/2023: a FAQ diz que entra; a ferramenta, para esses
+    meses, faz o FGTS só sobre as horas extras (redação antiga da OJ 394). Alinhar depois de ler
+    a Lei 8.036, art. 15, e a Súmula 63;
+  - divisor 150 da opção "30 horas" (tese 7) x 180 para 6h × 5 dias (tese 4, Súmula 124): a tela
+    já avisa "sem súmula"; avaliar trocar o rótulo;
+  - horas de domingo e feriado em dobro dentro da base do DSR: nenhuma norma lida decide;
+  - mês padrão com 0 feriados (dezembro sem o 25/12 baixa o DSR): pré-preencher os feriados
+    nacionais é mudança de interface, para decidir;
+  - "1,30" e "1.30" viram 1h18 (decimal): avisar quando a parte decimal tiver 2 dígitos;
+  - "Como chegamos" com horas noturnas arredondadas em h:min que não fecham a conta;
+  - março de 2023 inteiro pela regra antiga da OJ 394 (com aviso);
+  - aviso da EC 141 em dezembro de 2026: o mês fica dividido (44 h até 15/12).
+  - FAQ da 12x36: a frase "o TST tem usado o divisor 220" saiu, por não ter fonte no doc.
+
 ## Decisões
 
 - **Título** "Calculadora de Horas Extras 2026: 50%, 100% e DSR" (49) e **H1**

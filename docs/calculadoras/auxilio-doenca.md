@@ -51,6 +51,11 @@ calculadora faz a conta com os números da pessoa, e os dois se linkam.
 
 - Base de contribuição do MEI (para dizer que o auxílio é de um mínimo): ler a LC 123 ou a Lei 8.212.
 - Correção dos salários antigos: a calculadora não corrige; a pessoa informa a média.
+- Auditoria de 03/12/2026: arredondamento dos 91% ao centavo (meio centavo para cima). Nem a
+  Lei 8.213, nem a EC 103, nem a portaria dizem se o INSS arredonda ou trunca; diferença máxima
+  de R$ 0,01. Sem fonte, fica como está.
+- Auditoria de 03/12/2026: a seção da página da calculadora usa `data-track="artigo:ferramenta-inline"`,
+  igual a todas as calculadoras; separar página e artigo no GA4 é decisão do Renato (já pendente).
 
 ## Para medir
 

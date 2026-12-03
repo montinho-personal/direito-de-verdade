@@ -3,15 +3,18 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Campo, Linha } from "@/components/partes-da-calculadora";
-import { calcularAuxilioDoenca, tetoDoInss, type AvisoDoAuxilio } from "@/lib/auxilio-doenca/valor";
+import { calcularAuxilioDoenca, noventaEUm, tetoDoInss, type AvisoDoAuxilio } from "@/lib/auxilio-doenca/valor";
 import { lerReais, reais } from "@/lib/dinheiro";
 import { PARAMETROS_2026 } from "@/lib/tributos/parametros-2026.ts";
 
+const MINIMO = reais(PARAMETROS_2026.salarioMinimo);
 const TEXTO_DO_AVISO: Record<AvisoDoAuxilio, string> = {
-  piso: `91% da sua média dá menos que o salário mínimo: o auxílio-doença fica em ${reais(PARAMETROS_2026.salarioMinimo)}, o piso de 2026.`,
+  minimo: `A sua média ficou abaixo do salário mínimo: o salário de benefício sobe para ${MINIMO} (Lei 8.213, artigo 29, § 2º).`,
+  piso: `91% do salário de benefício dá menos que o salário mínimo: o auxílio-doença fica em ${MINIMO}, o piso de 2026 (Lei 8.213, artigo 33).`,
+  "piso-pelo-limite": `A média dos seus 12 últimos salários ficou abaixo do salário mínimo, mas o auxílio-doença não pode ser menor que ele: fica em ${MINIMO}, o piso de 2026 (Lei 8.213, artigo 33).`,
   "limite-12":
-    "O valor ficou limitado à média dos seus 12 últimos salários de contribuição, porque ela é menor que 91% da média geral (Lei 8.213, artigo 29, § 10).",
-  teto: `A sua média passou do teto do INSS (${reais(tetoDoInss())}): o cálculo usa o teto, e o auxílio-doença fica no máximo de 2026.`,
+    "O valor ficou limitado à média dos seus 12 últimos salários de contribuição, porque ela é menor que 91% do salário de benefício (Lei 8.213, artigo 29, § 10).",
+  teto: `A sua média passou do teto do INSS (${reais(tetoDoInss())}): o cálculo usa o teto, e os 91% ficam em ${reais(noventaEUm(tetoDoInss()))}, o máximo de 2026.`,
 };
 
 // Auxílio-doença: 91% do salário de benefício, com o limite dos 12 últimos, o piso e o teto
@@ -24,17 +27,28 @@ export function CalculadoraAuxilioDoenca({ nivelDoTitulo = 2 }: { nivelDoTitulo?
   const leituraDaMedia = lerReais(media);
   const leituraDos12 = lerReais(media12);
   const erros = {
-    media: leituraDaMedia.tipo === "invalido" ? leituraDaMedia.mensagem : undefined,
-    media12: leituraDos12.tipo === "invalido" ? leituraDos12.mensagem : undefined,
+    media:
+      leituraDaMedia.tipo === "invalido"
+        ? leituraDaMedia.mensagem
+        : leituraDaMedia.tipo === "valido" && leituraDaMedia.centavos === 0
+          ? "Digite uma média maior que zero."
+          : undefined,
+    media12:
+      leituraDos12.tipo === "invalido"
+        ? leituraDos12.mensagem
+        : leituraDos12.tipo === "valido" && leituraDos12.centavos === 0
+          ? "Digite uma média maior que zero ou deixe o campo em branco."
+          : undefined,
   };
 
   const resultado =
-    leituraDaMedia.tipo === "valido" && leituraDaMedia.centavos > 0 && !erros.media12
+    leituraDaMedia.tipo === "valido" && !erros.media && !erros.media12
       ? calcularAuxilioDoenca({
           mediaGeral: leituraDaMedia.centavos,
           mediaDos12: leituraDos12.tipo === "valido" ? leituraDos12.centavos : null,
         })
       : null;
+  const temErro = Boolean(erros.media || erros.media12);
 
   return (
     <section
@@ -60,7 +74,7 @@ export function CalculadoraAuxilioDoenca({ nivelDoTitulo = 2 }: { nivelDoTitulo?
         <Campo
           id={`${id}-media12`}
           rotulo="Média dos 12 últimos salários (R$, opcional)"
-          dica="Some os 12 últimos salários de contribuição e divida por 12. Em branco, a calculadora não aplica esse limite."
+          dica="Some os 12 últimos salários de contribuição e divida por 12. Se tiver menos de 12, divida pelo número de salários que tiver. Em branco, a calculadora não aplica esse limite."
           exemplo="Ex.: 3.000,00"
           valor={media12}
           aoMudar={setMedia12}
@@ -91,7 +105,9 @@ export function CalculadoraAuxilioDoenca({ nivelDoTitulo = 2 }: { nivelDoTitulo?
           </>
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
-            Digite a média dos seus salários de contribuição para ver o valor estimado.
+            {temErro
+              ? "Corrija o campo marcado em vermelho para ver o valor estimado."
+              : "Digite a média dos seus salários de contribuição para ver o valor estimado."}
           </p>
         )}
       </div>

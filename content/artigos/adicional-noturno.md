@@ -4,7 +4,7 @@ tituloSeo: "Adicional noturno: 20%, das 22h às 5h, e como calcular"
 descricao: "Adicional noturno é de pelo menos 20% sobre a hora normal, das 22h às 5h, e a hora noturna tem 52 minutos e 30 segundos. Veja o cálculo, o rural e a 12x36."
 categoria: trabalho
 publicadoEm: 2026-11-09
-atualizadoEm: 2026-11-09
+atualizadoEm: 2026-12-03
 faq:
   - pergunta: "Qual o horário do adicional noturno?"
     resposta: "Para o trabalhador urbano e o doméstico, das 22h de um dia às 5h do dia seguinte. No campo, das 21h às 5h na lavoura e das 20h às 4h na pecuária (CLT, artigo 73; LC 150/2015, artigo 14; Lei 5.889/1973, artigo 7º)."
@@ -48,7 +48,7 @@ A **convenção coletiva** da sua categoria pode prever um adicional maior que o
 
 1. **Ache o valor da hora normal:** divida o salário pelas horas do mês. Na jornada de 44 horas semanais, o divisor é **220**.
 2. **Calcule o adicional por hora:** hora normal × 20%.
-3. **Converta as horas de relógio em horas noturnas:** cada hora de relógio entre 22h e 5h vale **60 ÷ 52,5 = 1,1428** hora noturna.
+3. **Converta as horas de relógio em horas noturnas:** cada hora de relógio entre 22h e 5h vale **60 ÷ 52,5 ≈ 1,1429** hora noturna.
 4. **Multiplique** as horas noturnas pelo adicional por hora.
 
 **Exemplo:** salário de R$ 2.200, jornada de 44 horas semanais.

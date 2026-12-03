@@ -103,3 +103,24 @@ test("valores extremos não quebram a conta", () => {
   assert.equal(r.ok, true);
   assert.ok(Number.isSafeInteger(r.total));
 });
+
+// Auditoria de 03/12/2026
+test("limite de 200 horas vale para a soma dos lançamentos, não para cada um", () => {
+  const r = calcularHorasExtras({
+    salario: 220000,
+    divisor: 220,
+    lancamentos: [
+      { minutos: 120 * 60, adicionalPorMil: 500 },
+      { minutos: 100 * 60, adicionalPorMil: 1000 },
+    ],
+  });
+  assert.equal(r.ok, false);
+  assert.ok(r.erros.some((e) => e.campo === "horas"));
+});
+
+test("adicional acima de 300% tem mensagem própria (não fala do mínimo)", () => {
+  const r = calcularHorasExtras({ salario: 220000, divisor: 220, lancamentos: [{ minutos: 60, adicionalPorMil: 3500 }] });
+  assert.equal(r.ok, false);
+  const m = r.erros.find((e) => e.campo === "adicional").mensagem;
+  assert.doesNotMatch(m, /mínimo/);
+});

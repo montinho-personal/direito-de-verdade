@@ -4,12 +4,12 @@ tituloSeo: "Auxílio-doença 2026: valor de R$ 1.621 a R$ 7.712 e regras"
 descricao: "Auxílio-doença 2026: o INSS paga a partir do 16º dia de afastamento, 91% do salário de benefício, com mínimo de R$ 1.621. Veja carência, Atestmed e perícia."
 categoria: previdencia
 publicadoEm: 2026-10-22
-atualizadoEm: 2026-11-16
+atualizadoEm: 2026-12-03
 faq:
   - pergunta: "Quem paga os primeiros 15 dias de afastamento?"
     resposta: "A empresa. Nos primeiros 15 dias seguidos de afastamento por doença, ela paga o salário integral; o INSS paga a partir do 16º dia (Lei 8.213/1991, artigo 60)."
   - pergunta: "Autônomo e quem paga o INSS por conta própria têm auxílio-doença?"
-    resposta: "Têm, desde que tenham a qualidade de segurado e as 12 contribuições de carência (quando exigida). Para eles, o benefício conta da data do início da incapacidade, porque não há empresa para pagar os primeiros 15 dias."
+    resposta: "Têm, desde que tenham a qualidade de segurado e as 12 contribuições de carência (quando exigida). Para eles, o benefício conta da data do início da incapacidade, porque não há empresa para pagar os primeiros 15 dias; se pedirem com mais de 30 dias de afastamento, conta da data do pedido (Lei 8.213, artigo 60, § 1º)."
   - pergunta: "Quanto tempo o INSS demora para responder o pedido?"
     resposta: "A página oficial do serviço indica até 45 dias corridos. Acompanhe pelo Meu INSS e responda logo a qualquer pedido de documento."
   - pergunta: "Quem recebe auxílio-doença tem 13º?"
@@ -106,7 +106,7 @@ Para fazer a conta com os seus números, use a [calculadora do auxílio-doença]
 
 ### Quem paga os primeiros 15 dias?
 
-Para o empregado, a **empresa** paga o salário integral nos primeiros 15 dias seguidos de afastamento; o INSS começa no **16º dia** (artigo 60, § 3º). Para os outros segurados, o benefício conta da data em que a incapacidade começou.
+Para o empregado, a **empresa** paga o salário integral nos primeiros 15 dias seguidos de afastamento; o INSS começa no **16º dia** (artigo 60, § 3º). Para os outros segurados, o benefício conta da data em que a incapacidade começou. Se o pedido for feito com **mais de 30 dias** de afastamento, ele conta da data do pedido (artigo 60, § 1º).
 
 ## Como pedir o auxílio-doença pelo Meu INSS
 

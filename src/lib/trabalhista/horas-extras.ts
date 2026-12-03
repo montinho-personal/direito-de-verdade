@@ -154,11 +154,14 @@ export function calcularHorasExtras(entrada: EntradaDasHorasExtras): ResultadoDa
   }
   const lancamentos = entrada.lancamentos.filter((l) => l.minutos > 0);
   if (!lancamentos.length) erros.push({ campo: "horas", mensagem: "Digite as horas extras do mês." });
-  if (lancamentos.some((l) => l.minutos > 200 * 60)) {
-    erros.push({ campo: "horas", mensagem: "Confira as horas: o limite legal é de 2 horas extras por dia." });
+  // 200 horas no mês somando todos os lançamentos: bem acima das 2 horas por dia da CLT
+  if (lancamentos.reduce((soma, l) => soma + l.minutos, 0) > 200 * 60) {
+    erros.push({ campo: "horas", mensagem: "Confira as horas: somando todos os campos, passam de 200 no mês, e o limite legal é de 2 horas extras por dia." });
   }
-  if (lancamentos.some((l) => !(l.adicionalPorMil >= 500 && l.adicionalPorMil <= 3000))) {
+  if (lancamentos.some((l) => l.adicionalPorMil < 500)) {
     erros.push({ campo: "adicional", mensagem: "O adicional mínimo da hora extra é de 50%." });
+  } else if (lancamentos.some((l) => l.adicionalPorMil > 3000)) {
+    erros.push({ campo: "adicional", mensagem: "Confira o percentual: a calculadora aceita adicional de até 300%." });
   }
   const dsr = entrada.dsr ?? null;
   if (dsr && !(dsr.diasUteis >= 1 && dsr.diasUteis <= 31 && dsr.repousos >= 0 && dsr.diasUteis + dsr.repousos <= 31)) {

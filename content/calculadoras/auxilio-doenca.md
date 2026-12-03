@@ -4,7 +4,7 @@ tituloSeo: "Calculadora do auxílio-doença 2026: valor e limite"
 descricao: "Calculadora do auxílio-doença 2026: 91% da sua média, limitado à média dos 12 últimos salários, de R$ 1.621 a R$ 7.712,75. Grátis, sem cadastro."
 categoria: previdencia
 publicadoEm: 2026-11-18
-atualizadoEm: 2026-11-18
+atualizadoEm: 2026-12-03
 faq:
   - pergunta: "Qual o valor do auxílio por incapacidade temporária em 2026?"
     resposta: "De R$ 1.621, o salário mínimo, a R$ 7.712,75, que é 91% do teto do INSS de R$ 8.475,55. Dentro dessa faixa, o valor é 91% da média dos seus salários de contribuição, desde que não passe da média dos 12 últimos."
@@ -33,7 +33,7 @@ O **auxílio-doença** de 2026 é de **91% da média dos seus salários de contr
 
 1. **Média geral:** some todos os seus salários de contribuição desde **julho de 1994**, corrigidos, e divida pelo número de meses. Essa média é o **salário de benefício** ([Emenda Constitucional 103/2019, artigo 26](https://www2.camara.leg.br/legin/fed/emecon/2019/emendaconstitucional-103-12-novembro-2019-789412-publicacaooriginal-159409-pl.html)). Ela fica entre o salário mínimo e o teto do INSS, de **R$ 8.475,55** em 2026 (artigo 29, § 2º).
 2. **91%:** aplique 91% sobre o salário de benefício (artigo 61).
-3. **Limite dos 12 últimos:** calcule a média só dos **12 últimos salários de contribuição**. Se ela for menor que o valor do passo 2, vale ela (artigo 29, § 10).
+3. **Limite dos 12 últimos:** calcule a média só dos **12 últimos salários de contribuição** (se tiver menos de 12, a média dos que tiver). Se ela for menor que o valor do passo 2, vale ela (artigo 29, § 10).
 4. **Piso:** se o resultado ficar abaixo de **R$ 1.621**, o auxílio sobe para o salário mínimo (artigo 33).
 
 Exemplo com média geral de R$ 3.200:
@@ -52,7 +52,7 @@ Os salários de contribuição estão no seu **CNIS**, o extrato do Meu INSS. Se
 
 ## Quando a pessoa se afasta pelo INSS, o salário diminui?
 
-**Em geral, sim.** O auxílio é de 91% da média de toda a vida contributiva, e não do último salário, e ainda pode ser limitado pela média dos 12 últimos. Para quem tem carteira assinada, a **empresa paga o salário integral nos primeiros 15 dias**; o INSS começa no 16º dia. Para os outros segurados, o benefício conta da data em que a incapacidade começou (artigo 60).
+**Em geral, sim.** O auxílio é de 91% da média de toda a vida contributiva, e não do último salário, e ainda pode ser limitado pela média dos 12 últimos. Para quem tem carteira assinada, a **empresa paga o salário integral nos primeiros 15 dias**; o INSS começa no 16º dia. Para os outros segurados, o benefício conta da data em que a incapacidade começou (artigo 60). Se o pedido for feito com **mais de 30 dias** de afastamento, ele conta da data do pedido (artigo 60, § 1º).
 
 Quem contribui sobre um salário mínimo recebe um salário mínimo. Quem ganha acima do teto recebe, no máximo, R$ 7.712,75.
 

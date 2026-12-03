@@ -169,12 +169,21 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   const horasDomingo = completo ? minutos("horasDomingo") : 0;
   const horasNoturnas = completo ? minutos("horasNoturnas") : 0;
   const horasPagas = f.modo === "holerite" ? minutos("horasPagas") : 0;
+  const horasPagasInformadas = f.modo === "holerite" && f.horasPagas.trim() !== "" && !errosDeLeitura.horasPagas;
 
   let adicional: number | null = f.adicional === "outro" ? lerPercentual(f.adicionalOutro) : Number(f.adicional);
   if (f.adicional === "outro" && f.adicionalOutro && adicional === null) errosDeLeitura.adicional = "Digite o percentual, como 60 ou 62,5.";
-  if (f.adicional === "outro" && !f.adicionalOutro) adicional = null;
-  const noturnoConvencao = completo && f.noturnoConvencao ? lerPercentual(f.noturnoConvencao) : null;
-  if (completo && f.noturnoConvencao && noturnoConvencao === null) errosDeLeitura.noturnoConvencao = "Digite o percentual, como 30.";
+  if (f.adicional === "outro" && !f.adicionalOutro) {
+    adicional = null;
+    if (horasDiurnas) errosDeLeitura.adicional = "Digite o percentual do adicional, como 60.";
+  }
+  // O campo da convenção só aparece com horas noturnas: escondido, não pode travar a conta
+  const usaConvencao = completo && horasNoturnas > 0 && Boolean(f.noturnoConvencao);
+  const noturnoConvencao = usaConvencao ? lerPercentual(f.noturnoConvencao) : null;
+  if (usaConvencao && noturnoConvencao === null) errosDeLeitura.noturnoConvencao = "Digite o percentual, como 30.";
+  else if (usaConvencao && noturnoConvencao !== null && (noturnoConvencao < 200 || noturnoConvencao > 3000)) {
+    errosDeLeitura.noturnoConvencao = "O adicional noturno fica entre 20% (o mínimo da CLT) e 300%.";
+  }
 
   const horasSemanais = f.jornada === "outro" ? null : Number(f.jornada);
   const divisorDigitado = f.jornada === "outro" ? lerQuantidade(f.divisor, 300) : null;
@@ -225,9 +234,13 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
       ? conferirHolerite(r, {
           pagoHorasExtras: leituras.pagoHorasExtras.centavos,
           pagoDsr: leituras.pagoDsr.tipo === "valido" ? leituras.pagoDsr.centavos : null,
-          minutosPagos: horasPagas || null,
+          minutosPagos: horasPagasInformadas ? horasPagas : null,
         })
       : null;
+
+  if (f.modo === "holerite" && leituras.pagoHorasExtras.tipo === "vazio" && leituras.pagoDsr.tipo === "valido") {
+    errosDeLeitura.pagoHorasExtras = errosDeLeitura.pagoHorasExtras ?? "Digite também o valor das horas extras pagas para conferir o holerite.";
+  }
 
   useEffect(() => {
     if (r) registrarUmaVez("horas_extras_calculo_realizado", { modo: f.modo });
@@ -254,11 +267,14 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
       </>,
     );
   }
+  if (conferencia && !conferencia.dsrConferido && leituras.pagoDsr.tipo === "valido") {
+    avisos.push("O DSR pago ficou fora da conferência: ele só entra quando você marca que faz hora extra todo mês.");
+  }
   if (horasDomingo && f.folga === "sim") {
     avisos.push("Com folga compensatória, o trabalho no domingo ou feriado não é pago em dobro: essas horas ficaram fora da conta.");
   }
   if (horasNoturnas && f.regime === "rural") {
-    avisos.push("No trabalho rural, o horário noturno é das 21h às 5h na lavoura e das 20h às 4h na pecuária, com adicional de 25%.");
+    avisos.push("No trabalho rural, o horário noturno é das 21h às 5h na lavoura e das 20h às 4h na pecuária, com adicional de 25% (ou o da convenção, se for maior).");
   }
   if (r?.reflexos.regra === "transicao") {
     avisos.push("Em março de 2023 a regra dos reflexos mudou no dia 20: a conta abaixo usa a regra antiga para o mês inteiro.");
@@ -266,7 +282,7 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   if (horasSemanais === 44 && ano * 12 + mes >= 2026 * 12 + 12) {
     avisos.push(
       <>
-        Desde 16/12/2026, o limite da jornada é de 42 horas semanais (Emenda Constitucional 141): veja{" "}
+        A partir de 16/12/2026, o limite da jornada é de 42 horas semanais (Emenda Constitucional 141): veja{" "}
         <Link href="/artigos/fim-da-escala-6x1" className={link}>
           o que muda com o fim da escala 6x1
         </Link>
@@ -412,7 +428,7 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
             valor={f.horasNoturnas}
             aoMudar={(horasNoturnas) => mudar({ horasNoturnas })}
             erro={erro("horasNoturnas")}
-            dica="Horas de relógio entre 22h e 5h, além da jornada."
+            dica="Horas de relógio entre 22h e 5h, além da jornada. Se a jornada foi toda à noite e passou das 5h, as horas depois das 5h também entram aqui (Súmula 60, II, do TST)."
           />
           <Escolha
             id={`${id}-adicional-noturnas`}
@@ -545,7 +561,11 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
           />
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
-            Digite o salário e as horas extras do mês para ver o valor.
+            {Object.keys(errosDeLeitura).length || errosDoMotor.length
+              ? "Corrija o campo marcado em vermelho para ver o valor."
+              : horasDomingo && f.folga === "sim" && !horasDiurnas && !horasNoturnas
+                ? "Com folga compensatória, o trabalho no domingo ou feriado não é pago em dobro: não há hora extra a calcular. Se houve outras horas extras, digite-as acima."
+                : "Digite o salário e as horas extras do mês para ver o valor."}
           </p>
         )}
         <p aria-live="polite" className="sr-only">
@@ -652,7 +672,7 @@ function Resultado({
               {l.noturna ? ` × ${((1000 + r.adicionalNoturnoPorMil) / 1000).toLocaleString("pt-BR")} (adicional noturno)` : ""}{" "}
               = {reais(l.valorDaHora)} por hora. {formatarHoras(l.minutos)}
               {l.minutosConsiderados !== l.minutos
-                ? ` de relógio valem ${formatarHoras(l.minutosConsiderados)} de hora noturna (de 52min30s)`
+                ? ` de relógio: ${formatarHoras(l.minutosConsiderados)} de hora noturna (de 52min30s)`
                 : ` = ${(l.minutos / 60).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} h`}
               ; × {reais(l.valorDaHora)} = {reais(l.valor)}.
             </li>
