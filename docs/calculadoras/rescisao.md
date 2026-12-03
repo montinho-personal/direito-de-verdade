@@ -49,6 +49,19 @@ o motor `src/lib/trabalhista/rescisao.ts`.
 - Aviso trabalhado na demissão com mais de 30 dias e dobra das férias pela data de saída: interpretações já registradas acima.
 - `aria-live` lê o líquido a cada tecla.
 
+- **Auditoria de 03/12/2026 (acordo e pedido de demissão; sem fonte que decida, avisar o Renato):**
+  - ano de serviço para o aviso proporcional: admissão em 01/02/2025 e saída em 31/01/2026 dá
+    "0 anos" e 30 dias de aviso. O perito esperava 33. A Lei 810/1949, art. 1º (ano = do dia do
+    início ao dia e mês correspondentes do ano seguinte), já usada nas férias, fecha o ano em
+    01/02/2026, como faz o motor. Fica como está até a Nota Técnica MTE 184/2012 ser lida;
+  - acordo sem projeção do aviso no 13º e nas férias: a CLT (arts. 484-A, II, e 487, § 1º) não
+    diz se projeta o aviso inteiro, a metade ou nada. O artigo já avisa;
+  - "outros descontos" sem teto: o art. 477, § 5º limita "qualquer compensação" a um mês de
+    remuneração, mas nem todo desconto é compensação (pensão, por exemplo). O motor limita só o
+    desconto do aviso;
+  - data apagada pela metade: o campo mostra o erro, mas a caixa do resultado diz "Preencha o
+    salário e as datas" (o erro fica só dentro do campo).
+
 ## Decisões
 
 - **Título** "Calculadora rescisão CLT 2026: com FGTS e multa de 40%":

@@ -4,7 +4,7 @@ tituloSeo: "Pedido de demissão: o que recebe e o que perde (com cálculo)"
 descricao: "Pedido de demissão: você recebe saldo de salário, 13º e férias com 1/3, mas perde a multa, o saque do FGTS e o seguro. Veja o aviso prévio e calcule a sua rescisão."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-10-21
+atualizadoEm: 2026-12-03
 faq:
   - pergunta: "Quem pede demissão recebe seguro-desemprego?"
     resposta: "Não. O seguro-desemprego é para quem é dispensado sem justa causa (Lei nº 7.998/1990, artigo 3º). Quem pede demissão não tem direito, mesmo com muitos anos de carteira assinada."
@@ -54,7 +54,7 @@ Escolha os dados da sua saída e veja quanto dá, com o desconto do aviso, se el
 
 ### Quanto recebe quem pede demissão: exemplo de cálculo
 
-Salário de R$ 3.000, admissão em 1º de fevereiro de 2023 e último dia de trabalho em 20 de outubro de 2026:
+Salário de R$ 3.000, admissão em 1º de fevereiro de 2023 e último dia de trabalho em 20 de outubro de 2026, sem férias vencidas (as do período 2025/26 já foram tiradas):
 
 | Verba | Conta | Valor (R$) |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ Só os **2 dias de salário**, com desconto de INSS. O 13º exige 15 dias de tra
 
 ## É melhor pedir demissão antes ou depois de receber o salário?
 
-Para o dinheiro, tanto faz: o salário do mês já trabalhado é seu de qualquer jeito. A empresa paga até o **5º dia útil do mês seguinte** ([CLT, artigo 459, § 1º](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html)), e o que não tiver sido pago entra na rescisão. O que muda com a data é o fim do contrato: cada mês com 15 dias ou mais de trabalho soma 1/12 ao 13º, e cada mês completo do período de férias soma 1/12 às férias.
+Para o dinheiro, tanto faz: o salário do mês já trabalhado é seu de qualquer jeito. A empresa paga até o **5º dia útil do mês seguinte** ([CLT, artigo 459, § 1º](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html)), e o que não tiver sido pago entra na rescisão. O que muda com a data é o fim do contrato: cada mês com 15 dias ou mais de trabalho soma 1/12 ao 13º, e cada mês do período de férias, ou fração acima de 14 dias, soma 1/12 às férias.
 
 ## O que mudou no pedido de demissão com a nova lei?
 

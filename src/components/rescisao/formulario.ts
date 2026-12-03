@@ -51,12 +51,19 @@ export function mudarFormulario(mudanca: Partial<Formulario>) {
   ouvintes.forEach((ouvinte) => ouvinte());
 }
 
-// Motivo já escolhido quando a calculadora entra num artigo sobre um tipo de saída;
-// só vale se a pessoa ainda não começou a preencher
-export function definirMotivoInicial(motivo: Motivo) {
-  if (!atual.salario && !atual.admissao && !atual.saida && atual.motivo !== motivo) {
-    mudarFormulario({ motivo });
-  }
+// Cada página começa a calculadora do zero, com o motivo dela: o artigo do acordo abre
+// em "acordo", o do pedido em "pedido" e a página geral em "sem justa causa". O que a
+// pessoa digita vale na página em que está (calculadora, comparador e conferência do
+// TRCT usam os mesmos dados), mas não passa para outra página, nem ao navegar sem
+// recarregar, nem ao voltar pelo histórico (auditoria de 03/12/2026).
+let dono: string | null = null;
+
+export function prepararFormulario(pagina: string, motivo: Motivo) {
+  if (typeof window === "undefined" || dono === pagina) return;
+  dono = pagina;
+  atual = { ...INICIAL, motivo };
+  // Avisa quem já leu o formulário antigo (comparador, TRCT) depois desta renderização
+  queueMicrotask(() => ouvintes.forEach((ouvinte) => ouvinte()));
 }
 
 function assinar(ouvinte: () => void) {
@@ -64,11 +71,22 @@ function assinar(ouvinte: () => void) {
   return () => ouvintes.delete(ouvinte);
 }
 
-export function useFormulario() {
+// No servidor (e antes de o JavaScript carregar), o formulário já sai com o motivo da página
+const doServidor = new Map<Motivo, Formulario>();
+function formularioDoServidor(motivo: Motivo) {
+  let f = doServidor.get(motivo);
+  if (!f) {
+    f = { ...INICIAL, motivo };
+    doServidor.set(motivo, f);
+  }
+  return f;
+}
+
+export function useFormulario(motivoInicial: Motivo = "sem-justa-causa") {
   return useSyncExternalStore(
     assinar,
     () => atual,
-    () => INICIAL,
+    () => formularioDoServidor(motivoInicial),
   );
 }
 
@@ -105,7 +123,9 @@ export function lerFormulario(f: Formulario): {
   if (dependentes.tipo === "invalido") erros.dependentes = dependentes.mensagem;
   const parcial = f.motivo === "pedido" && f.avisoPedido === "parcial";
   const dias = parcial ? lerQuantidade(f.diasCumpridos, 29) : ({ tipo: "valido", quantidade: 0 } as const);
-  if (dias.tipo === "invalido") {
+  // Campo recém-aberto e vazio: sem erro antes de a pessoa digitar; o resultado espera
+  const diasVazio = parcial && !f.diasCumpridos.trim();
+  if (dias.tipo === "invalido" && !diasVazio) {
     erros.diasCumpridos = /^\d+$/.test(f.diasCumpridos.trim())
       ? 'Se cumpriu os 30 dias, escolha "Cumpri os 30 dias".'
       : dias.mensagem;
@@ -116,7 +136,7 @@ export function lerFormulario(f: Formulario): {
 
   const aviso: Aviso | undefined =
     f.motivo === "pedido" ? f.avisoPedido : f.motivo === "justa-causa" ? undefined : f.avisoEmpresa;
-  if (!f.salario || !f.admissao || !f.saida || Object.keys(erros).length) {
+  if (!f.salario || !f.admissao || !f.saida || diasVazio || Object.keys(erros).length) {
     return { entrada: null, erros };
   }
   return {

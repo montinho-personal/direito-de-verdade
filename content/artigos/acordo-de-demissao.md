@@ -80,7 +80,7 @@ Para o trabalhador, a **demissão sem justa causa** paga mais. Com os mesmos dad
 | Saque do FGTS | tudo | até 80% | não |
 | Seguro-desemprego | pode ter direito | não | não |
 
-O acordo vale mais a pena para quem **já quer sair**: comparado ao pedido de demissão, recebe metade do aviso, a multa de 20% e saca até 80% do FGTS. Para quem a empresa quer dispensar, aceitar o acordo é abrir mão de metade do aviso, de metade da multa, de 20% do saque e do seguro-desemprego. A [calculadora de rescisão](/calculadoras/rescisao#quanto-muda-se-eu-pedir-demissao-fizer-acordo-ou-for-demitido) compara os tipos de saída com os seus dados.
+O acordo vale mais a pena para quem **já quer sair**: comparado ao pedido de demissão, recebe metade do aviso, a multa de 20% e saca até 80% do FGTS. Para quem a empresa quer dispensar, aceitar o acordo é abrir mão de metade do aviso, de metade da multa, de sacar agora 20% do FGTS (eles ficam na conta) e do seguro-desemprego. A [calculadora de rescisão](/calculadoras/rescisao#quanto-muda-se-eu-pedir-demissao-fizer-acordo-ou-for-demitido) compara os tipos de saída com os seus dados.
 
 ## Como fica o FGTS na rescisão por acordo?
 

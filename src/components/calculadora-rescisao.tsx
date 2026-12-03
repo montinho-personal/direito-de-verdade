@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useId, useRef } from "react";
 import { Campo, Compartilhar, Escolha, Linha, useAbrirSeTiverErro } from "@/components/partes-da-calculadora";
 import { descreverDesconto, descreverVerba, resumoEmTexto } from "@/components/rescisao/descricao";
 import {
-  definirMotivoInicial,
+  prepararFormulario,
   type Formulario,
   lerFormulario,
   mudarFormulario,
@@ -46,10 +47,17 @@ const FERIAS_VENCIDAS: { valor: string; nome: string }[] = [
 ];
 
 // Rescisão de quem tem carteira assinada e contrato sem prazo, com as regras de 2026
-export function CalculadoraRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
+export function CalculadoraRescisao({
+  nivelDoTitulo = 3,
+  motivoInicial = "sem-justa-causa",
+}: {
+  nivelDoTitulo?: 2 | 3;
+  motivoInicial?: Motivo;
+}) {
   const id = useId();
   const Titulo = nivelDoTitulo === 2 ? "h2" : "h3";
-  const f = useFormulario();
+  prepararFormulario(usePathname() ?? "", motivoInicial);
+  const f = useFormulario(motivoInicial);
   const detalhes = useRef<HTMLDetailsElement>(null);
   useAbrirSeTiverErro(detalhes);
   const { entrada, erros } = lerFormulario(f);
@@ -151,6 +159,7 @@ export function CalculadoraRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
           valor={f.feriasVencidas}
           opcoes={FERIAS_VENCIDAS}
           aoMudar={(feriasVencidas) => mudarFormulario({ feriasVencidas })}
+          invalido={Boolean(erro("feriasVencidas"))}
           dica={
             erro("feriasVencidas") ? (
               <span className="text-sm text-red-700">{erro("feriasVencidas")}</span>
@@ -253,7 +262,9 @@ export function CalculadoraRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
             {Object.keys(erros).length || errosDoMotor.length
               ? "Corrija o campo marcado em vermelho para ver a sua rescisão (confira também o cálculo mais detalhado)."
-              : "Preencha o salário e as datas para ver a sua rescisão."}
+              : f.motivo === "pedido" && f.avisoPedido === "parcial" && !f.diasCumpridos.trim()
+                ? "Digite os dias de aviso que você cumpriu para ver a sua rescisão."
+                : "Preencha o salário e as datas para ver a sua rescisão."}
           </p>
         )}
         <p aria-live="polite" className="sr-only">
@@ -268,13 +279,11 @@ export function CalculadoraRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
 
 // A mesma calculadora, já com o tipo de saída do artigo escolhido
 export function CalculadoraPedidoDeDemissao(props: { nivelDoTitulo?: 2 | 3 }) {
-  useEffect(() => definirMotivoInicial("pedido"), []);
-  return <CalculadoraRescisao {...props} />;
+  return <CalculadoraRescisao {...props} motivoInicial="pedido" />;
 }
 
 export function CalculadoraAcordoDeDemissao(props: { nivelDoTitulo?: 2 | 3 }) {
-  useEffect(() => definirMotivoInicial("acordo"), []);
-  return <CalculadoraRescisao {...props} />;
+  return <CalculadoraRescisao {...props} motivoInicial="acordo" />;
 }
 
 function Etiqueta({ children }: { children: string }) {
@@ -403,7 +412,14 @@ function Memoria({ r }: { r: ResultadoDaRescisao }) {
               Admissão: {formatarData(r.datas.admissao)} · saída: {formatarData(r.datas.saida)} ·{" "}
               {r.datas.anosDeServico} {r.datas.anosDeServico === 1 ? "ano completo" : "anos completos"}
             </li>
-            {r.datas.diasDeAviso > 0 && <li>Aviso prévio: {r.datas.diasDeAviso} dias</li>}
+            {r.datas.diasDeAviso > 0 && (
+              <li>
+                Aviso prévio: {r.datas.diasDeAviso} dias
+                {r.aviso === "nao-cumprido" && " (não cumprido)"}
+                {r.aviso === "dispensado" && " (dispensado pela empresa)"}
+                {r.aviso === "parcial" && " (cumprido em parte)"}
+              </li>
+            )}
             {r.datas.fimProjetado && (
               <li>
                 Fim do contrato com a projeção do aviso: {formatarData(r.datas.fimProjetado)} (usado

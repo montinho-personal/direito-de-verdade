@@ -96,6 +96,7 @@ export function Escolha<T extends string>({
   valor,
   opcoes,
   aoMudar,
+  invalido = false,
 }: {
   id: string;
   rotulo: string;
@@ -103,6 +104,8 @@ export function Escolha<T extends string>({
   valor: T;
   opcoes: { valor: T; nome: string }[];
   aoMudar: (valor: T) => void;
+  // Quando a dica é uma mensagem de erro
+  invalido?: boolean;
 }) {
   return (
     <div>
@@ -114,6 +117,7 @@ export function Escolha<T extends string>({
         value={valor}
         onChange={(evento) => aoMudar(evento.target.value as T)}
         aria-describedby={dica ? `${id}-dica` : undefined}
+        aria-invalid={invalido || undefined}
         className={estiloDoCampo}
       >
         {opcoes.map((opcao) => (
