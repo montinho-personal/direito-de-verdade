@@ -41,6 +41,7 @@ JSON enxuto de cada busca em `docs/artigos/prints/barulho-do-vizinho/`.
 |---|---|---|
 | Direito de fazer cessar interferências ao sossego; critérios (1.277); interesse público e indenização (1.278); redução (1.279); dever do condômino (1.336, IV); multas de 5x e 10x (1.337); síndico (1.348) | Código Civil, texto atualizado (Câmara) | oficial |
 | Perturbação do sossego, incisos I a IV, prisão simples de 15 dias a 3 meses ou multa (art. 42); ação penal pública, de ofício (art. 17) | Decreto-Lei 3.688/1941 (Câmara) | oficial |
+| Poluição de qualquer natureza em níveis que resultem ou possam resultar em danos à saúde humana: reclusão de 1 a 4 anos e multa (art. 54) | Lei 9.605/1998, texto atualizado (Câmara) | oficial |
 | Contravenção é infração de menor potencial ofensivo (art. 61); termo circunstanciado ao Juizado (art. 69); JEC até 40 SM (art. 3º); sem advogado até 20 SM (art. 9º) | Lei 9.099/1995, texto atualizado (Câmara) | oficial |
 | Multas em valor fixo das leis especiais substituídas por "multa" (art. 2º) | Lei 7.209/1984, publicação original (Câmara) | oficial |
 | Regras gerais do CP valem para leis especiais (art. 12); dias-multa de 10 a 360, dia entre 1/30 e 5 salários mínimos (art. 49) | Código Penal, texto atualizado (Câmara) | oficial |
@@ -52,7 +53,7 @@ JSON enxuto de cada busca em `docs/artigos/prints/barulho-do-vizinho/`.
   em 03/12/2026. Sem fonte oficial, não entrou.
 - Busca `poluição sonora lei` ("Outras pessoas pesquisaram" de `lei do silêncio horário`, 03/12/2026):
   conferir a Lei 9.605/1998 (art. 54) na Câmara e dizer em que caso o ruído vira crime ambiental.
-  Aplicar na próxima revisão.
+  Aplicar na próxima revisão. **Aplicado em 03/12/2026** (H3 "Poluição sonora é crime?").
 
 ## Decisões
 

@@ -27,6 +27,8 @@ fontes:
     url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
   - nome: "Lei nº 7.209/1984, artigo 2º (multas em valor fixo substituídas), Câmara dos Deputados"
     url: "https://www2.camara.leg.br/legin/fed/lei/1980-1987/lei-7209-11-julho-1984-356852-publicacaooriginal-1-pl.html"
+  - nome: "Lei nº 9.605/1998 (Crimes Ambientais), artigo 54, texto atualizado (Câmara dos Deputados)"
+    url: "https://www2.camara.leg.br/legin/fed/lei/1998/lei-9605-12-fevereiro-1998-365397-normaatualizada-pl.html"
 ---
 
 O **barulho excessivo do vizinho** é proibido **a qualquer hora**, não só depois das 22h: o Código Civil dá a quem mora ao lado o direito de **fazer cessar** o que prejudica o seu **sossego** ([artigo 1.277](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html)), e perturbar o sossego com gritaria, som alto ou barulho de animal é **contravenção penal** ([Decreto-Lei 3.688/1941, artigo 42](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3688-3-outubro-1941-413573-normaatualizada-pe.html)). O caminho é conversar, registrar, levar ao **síndico**, chamar a **polícia** no momento do barulho e, se nada resolver, ir ao **Juizado Especial**.
@@ -84,5 +86,9 @@ Pode, conforme a convenção e o regimento. Para quem **descumpre os deveres de 
 ## E se o barulho vier de um bar, igreja ou empresa?
 
 As mesmas regras valem: o Código Civil leva em conta o **zoneamento** e o tipo de uso do imóvel (artigo 1.277, parágrafo único), e o funcionamento de estabelecimentos depende das regras da prefeitura. Reclame na **fiscalização da prefeitura** ou no órgão ambiental da cidade, que pode medir o ruído e multar. Se a atividade for de interesse público, como uma obra pública, o barulho pode ter de ser tolerado, mas o vizinho tem direito a indenização e a pedir a redução quando ela for possível (artigos 1.278 e 1.279).
+
+### Poluição sonora é crime?
+
+Pode ser. A Lei de Crimes Ambientais pune quem causa poluição **de qualquer natureza** em níveis que **resultem ou possam resultar em danos à saúde humana**, com reclusão de 1 a 4 anos e multa ([Lei 9.605/1998, artigo 54](https://www2.camara.leg.br/legin/fed/lei/1998/lei-9605-12-fevereiro-1998-365397-normaatualizada-pl.html)). A lei não fala de som em especial e exige esse risco à saúde. Para o barulho do dia a dia entre vizinhos, a regra específica é a da perturbação do sossego (artigo 42 da Lei das Contravenções), vista acima.
 
 Para outros conflitos de moradia, veja [a multa por sair do aluguel antes do prazo](/artigos/multa-contrato-de-aluguel), [como funciona o reajuste do aluguel](/artigos/reajuste-do-aluguel) e o papel do síndico nas multas em [advogado de condomínio em Alphaville](/artigos/advogado-de-condominio-em-alphaville).

@@ -248,7 +248,7 @@ Buscas que ficaram de fora em `barulho do vizinho` e `lei do silêncio horário`
   `lei do silêncio horário sp`, `lei perturbação do sossego sp`. Página local, com a prefeitura
   como fonte; em 03/12/2026 as páginas da prefeitura deram 403 daqui. Pautar só quando abrir.
 - **Cabe em página existente:** `poluição sonora lei` (Lei 9.605/1998) → barulho do vizinho;
-  anotado no doc com "Aplicar na próxima revisão".
+  anotado no doc com "Aplicar na próxima revisão". **Aplicado em 03/12/2026.**
 - **Não recomendo:** isolar barulho / bloqueador de som (acústica, fora do tema); como irritar
   vizinho barulhento (não é orientação); valor da indenização por perturbação do sossego (o site
   não promete valor); perturbação do sossego denúncia online (varia por estado, sem fonte
