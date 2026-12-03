@@ -240,6 +240,21 @@ Pedido do Renato ("pode fazer os 3"): 1) jogo digital → seção nova em `/arti
 
 **Não recomendo:** artigo sobre o GTA 6 em si (preço, plataforma, mapa: fora do tema, nome de marca, concorrência de Rockstar, Xbox e grandes portais); jogos pelo nome (LoL, Roblox, Valorant, FNAF); filmes e livros homônimos ("Jogos Vorazes").
 
+## Candidatos da revisão de barulho do vizinho (03/12/2026, rotina diária)
+
+Buscas que ficaram de fora em `barulho do vizinho` e `lei do silêncio horário`:
+
+- **Vale um artigo (se a fonte abrir):** lei do silêncio em São Paulo (PSIU) — buscas
+  `lei do silêncio horário sp`, `lei perturbação do sossego sp`. Página local, com a prefeitura
+  como fonte; em 03/12/2026 as páginas da prefeitura deram 403 daqui. Pautar só quando abrir.
+- **Cabe em página existente:** `poluição sonora lei` (Lei 9.605/1998) → barulho do vizinho;
+  anotado no doc com "Aplicar na próxima revisão".
+- **Não recomendo:** isolar barulho / bloqueador de som (acústica, fora do tema); como irritar
+  vizinho barulhento (não é orientação); valor da indenização por perturbação do sossego (o site
+  não promete valor); perturbação do sossego denúncia online (varia por estado, sem fonte
+  nacional); meu vizinho reclama do barulho do meu filho (sem fonte que fixe o tolerável);
+  horários de outras cidades (RJ, Curitiba, Recife...: uma página por cidade seria rasa).
+
 ## Candidatos vindos das buscas que ficaram de fora (28/11/2026, rotina diária)
 
 Da revisão de usucapião. Só pauta.
@@ -516,7 +531,7 @@ Lembrar o Renato desta lista a cada entrega.
 | Inventário (`/artigos/inventario`), publicado em 03/11/2026 | Google: `inventário`; `inventário prazo`; `inventário em cartório`; AnswerThePublic `inventário` | **revisado com o SerpApi em 25/11/2026** (rotina diária) |
 | Fiador de aluguel (`/artigos/fiador`), publicado em 03/11/2026 | Google: `fiador de aluguel`; `fiador pode perder a casa`; `como sair de fiador`; AnswerThePublic `fiador` | **revisado com o SerpApi em 26/11/2026** (rotina diária) |
 | Usucapião (`/artigos/usucapiao`), publicado em 03/11/2026 | Google: `usucapião`; `usucapião extrajudicial` | **revisado com o SerpApi em 28/11/2026** (rotina diária) |
-| Barulho do vizinho (`/artigos/barulho-do-vizinho`), publicado em 04/11/2026 | Google: `barulho do vizinho`; `lei do silêncio horário`; `vizinho barulhento o que fazer`; AnswerThePublic `barulho vizinho` | **aguardando prints** |
+| Barulho do vizinho (`/artigos/barulho-do-vizinho`), publicado em 04/11/2026 | Google: `barulho do vizinho`; `lei do silêncio horário`; `vizinho barulhento o que fazer`; AnswerThePublic `barulho vizinho` | **revisado com o SerpApi em 03/12/2026** (rotina diária) |
 | Estabilidade da gestante (`/artigos/estabilidade-da-gestante`), publicado em 06/11/2026 | Google: `estabilidade gestante`; `demitida grávida o que fazer`; `grávida pode pedir demissão`; AnswerThePublic `estabilidade gestante` | **aguardando prints** |
 | Licença-maternidade (`/artigos/licenca-maternidade`), publicado em 06/11/2026 | Google: `licença maternidade`; `licença maternidade quantos dias`; `salário maternidade valor`; AnswerThePublic `licença maternidade` | **aguardando prints** |
 | Faltas justificadas (`/artigos/faltas-justificadas`), publicado em 06/11/2026 | Google: `faltas justificadas clt`; `atestado médico empresa pode recusar`; `quantos dias de folga por falecimento`; AnswerThePublic `faltas justificadas` | **aguardando prints** |
