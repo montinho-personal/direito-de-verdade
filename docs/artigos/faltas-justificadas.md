@@ -28,6 +28,7 @@ Calculadora de férias dentro do texto: ela considera as faltas sem justificativ
 
 - Entendimento do TST sobre a ordem de atestados (Súmulas 15 e 282) e atestado de médico particular: páginas do TST não abrem na rede da sessão; a página só cita a lei e manda procurar o sindicato.
 - Lei 15.371/2026 muda o inciso III (licença-paternidade) a partir de 1º/01/2027: revisar a linha "nascimento de filho" em janeiro.
+- **Aplicar na próxima revisão (04/12/2026, da revisão de estabilidade da gestante):** busca `demitida grávida faltas`. A tabela tem as consultas da gravidez da companheira (art. 473, X), mas não as da própria gestante: CLT, art. 392, § 4º, II, dispensa do horário para no mínimo 6 consultas e exames, sem prejuízo do salário (Câmara, texto atualizado).
 
 ## Para medir
 

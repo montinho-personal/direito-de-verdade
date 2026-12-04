@@ -28,6 +28,7 @@ Par da licença-paternidade e do artigo de estabilidade da gestante; busca de al
 
 - Lei 15.371/2026 aparece como "vide" nos arts. 392 e 392-A da CLT (licença-paternidade, morte da mãe, internação): conferir em 1º/01/2027 se muda algo na licença-maternidade.
 - Valor do salário-maternidade com o teto do INSS 2027: entra na revisão anual.
+- **Aplicar na próxima revisão (04/12/2026, da revisão de estabilidade da gestante):** busca `demitida grávida perdi o bebê`. CLT, art. 395: aborto não criminoso, com atestado médico oficial, dá 2 semanas de repouso remunerado e volta à mesma função (Câmara, texto atualizado). Estabilidade depois da perda: sem fonte oficial lida; não afirmar.
 
 ## Decisões
 

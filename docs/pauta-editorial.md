@@ -240,6 +240,18 @@ Pedido do Renato ("pode fazer os 3"): 1) jogo digital → seção nova em `/arti
 
 **Não recomendo:** artigo sobre o GTA 6 em si (preço, plataforma, mapa: fora do tema, nome de marca, concorrência de Rockstar, Xbox e grandes portais); jogos pelo nome (LoL, Roblox, Valorant, FNAF); filmes e livros homônimos ("Jogos Vorazes").
 
+## Candidatos da revisão de estabilidade da gestante (04/12/2026, rotina diária)
+
+Buscas que ficaram de fora em `estabilidade gestante` e `demitida grávida o que fazer`:
+
+- **Vale um artigo:** nenhum novo com fonte oficial e busca suficientes.
+- **Cabe em página existente:** `demitida grávida perdi o bebê` → licença-maternidade (CLT, art. 395);
+  `demitida grávida faltas` → faltas justificadas (CLT, art. 392, § 4º, II); contrato de experiência
+  com a Súmula 244, III. Anotados nos docs com "Aplicar na próxima revisão".
+- **Não recomendo:** "não quero voltar" / "sou obrigada a voltar" (sem fonte oficial lida; só
+  escritórios); rescisão indireta da gestante (sem fonte própria; o artigo de rescisão indireta já
+  existe); valor da indenização (o site não promete valor).
+
 ## Candidatos da revisão de barulho do vizinho (03/12/2026, rotina diária)
 
 Buscas que ficaram de fora em `barulho do vizinho` e `lei do silêncio horário`:
@@ -532,7 +544,7 @@ Lembrar o Renato desta lista a cada entrega.
 | Fiador de aluguel (`/artigos/fiador`), publicado em 03/11/2026 | Google: `fiador de aluguel`; `fiador pode perder a casa`; `como sair de fiador`; AnswerThePublic `fiador` | **revisado com o SerpApi em 26/11/2026** (rotina diária) |
 | Usucapião (`/artigos/usucapiao`), publicado em 03/11/2026 | Google: `usucapião`; `usucapião extrajudicial` | **revisado com o SerpApi em 28/11/2026** (rotina diária) |
 | Barulho do vizinho (`/artigos/barulho-do-vizinho`), publicado em 04/11/2026 | Google: `barulho do vizinho`; `lei do silêncio horário`; `vizinho barulhento o que fazer`; AnswerThePublic `barulho vizinho` | **revisado com o SerpApi em 03/12/2026** (rotina diária) |
-| Estabilidade da gestante (`/artigos/estabilidade-da-gestante`), publicado em 06/11/2026 | Google: `estabilidade gestante`; `demitida grávida o que fazer`; `grávida pode pedir demissão`; AnswerThePublic `estabilidade gestante` | **aguardando prints** |
+| Estabilidade da gestante (`/artigos/estabilidade-da-gestante`), publicado em 06/11/2026 | Google: `estabilidade gestante`; `demitida grávida o que fazer`; `grávida pode pedir demissão`; AnswerThePublic `estabilidade gestante` | **revisado com o SerpApi em 04/12/2026** (rotina diária) |
 | Licença-maternidade (`/artigos/licenca-maternidade`), publicado em 06/11/2026 | Google: `licença maternidade`; `licença maternidade quantos dias`; `salário maternidade valor`; AnswerThePublic `licença maternidade` | **aguardando prints** |
 | Faltas justificadas (`/artigos/faltas-justificadas`), publicado em 06/11/2026 | Google: `faltas justificadas clt`; `atestado médico empresa pode recusar`; `quantos dias de folga por falecimento`; AnswerThePublic `faltas justificadas` | **aguardando prints** |
 | Pensão por morte do INSS (`/artigos/pensao-por-morte-inss`), publicado em 09/11/2026 | Google: `pensão por morte`; `pensão por morte valor`; `pensão por morte quanto tempo dura`; AnswerThePublic `pensão por morte` | **aguardando prints** |

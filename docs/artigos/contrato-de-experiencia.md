@@ -44,6 +44,7 @@ Calculadora de FGTS (multa e saque), no exemplo da rescisão antecipada.
 ## Pendente
 
 - Estabilidade da gestante e por acidente no contrato de experiência (Súmula 244, III, e 378, III, do TST e decisões do STF): sem fonte oficial lida nesta sessão; o texto remete às páginas de gestante e auxílio-acidente.
+- **Aplicar na próxima revisão (04/12/2026, da revisão de estabilidade da gestante):** a seção de gravidez diz que há "decisões diferentes"; a Súmula 244, III, do TST (Res. 185/2012, juslaboris `20.500.12178/26556`) garante a estabilidade no contrato por tempo determinado, e a experiência é prazo determinado (CLT, art. 443, § 2º, c). Trocar pelo texto da súmula, como em `/artigos/estabilidade-da-gestante`.
 
 ## Decisões
 

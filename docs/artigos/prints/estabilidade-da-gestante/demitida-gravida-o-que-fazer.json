@@ -1,0 +1,115 @@
+{
+  "busca": "demitida grávida o que fazer",
+  "pesquisadaEm": "2026-12-04",
+  "origem": "SerpApi: Google Brasil (google.com.br), celular, São Paulo, pt-BR, sem personalização",
+  "autocompletar": [
+    "gravida demitida o que fazer",
+    "fui demitida e descobri que estou grávida o que fazer",
+    "fui demitida sem saber que estava gravida o que fazer",
+    "demitida grávida",
+    "demitida gravida quais os direitos",
+    "demitida grávida período experiência",
+    "demitida grávida valor"
+  ],
+  "asPessoasTambemPerguntam": [
+    "Quanto custa demitir uma funcionária grávida?",
+    "Qual é o prazo para demitir uma gestante?",
+    "Estou grávida e não quero mais trabalhar. O que fazer?",
+    "Estou grávida e fui demitida. Quais os meus direitos?"
+  ],
+  "outrasPessoasPesquisaram": [
+    "Fui demitida grávida quanto devo receber",
+    "Fui demitida grávida e não quero voltar",
+    "Fui demitida e descobri que estou grávida o que fazer",
+    "Fui demitida grávida",
+    "Fui demitida e descobri que estou grávida sou obrigada a voltar",
+    "Grávida pode ser demitida",
+    "Fui demitida e um mês depois descobri que estou grávida",
+    "Grávida pode ser demitida contrato temporário",
+    "Fui demitida gravida e perdi o bebê",
+    "Indenização por ser demitida grávida",
+    "Com quantas faltas uma gestante pode ser demitida",
+    "Grávida pode ser demitida por falta"
+  ],
+  "visaoDeIA": {
+    "texto": "Se você foi demitida sem justa causa grávida — ou descobriu a gravidez depois da saída —, [Início do texto destacado] você tem estabilidade provisória no emprego desde a confirmação da gravidez até 5 meses após o parto [Fim do texto destacado] . Esse direito vale mesmo que a empresa não soubesse da gestação ou que você estivesse em contrato de experiência.\nO que fazer agora\n  - Confirme a data da gravidez: Faça exame de sangue/ultrassom que mostre a idade gestacional e comprove que a concepção ocorreu durante o contrato de trabalho (ou no aviso prévio).\n  - Avise a empresa por escrito: Envie mensagem ou e-mail comunicando a gravidez, anexe o exame e guarde o comprovante de envio/leitura.\n  - Guarde seus documentos: Separe rescisão, carteira de trabalho, holerites, conversas com o RH e exames médicos.\n  - Peça reintegração ou indenização: Você pode buscar voltar ao trabalho (com os salários do período afastado) ou pedir indenização equivalente ao período de estabilidade (salários, 13º, férias + 1/3 e FGTS).\n  - Busque orientação trabalhista: Se a empresa recusar o retorno ou o acordo, procure um advogado trabalhista ou a Defensoria Pública. Você tem até 2 anos após o fim do contrato para entrar com ação, mas agir logo ajuda na reintegração .\nOnde verificar e aprofundar\n  - Veja o entendimento da Justiça do Trabalho na notícia do TST sobre estabilidade da gestante .\n  - Confira os direitos da gestante e da mãe na Cartilha Proteja a Maternidade do Ministério do Trabalho e Emprego .\n  - Entenda o passo a passo de documentos e negociação no guia sobre demissão de gestante do MDN Advocacia e no artigo sobre o que fazer após ser demitida grávida de Ivo Martins .\n  - Assista também ao vídeo sobre estabilidade gestacional no contrato de experiência se o seu caso envolver esse tipo de vínculo.\nSe quiser, me diga qual foi o tipo de demissão (sem justa causa, experiência, acordo ou pedido) e se você já avisou a empresa, para eu te orientar sobre os próximos passos.",
+    "fontes": [
+      "GOV.BR",
+      "MDN Advocacia",
+      "Martins Sociedade Individual de Advocacia",
+      "TST",
+      "Viegas Futami Advocacia",
+      "YouTube",
+      "meutudo",
+      "Âmbito Jurídico"
+    ]
+  },
+  "videos": [
+    {
+      "titulo": "Foi demitida e só depois descobriu que estava grávida?  Você ainda pode ter direito à ...",
+      "canal": "Mateus Bretas | Advogado Trabalhista"
+    },
+    {
+      "titulo": "Estou grávida e fui demitida, o que fazer?",
+      "canal": "Marcomim Advocacia Trabalhista"
+    },
+    {
+      "titulo": "Siga @afonsopacileo.  Está grávida e foi demitida? Conheça seus direitos! A estabilidade ...",
+      "canal": "Afonso Paciléo | Advogado Trabalhista, Família e INSS"
+    },
+    {
+      "titulo": "Foi dispensada durante a gravidez? Guarde a comunicação e os documentos ...",
+      "canal": "André Beschizza Advogados"
+    }
+  ],
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "TST: Gestante não perde direitos se descobrir gravidez após demissão",
+      "endereco": "https://www.tst.jus.br/-/tst-gestante-nao-perde-direitos-se-descobrir-gravidez-apos-demissao",
+      "trecho": "Tendo sido demitida grávida, além da estabilidade provisória a funcionária ainda teria direito aos 120 dias de licença-maternidade. O objetivo da defesa era ..."
+    },
+    {
+      "posicao": 2,
+      "titulo": "Gestante pode ser demitida? Faltas, justa causa e direitos",
+      "endereco": "https://meutudo.com.br/blog/gestante-pode-ser-demitida/",
+      "trecho": "Assim, se a gestante for demitida sem justa causa nesse período, ela pode solicitar na Justiça do Trabalho a sua reintegração ao emprego ou o ..."
+    },
+    {
+      "posicao": 3,
+      "titulo": "Estou grávida e fui demitida. Quais são os meus direitos?",
+      "endereco": "https://www.jusbrasil.com.br/artigos/estou-gravida-e-fui-demitida-quais-sao-os-meus-direitos/1788221766",
+      "trecho": "Para isso, ela deve procurar um advogado trabalhista ou um órgão de defesa dos direitos dos trabalhadores (como o Ministério Público do Trabalho ou o sindicato ..."
+    },
+    {
+      "posicao": 4,
+      "titulo": "Fui demitida grávida: o que fazer?",
+      "endereco": "https://ivofpmartins.com.br/fui-demitida-gravida/",
+      "trecho": "Caso você tenha sido demitida grávida, não faça absolutamente nada sem antes consultar o advogado. Não assine nada para o empregador e não informe a gravidez ..."
+    },
+    {
+      "posicao": 5,
+      "titulo": "Processo por ser demitida grávida: quando faz sentido buscar orientação",
+      "endereco": "https://mdn.adv.br/processo-por-ser-demitida-gravida/",
+      "trecho": "Se você foi demitida grávida, não decida no escuro. Guarde provas e busque orientação antes de assinar, recusar retorno ou aceitar proposta."
+    },
+    {
+      "posicao": 6,
+      "titulo": "Fui demitida grávida e não quero voltar",
+      "endereco": "https://ambitojuridico.com.br/fui-demitida-gravida-e-nao-quero-voltar/",
+      "trecho": "O que fazer se não quiser voltar ao trabalho? · 1. Informar a empresa sobre a gravidez · 2. Negociar a indenização diretamente com a empresa · 3."
+    },
+    {
+      "posicao": 7,
+      "titulo": "Cartilha - Proteja a maternidade",
+      "endereco": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/proteja/cartilhas-portugues-atualizada/cartilha-proteja-a-maternidade.pdf",
+      "trecho": "A empregada gestante pode ser demitida? É vedada a dispensa arbitrária ou sem justa causa da empregada gestante desde a confirmação da gravidez até 5 meses ..."
+    },
+    {
+      "posicao": 8,
+      "titulo": "Demitida grávida: estabilidade da gestante e o que fazer",
+      "endereco": "https://viegasfutami.adv.br/2026/11/17/gestante-demitida-estabilidade-o-que-fazer/",
+      "trecho": "Se não houver reintegração, você pode pedir indenização: salários, 13º, férias com 1/3 e FGTS de todo o período até 5 meses após o parto. Qual é ..."
+    }
+  ]
+}
