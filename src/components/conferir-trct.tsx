@@ -29,19 +29,19 @@ const RUBRICAS: Rubrica[] = [
   {
     chave: "aviso",
     nome: "Aviso prévio indenizado",
-    dica: "Deixe vazio se o aviso foi trabalhado.",
+    dica: "Deixe vazio se o aviso foi trabalhado. No pedido de demissão sem cumprir o aviso, o desconto vai no total de descontos.",
     estimar: (r) => soma(r, "aviso"),
   },
   {
     chave: "decimo",
     nome: "13º salário",
-    dica: "Some o 13º proporcional e o 13º sobre o aviso, se vierem separados.",
+    dica: "Some o 13º proporcional e o 13º sobre o aviso, se vierem separados. O 13º de ano anterior não pago fica de fora.",
     estimar: (r) => soma(r, "decimo-proporcional", "decimo-aviso"),
   },
   {
     chave: "ferias",
     nome: "Férias com 1/3",
-    dica: "Some férias vencidas, proporcionais, sobre o aviso e o terço.",
+    dica: "Some férias vencidas (com a dobra, se houver), proporcionais, sobre o aviso e o terço.",
     estimar: (r) => soma(r, "ferias-vencidas", "ferias-proporcionais", "ferias-aviso", "terco"),
   },
   {
@@ -130,12 +130,18 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
           <div className="mt-6">
             {comparadas.length ? (
               <div className="space-y-4">
-                <div className="overflow-hidden rounded-xl border border-border bg-white">
-                  <table className="w-full text-sm sm:text-base">
+                {/* Rola para o lado no celular em vez de cortar a diferença (auditoria de 04/12/2026) */}
+                <div
+                  className="overflow-x-auto rounded-xl border border-border bg-white"
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Termo de rescisão comparado com a estimativa"
+                >
+                  <table className="w-full min-w-[22rem] text-sm sm:text-base">
                     <caption className="sr-only">Termo de rescisão comparado com a estimativa</caption>
                     <thead>
                       <tr className="border-b border-border text-left">
-                        <th scope="col" className="px-3 py-3 font-medium text-muted sm:px-4">
+                        <th scope="col" className="sticky left-0 bg-white px-3 py-3 font-medium text-muted sm:px-4">
                           Verba
                         </th>
                         <th scope="col" className="px-2 py-3 text-right font-medium">
@@ -155,12 +161,12 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                         const confere = Math.abs(diferenca) <= TOLERANCIA;
                         return (
                           <tr key={linha.chave}>
-                            <th scope="row" className="px-3 py-3 text-left font-normal text-muted sm:px-4">
+                            <th scope="row" className="sticky left-0 bg-white px-3 py-3 text-left font-normal text-muted sm:px-4">
                               {linha.nome}
                             </th>
-                            <td className="px-2 py-3 text-right">{reais(linha.estimado)}</td>
-                            <td className="px-2 py-3 text-right">{reais(linha.empresa ?? 0)}</td>
-                            <td className={`px-3 py-3 text-right sm:px-4 ${confere ? "" : "font-semibold"}`}>
+                            <td className="whitespace-nowrap px-2 py-3 text-right">{reais(linha.estimado)}</td>
+                            <td className="whitespace-nowrap px-2 py-3 text-right">{reais(linha.empresa ?? 0)}</td>
+                            <td className={`whitespace-nowrap px-3 py-3 text-right sm:px-4 ${confere ? "" : "font-semibold"}`}>
                               {confere ? "Confere" : `${diferenca > 0 ? "+" : "−"} ${reais(Math.abs(diferenca))}`}
                             </td>
                           </tr>
@@ -181,9 +187,17 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                       <li>médias de horas extras, comissões e adicionais (informe no cálculo detalhado);</li>
                       <li>faltas, que diminuem o saldo e podem reduzir os dias de férias;</li>
                       <li>datas diferentes das que você digitou, como o último dia trabalhado;</li>
-                      <li>13º ou férias pagos antes, adiantamentos e outros descontos;</li>
+                      <li>no acordo, a contagem do aviso no tempo de serviço, que a calculadora não faz;</li>
+                      <li>13º ou férias pagos antes, adiantamentos, pensão alimentícia e outros descontos;</li>
                       <li>regras que a calculadora não cobre, como estabilidade ou contrato com prazo.</li>
                     </ul>
+                    {comErro > 0 && (
+                      <p className="mt-2 font-medium">
+                        {comErro === 1
+                          ? "Um campo com erro ficou de fora da comparação: corrija para conferir tudo."
+                          : `${comErro} campos com erro ficaram de fora da comparação: corrija para conferir tudo.`}
+                      </p>
+                    )}
                     <p className="mt-2">
                       Peça ao RH a explicação da linha que ficou diferente. Se a dúvida
                       continuar, o sindicato da categoria, um advogado trabalhista ou a
@@ -204,17 +218,21 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
               </div>
             ) : (
               <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
-                Digite pelo menos um valor do termo para comparar.
+                {comErro
+                  ? `Corrija ${comErro === 1 ? "o campo marcado com erro" : `os ${comErro} campos marcados com erro`} para comparar.`
+                  : "Digite pelo menos um valor do termo para comparar."}
               </p>
             )}
             <p aria-live="polite" className="sr-only">
               {comparadas.length
                 ? divergentes.length
-                  ? `${divergentes.length} diferença(s) em relação à estimativa.`
+                  ? `${divergentes.length} diferença(s) em relação à estimativa.${comErro ? " Há campos com erro." : ""}`
                   : comErro
                     ? "Há campos com erro na conferência."
                     : "Os valores conferem com a estimativa."
-                : ""}
+                : comErro
+                  ? "Há campos com erro na conferência."
+                  : ""}
             </p>
           </div>
         </>

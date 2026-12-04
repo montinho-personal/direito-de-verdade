@@ -38,6 +38,18 @@ o motor `src/lib/trabalhista/rescisao.ts`.
 
 - **Projeção do aviso no acordo:** fontes divergem; a calculadora não
   projeta e o texto diz isso.
+- **Auditoria de 04/12/2026 (conferir TRCT e comparador; sem fonte que decida, avisar o Renato):**
+  - Exatamente 1 ano de contrato (admissão 10/03/2025, dispensa 09/03/2026): a conta dá 0 ano
+    completo (aviso de 30 dias, e recusa 1 período de férias vencidas); a partir de 10/03, 33 dias.
+    O Código Civil (art. 132, § 3º) faz o prazo em anos vencer no dia de igual número; a contagem
+    dos 12 meses de vigência para férias (CLT, art. 130) pode ler diferente. Mantido.
+  - Modelo do TRCT em vigor: a Portaria MTE 1.621/2010 foi revogada pela Portaria MTP 671/2021,
+    que não abriu (in.gov.br 502). As rubricas foram conferidas nas instruções de 2012.
+  - Multa de 20% do acordo para quem está no saque-aniversário: o art. 20-D, § 7º, fala só da
+    despedida sem justa causa; a tela manda conferir no app FGTS.
+  - Uso, baixo: FGTS para fins rescisórios inválido com o campo escondido é ignorado nas colunas
+    do comparador; `lerReais` aceita "12 3" como 123 (compartilhado com todas as calculadoras);
+    o conferidor some e volta enquanto a calculadora está inválida.
 - **Contrato temporário (Lei 6.019/1974):** regras não pesquisadas; só a
   menção.
 

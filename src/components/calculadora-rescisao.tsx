@@ -226,31 +226,33 @@ export function CalculadoraRescisao({
             erro={erro("dependentes")}
           />
           {f.motivo === "sem-justa-causa" && (
-            <>
-              <Campo
-                id={`${id}-saldo-fgts`}
-                rotulo="Saldo disponível hoje na conta do FGTS deste emprego (R$)"
-                exemplo="Ex.: 8.500,00"
-                valor={f.saldoAtualDoFgts}
-                aoMudar={(saldoAtualDoFgts) => mudarFormulario({ saldoAtualDoFgts })}
-                erro={erro("saldoAtualDoFgts")}
-                dica="Para estimar quanto você saca. Não é a base da multa."
+            <Campo
+              id={`${id}-saldo-fgts`}
+              rotulo="Saldo disponível hoje na conta do FGTS deste emprego (R$)"
+              exemplo="Ex.: 8.500,00"
+              valor={f.saldoAtualDoFgts}
+              aoMudar={(saldoAtualDoFgts) => mudarFormulario({ saldoAtualDoFgts })}
+              erro={erro("saldoAtualDoFgts")}
+              dica="Para estimar quanto você saca. Não é a base da multa."
+            />
+          )}
+          {(f.motivo === "sem-justa-causa" || f.motivo === "acordo") && (
+            <label className="flex min-h-11 items-start gap-3 text-sm sm:col-span-2">
+              <input
+                type="checkbox"
+                checked={f.saqueAniversario}
+                onChange={(evento) => mudarFormulario({ saqueAniversario: evento.target.checked })}
+                className="mt-1 h-5 w-5 accent-[var(--accent)]"
               />
-              <label className="flex min-h-11 items-start gap-3 text-sm sm:col-span-2">
-                <input
-                  type="checkbox"
-                  checked={f.saqueAniversario}
-                  onChange={(evento) => mudarFormulario({ saqueAniversario: evento.target.checked })}
-                  className="mt-1 h-5 w-5 accent-[var(--accent)]"
-                />
-                <span>
-                  Optei pelo saque-aniversário do FGTS
-                  <span className="block text-xs leading-5 text-muted">
-                    Quem optou recebe a multa, mas o saldo fica retido.
-                  </span>
+              <span>
+                Optei pelo saque-aniversário do FGTS
+                <span className="block text-xs leading-5 text-muted">
+                  {f.motivo === "acordo"
+                    ? "No acordo, quem optou não saca o saldo; a lei não diz expressamente se a multa pode ser sacada."
+                    : "Quem optou recebe a multa, mas o saldo fica retido."}
                 </span>
-              </label>
-            </>
+              </span>
+            </label>
           )}
         </div>
       </details>
@@ -359,6 +361,9 @@ function Resultado({ r }: { r: ResultadoDaRescisao }) {
               "Com o saque-aniversário, você saca a multa; o saldo da conta continua retido (Lei 8.036/1990, art. 20-D, § 7º)."}
             {r.fgts.saque === "ate-80" &&
               "No acordo, você pode sacar até 80% do valor depositado na conta (CLT, art. 484-A, § 1º)."}
+            {r.motivo === "acordo" &&
+              r.fgts.saque === "nao" &&
+              "Com o saque-aniversário, o acordo não libera o saldo da conta (Lei 8.036/1990, art. 20-A, § 2º, II). A lei não diz expressamente se a multa de 20% pode ser sacada: confira no app FGTS."}
             {r.fgts.origemDaBase === "estimado" &&
               " Sem o valor do FGTS para fins rescisórios, a multa foi estimada pelo salário atual, sem correção; o valor real costuma ser diferente."}
           </p>

@@ -405,7 +405,12 @@ export function calcularRescisao(
         ? "so-multa"
         : "tudo"
       : motivo === "acordo"
-        ? "ate-80"
+        ? // Saque-aniversário: o acordo (art. 20, I-A) não libera o saldo (art. 20-A, § 2º, II);
+          // a multa do acordo não tem regra expressa (o art. 20-D, § 7º, fala só da despedida
+          // sem justa causa), e a tela manda conferir no app FGTS
+          entrada.saqueAniversario
+          ? "nao"
+          : "ate-80"
         : "nao";
   const saldoAtual = entrada.saldoAtualDoFgts;
   const saqueEstimado =

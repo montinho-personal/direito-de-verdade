@@ -4,7 +4,7 @@ tituloSeo: "Calculadora rescisão CLT 2026: com FGTS e multa de 40%"
 descricao: "Calculadora de rescisão trabalhista 2026: veja quanto recebe na demissão, no pedido, no acordo ou na justa causa, com FGTS e multa, e confira o seu TRCT."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-11-11
+atualizadoEm: 2026-12-04
 faq:
   - pergunta: "Qual o prazo para receber a rescisão?"
     resposta: "A empresa tem **10 dias** depois do fim do contrato para pagar e entregar os documentos, em qualquer tipo de rescisão. Se atrasar, paga ao trabalhador uma multa no valor de um salário (CLT, artigo 477)."
@@ -90,7 +90,7 @@ Para entender cada verba da demissão, veja o guia [demissão sem justa causa: o
 
 ## Minha rescisão está correta?
 
-Quando a empresa entregar o **termo de rescisão (TRCT)**, copie os valores de cada linha e compare com a estimativa. A conferência mostra onde está a diferença e por que ela costuma acontecer. Uma diferença não quer dizer erro da empresa: convenção coletiva, médias de horas extras, faltas e datas diferentes mudam os valores.
+Quando a empresa entregar o **termo de rescisão (TRCT)**, copie os valores de cada linha e compare com a estimativa. A conferência mostra em que linha está a diferença e as causas mais comuns. Uma diferença não quer dizer erro da empresa: convenção coletiva, médias de horas extras, faltas e datas diferentes mudam os valores.
 
 <!-- ferramenta: conferir-trct -->
 

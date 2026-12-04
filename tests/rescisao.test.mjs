@@ -106,3 +106,16 @@ test("auditoria de 26/11/2026: datas e valores digitados", async () => {
   assert.deepEqual(lerReais(",5"), { tipo: "valido", centavos: 50 });
   assert.equal(lerReais("1,2,3").tipo, "invalido");
 });
+
+// Auditoria de 04/12/2026 (comparador): no acordo, quem optou pelo saque-aniversário não
+// saca o saldo (Lei 8.036, art. 20-A, § 2º, II, exclui o inciso I-A do art. 20); a multa
+// não tem regra expressa, e a tela manda conferir no app FGTS.
+test("rescisão: acordo com saque-aniversário não libera o saque", () => {
+  const base = { motivo: "acordo", salario: 300000, admissao: "2021-02-01", saida: "2026-10-15", aviso: "indenizado", feriasVencidas: 0 };
+  const sem = calcularRescisao(base);
+  assert.equal(sem.ok && sem.fgts.saque, "ate-80");
+  const com = calcularRescisao({ ...base, saqueAniversario: true, saldoAtualDoFgts: 1000000 });
+  assert.equal(com.ok, true);
+  assert.equal(com.fgts.saque, "nao");
+  assert.equal(com.fgts.saqueEstimado, null);
+});

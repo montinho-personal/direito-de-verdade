@@ -154,7 +154,9 @@ export function lerFormulario(f: Formulario): {
       outrosDescontos: outros,
       dependentes: dependentes.tipo === "valido" ? dependentes.quantidade : 0,
       saldoAtualDoFgts: f.motivo === "sem-justa-causa" ? saldoAtual : undefined,
-      saqueAniversario: f.motivo === "sem-justa-causa" && f.saqueAniversario,
+      // Vale também nas colunas do comparador quando o motivo de cima é outro (auditoria
+      // de 04/12/2026); o motor só usa no acordo e na demissão sem justa causa
+      saqueAniversario: f.saqueAniversario,
     },
     erros,
   };
