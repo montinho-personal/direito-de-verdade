@@ -74,6 +74,13 @@ R$ 5.358,49, imposto pela tabela R$ 564,85, redução 978,62 − 0,133145 ×
 - Rótulo "1ª parcela, até 30/11" mesmo com outro mês escolhido; prazo do acerto em 10/01/2027 (domingo) sem regra de antecipação lida.
 - Comparador: novo salário igual a zero não mostra mensagem.
 
+- **Auditoria de 05/12/2026 (conferir-13 e comparador-13; sem fonte que decida, avisar o Renato):**
+  - 1ª parcela com faltas antes do pagamento: o motor projeta pelos avos do ano (11/24 no caso
+    testado); pelo art. 78, § 4º, do Decreto 10.854 poderia ser 10/24. Interpretação já anotada
+    acima; mantida. O total do 13º e os descontos não mudam.
+  - Uso, baixo: o link "calculadora do começo da página" leva a tela até a calculadora, mas não
+    move o foco do teclado; o comparador avisa, mas não aproveita, o reajuste digitado na calculadora.
+
 ## Decisões
 
 - **Seção própria, `/calculadoras/13-salario`** (pedido do Renato em
