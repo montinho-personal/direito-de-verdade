@@ -247,7 +247,7 @@ Buscas que ficaram de fora em `estabilidade gestante` e `demitida grávida o que
 - **Vale um artigo:** nenhum novo com fonte oficial e busca suficientes.
 - **Cabe em página existente:** `demitida grávida perdi o bebê` → licença-maternidade (CLT, art. 395);
   `demitida grávida faltas` → faltas justificadas (CLT, art. 392, § 4º, II); contrato de experiência
-  com a Súmula 244, III. Anotados nos docs com "Aplicar na próxima revisão".
+  com a Súmula 244, III (**aplicado em 05/12/2026**). Anotados nos docs com "Aplicar na próxima revisão".
 - **Não recomendo:** "não quero voltar" / "sou obrigada a voltar" (sem fonte oficial lida; só
   escritórios); rescisão indireta da gestante (sem fonte própria; o artigo de rescisão indireta já
   existe); valor da indenização (o site não promete valor).

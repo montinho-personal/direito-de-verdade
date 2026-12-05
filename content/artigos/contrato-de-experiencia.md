@@ -4,7 +4,7 @@ tituloSeo: "Contrato de experiência: 45 dias, 90 dias e rescisão"
 descricao: "Contrato de experiência: até 90 dias, como 45 + 45 ou 30 + 60. Veja quanto recebe quem é demitido com 45 dias, se tem aviso prévio e seguro-desemprego."
 categoria: trabalho
 publicadoEm: 2026-11-11
-atualizadoEm: 2026-11-11
+atualizadoEm: 2026-12-05
 faq:
   - pergunta: "Como se contam os 45 dias de experiência?"
     resposta: "A CLT limita a experiência a 90 dias e não fala em dias úteis. Valem as datas de início e de fim escritas no contrato; confira as duas na sua cópia."
@@ -29,6 +29,8 @@ fontes:
     url: "https://www.planalto.gov.br/ccivil_03/decreto/d99684.htm"
   - nome: "TST: Súmulas 157 e 261 (13º e férias proporcionais no pedido de demissão)"
     url: "https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf"
+  - nome: "TST: Súmula 244, III (gestante no contrato por tempo determinado), Resolução 185/2012"
+    url: "https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/26556/2012_res0185.pdf"
   - nome: "Lei nº 8.213/1991 (benefícios da Previdência), artigo 60, § 3º (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm"
   - nome: "Resolução Codefat nº 957/2022 (seguro-desemprego), artigo 36"
@@ -125,7 +127,7 @@ Você recebe saldo de salário, 13º e férias proporcionais com 1/3 ([Súmulas 
 
 ## Atestado médico, afastamento e gravidez na experiência
 
-- **Gravidez:** a estabilidade da gestante em contratos com prazo, como a experiência, tem **decisões diferentes** na Justiça do Trabalho. Veja [estabilidade da gestante](/artigos/estabilidade-da-gestante) e procure orientação antes de assinar qualquer rescisão.
+- **Gravidez:** a gestante **tem estabilidade** também no contrato de experiência, desde a confirmação da gravidez até 5 meses após o parto. O TST garante a estabilidade "mesmo na hipótese de admissão mediante contrato por tempo determinado" ([Súmula 244, III](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/26556/2012_res0185.pdf)), e a experiência é um contrato por prazo determinado (CLT, artigo 443, § 2º, c). Vale mesmo que a empresa não soubesse da gravidez. Se o contrato foi encerrado no prazo com você grávida, veja [o que fazer na estabilidade da gestante](/artigos/estabilidade-da-gestante) e procure o sindicato ou a Defensoria antes de assinar qualquer rescisão.
 - **Atestado de até 15 dias:** quem paga os dias é a empresa, como em qualquer contrato (Lei 8.213/1991, artigo 60, § 3º). Veja [faltas justificadas](/artigos/faltas-justificadas).
 - **Atestado acima de 15 dias (afastamento pelo INSS):** durante o auxílio-doença, o empregado fica em **licença não remunerada** (CLT, artigo 476). No contrato com prazo, o tempo de afastamento **só deixa de contar** para o fim do contrato **se as partes combinarem** isso (CLT, artigo 472, § 2º): leia o contrato. Veja [auxílio-doença](/artigos/auxilio-doenca).
 - **Acidente de trabalho:** tem regras próprias de estabilidade, explicadas em [auxílio-acidente](/artigos/auxilio-acidente); procure o sindicato ou um advogado trabalhista.

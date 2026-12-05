@@ -35,6 +35,7 @@ Calculadora de FGTS (multa e saque), no exemplo da rescisão antecipada.
 | Multa de 40% na rescisão antecipada de contrato a termo | Decreto 99.684/1990, art. 14 (já conferido na calculadora de FGTS) | oficial |
 | Saque do FGTS no fim do contrato a termo | Lei 8.036/1990, art. 20 | oficial |
 | 13º e férias proporcionais no pedido de demissão | TST, Súmulas 157 e 261 | oficial |
+| Gestante tem estabilidade também no contrato por tempo determinado (05/12/2026) | TST, Súmula 244, III (Res. 185/2012, juslaboris); experiência é prazo determinado: CLT, art. 443, § 2º, c | oficial |
 | Seguro: dispensa sem justa causa; 12 meses em 18 no 1º pedido | Lei 7.998/1990 (como no artigo do seguro-desemprego) | oficial |
 | Afastamento não conta para o fim do contrato a prazo só se as partes combinarem; auxílio-doença = licença não remunerada | CLT, arts. 472, § 2º, e 476 | oficial |
 | Prazo de 10 dias para pagar a rescisão; multa de um salário | CLT, art. 477, §§ 6º e 8º | oficial |
@@ -44,7 +45,7 @@ Calculadora de FGTS (multa e saque), no exemplo da rescisão antecipada.
 ## Pendente
 
 - Estabilidade da gestante e por acidente no contrato de experiência (Súmula 244, III, e 378, III, do TST e decisões do STF): sem fonte oficial lida nesta sessão; o texto remete às páginas de gestante e auxílio-acidente.
-- **Aplicar na próxima revisão (04/12/2026, da revisão de estabilidade da gestante):** a seção de gravidez diz que há "decisões diferentes"; a Súmula 244, III, do TST (Res. 185/2012, juslaboris `20.500.12178/26556`) garante a estabilidade no contrato por tempo determinado, e a experiência é prazo determinado (CLT, art. 443, § 2º, c). Trocar pelo texto da súmula, como em `/artigos/estabilidade-da-gestante`.
+- **Aplicado em 05/12/2026** (anotação de 04/12/2026, da revisão de estabilidade da gestante): a seção de gravidez diz que há "decisões diferentes"; a Súmula 244, III, do TST (Res. 185/2012, juslaboris `20.500.12178/26556`) garante a estabilidade no contrato por tempo determinado, e a experiência é prazo determinado (CLT, art. 443, § 2º, c). Trocar pelo texto da súmula, como em `/artigos/estabilidade-da-gestante`.
 
 ## Decisões
 
