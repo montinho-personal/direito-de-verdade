@@ -1,0 +1,220 @@
+{
+ "busca": "contrato de aluguel o que precisa ter",
+ "autocompletar_de": "contrato de aluguel",
+ "data": "2026-12-06",
+ "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "contrato de aluguel simples",
+  "contrato de aluguel simples word grátis baixar pdf",
+  "contrato de aluguel de casa",
+  "contrato de aluguel simples pdf grátis",
+  "contrato de aluguel residencial",
+  "contrato de aluguel serve como comprovante de residência",
+  "contrato de aluguel pdf",
+  "contrato de aluguel simples word grátis baixar",
+  "contrato de aluguel simples 1 folha",
+  "contrato de aluguel simples para imprimir",
+  "contrato de aluguel de imóvel",
+  "contrato de aluguel precisa reconhecer firma",
+  "contrato de aluguel modelo",
+  "contrato de aluguel de casa simples",
+  "contrato de aluguel simples pdf"
+ ],
+ "as_pessoas_tambem_perguntam": [
+  "Como tem que ser um contrato de aluguel?",
+  "É obrigatório pagar o caução?",
+  "O que diz o artigo 42 da Lei do Inquilinato?",
+  "O que o locador não pode exigir?"
+ ],
+ "outras_pessoas_pesquisaram": [],
+ "visao_de_ia": {
+  "texto": [
+   {
+    "type": "paragraph",
+    "snippet": "Para fazer um contrato de aluguel válido no Brasil (regido pela Lei do Inquilinato), você precisa [Início do texto destacado] reunir documentos das partes e do imóvel, definir as regras do acordo e formalizar a assinatura [Fim do texto destacado] .",
+    "snippet_highlighted_words": [
+     "[Início do texto destacado] reunir documentos das partes e do imóvel, definir as regras do acordo e formalizar a assinatura [Fim do texto destacado]"
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "1. Documentos necessários"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Proprietário (locador): RG ou CNH, CPF, estado civil e comprovante de propriedade ou matrícula do imóvel."
+     },
+     {
+      "snippet": "Inquilino (locatário): RG ou CNH, CPF, estado civil, comprovante de residência atual e comprovante de renda (geralmente holerites, declaração de IR ou extratos bancários). Se houver composição de renda ou cônjuge conforme o regime de bens, inclua os dados dele também."
+     },
+     {
+      "snippet": "Imóvel: endereço completo, matrícula/registro, número de cômodos, metragem, vaga de garagem (se houver) e um termo de vistoria detalhando o estado atual do imóvel."
+     },
+     {
+      "snippet": "Garantia locatícia (se exigida): dados do fiador (com documentos pessoais e do imóvel), apólice de seguro-fiança, título de capitalização ou depósito caução (limitado a até 3 meses de aluguel)."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "2. Condições e cláusulas que não podem faltar"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Finalidade: residencial, comercial ou temporada."
+     },
+     {
+      "snippet": "Prazo: data de início, duração e regras de renovação ou desocupação (30 meses é o prazo residencial mais comum no mercado)."
+     },
+     {
+      "snippet": "Valores e pagamentos: valor do aluguel, dia de vencimento, forma de pagamento, multa por atraso e índice/periodicidade de reajuste anual (como IPCA)."
+     },
+     {
+      "snippet": "Contas e encargos: quem paga IPTU, condomínio, seguro contra incêndio, água, luz e gás, além da troca de titularidade das contas de consumo."
+     },
+     {
+      "snippet": "Rescisão e manutenção: regras para saída antecipada, cálculo de multa proporcional e responsabilidades por reparos e conservação."
+     },
+     {
+      "snippet": "Foro: cidade/comarca onde eventuais disputas serão resolvidas."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "3. Como fechar e assinar"
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Você pode redigir o texto do zero, usar um modelo ou plataforma digital — como o guia e modelo do QuintoAndar ou o modelo da 99Contratos — e contar com um advogado ou imobiliária para revisar. O contrato vale sem registro obrigatório em cartório ou reconhecimento de firma, mas assinar com duas testemunhas (ou por assinatura eletrônica com validade jurídica) e guardar uma cópia para cada parte ajuda a dar mais segurança.",
+    "snippet_links": [
+     {
+      "text": "QuintoAndar",
+      "link": "https://www.quintoandar.com.br/guias/como-alugar/contrato-de-aluguel/"
+     },
+     {
+      "text": "99Contratos",
+      "link": "https://www.99contratos.com.br/contrato-locacao-residencial"
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Se você me disser se o aluguel é residencial ou comercial, se vai ser direto com o proprietário ou por imobiliária e qual garantia vocês pretendem usar, eu te ajudo a montar um checklist sob medida ou um rascunho das cláusulas principais."
+   }
+  ],
+  "fontes": [
+   {
+    "fonte": "QuintoAndar",
+    "titulo": "Contrato de aluguel: como fazer + modelo simples",
+    "endereco": "https://www.quintoandar.com.br/guias/como-alugar/contrato-de-aluguel/"
+   },
+   {
+    "fonte": "Docusign",
+    "titulo": "Contrato de aluguel residencial: cláusulas, garantias e modelo",
+    "endereco": "https://www.docusign.com/pt-br/blog/contrato-de-aluguel"
+   },
+   {
+    "fonte": "Instagram",
+    "titulo": "Quer saber quais são os documentos necessários para alugar um imóvel? ...",
+    "endereco": "https://www.instagram.com/reel/DAvruSRpp1P/?hl=pt"
+   },
+   {
+    "fonte": "uCondo",
+    "titulo": "Modelo de Contrato de Aluguel gratuito e editável",
+    "endereco": "https://www.ucondo.com.br/blog/contrato-de-aluguel-tudo-o-que-voce-precisa-saber"
+   },
+   {
+    "fonte": "Jusbrasil",
+    "titulo": "Contratos de locação e as regras que devem ser observadas - Jusbrasil",
+    "endereco": "https://www.jusbrasil.com.br/noticias/contratos-de-locacao-e-as-regras-que-devem-ser-observadas/146440406"
+   },
+   {
+    "fonte": "Tarjab",
+    "titulo": "Contrato de aluguel: guia para o proprietário | Tarjab",
+    "endereco": "https://www.tarjab.com.br/blog/investir-em-imoveis/contrato-de-aluguel/"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "COMO FAZER UM CONTRATO DE ALUGUEL EM 1 MINUTO ...",
+    "endereco": "https://www.youtube.com/shorts/FWUxFtIEdGc"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "Contrato de Aluguel de Imóveis: O que é, o que não pode faltar e modelo!",
+    "endereco": "https://www.youtube.com/watch?t=65&v=v4Z0_2aj618"
+   },
+   {
+    "fonte": "99Contratos",
+    "titulo": "Modelo de Contrato de Locação Residencial (Aluguel) - 99Contratos",
+    "endereco": "https://www.99contratos.com.br/contrato-locacao-residencial"
+   },
+   {
+    "fonte": "Accordous",
+    "titulo": "Como Fazer um Contrato de Aluguel: Guia Completo | Blog Accordous",
+    "endereco": "https://accordous.com.br/blog/como-fazer-contrato-de-aluguel/"
+   },
+   {
+    "fonte": "Instagram",
+    "titulo": "📌 Documentos Necessários para Locação de Imóvel Muitos clientes ...",
+    "endereco": "https://www.instagram.com/reel/DN59HttjcTL/"
+   },
+   {
+    "fonte": "Instagram",
+    "titulo": "Quais documentos são necessários para alugar um imóvel? Vai ...",
+    "endereco": "https://www.instagram.com/reel/DHTBKU2x3G8/"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Como fazer um contrato de aluguel de casa: guia completo",
+   "endereco": "https://apresenta.me/blog/como-fazer-um-contrato-de-aluguel-de-casa/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "O que não pode faltar em um contrato de aluguel de imóvel?",
+   "endereco": "https://mobg.com.br/blog/o-que-nao-pode-faltar-em-um-contrato-de-aluguel-de-imovel?utm_source=direto"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Contrato de Aluguel: 9 Cláusulas que protegem Você! - simone gonçalves advocacia",
+   "endereco": "https://simonegoncalves.com.br/clausulas-para-proteger-voce-no-contrato-de-aluguel/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "“Quais documentos preciso para alugar o imóvel que gostei?” Então, segue a lista completa Documentos do Locatário",
+   "endereco": "https://www.instagram.com/reel/DN59HttjcTL/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Saiba quais são os documentos necessários para alugar um imóvel",
+   "endereco": "https://www.imovelweb.com.br/blog/documentos-necessarios-para-alugar-um-imovel/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Contrato de Aluguel: Dicas essenciais de como elaborar um bom contrato",
+   "endereco": "https://mayeradvogados.adv.br/conteudo/8696-contrato-de-aluguel-dicas-essenciais-de-como-elaborar-um-bom/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Descubra tudo o que você precisa saber sobre o contrato de aluguel",
+   "endereco": "https://www.avalyst.com.br/blog/tudo-que-voce-precisa-saber-sobre-contrato-aluguel/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Contrato de aluguel residencial e não residencial: o que é, como fazer e qual a sua importância",
+   "endereco": "https://contratoperfeito.com.br/blog/contrato-de-aluguel/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Contrato de Locação – Aprenda a elaborar com segurança",
+   "endereco": "https://moraisborges.adv.br/faca-voce-mesmo-o-seu-contrato-de-locacao/"
+  }
+ ]
+}

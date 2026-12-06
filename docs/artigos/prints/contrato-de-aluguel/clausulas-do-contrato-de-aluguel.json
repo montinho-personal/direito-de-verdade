@@ -1,0 +1,193 @@
+{
+ "busca": "cláusulas do contrato de aluguel",
+ "autocompletar_de": "cláusulas do contrato de aluguel",
+ "data": "2026-12-06",
+ "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "clausulas contrato de aluguel residencial",
+  "clausulas de contrato de aluguel comercial",
+  "clausulas abusivas contrato de aluguel",
+  "cláusulas importantes no contrato de aluguel",
+  "cláusulas do contrato de locação",
+  "cláusulas de contrato de aluguel residencial"
+ ],
+ "as_pessoas_tambem_perguntam": [
+  "Quais são as 5 cláusulas indispensáveis em um contrato de locação?",
+  "Quais são os 4 direitos do inquilino?",
+  "É obrigatório pagar o caução?",
+  "O que o proprietário pode exigir do inquilino?"
+ ],
+ "outras_pessoas_pesquisaram": [
+  "Modelo de cláusula de reajuste de aluguel",
+  "Modelo cláusula de quebra de contrato de aluguel",
+  "Modelo de contrato de aluguel gratuito",
+  "Modelo de contrato de aluguel simples para editar",
+  "Modelo de contrato de aluguel completo",
+  "Modelo de contrato de aluguel 2026",
+  "Contrato de aluguel pdf",
+  "Contrato de aluguel de casa",
+  "Modelo de cláusula de reajuste de aluguel comercial",
+  "Como funciona contrato de aluguel no cartório",
+  "Contrato de aluguel de 1 ano",
+  "Contrato de aluguel com cláusula de energia"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   {
+    "type": "paragraph",
+    "snippet": "Um contrato de aluguel no Brasil (regido pela Lei do Inquilinato, Lei nº 8.245/91) [Início do texto destacado] precisa de cláusulas claras sobre valores, prazos, responsabilidades e garantias para evitar conflitos [Fim do texto destacado] .",
+    "snippet_highlighted_words": [
+     "[Início do texto destacado] precisa de cláusulas claras sobre valores, prazos, responsabilidades e garantias para evitar conflitos [Fim do texto destacado]"
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Cláusulas essenciais"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Partes e objeto: Identificação completa do locador e do locatário, endereço e descrição do imóvel, e finalidade (residencial ou comercial)."
+     },
+     {
+      "snippet": "Prazo e vigência: Duração da locação (30 meses é comum em contratos residenciais) e regras de prorrogação ou devolução."
+     },
+     {
+      "snippet": "Aluguel, reajuste e encargos: Valor mensal, vencimento, forma de pagamento, índice de correção anual (como IPCA ou IGP-M) e quem paga água, luz, gás, IPTU e condomínio."
+     },
+     {
+      "snippet": "Garantia locatícia: Apenas uma modalidade é permitida por lei — caução (até 3 aluguéis), fiador, seguro-fiança ou título de capitalização."
+     },
+     {
+      "snippet": "Vistoria e conservação: Registro do estado do imóvel na entrega e na devolução, além das regras para reparos e benfeitorias."
+     },
+     {
+      "snippet": "Rescisão e multas: Condições para saída antecipada, aviso prévio, multa por descumprimento e juros/multa por atraso."
+     },
+     {
+      "snippet": "Foro: Cidade competente para resolver eventuais disputas judiciais (em geral, a do local do imóvel)."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Exemplo de cláusula (rescisão antecipada)"
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Cláusula de rescisão: O locatário poderá devolver o imóvel antes do término do prazo contratado mediante aviso prévio e pagamento de multa proporcional ao tempo restante do contrato, calculada sobre o valor do aluguel vigente, ressalvadas as hipóteses legais de isenção (como transferência de local de trabalho pelo empregador, nos termos da lei)."
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Para conferir modelos completos e referências de redação, você pode consultar o Modelo de Contrato de Locação de Imóvel no Modelo Inicial, o guia de 12 Cláusulas Essenciais no Jusbrasil ou o Contrato de Locação Residencial da Agehab.",
+    "snippet_links": [
+     {
+      "text": "Modelo de Contrato de Locação de Imóvel no Modelo Inicial",
+      "link": "https://modeloinicial.com.br/peticao/11001583/contrato-locacao-imovel"
+     },
+     {
+      "text": "12 Cláusulas Essenciais no Jusbrasil",
+      "link": "https://www.jusbrasil.com.br/artigos/contrato-de-locacao-12-clausulas-essenciais-que-todo-proprietario-deve-incluir/3974427540"
+     },
+     {
+      "text": "Contrato de Locação Residencial da Agehab",
+      "link": "https://goias.gov.br/agehab/wp-content/uploads/sites/18/2022/03/contrato.de_.locacao.006-7a4.pdf"
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Se você quiser, posso redigir ou revisar uma cláusula específica para o seu caso. Me diga:"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Se a locação é residencial ou comercial"
+     },
+     {
+      "snippet": "Qual tema você quer cobrir (multa de rescisão, reajuste, animais, reformas, garantia etc.)"
+     },
+     {
+      "snippet": "Se você está redigindo como locador ou locatário"
+     }
+    ]
+   }
+  ],
+  "fontes": [
+   {
+    "fonte": "Docusign",
+    "titulo": "Contrato de aluguel residencial: cláusulas, garantias e modelo",
+    "endereco": "https://www.docusign.com/pt-br/blog/contrato-de-aluguel"
+   },
+   {
+    "fonte": "Modelo Inicial",
+    "titulo": "Modelo Contrato de Locação de Imóvel",
+    "endereco": "https://modeloinicial.com.br/peticao/11001583/contrato-locacao-imovel"
+   },
+   {
+    "fonte": "Jusbrasil",
+    "titulo": "Contrato de Locação: 12 Cláusulas Essenciais que Todo Proprietário Deve Incluir | Jusbrasil",
+    "endereco": "https://www.jusbrasil.com.br/artigos/contrato-de-locacao-12-clausulas-essenciais-que-todo-proprietario-deve-incluir/3974427540"
+   },
+   {
+    "fonte": "Projuris",
+    "titulo": "Contrato de locação: guia completo para empresas em 2025",
+    "endereco": "https://www.projuris.com.br/blog/contrato-de-locacao/"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "Contrato de Aluguel de Imóveis: O que é, o que não pode faltar e modelo!",
+    "endereco": "https://www.youtube.com/watch?t=65&v=v4Z0_2aj618"
+   },
+   {
+    "fonte": "Goias.GOV",
+    "titulo": "CONTRATO DE LOCAÇÃO RESIDENCIAL LOCADOR (PROPRIETÁRIO DO IMÓVEL): - Nome: - Nacionalidade: _ - Estado civil: - Profiss",
+    "endereco": "https://goias.gov.br/agehab/wp-content/uploads/sites/18/2022/03/contrato.de_.locacao.006-7a4.pdf"
+   },
+   {
+    "fonte": "CRECI/MS",
+    "titulo": "CONTRATO DE LOCAÇÃO RESIDENCIAL SEM GARANTIA",
+    "endereco": "https://crecims.gov.br/docs/modelosdecontratos/contrato_de_locacao_residencial_sem_garantia.pdf"
+   },
+   {
+    "fonte": "Jusbrasil",
+    "titulo": "Modelo de contrato de aluguel simples word para preencher",
+    "endereco": "https://www.jusbrasil.com.br/modelos-pecas/modelo-de-contrato-de-aluguel-simples-word-para-preencher-atualizado/1127135730"
+   },
+   {
+    "fonte": "www.boletimcontabil.com.br",
+    "titulo": "Modelos de Contrato",
+    "endereco": "http://www.boletimcontabil.com.br/modeloscontrato/Modelos_Contrato/Contrato36.htm"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Contrato de Locação: 12 Cláusulas Essenciais que Todo Proprietário Deve Incluir",
+   "endereco": "https://www.jusbrasil.com.br/artigos/contrato-de-locacao-12-clausulas-essenciais-que-todo-proprietario-deve-incluir/3974427540"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Quais cláusulas são importantes em um contrato de aluguel?",
+   "endereco": "https://kabral.com.br/blog/quais-clausulas-sao-importantes-em-um-contrato-de-aluguel"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Modelos de Contrato",
+   "endereco": "http://www.boletimcontabil.com.br/modeloscontrato/Modelos_Contrato/Contrato36.htm"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Contrato de Aluguel: 9 Cláusulas Que o Inquilino Deve Ler Antes de Assinar",
+   "endereco": "https://www.auxiliadorapredial.com.br/blog/contrato-de-aluguel-9-clausulas-que-o-inquilino-deve-ler-antes-de-assinar/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Contrato de aluguel residencial: cláusulas, garantias e modelo",
+   "endereco": "https://www.docusign.com/pt-br/blog/contrato-de-aluguel"
+  }
+ ]
+}
