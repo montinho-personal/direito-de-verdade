@@ -4,7 +4,7 @@ tituloSeo: "Reajuste do aluguel 2026: IGP-M e IPCA de cada mês"
 descricao: "Reajuste do aluguel 2026: veja o IGP-M e o IPCA acumulados em 12 meses de cada mês, a conta do novo valor e o que fazer quando o índice fica negativo."
 categoria: moradia
 publicadoEm: 2026-10-29
-atualizadoEm: 2026-11-24
+atualizadoEm: 2026-12-06
 faq:
   - pergunta: "É possível reajustar o aluguel depois de 3 anos de contrato?"
     resposta: "O reajuste anual pelo índice do contrato continua valendo todo ano, inclusive depois de 3 anos. O que muda é que, depois de 3 anos de contrato ou do último acordo, o proprietário ou o inquilino pode pedir na Justiça a revisão do aluguel, para levá-lo ao preço de mercado, se não houver acordo (Lei do Inquilinato, artigo 19)."
@@ -86,7 +86,7 @@ Exemplo, com um índice **hipotético** de 4,5% em 12 meses:
 | aumento (R$ 2.000 × 4,5%) | R$ 90,00 |
 | **novo aluguel** | **R$ 2.090,00** |
 
-Para não errar a conta, use a **[Calculadora do Cidadão do Banco Central](https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPorIndice.do?method=corrigirPorIndice)**: escolha o índice do contrato (IGP-M, IPCA, INPC ou IGP-DI), coloque o valor do aluguel e o período de 12 meses, e ela mostra o valor corrigido. É gratuita e oficial. Confira se o período usado é o mesmo do contrato, por exemplo, de março a fevereiro.
+Para fazer a conta com o mês e o índice do seu contrato, use a [calculadora de reajuste de aluguel](/calculadoras/reajuste-de-aluguel), que mostra o acumulado e a variação de cada mês do IGP-M, do IPCA e do INPC. Para conferir com um período exato, use também a **[Calculadora do Cidadão do Banco Central](https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPorIndice.do?method=corrigirPorIndice)**: escolha o índice do contrato (IGP-M, IPCA, INPC ou IGP-DI), coloque o valor do aluguel e o período de 12 meses, e ela mostra o valor corrigido. É gratuita e oficial. Confira se o período usado é o mesmo do contrato, por exemplo, de março a fevereiro.
 
 ## O reajuste está alto demais. O que fazer?
 

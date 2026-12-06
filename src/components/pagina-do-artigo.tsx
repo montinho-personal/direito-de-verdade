@@ -9,6 +9,7 @@ import { CalculadoraIrSalario } from "@/components/calculadora-ir-salario";
 import { CalculadoraJurosAbusivos } from "@/components/calculadora-juros-abusivos";
 import { CalculadoraAluguelAtrasado } from "@/components/calculadora-aluguel-atrasado";
 import { CalculadoraAuxilioDoenca } from "@/components/calculadora-auxilio-doenca";
+import { CalculadoraReajusteAluguel } from "@/components/calculadora-reajuste-aluguel";
 import { CalculadoraMultaAluguel } from "@/components/calculadora-multa-aluguel";
 import {
   CalculadoraAcordoDeDemissao,
@@ -65,6 +66,7 @@ const COMPONENTES_DAS_FERRAMENTAS: Record<
   "calculadora-multa-aluguel": CalculadoraMultaAluguel,
   "calculadora-aluguel-atrasado": CalculadoraAluguelAtrasado,
   "calculadora-auxilio-doenca": CalculadoraAuxilioDoenca,
+  "calculadora-reajuste-aluguel": CalculadoraReajusteAluguel,
   "simulador-voo": SimuladorVoo,
 };
 

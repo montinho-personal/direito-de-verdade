@@ -1,9 +1,9 @@
 // IGP-M (FGV), variação mensal em centésimos de ponto percentual: 1,57% vira 157.
-// Fonte: Banco Central do Brasil, SGS, série 189 (api.bcb.gov.br), baixada em 16/11/2026.
+// Fonte: Banco Central do Brasil, SGS, série 189 (api.bcb.gov.br), baixada em 16/11/2026 e atualizada em 06/12/2026.
 // Atualizar a cada divulgação, sem mexer nos meses já publicados.
 
 export const PRIMEIRO_MES_DO_IGPM = { ano: 2015, mes: 1 };
-export const ULTIMO_MES_DO_IGPM = { ano: 2026, mes: 10 };
+export const ULTIMO_MES_DO_IGPM = { ano: 2026, mes: 11 };
 
 // Um valor por mês, em ordem, de PRIMEIRO_MES_DO_IGPM a ULTIMO_MES_DO_IGPM
 export const IGPM_VARIACAO_X100: readonly number[] = [
@@ -18,5 +18,5 @@ export const IGPM_VARIACAO_X100: readonly number[] = [
   21, -6, 5, -95, -184, -193, -72, -14, 37, 50, 59, 74, // 2023
   7, -52, -47, 31, 89, 81, 61, 29, 62, 152, 130, 94, // 2024
   27, 106, -34, 24, -49, -167, -77, 36, 42, -36, 27, -1, // 2025
-  41, -73, 52, 273, 84, -50, -116, -22, 157, 147, // 2026
+  41, -73, 52, 273, 84, -50, -116, -22, 157, 147, 124, // 2026
 ];

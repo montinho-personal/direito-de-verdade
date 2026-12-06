@@ -301,7 +301,7 @@ Dos artigos calendário do INSS 2026 e celular na escola. Só pauta.
 
 Das revisões de união estável e reajuste do aluguel. Só pauta.
 
-**Vale um artigo:** **Calculadora de reajuste de aluguel** (IGP-M, IPCA, INPC, com o índice de cada mês tirado do Banco Central) — os 4 primeiros resultados de `reajuste aluguel` são calculadoras e tabelas, e "calculadora de reajuste de aluguel 2026" aparece em "Outras pessoas pesquisaram". Buscas: `calculadora de reajuste de aluguel`; `reajuste aluguel 2026`; `tabela de reajuste de aluguel 2026`. Linka com o artigo do reajuste.
+**Vale um artigo:** **publicada em 06/12/2026** — [doc](calculadoras/reajuste-de-aluguel.md), `/calculadoras/reajuste-de-aluguel`. **Calculadora de reajuste de aluguel** (IGP-M, IPCA, INPC, com o índice de cada mês tirado do Banco Central) — os 4 primeiros resultados de `reajuste aluguel` são calculadoras e tabelas, e "calculadora de reajuste de aluguel 2026" aparece em "Outras pessoas pesquisaram". Buscas: `calculadora de reajuste de aluguel`; `reajuste aluguel 2026`; `tabela de reajuste de aluguel 2026`. Linka com o artigo do reajuste.
 
 **Não recomendo:** "3 tipos de união estável" (não é classificação legal); união estável com preso ou para visitar presídio (regra de cada sistema prisional); "união estável pelo gov" (não há serviço federal); valores por estado (SP, RJ: tabelas de custas estaduais); projeção do IGP-M e "como vão ficar os aluguéis" (projeção não é fato); "qual o melhor índice" como veredito (o site não recomenda).
 
@@ -413,7 +413,7 @@ proprietário pediu o imóvel, venda casada e cobrança de dívida. Só pauta.
 | ordem | artigo | de onde veio | buscas | status |
 |---|---|---|---|---|
 | 1 | Condomínio atrasado: multa, juros, prazo e cobrança | "prazo para cobrar dívida de condomínio", "cobrança vexatória condomínio" | `condomínio atrasado multa`; `prazo para cobrar condomínio atrasado`; `condomínio atrasado pode tirar o imóvel` | **publicado em 17/11/2026** — [doc](artigos/condominio-atrasado.md), `/artigos/condominio-atrasado` |
-| 2 | Contrato de aluguel: o que não pode faltar | PAA "Quais são as cláusulas indispensáveis em um contrato de locação?" | `contrato de aluguel o que precisa ter`; `cláusulas do contrato de aluguel`; `contrato de aluguel residencial` | a fazer |
+| 2 | Contrato de aluguel: o que não pode faltar | PAA "Quais são as cláusulas indispensáveis em um contrato de locação?" | `contrato de aluguel o que precisa ter`; `cláusulas do contrato de aluguel`; `contrato de aluguel residencial` | a fazer (pedido em 06/12/2026, depois da calculadora de reajuste) |
 | 3 | Consumação mínima, comida no cinema e outras cobranças abusivas | visão de IA da venda casada (cinema, consumação mínima, escola) | `consumação mínima é legal`; `pode entrar com comida no cinema`; `lista de material escolar abusiva` | a fazer, **só com fonte oficial** (STJ ou Procon) |
 | 4 | Calculadora do auxílio-doença 2026 (91% da média, piso e teto) | "calculadora auxílio doença 2026", em "Outras pessoas pesquisaram" (revisão do auxílio-doença) | `calculadora auxílio doença 2026`; `como calcular auxílio doença`; `valor do auxílio doença` | **publicada em 18/11/2026** — [doc](calculadoras/auxilio-doenca.md), `/calculadoras/auxilio-doenca` |
 
@@ -633,6 +633,7 @@ Lembrar o Renato desta lista a cada entrega.
 - Calculadora de cobrança indevida: IPCA mensal em `src/lib/cobranca-indevida/ipca.ts` (a cada divulgação do IBGE), Tema 929 do STJ (tese a publicar), Juizado em salários mínimos do ano e `revisadoEm` em `src/lib/cobranca-indevida/regras.ts`.
 - Calendário do INSS (`/artigos/calendario-inss-2026`): reajuste de 2027 (portaria de janeiro) e tabela de 2027 quando o INSS publicar.
 - Férias (`/calculadoras/ferias` e `/artigos/como-calcular-ferias`): em 1º/01/2027, a Lei 15.371/2026 muda o art. 131, II (licença-paternidade não conta como falta) e cria os §§ 4º e 5º do art. 134 (férias logo depois da licença-paternidade); hoje os textos citam só a licença-maternidade.
+- Calculadora de reajuste de aluguel (`/calculadoras/reajuste-de-aluguel`): **todo mês**, um mês novo em `src/lib/aluguel/igpm.ts` (BC, série 189, fim do mês), `src/lib/cobranca-indevida/ipca.ts` e `src/lib/aluguel/inpc.ts` (IBGE, Sidra 1737 e 1736, por volta do dia 10), mais a tabela "12 meses até" e os números do lead e da FAQ; regenerar `tests/referencia/reajuste_aluguel.py` e `cobranca_indevida.py`. Ver `docs/calculadoras/reajuste-de-aluguel.md`.
 - Reajuste do aluguel (`/artigos/reajuste-do-aluguel`): tabela de IGP-M e IPCA acumulados em 12 meses, **a cada revisão** (BCB, séries 189 e 433); em janeiro de 2027, trocar o ano no título e na tabela.
 - Calculadora de férias: tabela por salário e exemplos de `/calculadoras/ferias` (INSS, IR e salário mínimo do ano) e data de revisão no rodapé da ferramenta.
 

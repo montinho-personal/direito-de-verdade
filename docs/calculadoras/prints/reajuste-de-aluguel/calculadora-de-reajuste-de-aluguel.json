@@ -1,0 +1,190 @@
+{
+ "busca": "calculadora de reajuste de aluguel",
+ "data": "2026-12-06",
+ "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "calculadora de reajuste de aluguel 2026",
+  "calculadora de reajuste de aluguel ipca",
+  "calculadora de reajuste de aluguel igpm",
+  "calculadora de reajuste de aluguel 2026 ipca",
+  "calculadora de reajuste de aluguel 2027",
+  "calculadora de reajuste de aluguel ivar",
+  "calculadora de reajuste de aluguel fgv",
+  "calculadora de reajuste de aluguel igp m fgv",
+  "calculadora de reajuste de aluguel anual",
+  "calculadora de reajuste de aluguel igp m 2025",
+  "calculadora de reajuste de aluguel 2025 ipca",
+  "calculadora de reajuste de aluguel comercial",
+  "calculadora de reajuste de aluguel residencial",
+  "calculadora de reajuste de aluguel 2024",
+  "calculadora de reajuste de aluguel quinto andar"
+ ],
+ "as_pessoas_tambem_perguntam": [
+  "Como fazer o cálculo para reajuste de aluguel?",
+  "Como reajustar aluguel IGPM 2026?",
+  "Qual o valor do reajuste de aluguel para 2026?",
+  "Qual o IGPM dos últimos 12 meses para aluguel?"
+ ],
+ "outras_pessoas_pesquisaram": [],
+ "visao_de_ia": {
+  "texto": [
+   {
+    "type": "paragraph",
+    "snippet": "Você pode calcular o reajuste online usando a Cálculo Exato, [Início do texto destacado] a Calculadora de reajuste de aluguel do CJ [Fim do texto destacado] ou a JusCálculos.",
+    "snippet_links": [
+     {
+      "text": "Cálculo Exato",
+      "link": "https://calculoexato.com.br/aluguel/reajuste"
+     },
+     {
+      "text": "Calculadora de reajuste de aluguel do CJ",
+      "link": "https://calculojuridico.com.br/calculadora-reajuste-aluguel/"
+     },
+     {
+      "text": "JusCálculos",
+      "link": "https://www.juscalculos.com.br/ferramentas/calculadoras/reajuste-aluguel?srsltid=AY6E963Nxv9WlTdfq_O6A9OvDm1v_n09nRDPUpDeTo7Ya0LgJwfKy_pH"
+     }
+    ],
+    "snippet_highlighted_words": [
+     "[Início do texto destacado] a Calculadora de reajuste de aluguel do CJ [Fim do texto destacado]"
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Como fazer a conta na mão"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Veja no contrato qual é o índice previsto (geralmente IGP-M, IPCA ou INPC) e a data de aniversário (12 meses de locação)."
+     },
+     {
+      "snippet": "Pegue a variação acumulada do índice nos 12 meses do período e divida por 100."
+     },
+     {
+      "snippet": "Some 1 a esse decimal e multiplique pelo valor atual do aluguel:"
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "snippet": "$\\text{Novo\\ aluguel}=\\text{Aluguel\\ atual}\\times \\left(1+\\frac{\\text{Índice %}}{100}\\right)$"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Exemplo: um aluguel de R$ 2.000,00 com acumulado de 5,09% vira $\\text{R\\$ } 2.000 \\times 1,0509 = \\mathbf{R\\$ \\ 2.101,80}$."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Regras rápidas"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Periodicidade: o reajuste legal é anual (a cada 12 meses de contrato)."
+     },
+     {
+      "snippet": "Índice negativo: pode reduzir o valor do aluguel, a menos que o contrato traga cláusula impedindo redução."
+     },
+     {
+      "snippet": "Acordo entre as partes: locador e locatário podem combinar desconto, teto ou parcelamento, desde que ambos concordem."
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Se quiser que eu faça a conta por aqui, me diga o valor atual do aluguel, o índice do contrato (IGP-M, IPCA, INPC...) e o mês de reajuste."
+   }
+  ],
+  "fontes": [
+   {
+    "fonte": "MySide",
+    "titulo": "Reajuste de Aluguel: calculadora grátis e atualizada (2026)",
+    "endereco": "https://myside.com.br/calculadora-reajuste-aluguel"
+   },
+   {
+    "fonte": "Debit",
+    "titulo": "Calculadora de reajuste de aluguel 2026 — grátis e tabelas - Debit",
+    "endereco": "https://www.debit.com.br/tabelas/reajuste-aluguel"
+   },
+   {
+    "fonte": "Cálculo Jurídico",
+    "titulo": "Calculadora de Reajuste de Aluguel com IGP-M e IPCA grátis!",
+    "endereco": "https://calculojuridico.com.br/calculadora-reajuste-aluguel/"
+   },
+   {
+    "fonte": "Cálculo Exato",
+    "titulo": "Reajuste de aluguel - Cálculo Exato",
+    "endereco": "https://calculoexato.com.br/aluguel/reajuste"
+   },
+   {
+    "fonte": "JusCalculos",
+    "titulo": "Calculadora de Reajuste de Aluguel (IGP-M e IPCA) | JusCálculos",
+    "endereco": "https://www.juscalculos.com.br/ferramentas/calculadoras/reajuste-aluguel"
+   },
+   {
+    "fonte": "Carmelitas Contabilidade",
+    "titulo": "Calculadora de Reajuste de Aluguel por IGP-M, IPCA ou INPC | Carmelitas Contabilidade",
+    "endereco": "https://carmelitas.com.br/ferramentas/calculadora-reajuste-aluguel"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "Reajuste de Aluguel: O que é, como funciona e como calcular?",
+    "endereco": "https://www.youtube.com/watch?v=vt8Oi5Rp28A"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "Como calcular o reajuste de aluguel?",
+    "endereco": "https://www.youtube.com/shorts/myfeRhPx7Rg"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Reajuste de Aluguel: Saiba Como Calcular Corretamente",
+   "endereco": "https://praedium.com.br/blog/reajuste-de-aluguel-saiba-como-calcular-corretamente/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Como calcular reajuste de aluguel sem erro: veja as regras",
+   "endereco": "https://blog.pagbank.com.br/como-calcular-reajuste-de-aluguel"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Calcule o reajuste do aluguel e outros contratos indexados ao IPCA com a nova ferramenta do Valor Investe",
+   "endereco": "https://valorinveste.globo.com/mercados/brasil-e-politica/noticia/2025/07/10/calcule-o-reajuste-do-aluguel-e-outros-contratos-indexados-ao-ipca-com-a-nova-ferramenta-do-valor-investe.ghtml"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Reajuste de aluguel outubro de 2026: calculadora IGP-M e IPCA - Basimob",
+   "endereco": "https://basimob.app/ferramentas/reajuste-de-aluguel"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Como calcular o reajuste de aluguel?",
+   "endereco": "https://blog.recargapay.com.br/como-calcular-o-reajuste-de-aluguel/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Calculadora IGP-M: Calcule o Reajuste Anual de Aluguel - Imóvel Rio",
+   "endereco": "https://imovelrio.com/calculadora-igpm/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Calculadora de Reajuste de Aluguel e Multa por Sair Antes do Prazo - SimulaDinheiro",
+   "endereco": "https://www.simuladinheiro.com/calculadora-reajuste-aluguel/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Reajuste anual do aluguel: como calcular",
+   "endereco": "https://vivaprev.com.br/2024/06/11/reajuste-anual-do-aluguel-como-calcular/"
+  }
+ ]
+}

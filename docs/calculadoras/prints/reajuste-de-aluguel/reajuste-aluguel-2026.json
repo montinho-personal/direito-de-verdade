@@ -1,0 +1,222 @@
+{
+ "busca": "reajuste aluguel 2026",
+ "data": "2026-12-06",
+ "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "reajuste aluguel 2026 igp m",
+  "reajuste aluguel 2026 ipca",
+  "reajuste aluguel 2026 calculadora",
+  "reajuste aluguel 2026 porcentagem",
+  "reajuste aluguel 2026 setembro",
+  "reajuste aluguel 2026 novembro",
+  "reajuste aluguel 2026 outubro",
+  "reajuste aluguel 2026 residencial",
+  "reajuste aluguel 2026 brasil",
+  "reajuste aluguel 2026 comercial",
+  "reajuste aluguel 2026 janeiro",
+  "reajuste aluguel 2026 valor",
+  "reajuste aluguel 2026 inpc",
+  "reajuste aluguel 2026 igp",
+  "índice de reajuste aluguel 2026"
+ ],
+ "as_pessoas_tambem_perguntam": [
+  "Quanto posso aumentar o aluguel em 2026?",
+  "Como não pagar imposto de renda sobre aluguel recebido em 2026?",
+  "Qual o IGPM dos últimos 12 meses para aluguel?",
+  "Pode aumentar 400 reais de aluguel?"
+ ],
+ "outras_pessoas_pesquisaram": [],
+ "visao_de_ia": {
+  "texto": [
+   {
+    "type": "paragraph",
+    "snippet": "Em dezembro de 2026, [Início do texto destacado] o reajuste anual de aluguel segue o índice previsto no seu contrato — principalmente IGP-M (acumulado de 6,26% em 12 meses até novembro) ou IPCA (acumulado de 4,63% em 12 meses até outubro) [Fim do texto destacado] .",
+    "snippet_highlighted_words": [
+     "[Início do texto destacado] o reajuste anual de aluguel segue o índice previsto no seu contrato — principalmente IGP-M (acumulado de 6,26% em 12 meses até novembro) ou IPCA (acumulado de 4,63% em 12 meses até outubro) [Fim do texto destacado]"
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Principais índices de referência (dezembro de 2026)"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "IGP-M (FGV): 6,26% acumulado em 12 meses até novembro de 2026 (fator 1,0626)."
+     },
+     {
+      "snippet": "IPCA (IBGE): 4,63% acumulado em 12 meses até outubro de 2026 (fator 1,0463)."
+     },
+     {
+      "snippet": "INPC (IBGE): 4,49% acumulado em 12 meses até outubro de 2026 (fator 1,0449)."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Como calcular"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Isole o valor do aluguel: aplique o percentual apenas sobre o aluguel base, sem incluir condomínio ou IPTU."
+     },
+     {
+      "snippet": "Multiplique pelo fator: Valor novo = Valor atual × (1 + percentual/100).",
+      "list": [
+       {
+        "snippet": "Exemplo com R$ 2.000,00: pelo IGP-M de 6,26%, fica R$ 2.000,00 × 1,0626 = R$ 2.125,20 (aumento de R$ 125,20). Pelo IPCA de 4,63%, fica R$ 2.000,00 × 1,0463 = R$ 2.092,60."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Regras básicas pela Lei do Inquilinato"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Periodicidade: só pode ocorrer uma vez a cada 12 meses, no mês de aniversário do contrato."
+     },
+     {
+      "snippet": "Índice negativo: se o índice acumulado for negativo, o aluguel não sobe — e só cai se o contrato não tiver cláusula de não redução."
+     },
+     {
+      "snippet": "Sem índice definido: se o contrato não especificar índice, o ajuste depende de acordo entre as partes ou revisão judicial após 3 anos."
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Para simular valores na hora, você pode usar a Calculadora de reajuste de aluguel da Debit ou o Cálculo Exato.",
+    "snippet_links": [
+     {
+      "text": "Calculadora de reajuste de aluguel da Debit",
+      "link": "https://www.debit.com.br/tabelas/reajuste-aluguel"
+     },
+     {
+      "text": "Cálculo Exato",
+      "link": "https://calculoexato.com.br/aluguel/reajuste"
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Se você quiser calcular o valor exato do seu aluguel, me diga:"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "O valor atual do aluguel (sem condomínio e IPTU)"
+     },
+     {
+      "snippet": "O índice do contrato (IGP-M, IPCA ou outro)"
+     },
+     {
+      "snippet": "O mês de aniversário do contrato"
+     }
+    ]
+   }
+  ],
+  "fontes": [
+   {
+    "fonte": "Porta 8 Imóveis",
+    "titulo": "Reajuste de aluguel: IGP-M e IPCA do mês e calculadora | Porta 8 Imóveis",
+    "endereco": "https://porta8.com.br/guia/reajuste-de-aluguel"
+   },
+   {
+    "fonte": "QuintoAndar",
+    "titulo": "Reajuste de aluguel: calcule pelo IGP-M de novembro de 2026",
+    "endereco": "https://www.quintoandar.com.br/guias/reajuste-de-aluguel-calculadora-igpm-2026/"
+   },
+   {
+    "fonte": "ImobiBrasil",
+    "titulo": "Reajuste de Aluguel 2026: Como Calcular o IGP-M e IPCA - ImobiBrasil",
+    "endereco": "https://www.imobibrasil.com.br/blog/reajuste-de-aluguel-2026-como-calcular-o-igp-m-e-ipca/"
+   },
+   {
+    "fonte": "Blog Icatu",
+    "titulo": "Reajuste de aluguel 2026: como calcular?",
+    "endereco": "https://blog.icatuseguros.com.br/minha-vida/moradia/reajuste-aluguel/"
+   },
+   {
+    "fonte": "Debit",
+    "titulo": "Calculadora de reajuste de aluguel 2026 — grátis e tabelas - Debit",
+    "endereco": "https://www.debit.com.br/tabelas/reajuste-aluguel"
+   },
+   {
+    "fonte": "uCondo",
+    "titulo": "Qual o reajuste de aluguel permitido por lei? [Atualizado para 2026]",
+    "endereco": "https://www.ucondo.com.br/blog/qual-o-reajuste-de-aluguel-permitido-por-lei"
+   },
+   {
+    "fonte": "Blog da Porto",
+    "titulo": "Reajuste de aluguel em 2026: entenda como funciona e como ...",
+    "endereco": "https://blog.portoseguro.com.br/reajuste-de-aluguel-em-2026-entenda-como-funciona-e-como-calcular"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "Qual o reajuste de aluguel permitido por lei? ATUALIZADO [2026]",
+    "endereco": "https://www.youtube.com/watch?v=RbwS-y_Dd18"
+   },
+   {
+    "fonte": "Cálculo Exato",
+    "titulo": "Reajuste de aluguel - Cálculo Exato",
+    "endereco": "https://calculoexato.com.br/aluguel/reajuste"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Inflação do aluguel acumula taxa de 8,02% em 12 meses",
+   "endereco": "https://abadi.com.br/inflacao-do-aluguel-acumula-taxa-de-802-em-12-meses/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Reajuste de Aluguel 2026 — IGP-M, IPCA, INPC e Cálculo | CalculaCentro",
+   "endereco": "https://calculacentro.com/blog/reajuste-aluguel-2026-igpm-ipca-inpc"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Valor do aluguel para 2026: o que esperar da reforma tributária e da economia",
+   "endereco": "https://mobg.com.br/blog/valor-do-aluguel-para-2026-o-que-esperar-da-reforma-tributaria-e-da-economia?utm_source=direto"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Reajuste de Aluguel em 2025: O Que Esperar?",
+   "endereco": "https://blog.upimoveis.com.br/reajuste-aluguel/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Reajuste de aluguel 2026: calcule pelo IGP-M ou IPCA | Start Grana",
+   "endereco": "https://startgrana.com.br/calculadoras/correcao-de-aluguel"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Aluguel em 2026: Preços Sobem Quase 10% e Superam Inflação pelo 4º Ano Consecutivo",
+   "endereco": "https://construtoragrp.com.br/blog/aluguel-sobe-acima-da-inflacao-2026"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Calculadora de reajuste de aluguel — IGP-M e IPCA atualizados - RANP Patrimônio",
+   "endereco": "https://patrimonio.ranp.com.br/reajuste"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Reajuste no Aluguel: Entenda Seus Direitos e Deveres Legais!",
+   "endereco": "https://advocaciareis.adv.br/blog/reajuste-no-aluguel/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Reajuste Anual De Aluguel 2026",
+   "endereco": "https://www-fallback.instagram.com/popular/reajuste-anual-de-aluguel-2026/"
+  }
+ ]
+}

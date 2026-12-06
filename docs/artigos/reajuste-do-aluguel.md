@@ -39,6 +39,8 @@ Revisão da rotina diária, 2 buscas, celular, São Paulo. JSON em `prints/reaju
 
 ## Pendente
 
+- **06/12/2026:** link para a nova [calculadora de reajuste de aluguel](../calculadoras/reajuste-de-aluguel.md) no H2 "Como calcular o reajuste do aluguel?" (`atualizadoEm` 2026-12-06). Na próxima revisão, a tabela mensal ganha nov/2026 (IGP-M 6,26%) e o IPCA e INPC de novembro.
+
 - **Aplicado em 18/11/2026:** FAQ "É possível reajustar o aluguel depois de 3 anos de contrato?" (art. 19 conferido na Câmara). Era: PAA "É possível reajustar o aluguel após 3 anos de contrato?". Conferir a revisão do art. 19 da Lei 8.245 na próxima revisão.
 
 - Índice negativo (deflação do IGP-M): o artigo diz só que a lei não trata e que o contrato decide (H3 de 24/11/2026). Se houver decisão do STJ, rever.

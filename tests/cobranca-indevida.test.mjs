@@ -28,9 +28,9 @@ test("tabela do IPCA igual à do IBGE usada na referência, mês a mês", () => 
   assert.deepEqual([...IPCA_NUMERO_INDICE_X100], ipca.valores);
   const meses = (ULTIMO_MES_DO_IPCA.ano - PRIMEIRO_MES_DO_IPCA.ano) * 12 + ULTIMO_MES_DO_IPCA.mes - PRIMEIRO_MES_DO_IPCA.mes + 1;
   assert.equal(IPCA_NUMERO_INDICE_X100.length, meses);
-  // Pontos conferidos à mão no Sidra (tabela 1737): dez/2009 = 3017,59; set/2026 = 7695,82
+  // Pontos conferidos à mão no Sidra (tabela 1737): dez/2009 = 3017,59; out/2026 = 7706,59 (atualizado em 06/12/2026)
   assert.equal(IPCA_NUMERO_INDICE_X100[0], 301759);
-  assert.equal(IPCA_NUMERO_INDICE_X100.at(-1), 769582);
+  assert.equal(IPCA_NUMERO_INDICE_X100.at(-1), 770659);
 });
 
 for (const { nome, entrada: e, esperado } of ref) {
@@ -64,10 +64,10 @@ test("simples e dobro: o dobro é o dobro do pago a mais, e os dois nunca se som
   assert.ok(r.memoria.includes("Os dois cenários são alternativos: não se somam."));
 });
 
-test("correção: IPCA de um ano bate com o número-índice (set/2025 → set/2026)", () => {
-  // 10.000,00 × 7695,82 ÷ 7359,06 = 10.457,61
-  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2025, mes: 9, dia: 15 }), 1_045_761);
-  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2026, mes: 9, dia: 15 }), 1_000_000);
+test("correção: IPCA de um ano bate com o número-índice (out/2025 → out/2026)", () => {
+  // 10.000,00 × 7706,59 ÷ 7365,68 = 10.462,84
+  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2025, mes: 10, dia: 15 }), 1_046_284);
+  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2026, mes: 10, dia: 15 }), 1_000_000);
   assert.equal(corrigirPeloIpca(0, { ano: 2015, mes: 1, dia: 1 }), 0);
 });
 

@@ -66,6 +66,7 @@ não vira correção: vira "Pendente" no doc da calculadora e aviso ao Renato.
 | 21 | calculadora-multa-aluguel | /calculadoras/multa-rescisao-aluguel, /artigos/despejo-por-falta-de-pagamento e mais 1 | consumidor e financeira | — |
 | 22 | simulador-compras-online | /calculadoras/simulador-direitos-compras-online, /artigos/procon-barueri e mais 1 | consumidor | — |
 | 23 | simulador-voo | /calculadoras/simulador-direitos-voo-atrasado-cancelado | consumidor | — |
+| 24 | calculadora-reajuste-aluguel | /calculadoras/reajuste-de-aluguel | consumidor e financeira | — |
 
 A lista completa de páginas de cada ferramenta sai de
 `grep -rl "<!-- ferramenta: NOME -->" content`. Ferramenta nova entra no fim da fila.

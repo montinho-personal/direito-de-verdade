@@ -54,7 +54,7 @@ JSON em `prints/aluguel-atrasado/`. Celular, São Paulo.
 
 - Lei de Usura (Decreto 22.626/1933), arts. 1º e 9º: não lida (Planalto e Câmara fora do ar). Se confirmada e aplicável a aluguel entre pessoas físicas, pode limitar juros e multa: rever o texto e os avisos.
 - Aplicação do CDC (multa de 2%) ao aluguel: entendimento do STJ não conferido; o texto manda avaliar com advogado ou Defensoria.
-- IPCA de out/2026 já saiu no BC (série 433), mas o número-índice da tabela compartilhada vai até set/2026: atualizar junto com a calculadora de cobrança indevida.
+- ~~IPCA de out/2026 já saiu no BC (série 433), mas o número-índice da tabela compartilhada vai até set/2026~~: **atualizado em 06/12/2026** (IPCA até out/2026, IGP-M até nov/2026), com a calculadora de reajuste de aluguel; referência da cobrança indevida regenerada.
 
 ## Decisões
 

@@ -1,12 +1,12 @@
 // IPCA, número-índice (base: dezembro de 1993 = 100), multiplicado por 100 para a conta
 // ficar em inteiros: 7695,82 vira 769582. Fonte: IBGE, Sidra, tabela 1737, variável 2266
 // (https://sidra.ibge.gov.br/tabela/1737), conferida com a série 433 do Banco Central (SGS)
-// em 26/10/2026. Atualizar a cada divulgação do IBGE, sem mexer nos meses já publicados.
+// em 26/10/2026 e atualizada em 06/12/2026. Atualizar a cada divulgação do IBGE, sem mexer nos meses já publicados.
 
 // Primeiro mês da tabela; um mês antes do primeiro pagamento aceito (janeiro de 2010)
 export const PRIMEIRO_MES_DO_IPCA = { ano: 2009, mes: 12 };
 // Último IPCA divulgado
-export const ULTIMO_MES_DO_IPCA = { ano: 2026, mes: 9 };
+export const ULTIMO_MES_DO_IPCA = { ano: 2026, mes: 10 };
 
 // Um valor por mês, em ordem, de PRIMEIRO_MES_DO_IPCA a ULTIMO_MES_DO_IPCA
 export const IPCA_NUMERO_INDICE_X100: readonly number[] = [
@@ -27,5 +27,5 @@ export const IPCA_NUMERO_INDICE_X100: readonly number[] = [
   650840, 656307, 660967, 664999, 666528, 665995, 666794, 668328, 670066, 671674, 673555, 677327, // 2023
   680172, 685817, 686914, 689524, 692696, 694151, 696789, 696650, 699715, 703633, 706377, 710050, // 2024
   711186, 720503, 724538, 727654, 729546, 731297, 733198, 732391, 735906, 736568, 737894, 740329, // 2025
-  742772, 747971, 754553, 759609, 764015, 765237, 765773, 763323, 769582, // 2026
+  742772, 747971, 754553, 759609, 764015, 765237, 765773, 763323, 769582, 770659, // 2026
 ];

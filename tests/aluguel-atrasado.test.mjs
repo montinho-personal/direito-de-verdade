@@ -37,8 +37,9 @@ test("IPCA com mês ainda não divulgado: corrige o que existe e avisa", () => {
     pagamento: "2026-12-20",
   });
   assert.equal(r.mesesCompletos, 3);
-  assert.equal(r.mesesCorrigidos, 1);
-  assert.equal(r.correcaoEmCentavos, 1_230);
+  // Set e out/2026 já divulgados (tabela de 06/12/2026); nov/2026 ainda não
+  assert.equal(r.mesesCorrigidos, 2);
+  assert.equal(r.correcaoEmCentavos, 1_442);
   assert.ok(r.avisos.includes("indice-incompleto"));
 });
 
