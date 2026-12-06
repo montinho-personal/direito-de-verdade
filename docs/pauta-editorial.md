@@ -240,6 +240,27 @@ Pedido do Renato ("pode fazer os 3"): 1) jogo digital → seção nova em `/arti
 
 **Não recomendo:** artigo sobre o GTA 6 em si (preço, plataforma, mapa: fora do tema, nome de marca, concorrência de Rockstar, Xbox e grandes portais); jogos pelo nome (LoL, Roblox, Valorant, FNAF); filmes e livros homônimos ("Jogos Vorazes").
 
+## Candidatos da calculadora de reajuste e do contrato de aluguel (06/12/2026)
+
+Buscas que ficaram de fora em `calculadora de reajuste de aluguel`, `reajuste aluguel 2026`,
+`contrato de aluguel o que precisa ter` e `cláusulas do contrato de aluguel`. Só pauta.
+
+- **Vale um artigo:** "Imposto de renda sobre aluguel recebido: carnê-leão e o que pode ser
+  descontado" (PAA "Como não pagar imposto de renda sobre aluguel recebido em 2026?"; o doc
+  da calculadora de IR já tem o carnê-leão como pendente). Só com as regras da Receita lidas
+  (carnê-leão e despesas dedutíveis do aluguel). Antes, pesquisar `imposto de renda aluguel
+  recebido` e `carnê leão aluguel` no SerpApi.
+- **Cabe em página existente:** IVAR como índice embutido na calculadora de reajuste (hoje só
+  pelo "Outro índice"), quando a série da FGV for lida (anotado no "Pendente" do doc da
+  calculadora); tabela mensal do artigo do reajuste com novembro de 2026 (anotado no doc do
+  artigo).
+- **Não recomendo:** modelo de contrato de aluguel (Word, PDF, "simples", "1 folha", "para
+  imprimir": o site não faz documento pronto); "contrato de aluguel serve como comprovante de
+  residência" (depende de cada órgão, sem regra federal); "4 direitos do inquilino" e "5
+  cláusulas indispensáveis" como números (a lei não faz essas listas; o conteúdo está no
+  artigo); "calculadora de reajuste quinto andar" (marca); documentos para alugar (prática de
+  imobiliária, sem fonte oficial).
+
 ## Candidatos da revisão de estabilidade da gestante (04/12/2026, rotina diária)
 
 Buscas que ficaram de fora em `estabilidade gestante` e `demitida grávida o que fazer`:
