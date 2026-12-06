@@ -27,17 +27,35 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
     ir: lerReais(ir),
   };
   const leituraDosDependentes = lerQuantidade(dependentes, 20);
-  const erro = (campo: keyof typeof leituras) => {
+  const centavosDe = (campo: keyof typeof leituras) => {
     const leitura = leituras[campo];
-    return leitura.tipo === "invalido" ? leitura.mensagem : undefined;
+    return leitura.tipo === "valido" ? leitura.centavos : 0;
   };
+  const erros: Record<keyof typeof leituras, string | undefined> = {
+    bruto:
+      leituras.bruto.tipo === "invalido"
+        ? leituras.bruto.mensagem
+        : leituras.bruto.tipo === "valido" && leituras.bruto.centavos === 0
+          ? "O total de vencimentos precisa ser maior que zero."
+          : undefined,
+    inss: leituras.inss.tipo === "invalido" ? leituras.inss.mensagem : undefined,
+    ir: leituras.ir.tipo === "invalido" ? leituras.ir.mensagem : undefined,
+    pensao:
+      leituras.pensao.tipo === "invalido"
+        ? leituras.pensao.mensagem
+        : centavosDe("bruto") > 0 && centavosDe("pensao") > centavosDe("bruto")
+          ? "A pensão não pode ser maior que o total de vencimentos. Confira o valor."
+          : undefined,
+  };
+  const erro = (campo: keyof typeof leituras) => erros[campo];
+  const erroDosDependentes =
+    leituraDosDependentes.tipo === "invalido" ? leituraDosDependentes.mensagem : undefined;
+  const comErro = Object.values(erros).filter(Boolean).length + (erroDosDependentes ? 1 : 0);
 
   const pronto =
+    comErro === 0 &&
     leituras.bruto.tipo === "valido" &&
-    leituras.bruto.centavos > 0 &&
     leituras.inss.tipo === "valido" &&
-    leituras.ir.tipo !== "invalido" &&
-    leituras.pensao.tipo !== "invalido" &&
     leituraDosDependentes.tipo === "valido";
 
   const estimativa =
@@ -64,6 +82,18 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
       ]
     : [];
   const temDiferenca = linhas.some((linha) => Math.abs(linha.informado - linha.estimado) > TOLERANCIA);
+  const descreverLinha = (linha: { nome: string; informado: number; estimado: number }) => {
+    const diferenca = linha.informado - linha.estimado;
+    return Math.abs(diferenca) <= TOLERANCIA
+      ? `${linha.nome}: confere`
+      : `${linha.nome}: ${diferenca > 0 ? "holerite maior" : "holerite menor"} em ${reais(Math.abs(diferenca))}`;
+  };
+  const textoSemResultado =
+    comErro > 0
+      ? comErro === 1
+        ? "Corrija o campo marcado com erro para comparar."
+        : `Corrija os ${comErro} campos marcados com erro para comparar.`
+      : "Digite o total de vencimentos e o INSS do holerite para comparar.";
 
   return (
     <section
@@ -87,16 +117,16 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
           valor={bruto}
           aoMudar={setBruto}
           erro={erro("bruto")}
-          dica="Salário com horas extras, adicionais e comissões, antes dos descontos."
+          dica="Salário com horas extras, adicionais e comissões, antes dos descontos. Deixe de fora reembolsos e outras verbas sem desconto de INSS."
         />
         <Campo
           id={`${id}-dependentes`}
           rotulo="Dependentes no IR"
-          exemplo="0"
+          exemplo="Ex.: 0"
           modo="numeric"
           valor={dependentes}
           aoMudar={setDependentes}
-          erro={leituraDosDependentes.tipo === "invalido" ? leituraDosDependentes.mensagem : undefined}
+          erro={erroDosDependentes}
         />
         <Campo
           id={`${id}-inss`}
@@ -128,12 +158,17 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
       <div className="mt-6">
         {estimativa ? (
           <div className="space-y-4">
-            <div className="overflow-x-auto rounded-xl border border-border bg-white">
-              <table className="w-full text-sm sm:text-base">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Tabela de descontos; role para o lado no celular"
+              className="overflow-x-auto rounded-xl border border-border bg-white focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              <table className="w-full min-w-[22rem] text-sm sm:text-base">
                 <caption className="sr-only">Descontos do holerite comparados com a estimativa</caption>
                 <thead>
                   <tr className="border-b border-border text-left">
-                    <th scope="col" className="px-4 py-3 font-medium text-muted">
+                    <th scope="col" className="sticky left-0 bg-white px-4 py-3 font-medium text-muted">
                       Desconto
                     </th>
                     <th scope="col" className="px-2 py-3 text-right font-medium">
@@ -153,7 +188,7 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
                     const confere = Math.abs(diferenca) <= TOLERANCIA;
                     return (
                       <tr key={linha.nome}>
-                        <th scope="row" className="px-4 py-3 text-left font-normal text-muted">
+                        <th scope="row" className="sticky left-0 bg-white px-4 py-3 text-left font-normal text-muted">
                           {linha.nome}
                         </th>
                         <td className="whitespace-nowrap px-2 py-3 text-right">{reais(linha.informado)}</td>
@@ -167,6 +202,9 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
                 </tbody>
               </table>
             </div>
+            <p className="text-xs text-muted sm:hidden" aria-hidden="true">
+              Arraste a tabela para o lado para ver a coluna Diferença.
+            </p>
             {temDiferenca ? (
               <div className="rounded-xl border border-border bg-white px-4 py-4 text-sm leading-6">
                 <p className="font-medium">
@@ -176,8 +214,9 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
                   <li>
                     verbas que não entram no INSS ou no IR, ou que entram e não foram somadas
-                    aqui (horas extras, adicionais, comissões, faltas e atrasos);
+                    aqui (horas extras, adicionais, comissões);
                   </li>
+                  <li>faltas e atrasos descontados, que diminuem a base do INSS e do IR;</li>
                   <li>
                     dependentes, pensão ou previdência complementar diferentes dos informados
                     à empresa;
@@ -185,7 +224,12 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
                   <li>férias ou 13º no mesmo mês, que têm cálculo próprio;</li>
                   <li>holerite de outro ano, com tabelas diferentes das de 2026;</li>
                   <li>trabalho em mais de uma empresa, que divide o INSS até o teto;</li>
-                  <li>acertos de meses anteriores lançados neste holerite.</li>
+                  <li>acertos de meses anteriores lançados neste holerite;</li>
+                  <li>
+                    imposto de até R$ 10,00 no mês, que a lei dispensa de reter (Lei 9.430/1996,
+                    art. 67): o holerite mostra zero;
+                  </li>
+                  <li>diferença de poucos centavos, que costuma ser arredondamento do sistema da folha.</li>
                 </ul>
                 <p className="mt-2">
                   Se a dúvida continuar, peça ao RH a memória de cálculo do desconto. O
@@ -201,11 +245,15 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
           </div>
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
-            Digite o total de vencimentos e o INSS do holerite para comparar.
+            {textoSemResultado}
           </p>
         )}
         <p aria-live="polite" className="sr-only">
-          {estimativa ? (temDiferenca ? "Há diferença entre o holerite e a estimativa." : "Os descontos conferem com a estimativa.") : ""}
+          {estimativa
+            ? `${temDiferenca ? "Há diferença entre o holerite e a estimativa." : "Os descontos conferem com a estimativa."} ${linhas.map(descreverLinha).join("; ")}.`
+            : comErro > 0
+              ? textoSemResultado
+              : ""}
         </p>
       </div>
 

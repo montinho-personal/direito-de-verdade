@@ -4,7 +4,7 @@ tituloSeo: "Calculadora imposto de renda 2026: salário mensal e CLT"
 descricao: "Calculadora de imposto de renda 2026: digite o salário e veja o IR do mês com a isenção até R$ 5 mil, o INSS e o salário líquido. Grátis e sem cadastro."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-11-27
+atualizadoEm: 2026-12-06
 faq:
   - pergunta: "Quem ganha até R$ 5 mil paga imposto de renda em 2026?"
     resposta: "Não. Desde janeiro de 2026, a redução da Lei nº 15.270/2025 zera o imposto de quem tem até R$ 5.000 de salário bruto por mês. Veja como funciona [a isenção do imposto de renda até R$ 5 mil](/artigos/isencao-imposto-de-renda-5-mil)."
@@ -29,6 +29,8 @@ fontes:
     url: "https://www2.camara.leg.br/legin/fed/lei/1995/lei-9250-26-dezembro-1995-362566-normaatualizada-pl.pdf"
   - nome: "INSS: tabela de contribuição mensal de 2026"
     url: "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
+  - nome: "Lei nº 9.430/1996, artigo 67: dispensa de retenção de imposto de até R$ 10,00 (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/leis/l9430compilada.htm"
 ---
 
 Digite o salário bruto e o número de dependentes para ver o **imposto de renda do mês em 2026**, já com a isenção para quem ganha até R$ 5 mil, o desconto do INSS e o **salário líquido**. A calculadora mostra cada etapa da conta, para você conferir número por número.

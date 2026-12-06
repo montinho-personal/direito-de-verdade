@@ -43,7 +43,13 @@ da Receita (R$ 179,75), mas o exemplo usa o INSS de 2025.
 
 - Textos da memória de cálculo com números fixos (R$ 2.428,80, R$ 5.000, R$ 7.350, 978,62 − 0,133145): trocar por `PARAMETROS_2026` na virada para 2027.
 - Sem aviso de salário abaixo do mínimo; "1.5000" mostra mensagem de casas decimais.
-- Ferramentas irmãs: conferir-holerite sem erro para vencimentos "0" e pensão maior que os vencimentos; comparador-de-salario sem erro para salário "0" e mensagem de "centavos" no campo de %.
+- ~~Ferramentas irmãs: conferir-holerite sem erro para vencimentos "0" e pensão maior que os vencimentos; comparador-de-salario sem erro para salário "0" e mensagem de "centavos" no campo de %.~~ Corrigido na auditoria de 06/12/2026.
+
+### Auditoria de 06/12/2026 (conferir-holerite e comparador-de-salario): não corrigido
+
+- **Tolerância de 2 centavos no IR:** só a combinação de INSS truncado com redução da Lei 15.270 truncada dá 2 centavos (ex.: R$ 5.755,01). Ficou a tolerância de 1 centavo e um item novo na lista de causas ("diferença de poucos centavos costuma ser arredondamento"); mudar a tolerância é decisão do Renato.
+- **Leitor de valores (`lerReais`, comum a todas as ferramentas):** "6.000.00" vira R$ 6.000,00 e "1.500.50" vira R$ 1.500,50, sem aviso. O palpite costuma ser certo; mudar afeta todas as ferramentas, então fica para uma revisão do leitor com testes próprios.
+- **Base do IR x total de vencimentos:** a ferramenta usa o mesmo valor como base do INSS e rendimento do IR. A dica do campo agora manda deixar de fora reembolsos e verbas sem desconto de INSS; listar verbas uma a uma (salário-família, diárias, ajuda de custo) exige conferir cada uma na Lei 8.212, art. 28, § 9º, que não abriu nesta sessão.
 
 ## Decisões
 

@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Campo, NotaDaEstimativa } from "@/components/partes-da-calculadora";
-import { lerQuantidade, lerReais, percentualPorMil, reais } from "@/lib/dinheiro";
+import { MAXIMO_EM_CENTAVOS, lerQuantidade, lerReais, percentualPorMil, reais } from "@/lib/dinheiro";
 import { compararSalarios } from "@/lib/tributos/calculo.ts";
 
 type Modo = "novo" | "percentual" | "reais";
@@ -36,14 +36,50 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
           ? leituraAtual.centavos + leituraDoValor.centavos
           : leituraAtual.centavos + Math.round((leituraAtual.centavos * leituraDoValor.centavos) / 10000);
   }
+  const erroDoAtual =
+    leituraAtual.tipo === "invalido"
+      ? leituraAtual.mensagem
+      : leituraAtual.tipo === "valido" && leituraAtual.centavos === 0
+        ? "O salário atual precisa ser maior que zero."
+        : undefined;
+  const erroDoValor =
+    leituraDoValor.tipo === "invalido"
+      ? modo === "percentual"
+        ? "Digite só o número do percentual, com vírgula para as casas decimais (ex.: 10 ou 10,5)."
+        : leituraDoValor.mensagem
+      : modo === "novo" && leituraDoValor.tipo === "valido" && leituraDoValor.centavos === 0
+        ? "O novo salário precisa ser maior que zero."
+        : novoEmCentavos !== null && novoEmCentavos > MAXIMO_EM_CENTAVOS
+          ? "Com esse aumento, o novo salário passa de R$ 10 milhões. Confira o valor."
+          : undefined;
+  const erroDosDependentes =
+    leituraDosDependentes.tipo === "invalido" ? leituraDosDependentes.mensagem : undefined;
+  const comErro = [erroDoAtual, erroDoValor, erroDosDependentes].filter(Boolean).length;
   const quantidade = leituraDosDependentes.tipo === "valido" ? leituraDosDependentes.quantidade : 0;
   const comparacao =
-    novoEmCentavos !== null && novoEmCentavos > 0 && leituraDosDependentes.tipo === "valido"
+    comErro === 0 && novoEmCentavos !== null && novoEmCentavos > 0 && leituraDosDependentes.tipo === "valido"
       ? compararSalarios(
           { salario: leituraAtual.tipo === "valido" ? leituraAtual.centavos : 0, dependentes: quantidade },
           { salario: novoEmCentavos, dependentes: quantidade },
         )
       : null;
+  const textoSemResultado =
+    comErro > 0
+      ? comErro === 1
+        ? "Corrija o campo marcado com erro para comparar."
+        : `Corrija os ${comErro} campos marcados com erro para comparar.`
+      : "Digite o salário atual e o aumento para ver quanto sobra de verdade.";
+  const mudanca = (diferenca: number, nome: string) =>
+    diferenca === 0
+      ? `${nome} não muda`
+      : `${nome} ${diferenca > 0 ? "sobe" : "cai"} ${reais(Math.abs(diferenca))}`;
+  const resumo = comparacao
+    ? comparacao.aumentoBruto > 0
+      ? `Ganho líquido de ${reais(comparacao.aumentoLiquido)} por mês, de um aumento bruto de ${reais(comparacao.aumentoBruto)}.`
+      : comparacao.aumentoBruto === 0
+        ? `Sem aumento: o salário líquido continua ${reais(comparacao.atual.liquido)} por mês.`
+        : `O novo salário é menor: o líquido cai ${reais(Math.abs(comparacao.aumentoLiquido))} por mês, de uma redução bruta de ${reais(Math.abs(comparacao.aumentoBruto))}.`
+    : "";
 
   const rotuloDoValor =
     modo === "novo" ? "Novo salário bruto (R$)" : modo === "reais" ? "Aumento bruto (R$)" : "Aumento (%)";
@@ -91,7 +127,7 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
           exemplo="Ex.: 5.000,00"
           valor={atual}
           aoMudar={setAtual}
-          erro={leituraAtual.tipo === "invalido" ? leituraAtual.mensagem : undefined}
+          erro={erroDoAtual}
         />
         <Campo
           id={`${id}-valor`}
@@ -99,16 +135,16 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
           exemplo={modo === "percentual" ? "Ex.: 10" : modo === "reais" ? "Ex.: 500,00" : "Ex.: 6.000,00"}
           valor={valor}
           aoMudar={setValor}
-          erro={leituraDoValor.tipo === "invalido" ? leituraDoValor.mensagem : undefined}
+          erro={erroDoValor}
         />
         <Campo
           id={`${id}-dependentes`}
           rotulo="Dependentes no IR"
-          exemplo="0"
+          exemplo="Ex.: 0"
           modo="numeric"
           valor={dependentes}
           aoMudar={setDependentes}
-          erro={leituraDosDependentes.tipo === "invalido" ? leituraDosDependentes.mensagem : undefined}
+          erro={erroDosDependentes}
         />
       </div>
 
@@ -134,15 +170,24 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
                   )}
                 </>
               ) : (
-                "O novo salário não é maior que o atual. Digite um aumento para comparar."
+                <>
+                  {resumo}
+                  {comparacao.aumentoBruto < 0 &&
+                    " Redução de salário só é permitida por convenção ou acordo coletivo (Constituição, art. 7º, VI)."}
+                </>
               )}
             </p>
-            <div className="overflow-hidden rounded-xl border border-border bg-white">
-              <table className="w-full text-sm sm:text-base">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Tabela do salário atual e do novo; role para o lado no celular"
+              className="overflow-x-auto rounded-xl border border-border bg-white focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              <table className="w-full min-w-[20rem] text-sm sm:text-base">
                 <caption className="sr-only">Comparação do salário atual com o novo</caption>
                 <thead>
                   <tr className="border-b border-border text-left">
-                    <th scope="col" className="px-4 py-3 font-medium text-muted">
+                    <th scope="col" className="sticky left-0 bg-white px-4 py-3 font-medium text-muted">
                       Valor mensal
                     </th>
                     <th scope="col" className="px-2 py-3 text-right font-medium">
@@ -161,7 +206,7 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
                     ["Salário líquido", comparacao.atual.liquido, comparacao.novo.liquido],
                   ].map(([nome, a, n]) => (
                     <tr key={nome as string}>
-                      <th scope="row" className="px-4 py-3 text-left font-normal text-muted">
+                      <th scope="row" className="sticky left-0 bg-white px-4 py-3 text-left font-normal text-muted">
                         {nome}
                       </th>
                       <td className="whitespace-nowrap px-2 py-3 text-right">{reais(a as number)}</td>
@@ -171,25 +216,22 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
                 </tbody>
               </table>
             </div>
-            {comparacao.aumentoBruto > 0 && (
+            {comparacao.aumentoBruto !== 0 && (
               <ul className="space-y-1 text-sm text-muted">
                 <li>
-                  O INSS sobe <span className="tabular-nums">{reais(comparacao.diferencaInss)}</span> e o
-                  imposto de renda sobe{" "}
-                  <span className="tabular-nums">{reais(comparacao.diferencaIrrf)}</span>.
+                  {mudanca(comparacao.diferencaInss, "O INSS")} e{" "}
+                  {mudanca(comparacao.diferencaIrrf, "o imposto de renda")}.
                 </li>
               </ul>
             )}
           </div>
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
-            Digite o salário atual e o aumento para ver quanto sobra de verdade.
+            {textoSemResultado}
           </p>
         )}
         <p aria-live="polite" className="sr-only">
-          {comparacao && comparacao.aumentoBruto > 0
-            ? `Ganho líquido de ${reais(comparacao.aumentoLiquido)} por mês.`
-            : ""}
+          {comparacao ? resumo : comErro > 0 ? textoSemResultado : ""}
         </p>
       </div>
 
