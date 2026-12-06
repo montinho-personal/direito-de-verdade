@@ -4,7 +4,7 @@ tituloSeo: "Faltas justificadas na CLT: atestado, luto e casamento"
 descricao: "Faltas justificadas: a CLT garante folga sem desconto por falecimento, casamento, nascimento, exames e mais. Veja a lista, o atestado médico e o que a falta tira."
 categoria: trabalho
 publicadoEm: 2026-11-06
-atualizadoEm: 2026-11-06
+atualizadoEm: 2026-12-06
 faq:
   - pergunta: "Quantos dias de folga tenho por falecimento?"
     resposta: "Até 2 dias consecutivos, sem desconto, em caso de falecimento do cônjuge, pais, avós, filhos, netos, irmãos ou de pessoa que vivia sob sua dependência econômica declarada na carteira de trabalho (CLT, artigo 473, I). Convenções coletivas podem dar mais dias."
@@ -17,7 +17,7 @@ faq:
   - pergunta: "Posso faltar para levar meu filho ao médico?"
     resposta: "A CLT garante 1 dia por ano para acompanhar filho de até 6 anos em consulta médica (artigo 473, XI). Outras faltas para acompanhar filhos dependem do que a empresa aceitar ou da convenção coletiva."
 fontes:
-  - nome: "CLT, artigos 130, 131 e 473, texto atualizado (Câmara dos Deputados)"
+  - nome: "CLT, artigos 130, 131, 392 e 473, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html"
   - nome: "Lei nº 605/1949 (repouso semanal remunerado), artigo 6º, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/1940-1949/lei-605-5-janeiro-1949-367115-normaatualizada-pl.html"
@@ -39,6 +39,7 @@ As **faltas justificadas** são as ausências que a lei permite **sem desconto n
 | **serviço militar** | o tempo das exigências legais (artigo 473, VI) |
 | **vestibular** | os dias de prova (artigo 473, VII) |
 | **comparecer à Justiça** (como testemunha, por exemplo) | o tempo necessário (artigo 473, VIII) |
+| **consultas e exames da própria gravidez** | o tempo necessário para, **no mínimo, 6** consultas e os exames complementares, sem desconto no salário (artigo 392, § 4º, II) |
 | **consultas da gravidez da esposa ou companheira** | até **6** consultas ou exames (artigo 473, X) |
 | **consulta médica de filho de até 6 anos** | **1 dia** por ano (artigo 473, XI) |
 | **exames preventivos de câncer** | até **3 dias** a cada 12 meses (artigo 473, XII) |
