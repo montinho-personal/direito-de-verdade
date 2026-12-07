@@ -5,6 +5,8 @@
 import { reais } from "../dinheiro.ts";
 import { compararDatas, formatarData, lerData } from "../trabalhista/datas.ts";
 import {
+  pontosPercentuais,
+  tabelaComParcela,
   anualParaMensal,
   type Liquidacao,
   liquidacaoAntecipada,
@@ -79,12 +81,13 @@ export type Cenario = {
   total: number;
   juros: number;
   tabela: LinhaDaTabela[];
+  sistema: Sistema;
 };
 
 export type Sinal =
   | { id: "acima-da-media"; diferencaPp: number }
   | { id: "abaixo-da-media" }
-  | { id: "acima-do-teto-cheque-especial" }
+  | { id: "acima-do-teto-cheque-especial"; contaAnterior: boolean }
   | { id: "teto-do-rotativo"; vale: boolean }
   | { id: "teto-consignado-inss" }
   | { id: "indexador-imobiliario" }
@@ -142,11 +145,11 @@ function validar(e: EntradaDeJuros) {
     if (!Number.isInteger(e[campo]) || e[campo] < 0) erros.push({ campo, mensagem: "Valor inválido." });
   if (!Number.isInteger(e.parcelas) || e.parcelas < 0 || e.parcelas > MAXIMO_DE_PARCELAS)
     erros.push({ campo: "parcelas", mensagem: `Use de 1 a ${MAXIMO_DE_PARCELAS} parcelas.` });
-  if (e.taxaMensal !== null && !(e.taxaMensal > 0 && e.taxaMensal <= LIMITE_MENSAL))
+  if (e.taxaMensal !== null && !(e.taxaMensal >= 0.0001 - 1e-12 && e.taxaMensal <= LIMITE_MENSAL))
     erros.push({ campo: "taxaMensal", mensagem: "Use uma taxa entre 0,01% e 100% ao mês." });
-  if (e.taxaAnual !== null && !(e.taxaAnual > 0 && e.taxaAnual <= LIMITE_ANUAL))
+  if (e.taxaAnual !== null && !(e.taxaAnual >= 0.0001 - 1e-12 && e.taxaAnual <= LIMITE_ANUAL))
     erros.push({ campo: "taxaAnual", mensagem: "Use uma taxa entre 0,01% e 10.000% ao ano." });
-  if (e.cetAnual !== null && !(e.cetAnual > 0 && e.cetAnual <= LIMITE_ANUAL))
+  if (e.cetAnual !== null && !(e.cetAnual >= 0.0001 - 1e-12 && e.cetAnual <= LIMITE_ANUAL))
     erros.push({ campo: "cetAnual", mensagem: "Use um CET entre 0,01% e 10.000% ao ano." });
   if (!Number.isInteger(e.parcelasPagas) || e.parcelasPagas < 0 || (e.parcelas > 0 && e.parcelasPagas > e.parcelas))
     erros.push({ campo: "parcelasPagas", mensagem: "As parcelas pagas não podem passar do total." });
@@ -161,7 +164,7 @@ const nomeDoMes = (m: { ano: number; mes: number }) =>
 function cenario(principal: number, taxa: number, n: number, sistema: Sistema): Cenario {
   const tabela = sistema === "sac" ? tabelaSac(principal, taxa, n) : tabelaPrice(principal, taxa, n);
   const total = tabela.reduce((s, l) => s + l.parcela, 0);
-  return { principal, parcela: tabela[0].parcela, ultimaParcela: tabela.at(-1)!.parcela, total, juros: total - principal, tabela };
+  return { principal, parcela: tabela[0].parcela, ultimaParcela: tabela.at(-1)!.parcela, total, juros: total - principal, tabela, sistema };
 }
 
 export function analisarJuros(e: EntradaDeJuros): AnaliseDeJuros {
@@ -186,8 +189,10 @@ export function analisarJuros(e: EntradaDeJuros): AnaliseDeJuros {
       };
     const origem: OrigemDaTaxa = e.taxaMensal !== null ? "mensal-informada" : "anual-informada";
     memoria.push(`Taxa ${origem === "mensal-informada" ? "informada" : "anual informada, convertida"}: ${percentual(mensal)} ao mês = ${percentual(mensalParaAnual(mensal))} ao ano (juros compostos).`);
-    if (e.modalidade === "cheque-especial" && compararDatas(data, TETO_CHEQUE_ESPECIAL.desde) >= 0 && mensal > TETO_CHEQUE_ESPECIAL.taxaMensal + 1e-9)
-      sinais.push({ id: "acima-do-teto-cheque-especial" });
+    // O teto vale desde 06/01/2020 para os juros de qualquer conta, mesmo aberta antes (Res. CMN
+    // 4.765/2019, arts. 3º e 6º: a data do contrato só escalona o art. 2º e o parágrafo único do 3º)
+    if (e.modalidade === "cheque-especial" && mensal > TETO_CHEQUE_ESPECIAL.taxaMensal + 1e-9)
+      sinais.push({ id: "acima-do-teto-cheque-especial", contaAnterior: compararDatas(data, TETO_CHEQUE_ESPECIAL.desde) < 0 });
     if (e.modalidade === "rotativo") sinais.push({ id: "teto-do-rotativo", vale: compararDatas(data, TETO_DO_ROTATIVO.desde) >= 0 });
     const comparacao = ref.ok ? { diferencaPp: (mensal - ref.taxaMensal) * 100, relativa: mensal / ref.taxaMensal - 1 } : null;
     if (comparacao && ref.ok) {
@@ -236,13 +241,20 @@ export function analisarJuros(e: EntradaDeJuros): AnaliseDeJuros {
   };
   const doFinanciado = e.valorFinanciado ? calcular(e.valorFinanciado) : null;
   const doRecebido = e.valorRecebido ? calcular(e.valorRecebido) : null;
-  for (const r of [doFinanciado, doRecebido])
+  for (const r of [doFinanciado, doRecebido]) {
     if (r && !r.ok && r.motivo === "parcelas-menores-que-o-valor")
       return {
         ok: false,
         erros: [{ campo: "parcela", mensagem: "As parcelas somam menos que o valor do empréstimo. Confira os valores." }],
         faltando: [],
       };
+    if (r && !r.ok && r.motivo === "taxa-alta-demais")
+      return {
+        ok: false,
+        erros: [{ campo: "parcela", mensagem: "Com esses valores, a taxa passaria de 100% ao mês. Confira o valor, o número de parcelas e o valor da parcela." }],
+        faltando: [],
+      };
+  }
 
   let taxa: { mensal: number; anual: number; origem: OrigemDaTaxa } | null = null;
   if (e.taxaMensal !== null) taxa = { mensal: e.taxaMensal, anual: mensalParaAnual(e.taxaMensal), origem: "mensal-informada" };
@@ -286,7 +298,7 @@ export function analisarJuros(e: EntradaDeJuros): AnaliseDeJuros {
     sinais.unshift(comparacao.diferencaPp > 0.005 ? { id: "acima-da-media", diferencaPp: comparacao.diferencaPp } : { id: "abaixo-da-media" });
     if (ref.defasada) sinais.push({ id: "referencia-defasada" });
     memoria.push(`Média do Banco Central para ${NOME_DA_MODALIDADE[e.modalidade].toLowerCase()} (série ${ref.serie}, ${nomeDoMes(ref.mes)}): ${percentual(ref.taxaMensal)} ao mês = ${percentual(mensalParaAnual(ref.taxaMensal))} ao ano.`);
-    memoria.push(`Diferença: ${comparacao.diferencaPp.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} ponto(s) percentual(is) ao mês; a taxa do contrato é ${percentual(Math.abs(comparacao.relativa), 0)} ${comparacao.relativa >= 0 ? "maior" : "menor"} que a média (diferença relativa).`);
+    memoria.push(`Diferença: ${pontosPercentuais(comparacao.diferencaPp)} ponto(s) percentual(is) ao mês; a taxa do contrato é ${percentual(Math.abs(comparacao.relativa), 0)} ${comparacao.relativa >= 0 ? "maior" : "menor"} que a média (diferença relativa).`);
   }
 
   let cenarioA: Cenario | null = null;
@@ -298,7 +310,10 @@ export function analisarJuros(e: EntradaDeJuros): AnaliseDeJuros {
     // Parcela informada na Price: vale a parcela do contrato para o total
     if (e.parcela && e.sistema === "price") {
       const total = e.parcela * n;
-      cenarioA = { ...cenarioA, parcela: e.parcela, ultimaParcela: e.parcela, total, juros: total - principal };
+      // A tabela usa a mesma parcela, à taxa que ela implica sobre o principal
+      const implicita = e.valorFinanciado ? doFinanciado : doRecebido;
+      const tabela = implicita?.ok ? tabelaComParcela(principal, implicita.taxa, e.parcela, n) : cenarioA.tabela;
+      cenarioA = { ...cenarioA, parcela: e.parcela, ultimaParcela: e.parcela, total, juros: total - principal, tabela };
     }
     memoria.push(
       `Cenário A (contrato): ${n} parcelas ${e.sistema === "sac" ? `de ${reais(cenarioA.parcela)} a ${reais(cenarioA.ultimaParcela)} (SAC)` : `de ${reais(cenarioA.parcela)} (Price)`}; total ${reais(cenarioA.total)}; juros ${reais(cenarioA.juros)} sobre ${reais(principal)}.`,

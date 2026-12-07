@@ -60,6 +60,14 @@ Revalidação de 21/10/2026 (22/10 UTC), downloads em
   registro. A página cita só a Receita.
 - **Primeira avaliação da Fazenda:** prevista para cerca de 10/12/2026.
   Revisar a página quando sair.
+- **Auditoria de 07/12/2026:** Planalto (Lei 15.502, Decreto 6.306) e o DOU (Portaria MF
+  1.342) não abriram; a frase "até 21 de outubro de 2026, nenhuma portaria nova" ficou como
+  está (datada). O artigo dizia "desde julho de 2025" para o IOF de 3,5%, sem fonte da data:
+  saiu a data e ficou o Decreto 6.306, art. 15-B, VII (redação do 12.499/2025), como na
+  calculadora.
+- **Medição:** o bloco da calculadora tem `data-track="artigo:ferramenta-inline"` também na
+  página da calculadora (é assim em todas as ferramentas do site); separar por página, se o
+  Renato quiser, é mudança em todas de uma vez.
 
 ## Decisões
 

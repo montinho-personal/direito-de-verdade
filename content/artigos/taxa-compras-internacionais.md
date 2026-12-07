@@ -4,7 +4,7 @@ tituloSeo: "Taxa das blusinhas acabou? Imposto da Shein 2026 e cálculo"
 descricao: "Taxa das blusinhas: desde 12/05/2026, compra de até US$ 50 na Shein não paga imposto federal, só ICMS. Acima disso, 60% menos US$ 30. Calcule a sua."
 categoria: consumidor
 publicadoEm: 2026-10-20
-atualizadoEm: 2026-10-23
+atualizadoEm: 2026-12-07
 faq:
   - pergunta: "A Shein avisa quando o produto é taxado?"
     resposta: "Sim. Sites do Remessa Conforme, como a Shein, mostram e cobram os impostos no fechamento da compra. Se um site do programa não cobrar nada de imposto, a Receita recomenda recusar a compra: o pacote pode ser cobrado na chegada, sem o benefício."
@@ -36,9 +36,11 @@ fontes:
     url: "https://www.camara.leg.br/noticias/1271806-publicada-a-medida-provisoria-que-permite-eliminar-a-taxa-das-blusinhas"
   - nome: "Congresso Nacional: tramitação da MP 1.357/2026"
     url: "https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/174123"
+  - nome: "Decreto nº 6.306/2007, artigo 15-B, VII: IOF de 3,5% nas compras no exterior com cartão (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/D6306.htm"
 ---
 
-Sim, a "taxa das blusinhas" acabou: desde **12 de maio de 2026**, compras de **até US$ 50** em sites do **Remessa Conforme** (Shein, AliExpress, Shopee, Temu e outros) não pagam imposto de importação. O **ICMS estadual continua**, de 17% a 20%. Acima de US$ 50, o imposto de importação é de **60%, com desconto de US$ 30**, mais ICMS. Em sites fora do programa, são 60% sem desconto, cobrados na chegada do pacote. A regra virou lei em setembro de 2026 ([Lei nº 15.502](https://www12.senado.leg.br/noticias/materias/2026/09/11/sancionada-lei-que-autoriza-zerar-taxa-das-blusinhas-ate-us-50)).
+Sim, a "taxa das blusinhas" acabou: desde **12 de maio de 2026**, compras de **até US$ 50** em sites do **Remessa Conforme** (Shein, AliExpress, Shopee, Temu e outros) não pagam imposto de importação. O **ICMS estadual continua**, de 17% a 20%. Acima de US$ 50, o imposto de importação é de **60%, com desconto de US$ 30**, mais ICMS. Em sites fora do programa, são 60% sem desconto, cobrados na chegada do pacote. As alíquotas vêm de uma portaria do Ministério da Fazenda; em setembro de 2026, a [Lei nº 15.502](https://www12.senado.leg.br/noticias/materias/2026/09/11/sancionada-lei-que-autoriza-zerar-taxa-das-blusinhas-ate-us-50) passou a autorizar o ministro a zerar o imposto até US$ 50.
 
 <!-- ferramenta: calculadora-compra-internacional -->
 
@@ -68,7 +70,7 @@ As regras da Receita Federal para compras feitas desde 12 de maio de 2026:
 | --- | --- | --- | --- |
 | Até US$ 50, site do Remessa Conforme | **zero** | 17% a 20% | na compra |
 | De US$ 50,01 a US$ 3 mil, site do Remessa Conforme | **60% menos US$ 30** | 17% a 20% | na compra |
-| Qualquer valor, site fora do programa | **60%**, sem desconto | 17% a 20% | na chegada do pacote |
+| Qualquer valor até US$ 3 mil, site fora do programa | **60%**, sem desconto | 17% a 20% | na chegada do pacote |
 
 O "valor da compra" é o **preço dos produtos mais o frete e o seguro**, se houver ([Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/regras-futuras)). É ele que define se a compra passa de US$ 50, pela cotação do dólar.
 
@@ -135,7 +137,7 @@ Não existe compra internacional sem imposto: o **ICMS é cobrado sempre**. O qu
 
 ## Compra internacional no cartão de crédito: IOF
 
-Os impostos acima não incluem o **IOF** e o câmbio do cartão. Desde julho de 2025, compras no cartão de crédito em moeda estrangeira têm IOF de **3,5%** (Decreto nº 12.499/2025). Sites como a Shein, que cobram em reais, mostram o valor final no fechamento da compra; quando a cobrança vem em dólar na fatura, o banco soma o IOF e usa o câmbio dele.
+Os impostos acima não incluem o **IOF** e o câmbio do cartão. Compras no cartão de crédito em moeda estrangeira têm IOF de **3,5%** ([Decreto nº 6.306/2007, artigo 15-B, VII](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/D6306.htm), com a redação do Decreto nº 12.499/2025). Sites como a Shein, que cobram em reais, mostram o valor final no fechamento da compra; quando a cobrança vem em dólar na fatura, o banco soma o IOF e usa o câmbio dele.
 
 ## Compras na Black Friday em sites estrangeiros
 

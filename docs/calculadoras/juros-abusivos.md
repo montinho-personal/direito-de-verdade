@@ -36,16 +36,18 @@ Arquivos em `prints/juros-abusivos/` (16/11/2026). Revisão no mesmo dia.
 | PAA (13) | Qual a média de taxa de financiamento? · imóveis no Banco Central? · veículo? · taxa média hoje? | mesma tabela, com imobiliário de mercado e regulado e nota do indexador |
 | "Outras pessoas pesquisaram" (14, 15) | tabela de taxas dos bancos · financiamento de veículos 2026 · moto · consulta taxa média · histórico · aquisição de veículo pessoa física | tabela + link ao portal de dados abertos. Taxa por banco e moto: fora (a página compara com a média da modalidade, não ranqueia bancos) |
 
-Contas dos exemplos (Price, parcela = V·i/(1−(1+i)^−n), sem IOF): 30.000 × 1,97% × 48 =
-R$ 972,09 (total 46.660,51); 20.000 × 6,39% × 24 = R$ 1.651,47 (juros 19.635,16);
-20.000 × 1,82% × 24 = R$ 1.035,98 (juros 4.863,60). Taxas anuais efetivas = (1+i)^12 − 1
+Contas dos exemplos (Price, parcela = V·i/(1−(1+i)^−n), arredondada ao centavo, total =
+parcela × n, sem IOF), às médias de out/2026 desde 07/12/2026: 30.000 × 1,97% × 48 =
+R$ 972,09 (total 46.660,32); 20.000 × 6,54% × 24 = R$ 1.673,97 (juros 20.175,28);
+20.000 × 1,76% × 24 = R$ 1.028,89 (juros 4.693,36). Até 06/12 os totais vinham da parcela sem
+arredondar (46.660,51), o que não batia com 48 × 972,09. Taxas anuais efetivas = (1+i)^12 − 1
 sobre os valores de `series-bcb.ts`.
 
 ## Dados do Banco Central
 
 Séries do SGS, taxa média mensal (% a.m.) das novas operações de pessoas físicas,
 ponderada pelas concessões. Nomes e páginas conferidos no catálogo de dados abertos do BC
-em 27/10/2026; valores baixados de api.bcb.gov.br; dados até ago/2026.
+em 27/10/2026; valores baixados de api.bcb.gov.br; dados até ago/2026. **Atualizado em 07/12/2026: dados até out/2026** (o BC revisou 25463 jun e jul/2026, 7,56 → 7,57 e 7,45 → 7,48, e 25466 ago/2026, 3,79 → 3,78).
 
 | modalidade | série |
 |---|---|
@@ -95,8 +97,21 @@ em 27/10/2026; valores baixados de api.bcb.gov.br; dados até ago/2026.
   contrato e diz que é estimativa, sem citar a 5.004.
 - **Lei 14.690/2023:** o Planalto estava fora do ar; o teto do rotativo está citado pela nota
   da Secom. Conferir o artigo da lei.
-- **Teto do consignado INSS:** muda com o CNPS; não achei fonte oficial de 2026. A
-  calculadora não embute número e manda ao Meu INSS.
+- **Teto do consignado INSS:** fixado pelo INSS por recomendação do CNPS (Res. CNPS 1.362,
+  notícia do INSS atualizada em 28/10/2026; texto corrigido em 07/12/2026); não achei o teto
+  de 2026. A calculadora não embute número e manda ao Meu INSS.
+- **Auditoria de 07/12/2026, sem correção (uso, sem erro de conta):** aviso "Confira o campo
+  marcado" fica na tela depois de editar outro campo; Enter não calcula (não há `<form>`);
+  máscara de moeda enche pela direita ("1500" vira R$ 15,00); "0" parcelas aparece como "falta"
+  e não como erro; a tabela de amortização rola dentro da caixa no celular (sem coluna fixa);
+  contraste do botão principal no hover (4,33:1, axe sério só no hover; é a cor de destaque do
+  site inteiro); SAC com principal mínimo e 600 parcelas acumula centavos na última; a
+  liquidação antecipada com parcela e taxa informadas desconta as parcelas do contrato à taxa
+  informada (regra do CDC, art. 52, § 2º, sem norma que defina a taxa quando as duas não batem).
+- **Jurisprudência em Teses nº 48 e notícia do Tema 1.474:** o site do STJ recusou a conexão em
+  07/12/2026; súmulas e o Tema 27 foram conferidos no PDF de verbetes e na página do tema.
+- **Artigo do BPC:** cita a média do consignado INSS de ago/2026 (1,82%), com o mês escrito; na
+  próxima revisão dele, trocar pela média mais recente (out/2026: 1,76%).
 - **Tema 1.474 (taxa diária):** acompanhar.
 - **Imobiliário:** séries de recursos direcionados; o indexador (TR, IPCA) não entra na
   conta.

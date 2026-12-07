@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
+  pontosPercentuais,
   anualParaMensal,
   liquidacaoAntecipada,
   mensalParaAnual,
@@ -88,11 +89,14 @@ test("séries do BC: sem buracos, a partir de mar/2011, pontos conferidos na API
     assert.equal(s.valores.length, meses, codigo);
     for (const v of s.valores) assert.ok(Number.isInteger(v) && v > 0 && v < 100_00, `${codigo} ${v}`);
   }
-  // api.bcb.gov.br em 27/10/2026: 25471 ago/2026 = 1,97; 25464 mar/2011 = 4,72 e ago/2026 = 6,39
+  // api.bcb.gov.br em 07/12/2026: 25471 out/2026 = 1,97; 25464 mar/2011 = 4,72 e out/2026 = 6,54;
+  // revisões do BC: 25463 jun e jul/2026 = 7,57 e 7,48; 25466 ago/2026 = 3,78
   assert.equal(SERIES_BCB[25471].valores.at(-1), 197);
   assert.equal(SERIES_BCB[25464].valores[0], 472);
-  assert.equal(SERIES_BCB[25464].valores.at(-1), 639);
-  assert.equal(SERIES_BCB[25477].valores.at(-1), 1518);
+  assert.equal(SERIES_BCB[25464].valores.at(-1), 654);
+  assert.deepEqual(SERIES_BCB[25463].valores.slice(-5, -2), [757, 748, 743]);
+  assert.equal(SERIES_BCB[25466].valores.at(-3), 378);
+  assert.equal(SERIES_BCB[25477].valores.at(-1), 1519);
 });
 
 test("referência: mesma modalidade e mês; sem série, antes de 2011 ou longe demais, não compara", () => {
@@ -102,9 +106,9 @@ test("referência: mesma modalidade e mês; sem série, antes de 2011 ou longe d
   const marco = referencia("pessoal", undefined, { ano: 2011, mes: 3 });
   assert.equal(marco.taxaMensal, 0.0472);
   // Mês ainda sem média: usa a última, com aviso, até 3 meses
-  const out = referencia("veiculo", undefined, { ano: 2026, mes: 10 });
-  assert.deepEqual([out.ok, out.defasada, out.mes.mes], [true, true, 8]);
-  assert.equal(referencia("veiculo", undefined, { ano: 2026, mes: 12 }).motivo, "ainda-nao-divulgada");
+  const out = referencia("veiculo", undefined, { ano: 2026, mes: 12 });
+  assert.deepEqual([out.ok, out.defasada, out.mes.mes], [true, true, 10]);
+  assert.equal(referencia("veiculo", undefined, { ano: 2027, mes: 2 }).motivo, "ainda-nao-divulgada");
   assert.equal(referencia("veiculo", undefined, { ano: 2011, mes: 2 }).motivo, "antes-da-serie");
   assert.equal(referencia("outro", undefined, { ano: 2025, mes: 1 }).motivo, "sem-serie");
   assert.equal(referencia("imobiliario", "nao-sei", { ano: 2025, mes: 1 }).motivo, "sem-serie");
@@ -235,8 +239,11 @@ test("regras por modalidade: cheque especial acima de 8% a.m., teto do rotativo,
   assert.ok(cheque.sinais.some((s) => s.id === "acima-do-teto-cheque-especial"));
   assert.equal(cheque.rotativo_.jurosDoMes, 9_000);
   assert.equal(cheque.rotativo_.jurosDoMesNaMedia, Math.round(100_000 * 0.0743));
-  // Antes de 06/01/2020 não havia teto
-  assert.ok(!analisar({ modalidade: "cheque-especial", data: "2019-12-20", taxaMensal: 0.12 }).sinais.some((s) => s.id === "acima-do-teto-cheque-especial"));
+  // O teto do art. 3º vale desde 06/01/2020 para os juros de qualquer conta, mesmo aberta antes
+  // (Res. CMN 4.765/2019, art. 6º: a data do contrato só escalona o art. 2º e o parágrafo único do 3º)
+  const antiga = analisar({ modalidade: "cheque-especial", data: "2019-12-20", taxaMensal: 0.12 }).sinais.find((s) => s.id === "acima-do-teto-cheque-especial");
+  assert.deepEqual(antiga, { id: "acima-do-teto-cheque-especial", contaAnterior: true });
+  assert.deepEqual(cheque.sinais.find((s) => s.id === "acima-do-teto-cheque-especial"), { id: "acima-do-teto-cheque-especial", contaAnterior: false });
   assert.ok(!analisar({ modalidade: "cheque-especial", taxaMensal: 0.08 }).sinais.some((s) => s.id === "acima-do-teto-cheque-especial"));
   const rot = analisar({ modalidade: "rotativo", taxaMensal: 0.15 });
   assert.deepEqual(rot.sinais.find((s) => s.id === "teto-do-rotativo"), { id: "teto-do-rotativo", vale: true });
@@ -255,4 +262,34 @@ test("nenhum texto da análise afirma ilegalidade ou dinheiro a receber", () => 
   const r = analisar({ valorRecebido: 5_000_000, parcelas: 48, parcela: prestacaoPrice(5_000_000, 0.05, 48) });
   const texto = [...r.memoria, ...r.hipoteses].join(" ").toLowerCase();
   for (const proibido of ["ilegal", "abusivo", "abusiva", "devolver", "tem direito"]) assert.ok(!texto.includes(proibido), proibido);
+});
+
+test("parcela informada com taxa informada: a tabela usa a parcela do contrato e fecha no total", () => {
+  // Auditoria de 07/12/2026: a tabela e o gráfico mostravam R$ 945,60 (parcela recalculada a 2%) e o resumo, R$ 1.000
+  const r = analisar({ valorRecebido: 900_000, valorFinanciado: 1_000_000, parcelas: 12, parcela: 100_000, taxaMensal: 0.02 });
+  assert.equal(r.cenarioA.parcela, 100_000);
+  assert.ok(r.cenarioA.tabela.every((l) => l.parcela === 100_000));
+  assert.equal(r.cenarioA.tabela.reduce((s, l) => s + l.parcela, 0), r.cenarioA.total);
+  assert.equal(r.cenarioA.tabela.at(-1).saldo, 0);
+  assert.equal(r.cenarioA.tabela.reduce((s, l) => s + l.amortizacao, 0), 1_000_000);
+  assert.equal(r.cenarioA.sistema, "price");
+});
+
+test("taxa calculada acima de 100% ao mês: erro no campo da parcela, não 'falta a taxa'", () => {
+  const r = analisar({ valorRecebido: 100_000, parcelas: 12, parcela: 200_000 });
+  assert.equal(r.ok, false);
+  assert.equal(r.erros[0].campo, "parcela");
+  assert.match(r.erros[0].mensagem, /100% ao mês/);
+});
+
+test("taxa abaixo de 0,01% ao mês é recusada, como diz a mensagem", () => {
+  const r = analisar({ valorFinanciado: 1_000_000, parcelas: 12, taxaMensal: 0.00001 });
+  assert.equal(r.ok, false);
+  assert.equal(r.erros[0].campo, "taxaMensal");
+});
+
+test("diferença em pontos percentuais: duas casas e nunca '-0'", () => {
+  assert.equal(pontosPercentuais(-0.001), "0,00");
+  assert.equal(pontosPercentuais(-1.8), "-1,80");
+  assert.equal(pontosPercentuais(0.5311), "0,53");
 });

@@ -51,9 +51,9 @@ const P = IMPORTACAO_2026;
 
 export function calcularImportacao(entrada: EntradaDaImportacao): ResultadoDaImportacao | ErroDaImportacao {
   const erros: ErroDaImportacao["erros"] = [];
-  if (!(entrada.valor > 0)) erros.push({ campo: "valor", mensagem: "Digite o valor da compra." });
+  if (!(entrada.valor > 0)) erros.push({ campo: "valor", mensagem: "O valor da compra precisa ser maior que zero." });
   if (!(entrada.cotacao >= 10000 && entrada.cotacao <= 500000)) {
-    erros.push({ campo: "cotacao", mensagem: "Digite a cotação do dólar em reais, como 5,40." });
+    erros.push({ campo: "cotacao", mensagem: "A cotação do dólar precisa ficar entre R$ 1,00 e R$ 50,00, como 5,40." });
   }
   const a = entrada.icmsPorDezMil;
   if (!(a >= P.icms.minimoPorDezMil && a <= P.icms.maximoPorDezMil)) {
@@ -65,7 +65,10 @@ export function calcularImportacao(entrada: EntradaDaImportacao): ResultadoDaImp
   // Valor em centavos de dólar e limites em centavos de real pela cotação
   const valorEmCentavosDeDolar = dividirArredondando(valor * 10000, cotacao);
   const emReais = (dolares: number) => dividirArredondando(dolares * cotacao, 100);
-  if (valor > emReais(P.limiteEmDolares)) {
+  // Os limites são em dólar: compara o valor exato, sem arredondar o limite em reais
+  // (R$ 271,61 a 5,4321 é US$ 50,0009, acima de US$ 50)
+  const passaDe = (dolares: number) => valor * 100 > dolares * cotacao;
+  if (passaDe(P.limiteEmDolares)) {
     return {
       ok: false,
       erros: [{ campo: "valor", mensagem: "Acima de US$ 3 mil, a compra sai do regime simplificado e tem outras regras." }],
@@ -78,7 +81,7 @@ export function calcularImportacao(entrada: EntradaDaImportacao): ResultadoDaImp
   if (!entrada.remessaConforme) {
     faixa = "fora-do-programa";
     aliquotaPorMil = P.foraDoPrograma.aliquotaPorMil;
-  } else if (valor <= emReais(P.remessaConforme.ateDolares)) {
+  } else if (!passaDe(P.remessaConforme.ateDolares)) {
     faixa = "ate-50";
     aliquotaPorMil = P.remessaConforme.aliquotaAtePorMil;
   } else {

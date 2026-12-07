@@ -13,7 +13,7 @@ import { Campo, Compartilhar, Escolha, estiloDoBotao } from "@/components/partes
 import { registrarEvento } from "@/lib/analitico";
 import { lerReais, reais } from "@/lib/dinheiro";
 import { type AnaliseDeJuros, analisarJuros, type CampoDeJuros, type ErroDeJuros, type Sistema } from "@/lib/juros/analise.ts";
-import { mensalParaAnual, percentual, type LinhaDaTabela } from "@/lib/juros/financeiro.ts";
+import { mensalParaAnual, percentual, pontosPercentuais, type LinhaDaTabela } from "@/lib/juros/financeiro.ts";
 import { EH_ROTATIVO, MODALIDADES, type Modalidade, NOME_DA_MODALIDADE, SUBTIPOS } from "@/lib/juros/modalidades.ts";
 import { SERIES_ATUALIZADAS_EM, SERIES_BCB } from "@/lib/juros/series-bcb.ts";
 import { formatarData, lerData, paraTexto } from "@/lib/trabalhista/datas.ts";
@@ -26,7 +26,7 @@ const nomeDoMes = (m: { ano: number; mes: number }) =>
 
 // Máscara de moeda: os dígitos entram pela direita (1 → 0,01)
 function mascararReais(texto: string) {
-  const digitos = texto.replace(/\D/g, "").replace(/^0+/, "").slice(0, 10);
+  const digitos = texto.replace(/\D/g, "").replace(/^0+/, "").slice(0, 9);
   if (!digitos) return "";
   const cheio = digitos.padStart(3, "0");
   return `${cheio.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${cheio.slice(-2)}`;
@@ -655,7 +655,7 @@ function Resultado({
     );
   if (r.cenarioA)
     linhasDaTabela.push(
-      { nome: r.cenarioA.parcela === r.cenarioA.ultimaParcela ? "Parcela" : "Primeira parcela", contrato: reais(r.cenarioA.parcela), referencia: r.cenarioB ? reais(r.cenarioB.parcela) : "—" },
+      { nome: r.cenarioA.sistema === "price" ? "Parcela" : "Primeira parcela", contrato: reais(r.cenarioA.parcela), referencia: r.cenarioB ? reais(r.cenarioB.parcela) : "—" },
       { nome: "Total das parcelas", contrato: reais(r.cenarioA.total), referencia: r.cenarioB ? reais(r.cenarioB.total) : "—" },
       { nome: "Juros", contrato: reais(r.cenarioA.juros), referencia: r.cenarioB ? reais(r.cenarioB.juros) : "—" },
     );
@@ -777,8 +777,15 @@ function Resultado({
           <Menor className="font-semibold">O que isso significa?</Menor>
           <GraficoDeTaxas contrato={r.taxa.mensal} media={ref.taxaMensal} />
           <p className="mt-3 text-sm leading-6">
-            Diferença: <strong>{r.comparacao.diferencaPp.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} ponto(s) percentual(is) ao mês</strong>.
-            Em termos relativos, a taxa do contrato é {percentual(Math.abs(r.comparacao.relativa), 0)} {r.comparacao.relativa >= 0 ? "maior" : "menor"} que a média.
+            {pontosPercentuais(r.comparacao.diferencaPp) === "0,00" ? (
+              <>A taxa do contrato é igual à média, com duas casas decimais.</>
+            ) : (
+              <>
+                Diferença: <strong>{pontosPercentuais(r.comparacao.diferencaPp)} ponto(s) percentual(is) ao mês</strong>.
+                Em termos relativos, a taxa do contrato é {percentual(Math.abs(r.comparacao.relativa), 0)}{" "}
+                {r.comparacao.relativa >= 0 ? "maior" : "menor"} que a média.
+              </>
+            )}
           </p>
         </div>
       )}
@@ -805,7 +812,7 @@ function Resultado({
           <Menor className="font-semibold">Cenário A (seu contrato) e cenário B (mesmo valor e prazo, à taxa média)</Menor>
           {r.cenarioB && (
             <p className="mt-2 text-sm leading-6">
-              À taxa média, a parcela {r.cenarioA.parcela === r.cenarioA.ultimaParcela ? "" : "inicial "}seria{" "}
+              À taxa média, a parcela {r.cenarioA.sistema === "price" ? "" : "inicial "}seria{" "}
               <strong>{reais(r.cenarioB.parcela)}</strong> e o total, <strong>{reais(r.cenarioB.total)}</strong>: diferença de{" "}
               {reais(Math.abs(r.cenarioB.diferencaMensal))} na parcela e {reais(Math.abs(r.cenarioB.diferencaTotal))} no total
               {r.cenarioB.diferencaTotal >= 0 ? " a mais no seu contrato" : " a menos no seu contrato"}.{" "}

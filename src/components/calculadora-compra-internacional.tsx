@@ -13,11 +13,14 @@ const ICMS = [
   { valor: "2000", nome: "20%" },
 ];
 
-// "5,40", "5.4321" ou "R$ 5,40" em décimos de milésimo de real (5,40 = 54000)
-function lerCotacao(texto: string): number | null {
-  const limpo = texto.replace(/R\$|\s/g, "").replace(",", ".");
-  if (!/^\d{1,2}(\.\d{1,4})?$/.test(limpo)) return null;
+// "5,40", "5.4321", "R$ 5,40" ou "5," (ainda digitando) em décimos de milésimo de real
+// (5,40 = 54000); texto com o motivo quando não dá para ler
+function lerCotacao(texto: string): number | string {
+  const limpo = texto.replace(/US\$|R\$|\s/g, "").replace(",", ".").replace(/\.$/, "");
+  if (!/^\d+(\.\d+)?$/.test(limpo)) return "Use só números, com vírgula, como 5,40.";
   const [inteiros, decimais = ""] = limpo.split(".");
+  if (decimais.length > 4) return "Use até 4 casas depois da vírgula, como 5,4321.";
+  if (inteiros.length > 2) return "A cotação do dólar precisa ficar entre R$ 1,00 e R$ 50,00, como 5,40.";
   return Number(inteiros) * 10000 + Number(decimais.padEnd(4, "0"));
 }
 
@@ -35,10 +38,12 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
   const [icms, setIcms] = useState("1700");
 
   const leitura = lerReais(valor);
-  const cot = cotacao ? lerCotacao(cotacao) : null;
+  const lida = cotacao.trim() ? lerCotacao(cotacao) : null;
+  const cot = typeof lida === "number" ? lida : null;
   const errosDeLeitura: Record<string, string> = {};
-  if (leitura.tipo === "invalido") errosDeLeitura.valor = leitura.mensagem;
-  if (cotacao && cot === null) errosDeLeitura.cotacao = "Digite a cotação com vírgula, como 5,40.";
+  if (/US\$/i.test(valor)) errosDeLeitura.valor = "Digite o valor em reais (R$), como aparece no fechamento da compra.";
+  else if (leitura.tipo === "invalido") errosDeLeitura.valor = leitura.mensagem;
+  if (typeof lida === "string") errosDeLeitura.cotacao = lida;
   const calculo =
     leitura.tipo === "valido" && cot !== null && !Object.keys(errosDeLeitura).length
       ? calcularImportacao({
@@ -51,6 +56,7 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
   const errosDoMotor = calculo && !calculo.ok ? calculo.erros : [];
   const erro = (campo: string) => errosDeLeitura[campo] ?? errosDoMotor.find((e) => e.campo === campo)?.mensagem;
   const r = calculo?.ok ? calculo : null;
+  const mensagens = [erro("valor"), erro("cotacao")].filter(Boolean);
   const endereco = `https://direitodeverdade.com.br${usePathname() ?? "/calculadoras/taxa-de-importacao"}`;
 
   return (
@@ -89,7 +95,7 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
           rotulo="O site está no Remessa Conforme?"
           valor={programa}
           opcoes={[
-            { valor: "sim", nome: "Sim (Shein, AliExpress, Shopee, Temu e outros)" },
+            { valor: "sim", nome: "Sim (Shein, Shopee, Temu e outros)" },
             { valor: "nao", nome: "Não, ou não sei" },
           ]}
           aoMudar={setPrograma}
@@ -107,14 +113,20 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
 
       <div className="mt-6">
         {r ? (
-          <Resultado r={r} endereco={endereco} />
+          <Resultado r={r} endereco={endereco} icms={Number(icms)} />
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
-            Digite o valor da compra e a cotação do dólar para ver os impostos.
+            {mensagens.length
+              ? "Corrija o campo marcado com erro para ver os impostos."
+              : "Digite o valor da compra e a cotação do dólar para ver os impostos."}
           </p>
         )}
         <p aria-live="polite" className="sr-only">
-          {r ? `Impostos estimados: ${reais(r.impostos)}. Total: ${reais(r.total)}.` : ""}
+          {r
+            ? `Impostos estimados: ${reais(r.impostos)}. Total: ${reais(r.total)}.`
+            : mensagens.length
+              ? `Corrija o campo marcado com erro para ver os impostos: ${mensagens.join(" ")}`
+              : ""}
         </p>
       </div>
 
@@ -127,7 +139,13 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
   );
 }
 
-function Resultado({ r, endereco }: { r: ResultadoDaImportacao; endereco: string }) {
+function Resultado({ r, endereco, icms }: { r: ResultadoDaImportacao; endereco: string; icms: number }) {
+  const aliquota = `${icms / 100}%`;
+  // Logo acima de US$ 50, o valor arredondado aparece como "US$ 50,00": diz que passou
+  const compra =
+    r.faixa === "acima-de-50" && r.valorEmCentavosDeDolar <= 5000
+      ? `pouco mais de ${dolares(5000)}`
+      : dolares(r.valorEmCentavosDeDolar);
   const nomeDaFaixa = {
     "ate-50": "até US$ 50 no Remessa Conforme: imposto federal zero",
     "acima-de-50": "acima de US$ 50 no Remessa Conforme: 60% menos US$ 30",
@@ -140,7 +158,7 @@ function Resultado({ r, endereco }: { r: ResultadoDaImportacao; endereco: string
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">Impostos da compra</p>
           <p className="mt-1 font-serif text-3xl tabular-nums [overflow-wrap:anywhere] min-[400px]:text-4xl sm:text-5xl">{reais(r.impostos)}</p>
           <p className="mt-1 text-sm text-muted">
-            Compra de {dolares(r.valorEmCentavosDeDolar)}: {nomeDaFaixa}.
+            Compra de {compra}: {nomeDaFaixa}.
           </p>
         </div>
         <dl className="divide-y divide-border border-t border-border text-sm sm:text-base">
@@ -187,19 +205,19 @@ function Resultado({ r, endereco }: { r: ResultadoDaImportacao; endereco: string
         </summary>
         <ol className="list-decimal space-y-2 border-t border-border py-4 pl-9 pr-4 text-sm leading-6 tabular-nums">
           <li>
-            <strong>Valor da compra:</strong> {reais(r.valor)} = {dolares(r.valorEmCentavosDeDolar)}.
+            <strong>Valor da compra:</strong> {reais(r.valor)} = {compra}.
           </li>
           <li>
             <strong>Imposto de importação:</strong>{" "}
             {r.aliquotaPorMil === 0
               ? "alíquota zero até US$ 50 em site do Remessa Conforme."
-              : `${r.aliquotaPorMil / 10}% de ${reais(r.valor)} = ${reais(r.impostoDeImportacaoBruto)}${
-                  r.desconto ? ` − ${reais(r.desconto)} (US$ ${P.remessaConforme.descontoEmDolares})` : ""
-                } = ${reais(r.impostoDeImportacao)}.`}
+              : r.desconto
+                ? `${r.aliquotaPorMil / 10}% de ${reais(r.valor)} = ${reais(r.impostoDeImportacaoBruto)} − ${reais(r.desconto)} (US$ ${P.remessaConforme.descontoEmDolares}) = ${reais(r.impostoDeImportacao)}.`
+                : `${r.aliquotaPorMil / 10}% de ${reais(r.valor)} = ${reais(r.impostoDeImportacao)}.`}
           </li>
           <li>
-            <strong>ICMS &quot;por dentro&quot;:</strong> ({reais(r.valor)} + {reais(r.impostoDeImportacao)}) ÷ (1 −
-            alíquota) = {reais(r.baseDoIcms)} de base; × alíquota = {reais(r.icms)}.
+            <strong>ICMS &quot;por dentro&quot;:</strong> ({reais(r.valor)} + {reais(r.impostoDeImportacao)}) ÷ (1 −{" "}
+            {aliquota}) = {reais(r.baseDoIcms)} de base; × {aliquota} = {reais(r.icms)}.
           </li>
           <li>
             <strong>Total:</strong> {reais(r.valor)} + {reais(r.impostos)} = {reais(r.total)}.
@@ -213,7 +231,7 @@ function Resultado({ r, endereco }: { r: ResultadoDaImportacao; endereco: string
       <Compartilhar
         texto={[
           "Simulação de imposto de compra internacional (regras de 12/05/2026)",
-          `Compra: ${reais(r.valor)} (${dolares(r.valorEmCentavosDeDolar)})`,
+          `Compra: ${reais(r.valor)} (${compra})`,
           `Imposto de importação: ${reais(r.impostoDeImportacao)} · ICMS: ${reais(r.icms)}`,
           `Total com impostos: ${reais(r.total)}`,
           `Calculado em ${endereco}`,

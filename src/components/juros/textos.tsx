@@ -3,7 +3,7 @@
 // da média, sozinha, não comprova abusividade (STJ).
 import type { ReactNode } from "react";
 import type { Sinal } from "@/lib/juros/analise.ts";
-import { percentual } from "@/lib/juros/financeiro.ts";
+import { percentual, pontosPercentuais } from "@/lib/juros/financeiro.ts";
 import { reais } from "@/lib/dinheiro";
 
 export const link = "text-accent underline underline-offset-2";
@@ -62,7 +62,7 @@ export const Fora = ({ href, children }: { href: string; children: ReactNode }) 
   </a>
 );
 
-const pp = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+const pp = pontosPercentuais;
 
 export function textoDoSinal(s: Sinal): ReactNode {
   switch (s.id) {
@@ -80,8 +80,10 @@ export function textoDoSinal(s: Sinal): ReactNode {
       return (
         <>
           A taxa informada passa de 8% ao mês, o limite dos juros do cheque especial para pessoas físicas e MEI desde
-          06/01/2020 (<Fora href={FONTES.chequeEspecial.url}>Resolução CMN 4.765/2019</Fora>). Confira no extrato se a taxa é
-          essa mesmo e, se for, peça explicação ao banco.
+          06/01/2020 (<Fora href={FONTES.chequeEspecial.url}>Resolução CMN 4.765/2019</Fora>, artigo 3º).
+          {s.contaAnterior
+            ? " O limite vale para os juros cobrados desde essa data também nas contas abertas antes dela (artigo 6º). Se essa taxa foi cobrada a partir de 06/01/2020, confira no extrato e peça explicação ao banco."
+            : " Confira no extrato se a taxa é essa mesmo e, se for, peça explicação ao banco."}
         </>
       );
     case "teto-do-rotativo":
@@ -97,7 +99,7 @@ export function textoDoSinal(s: Sinal): ReactNode {
     case "teto-consignado-inss":
       return (
         <>
-          O consignado do INSS tem teto de juros fixado pelo Conselho Nacional de Previdência Social, que muda de tempos em
+          O consignado do INSS tem teto de juros, fixado pelo INSS por recomendação do Conselho Nacional de Previdência Social, que muda de tempos em
           tempos. Confira o teto vigente na data do seu contrato e a taxa do seu empréstimo no{" "}
           <Fora href={FONTES.inss.url}>Meu INSS</Fora>.
         </>

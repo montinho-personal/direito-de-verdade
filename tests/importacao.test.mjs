@@ -61,3 +61,23 @@ test("entradas inválidas", () => {
   assert.deepEqual(campos({ icmsPorDezMil: 1200 }), ["icms"]);
   assert.deepEqual(campos({ valor: 1500001 }), ["valor"]); // acima de US$ 3 mil
 });
+
+test("limites de US$ 50 e US$ 3 mil comparados em dólar, sem arredondar o limite em reais", () => {
+  // Cotação 5,4321: R$ 271,61 = US$ 50,0009, acima de US$ 50 (a tabela da Receita vai de 0,01 a 50)
+  const r = calcularImportacao({ valor: 27161, cotacao: 54321, remessaConforme: true, icmsPorDezMil: 1800 });
+  assert.equal(r.faixa, "acima-de-50");
+  // II = 60% de 271,61 (162,97) − US$ 30 (162,96) = 0,01
+  assert.equal(r.impostoDeImportacao, 1);
+  // R$ 271,60 = US$ 49,9991: ainda até US$ 50
+  assert.equal(calcularImportacao({ valor: 27160, cotacao: 54321, remessaConforme: true, icmsPorDezMil: 1800 }).faixa, "ate-50");
+  // 3.000 × 5,4321 = 16.296,30 exatos: ainda dentro; 1 centavo acima, fora
+  assert.equal(calcularImportacao({ valor: 1629630, cotacao: 54321, remessaConforme: true, icmsPorDezMil: 1700 }).ok, true);
+  assert.equal(calcularImportacao({ valor: 1629631, cotacao: 54321, remessaConforme: true, icmsPorDezMil: 1700 }).ok, false);
+});
+
+test("valor zero tem mensagem própria", () => {
+  const r = calcularImportacao({ valor: 0, cotacao: 50000, remessaConforme: true, icmsPorDezMil: 1700 });
+  assert.equal(r.erros[0].mensagem, "O valor da compra precisa ser maior que zero.");
+  const c = calcularImportacao({ valor: 10000, cotacao: 5000, remessaConforme: true, icmsPorDezMil: 1700 });
+  assert.match(c.erros[0].mensagem, /entre R\$ 1,00 e R\$ 50,00/);
+});

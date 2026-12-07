@@ -45,6 +45,22 @@ export function tabelaPrice(principal: number, taxa: number, n: number): LinhaDa
   return linhas;
 }
 
+// Tabela com a parcela fixa do contrato (Price com a parcela informada), à taxa que essa parcela
+// implica sobre o principal: a última parcela continua igual e os centavos que sobram do
+// arredondamento ficam nos juros dela, para a tabela fechar no total do contrato
+export function tabelaComParcela(principal: number, taxa: number, parcela: number, n: number): LinhaDaTabela[] {
+  const linhas: LinhaDaTabela[] = [];
+  let saldo = principal;
+  for (let k = 1; k <= n; k++) {
+    const ultima = k === n;
+    const juros = ultima ? Math.max(0, parcela - saldo) : Math.min(parcela, arredondar(saldo * taxa));
+    const amortizacao = ultima ? saldo : Math.min(saldo, parcela - juros);
+    saldo -= amortizacao;
+    linhas.push({ numero: k, parcela: ultima ? amortizacao + juros : parcela, juros, amortizacao, saldo });
+  }
+  return linhas;
+}
+
 export function tabelaSac(principal: number, taxa: number, n: number): LinhaDaTabela[] {
   const amortizacaoBase = arredondar(principal / n);
   const linhas: LinhaDaTabela[] = [];
@@ -118,4 +134,10 @@ export function liquidacaoAntecipada(parcelas: readonly number[], pagas: number,
 // "2,35%" a partir de 0,0235; com casas fixas
 export function percentual(taxa: number, casas = 2) {
   return `${(taxa * 100).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas })}%`;
+}
+
+// Diferença em pontos percentuais com duas casas, sem "-0" (−0,001 → "0,00")
+export function pontosPercentuais(pp: number) {
+  const v = Math.round(pp * 100) / 100;
+  return (v === 0 ? 0 : v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
