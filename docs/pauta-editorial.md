@@ -266,7 +266,7 @@ Buscas que ficaram de fora em `calculadora de reajuste de aluguel`, `reajuste al
 Buscas que ficaram de fora em `estabilidade gestante` e `demitida grávida o que fazer`:
 
 - **Vale um artigo:** nenhum novo com fonte oficial e busca suficientes.
-- **Cabe em página existente:** `demitida grávida perdi o bebê` → licença-maternidade (CLT, art. 395);
+- **Cabe em página existente:** `demitida grávida perdi o bebê` → licença-maternidade (CLT, art. 395) (**aplicado em 07/12/2026**, FAQ);
   `demitida grávida faltas` → faltas justificadas (CLT, art. 392, § 4º, II; **aplicado em 06/12/2026**); contrato de experiência
   com a Súmula 244, III (**aplicado em 05/12/2026**). Anotados nos docs com "Aplicar na próxima revisão".
 - **Não recomendo:** "não quero voltar" / "sou obrigada a voltar" (sem fonte oficial lida; só

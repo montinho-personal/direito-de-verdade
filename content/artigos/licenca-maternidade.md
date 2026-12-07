@@ -4,7 +4,7 @@ tituloSeo: "Licença-maternidade: 120 ou 180 dias, quem paga e valor"
 descricao: "Licença-maternidade: 120 dias, ou 180 na empresa do Empresa Cidadã, a partir de até 28 dias antes do parto. Veja quem paga, o valor e o salário-maternidade."
 categoria: trabalho
 publicadoEm: 2026-11-06
-atualizadoEm: 2026-11-13
+atualizadoEm: 2026-12-07
 faq:
   - pergunta: "A licença-maternidade é de 4 ou 6 meses?"
     resposta: "Pela CLT, 120 dias (cerca de 4 meses). Na empresa que participa do Programa Empresa Cidadã, a empregada pode pedir mais 60 dias, somando 180 (cerca de 6 meses), se fizer o pedido até o fim do primeiro mês após o parto (Lei 11.770/2008)."
@@ -16,8 +16,10 @@ faq:
     resposta: "Conta. A ausência durante a licença-maternidade não é considerada falta para as férias (CLT, artigo 131, II), então você não perde dias de férias por causa dela."
   - pergunta: "Mãe que adota tem licença-maternidade?"
     resposta: "Tem. A empregada que adota ou obtém guarda judicial para adoção de criança ou adolescente tem licença-maternidade nas mesmas condições, mediante o termo judicial de guarda (CLT, artigo 392-A)."
+  - pergunta: "Perdi o bebê. Tenho direito a licença?"
+    resposta: "Em caso de aborto não criminoso, comprovado por atestado médico oficial, a empregada tem 2 semanas de repouso remunerado e o direito de voltar à função que ocupava antes do afastamento (CLT, artigo 395). Leve o atestado à empresa logo que puder."
 fontes:
-  - nome: "CLT, artigos 131, 392, 392-A e 396, texto atualizado (Câmara dos Deputados)"
+  - nome: "CLT, artigos 131, 392, 392-A, 395 e 396, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html"
   - nome: "Lei nº 11.770/2008 (Programa Empresa Cidadã), artigo 1º, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/2008/lei-11770-9-setembro-2008-580284-normaatualizada-pl.html"
