@@ -46,6 +46,7 @@ do gov.br pedindo login).
 
 ## Pendente
 
+- **Aplicar na próxima revisão (08/12/2026):** na FAQ "Professor tem regra especial de aposentadoria?", link para `/artigos/aposentadoria-professor`.
 - **Aplicar na próxima revisão (08/12/2026):** link para `/artigos/aposentadoria-pcd` onde o texto cita regras próprias (pessoa com deficiência: LC 142).
 
 - **Aplicar na próxima revisão (08/12/2026):** link para o artigo novo da aposentadoria especial

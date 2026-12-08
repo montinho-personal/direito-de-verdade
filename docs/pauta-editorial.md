@@ -298,7 +298,7 @@ faculdade. Só pauta; criar continua sendo pedido do Renato. Na ordem em que far
    autocompletar de `aposentadoria especial`. O site não tem. Fonte: Lei Complementar 142/2013
    (Câmara) e página do INSS. Pesquisar `aposentadoria pcd` e `aposentadoria da pessoa com
    deficiência` no SerpApi antes.
-2. "Aposentadoria do professor 2026" — `aposentadoria especial professor` no autocompletar. Hoje
+2. **Publicado em 08/12/2026** — [doc](artigos/aposentadoria-professor.md), `/artigos/aposentadoria-professor`. "Aposentadoria do professor 2026" — `aposentadoria especial professor` no autocompletar. Hoje
    é só uma FAQ no artigo de aposentadoria 2026. Fonte: EC 103 (Câmara) e INSS. Atenção para
    não canibalizar: o artigo novo aprofunda; a FAQ passa a linkar.
 
