@@ -40,6 +40,8 @@ JSON em `prints/venda-casada/`. Celular, São Paulo.
 
 - Lei 8.137/1990 (crime contra as relações de consumo) e Lei 12.529/2011 (infração da ordem econômica): não lidas; fora.
 - Exemplos de cinema, consumação mínima e escola: procurar decisão do STJ ou orientação oficial de Procon antes de incluir.
+  **Aplicar na próxima revisão (08/12/2026):** os casos agora têm fonte e artigo próprio
+  (`/artigos/consumacao-minima`: Procon SC, Procon Sorocaba, STJ REsp 1.331.948, Lei SP 17.832/2023 art. 109). Na lista de exemplos, citar cinema e consumação mínima em uma linha com link para ele.
 - Anatel (PDF "O que é venda casada?") e FAQ do Banco Central: ler na próxima revisão.
 
 ## Decisões
