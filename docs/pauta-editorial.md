@@ -311,7 +311,7 @@ professor" (regra anterior a 1998, sem fonte lida); "quem tem 47 anos e 30 de co
   (Pendente), só com o STF lido.
 - Divergência 25 ou 30 anos do homem na regra permanente do professor → doc do professor (Pendente).
 - Média da PcD (100% ou 80% maiores) → doc da PcD (Pendente).
-- Links para PcD e professor → doc da aposentadoria 2026 (próxima revisão).
+- Links para PcD e professor → doc da aposentadoria 2026 (próxima revisão). **Aplicado em 08/12/2026.**
 
 ## Candidatos vindos das buscas que ficaram de fora (08/12/2026, 3 artigos novos)
 
@@ -337,7 +337,7 @@ geral); "tem como uma multa ser anulada?" (multa de trânsito, já coberta pelo 
 
 **Cabe em página existente:**
 - As 4 regras de transição da aposentadoria comum → já estão em `/artigos/aposentadoria-2026-regras`
-  (link para a aposentadoria especial anotado no doc dela).
+  (link para a aposentadoria especial anotado no doc dela). **Aplicado em 08/12/2026.**
 - Data do acórdão da ADI 6.309 e lista de agentes por tempo → doc da aposentadoria especial (Pendente).
 - Cinema e consumação mínima como exemplos → doc da venda casada (próxima revisão).
 - Academia e faculdade → doc da multa de fidelidade (próxima revisão, um link).

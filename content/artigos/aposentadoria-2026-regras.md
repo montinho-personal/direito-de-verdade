@@ -4,7 +4,7 @@ tituloSeo: "Aposentadoria 2026: regras, idade mínima e pontos"
 descricao: "Aposentadoria 2026: por idade, 62 anos (mulher) e 65 (homem). Na transição, 93 e 103 pontos ou 59,5 e 64,5 anos. Veja as regras do INSS e quanto vai receber."
 categoria: previdencia
 publicadoEm: 2026-10-24
-atualizadoEm: 2026-11-19
+atualizadoEm: 2026-12-08
 faq:
   - pergunta: "Quem tem direito a se aposentar pela regra antiga?"
     resposta: "Quem já tinha cumprido todos os requisitos de uma aposentadoria até 13 de novembro de 2019, quando a reforma entrou em vigor. Essa pessoa pode pedir a qualquer tempo, pelas regras da época (Emenda Constitucional 103/2019, artigo 3º). Quem ainda não tinha cumprido os requisitos naquela data segue as regras de transição ou as regras novas."
@@ -17,7 +17,7 @@ faq:
   - pergunta: "Como saber quanto tempo falta para me aposentar?"
     resposta: "Pelo **Meu INSS** (site ou aplicativo), na opção **Simular Aposentadoria**: ela mostra o tempo que falta em cada regra. A simulação usa os dados do seu cadastro (CNIS); se faltar algum vínculo, corrija antes de pedir."
   - pergunta: "Professor tem regra especial de aposentadoria?"
-    resposta: "Tem, com idade e tempo menores, contado só o tempo de magistério. Na regra de transição por idade, em 2026, são **54 anos e meio** (professora) e **59 anos e meio** (professor), com 25 e 30 anos de magistério."
+    resposta: "Tem, com idade e tempo menores, contado só o tempo de magistério. Na regra de transição por idade, em 2026, são **54 anos e meio** (professora) e **59 anos e meio** (professor), com 25 e 30 anos de magistério. As outras regras, os pontos e o valor estão no artigo sobre a [aposentadoria do professor](/artigos/aposentadoria-professor)."
 fontes:
   - nome: "Emenda Constitucional nº 103/2019, artigo 3º (direito adquirido), publicação original (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/emecon/2019/emendaconstitucional-103-12-novembro-2019-789412-publicacaooriginal-159409-pl.html"
@@ -83,7 +83,7 @@ O pedágio de 100% e a aposentadoria por idade não mudam.
 
 ### Quem tem 57 anos e 25 anos de contribuição pode se aposentar?
 
-**Ainda não, pelas regras gerais.** Os pontos, a idade mínima progressiva e o pedágio de 100% exigem pelo menos **30 anos de contribuição** (mulher) ou 35 (homem). Com 25 anos de contribuição, o caminho é a **aposentadoria por idade**: aos **62 anos** (mulher) ou **65 anos** (homem), com pelo menos 15 anos de contribuição. Professores e quem trabalhou em atividade especial têm regras próprias.
+**Ainda não, pelas regras gerais.** Os pontos, a idade mínima progressiva e o pedágio de 100% exigem pelo menos **30 anos de contribuição** (mulher) ou 35 (homem). Com 25 anos de contribuição, o caminho é a **aposentadoria por idade**: aos **62 anos** (mulher) ou **65 anos** (homem), com pelo menos 15 anos de contribuição. Professores, [pessoas com deficiência](/artigos/aposentadoria-pcd) e quem trabalhou em [atividade especial](/artigos/aposentadoria-especial) têm regras próprias.
 
 ## Quanto vou receber de aposentadoria?
 

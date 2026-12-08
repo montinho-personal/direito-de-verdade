@@ -46,12 +46,12 @@ do gov.br pedindo login).
 
 ## Pendente
 
-- **Aplicar na próxima revisão (08/12/2026):** na FAQ "Professor tem regra especial de aposentadoria?", link para `/artigos/aposentadoria-professor`.
-- **Aplicar na próxima revisão (08/12/2026):** link para `/artigos/aposentadoria-pcd` onde o texto cita regras próprias (pessoa com deficiência: LC 142).
+- **Aplicar na próxima revisão (08/12/2026):** na FAQ "Professor tem regra especial de aposentadoria?", link para `/artigos/aposentadoria-professor`. **Aplicado em 08/12/2026** (frase no fim da FAQ).
+- **Aplicar na próxima revisão (08/12/2026):** link para `/artigos/aposentadoria-pcd` onde o texto cita regras próprias (pessoa com deficiência: LC 142). **Aplicado em 08/12/2026** ("pessoas com deficiência" na frase das regras próprias, seção dos 25 anos; LC 142, conferida na Câmara).
 
 - **Aplicar na próxima revisão (08/12/2026):** link para o artigo novo da aposentadoria especial
   (`/artigos/aposentadoria-especial`), onde o texto fala de quem trabalha exposto a agentes
-  nocivos, se houver frase para isso; sem frase nova só para o link.
+  nocivos, se houver frase para isso; sem frase nova só para o link. **Aplicado em 08/12/2026** ("atividade especial", na mesma frase).
 
 - Da pesquisa de 18/11/2026: calendário e reajuste dos aposentados em 2026 ("aposentadoria 2026 calendário", "pagamento", "datas", "reajuste"); aposentadoria especial 2026 (pauta). "Regra antiga" (direito adquirido até 13/11/2019): **Aplicado em 19/11/2026** (FAQ, EC 103, art. 3º, conferido na Câmara).
 
