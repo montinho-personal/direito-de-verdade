@@ -740,3 +740,24 @@ Lembrar o Renato desta lista a cada entrega.
 - 13º do INSS: decreto de antecipação e tabela de pagamentos do ano em `/artigos/13-salario-aposentados-inss` (janeiro).
 - Aposentadoria: pontos e idade da transição (1º de janeiro), mínimo e teto em `/artigos/aposentadoria-2026-regras`.
 - CNH sem autoescola: Resolução Contran 1.020/2025 (novas resoluções e decisões judiciais), toxicológico e manual do exame prático em `/artigos/cnh-sem-autoescola`.
+
+## Candidatos vindos das buscas que ficaram de fora (08/12/2026, IR sobre aluguel e alienação parental)
+
+Só pauta, na ordem em que faria.
+
+1. **Vale (ferramenta):** "Calculadora do carnê-leão do aluguel" — a visão de IA de `carnê leão
+   aluguel` cita uma calculadora de imobiliária e o autocompletar pede "tabela 2026" e "o que pode
+   ser deduzido". Motor já existe (`parametros-2026.ts`, redução do art. 3º-A); falta o modo sem
+   INSS, com as quatro exclusões e o desconto simplificado. Só se o Renato quiser ferramenta.
+2. **Vale um artigo (conferir a busca antes):** "Denúncia falsa: denunciação caluniosa e
+   comunicação falsa de crime" — citados pela cartilha do MPCE no artigo de alienação parental,
+   com fonte no Código Penal (Câmara). Pesquisar `denunciação caluniosa` e `denúncia falsa é crime`.
+3. **Cabe em página existente:** redução anual do IR (art. 11-A) na declaração de 2027 → artigo da
+   isenção até R$ 5 mil, quando a Receita publicar as regras da declaração 2027; link para o
+   artigo de alienação parental no da guarda compartilhada (anotado no doc dela); link para o
+   artigo do aluguel na calculadora de IR (anotado no doc dela).
+4. **Não recomendo:** "carnê-leão como preencher" campo a campo (a tela muda; o artigo aponta o
+   serviço oficial); "como não pagar imposto sobre aluguel" com holding (consultoria, sem fonte
+   oficial lida); "imposto de renda aluguel 2025" (ano passado); "alienação parental da cadeia",
+   "idoso" e "inversa" (sem lei própria; a Lei 12.318 trata de criança e adolescente); "valor de
+   uma ação de alienação parental" (honorário sem tabela oficial; o site não indica escritório).
