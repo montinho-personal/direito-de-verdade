@@ -51,6 +51,8 @@ Revisão da rotina diária, 2 buscas, celular, São Paulo. JSON em `prints/multa
 
 ## Pendente
 
+- **Aplicar na próxima revisão (08/12/2026):** link para `/artigos/multa-cancelamento-academia-e-faculdade` onde o texto disser que a regra da Anatel é só de telecom (academia e faculdade seguem o CDC e o Procon).
+
 - ~~Texto integral da Res. 765/2023~~: lido em 21/11/2026; numeração conferida (arts. 31, 36, 37, 38, 82 a 85) e prazo do cancelamento incluído.
 - Mudança de endereço para local sem cobertura: a Res. 765 não lista como caso sem multa (art. 37, § 2º); o artigo diz isso. Se houver decisão da Anatel ou do STJ, rever.
 - ~~Parcelas de aparelho~~: resolvido pela Res. 765, art. 37, § 3º (21/11/2026).

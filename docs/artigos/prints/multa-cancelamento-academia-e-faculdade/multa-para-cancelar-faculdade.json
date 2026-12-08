@@ -1,0 +1,119 @@
+{
+  "busca": "multa para cancelar faculdade",
+  "autocompletar_de": "multa para cancelar faculdade",
+  "data": "2026-12-08",
+  "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+  "autocompletar": [
+    "tem multa para cancelar faculdade",
+    "quanto é a multa para cancelar a faculdade",
+    "tem que pagar multa para cancelar a faculdade"
+  ],
+  "as_pessoas_tambem_perguntam": [
+    "Uma academia pode cobrar 20% de multa por cancelamento?",
+    "É possível trancar a faculdade e voltar depois?",
+    "Tem como uma multa ser anulada?",
+    "O que a lei diz sobre cancelamento de cursos?"
+  ],
+  "outras_pessoas_pesquisaram": [],
+  "visao_de_ia": {
+    "texto": [
+      "Na maioria dos casos, a multa para cancelar a faculdade não deve ultrapassar de 10% a 20% — e só pode ser cobrada se estiver prevista no contrato. Além disso, pela lei brasileira e pelo Código de Defesa do Consumidor (CDC), cobranças abusivas são proibidas.",
+      "Como costuma funcionar a cobrança",
+      "Se houver previsão no contrato: A multa geralmente incide sobre o valor das mensalidades que ainda iriam vencer (no período contratado, como o semestre) ou sobre o valor da matrícula, ficando comumente entre 10% e 20%. ; Antes do início das aulas: A cobrança de multa costuma ser limitada (quando prevista em contrato, até 20% sobre a matrícula em normas estaduais como a do Paraná, enquanto orientações de defesa do consumidor apontam que a desistência antes do início das aulas sem prestação de serviço pode gerar direito à devolução dos valores pagos, evitando vantagem excessiva ). ; Após o início das aulas: Se você cancelar no meio do período, em geral paga pelos dias/meses já cursados e pode haver multa sobre as parcelas vincendas (o que ainda falta pagar do período), não sobre todo o curso inteiro de forma desproporcional. ; Compra online (até 7 dias): Se a matrícula ou curso foi contratado à distância/online, o CDC prevê o direito de arrependimento em até 7 dias contados da assinatura ou do recebimento do serviço/material.",
+      "O que a faculdade não pode fazer",
+      "Cobrar multa abusiva: Percentuais altos (como 30% ou mais sobre valores totais/remanescentes sem justificativa proporcional) são frequentemente contestados e reduzidos na Justiça e nos órgãos de defesa do consumidor com base no CDC e no Código Civil. ; Reter documentos: A faculdade não pode reter histórico escolar ou documentos de transferência por falta de pagamento ou cancelamento. ; Cobrar sem previsão prévia: Encargos ou multas que não constam ou não foram informados de forma clara no contrato não devem ser exigidos.",
+      "Dica prática antes de pedir o cancelamento",
+      "Leia o contrato para conferir as cláusulas de rescisão, prazos de calendário acadêmico e percentuais de multa. ; Veja se \"trancar\" faz mais sentido do que cancelar: muitas instituições não cobram multa nem mensalidades durante o trancamento temporário (verifique as regras da sua faculdade). ; Formalize o pedido por escrito (protocolo, e-mail ou portal) e guarde comprovantes. Se houver cobrança que você considere abusiva, procure o Procon ou a Defensoria Pública/Juizado Especial.",
+      "Se quiser me dizer se você já começou as aulas, se o contrato é presencial ou EAD e qual multa estão cobrando, eu te ajudo a analisar os pontos de atenção."
+    ],
+    "fontes": [
+      {
+        "fonte": "YouTube",
+        "url": "https://www.youtube.com/watch?t=51&v=bUl3uxkjqtQ"
+      },
+      {
+        "fonte": "Assembleia Legislativa do Paraná",
+        "url": "https://iniciativas.assembleia.pr.leg.br/agora-e-lei/lei/multas-por-cancelamento-de-matriculas-nao-devem-ser-maior-que-20-do-valor-original"
+      },
+      {
+        "fonte": "www.bibliotecajuridica.sp.gov.br",
+        "url": "https://www.bibliotecajuridica.sp.gov.br/desistencia-de-matricula-saiba-como-ter-reembolso-do-valor/"
+      },
+      {
+        "fonte": "falaadv.com",
+        "url": "https://falaadv.com/direito/como-fazer-distrato-de-contrato-de-prestacao-de-servicos-educacionais"
+      },
+      {
+        "fonte": "www.jnjur.com.br",
+        "url": "https://www.jnjur.com.br/l/problema-aluno-que-pagou-mensalidade-antecipada-da-universidade-e-desistiu-do-contrato-e-matricula/"
+      },
+      {
+        "fonte": "YouTube",
+        "url": "https://www.youtube.com/watch?t=34&v=PbJhM0Lktac"
+      },
+      {
+        "fonte": "Galícia Educação",
+        "url": "https://ajuda.galiciaeducacao.com.br/artigos/24779825748507-se-eu-desejar-cancelar-meu-curso-pago-alguma-multa"
+      },
+      {
+        "fonte": "Instagram",
+        "url": "https://www.instagram.com/p/Dbl7MGCDyJ9/"
+      },
+      {
+        "fonte": "Reclame AQUI",
+        "url": "https://www.reclameaqui.com.br/ser-educacional/cancelamento-de-matricula-multa-contratual-e-taxa-administrativa-abusivas_a1hTSYwnl4C0XN4i/"
+      },
+      {
+        "fonte": "Anhembi Morumbi",
+        "url": "https://portal.anhembi.br/blog/quando-trancar-a-faculdade/"
+      }
+    ]
+  },
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "Cancelamento de Matrícula. Multa contratual e taxa administrativa abusivas. - Ser Educacional",
+      "endereco": "https://www.reclameaqui.com.br/ser-educacional/cancelamento-de-matricula-multa-contratual-e-taxa-administrativa-abusivas_a1hTSYwnl4C0XN4i/"
+    },
+    {
+      "posicao": 2,
+      "titulo": "Multas por cancelamento de matrículas não devem ser maior que 20% do valor original - Agora é Lei | Iniciativas - Assembleia Legislativa do Paraná | ALEP",
+      "endereco": "https://iniciativas.assembleia.pr.leg.br/agora-e-lei/lei/multas-por-cancelamento-de-matriculas-nao-devem-ser-maior-que-20-do-valor-original"
+    },
+    {
+      "posicao": 3,
+      "titulo": "PROBLEMA: Aluno que pagou mensalidade antecipada da Universidade e desistiu do contrato e matrícula. - João Neto Advocacia",
+      "endereco": "https://www.jnjur.com.br/l/problema-aluno-que-pagou-mensalidade-antecipada-da-universidade-e-desistiu-do-contrato-e-matricula/"
+    },
+    {
+      "posicao": 4,
+      "titulo": "Cobrança abusiva de multa sob [Editado pelo Reclame Aqui] - Centro Universitário UniÚnica",
+      "endereco": "https://www.reclameaqui.com.br/unipac-ipatinga/cobranca-abusiva-de-multa-sob-editado-pelo-reclame-aqui_SH6cD1s29uU5j4BM/"
+    },
+    {
+      "posicao": 5,
+      "titulo": "Guia Universitário Estaciando Regras de Cancelamento Parte 3",
+      "endereco": "https://www.youtube.com/watch?v=PbJhM0Lktac"
+    },
+    {
+      "posicao": 6,
+      "titulo": "Se eu desejar cancelar meu curso, pago alguma multa? | Central de Ajuda Galícia",
+      "endereco": "https://ajuda.galiciaeducacao.com.br/artigos/24779825748507-se-eu-desejar-cancelar-meu-curso-pago-alguma-multa"
+    },
+    {
+      "posicao": 7,
+      "titulo": "Distrato Contrato Escola ou Faculdade: Regras de Multa e Direitos - FalaAdv",
+      "endereco": "https://falaadv.com/direito/como-fazer-distrato-de-contrato-de-prestacao-de-servicos-educacionais"
+    },
+    {
+      "posicao": 8,
+      "titulo": "Multa para cancelar curso online: quando é abusiva e como contestar",
+      "endereco": "https://cursosonlinedobrasil.com.br/multa-para-cancelar-curso"
+    },
+    {
+      "posicao": 9,
+      "titulo": "Muitas dúvidas e informações erradas cercam o assunto de desistência e cancelamento de ...",
+      "endereco": "https://www.instagram.com/p/Dbl7MGCDyJ9/"
+    }
+  ]
+}

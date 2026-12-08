@@ -352,7 +352,7 @@ Das revisões de recurso de multa de trânsito e lista de material escolar. Só 
 
 Das revisões de multa de fidelidade e benefício do INSS negado. Só pauta.
 
-**Vale um artigo:** "Multa para cancelar academia ou faculdade" (Smart Fit, Anhanguera no autocompletar) — só se houver fonte oficial (CDC e orientação de Procon ou Senacon); escrever sem nome de marca. Antes, pesquisar `multa cancelamento academia` no SerpApi.
+**Vale um artigo:** "Multa para cancelar academia ou faculdade" (Smart Fit, Anhanguera no autocompletar) — só se houver fonte oficial (CDC e orientação de Procon ou Senacon); escrever sem nome de marca. Antes, pesquisar `multa cancelamento academia` no SerpApi. **Publicado em 08/12/2026** — [doc](artigos/multa-cancelamento-academia-e-faculdade.md), `/artigos/multa-cancelamento-academia-e-faculdade`.
 
 **Não recomendo:** "multa contratual de 20% é legal?" (contrato em geral, sem regra única); páginas por operadora (Vivo, Claro, TIM, Sky: nome de marca; a regra é a mesma); "recurso extraordinário / inominado INSS" (recursos judiciais, público de advogado); "por que o recurso demora" e "o que fazer enquanto aguardo" (sem fonte); "benefício negado quem paga" (intenção pouco clara); status do Meu INSS ("concluído", "em análise", "protocolo tarefa": sem definição oficial).
 
