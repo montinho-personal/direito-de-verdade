@@ -419,7 +419,7 @@ Das revisões de multa de fidelidade e benefício do INSS negado. Só pauta.
 
 Das revisões de guarda compartilhada e licença-paternidade. Só pauta.
 
-**Vale um artigo:** "Alienação parental" (Lei 12.318/2010, texto na Câmara) — já anotada no doc da guarda como tema próprio; antes de pautar, fazer a pesquisa do SerpApi para ver a busca real.
+**Vale um artigo:** "Alienação parental" (Lei 12.318/2010, texto na Câmara) — já anotada no doc da guarda como tema próprio; antes de pautar, fazer a pesquisa do SerpApi para ver a busca real. **Publicado em 08/12/2026** — [doc](artigos/alienacao-parental.md), `/artigos/alienacao-parental`.
 
 **Não recomendo:** "desvantagem da guarda compartilhada" (opinião, sem fonte); "o que o juiz pergunta na audiência de pensão" (sem fonte oficial; o que existe é relato de advogado); "guarda compartilhada pensão nova lei" (não há lei nova; o Pix Pensão já está no artigo de pensão); "licença-paternidade do professor" (depende do vínculo e do estatuto de cada rede); "licença-paternidade durante as férias" (sem fonte).
 
