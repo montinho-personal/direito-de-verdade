@@ -294,7 +294,7 @@ Dos artigos de aposentadoria especial, consumação mínima e multa de cancelame
 faculdade. Só pauta; criar continua sendo pedido do Renato. Na ordem em que faria:
 
 **Vale um artigo:**
-1. "Aposentadoria da pessoa com deficiência: regras e tempo" — `aposentadoria pcd` no
+1. **Publicado em 08/12/2026** — [doc](artigos/aposentadoria-pcd.md), `/artigos/aposentadoria-pcd`. "Aposentadoria da pessoa com deficiência: regras e tempo" — `aposentadoria pcd` no
    autocompletar de `aposentadoria especial`. O site não tem. Fonte: Lei Complementar 142/2013
    (Câmara) e página do INSS. Pesquisar `aposentadoria pcd` e `aposentadoria da pessoa com
    deficiência` no SerpApi antes.

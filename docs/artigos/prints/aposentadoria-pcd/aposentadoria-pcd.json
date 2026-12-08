@@ -1,0 +1,123 @@
+{
+  "busca": "aposentadoria pcd",
+  "autocompletar_de": "aposentadoria pcd",
+  "data": "2026-12-08",
+  "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+  "autocompletar": [
+    "aposentadoria pcd lei 142",
+    "aposentadoria pcd por tempo de contribuição",
+    "aposentadoria pcd lei 142 quem tem direito",
+    "aposentadoria pcd por idade",
+    "aposentadoria pcd mulher",
+    "aposentadoria pcd como funciona",
+    "aposentadoria pcd lei",
+    "aposentadoria pcd da lei 142 como funciona",
+    "aposentadoria pcd tem direito a décimo terceiro",
+    "aposentadoria pcd pode continuar trabalhando",
+    "aposentadoria pcd requisitos",
+    "aposentadoria pcd quais doenças",
+    "aposentadoria pcd mulher tempo de contribuição",
+    "aposentadoria pcd tempo de contribuição homem",
+    "aposentadoria pcd por tempo de contribuição requisitos"
+  ],
+  "as_pessoas_tambem_perguntam": [
+    "Quem é PcD se aposenta com quantos anos?",
+    "Quem se aposenta pelo PcD ganha quanto?",
+    "É vantagem se aposentar como PcD?",
+    "Quais PcD têm direito a aposentadoria especial?"
+  ],
+  "outras_pessoas_pesquisaram": [
+    "Aposentadoria para PCD por tempo de contribuição",
+    "Aposentadoria PCD Lei",
+    "Aposentadoria PCD por idade",
+    "Aposentadoria PCD quais doenças",
+    "Valor da aposentadoria PCD",
+    "Aposentadoria PCD Lei 142",
+    "Aposentadoria PCD quem tem direito",
+    "Aposentadoria PCD mulher",
+    "Aposentadoria PCD servidor público",
+    "Aposentadoria PCD pode continuar trabalhando",
+    "Aposentadoria PcD requisitos homem",
+    "Aposentadoria PCD homem"
+  ],
+  "visao_de_ia": {
+    "texto": [
+      "A aposentadoria da pessoa com deficiência (PcD) no INSS [Início do texto destacado] permite pedir o benefício com tempo de contribuição reduzido ou idade menor, de acordo com a deficiência de longo prazo (física, mental, intelectual ou sensorial) comprovada por perícia médica e avaliação social [Fim do texto destacado] .",
+      "1. Por tempo de contribuição (sem idade mínima)",
+      "Exige carência mínima de 180 meses na condição de pessoa com deficiência e o tempo de contribuição conforme o grau:",
+      "Deficiência grave: 25 anos (homem) ou 20 anos (mulher). ; Deficiência moderada: 29 anos (homem) ou 24 anos (mulher). ; Deficiência leve: 33 anos (homem) ou 28 anos (mulher).",
+      "2. Por idade (qualquer grau)",
+      "Exige pelo menos 15 anos (180 meses) de contribuição ou atividade rural na condição de PcD, além da idade mínima:",
+      "Homens: 60 anos de idade. ; Mulheres: 55 anos de idade.",
+      "Pontos importantes",
+      "Não exige incapacidade: Você não precisa estar afastado nem incapaz de trabalhar, e pode continuar trabalhando após se aposentar. ; Tempo comum: Períodos trabalhados sem deficiência podem ser convertidos usando tabelas de multiplicadores do INSS. ; Como pedir: A solicitação é feita pelo aplicativo ou site Meu INSS (com conta Gov.br) ou pelo telefone 135, com prazo médio de análise de 45 dias corridos.",
+      "Para conferir tabelas de conversão e detalhes sobre o cálculo, veja o guia de aposentadoria PCD do Barbieri Advogados ou o guia completo da aposentadoria da pessoa com deficiência do Previdenciarista.",
+      "Se quiser, me conte:",
+      "Qual modalidade você mira (por tempo de contribuição ou por idade) ; Quanto tempo de contribuição e qual idade você tem hoje ; Qual a condição/deficiência e há quanto tempo ela existe",
+      "Com isso, posso ajudar a ver quais regras se aplicam ao seu caso e quais documentos costumam ser mais importantes."
+    ],
+    "fontes": [
+      {
+        "fonte": "Barbieri Advogados",
+        "url": "https://www.barbieriadvogados.com/aposentadoria-pcd/"
+      },
+      {
+        "fonte": "www.gov.br",
+        "url": "https://www.gov.br/pt-br/servicos/solicitar-aposentadoria-da-pessoa-com-deficiencia-por-tempo-de-contribuicao"
+      },
+      {
+        "fonte": "www.gov.br",
+        "url": "https://www.gov.br/pt-br/servicos/solicitar-aposentadoria-por-idade-de-pessoa-com-deficiencia"
+      },
+      {
+        "fonte": "Bocchi Advogados",
+        "url": "https://bocchiadvogados.com.br/aposentadoria-para-pessoa-com-deficiencia/"
+      },
+      {
+        "fonte": "Previdenciarista",
+        "url": "https://previdenciarista.com/blog/aposentadoria-pessoa-com-deficiencia/"
+      },
+      {
+        "fonte": "Secretaria de Estado da Saúde de São Paulo",
+        "url": "http://www.saude.sp.gov.br/coordenadoria-de-recursos-humanos/areas-da-crh/grupo-de-gestao-de-pessoas/ggp/ncts/conteudo-ncts/aposentadoria-da-pessoa-com-deficiencia"
+      }
+    ]
+  },
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "Solicitar Aposentadoria da Pessoa com Deficiência por Tempo de Contribuição - GOV.BR",
+      "endereco": "https://www.gov.br/pt-br/servicos/solicitar-aposentadoria-da-pessoa-com-deficiencia-por-tempo-de-contribuicao"
+    },
+    {
+      "posicao": 2,
+      "titulo": "Aposentadoria PCD: regras, graus, valor e como pedir ao INSS",
+      "endereco": "https://www.barbieriadvogados.com/aposentadoria-pcd/"
+    },
+    {
+      "posicao": 3,
+      "titulo": "Aposentadoria PCD: quais doenças dão direito ao benefício no INSS?",
+      "endereco": "https://www.rsadvocaciaprevidenciaria.com.br/blog/aposentadoria-pcd-quais-doencas-dao-direito-ao-beneficio-no-inss"
+    },
+    {
+      "posicao": 4,
+      "titulo": "Aposentadoria PcD 2027: por idade e tempo de contribuição (Lei 142)",
+      "endereco": "https://bocchiadvogados.com.br/aposentadoria-para-pessoa-com-deficiencia/"
+    },
+    {
+      "posicao": 5,
+      "titulo": "APOSENTADORIA DA PESSOA COM DEFICIÊNCIA - Secretaria da Saúde - Governo do Estado de São Paulo",
+      "endereco": "http://www.saude.sp.gov.br/coordenadoria-de-recursos-humanos/areas-da-crh/grupo-de-gestao-de-pessoas/ggp/ncts/conteudo-ncts/aposentadoria-da-pessoa-com-deficiencia"
+    },
+    {
+      "posicao": 6,
+      "titulo": "Aposentadoria da pessoa com deficiência: requisitos, valor e como pedir",
+      "endereco": "https://koetzadvocacia.com.br/aposentadoria-da-pessoa-com-deficiencia/"
+    },
+    {
+      "posicao": 7,
+      "titulo": "Aposentadoria PcD 2025: Como funciona e quais são os tipos",
+      "endereco": "https://www.migalhas.com.br/depeso/424703/aposentadoria-pcd-2025-como-funciona-e-quais-sao-os-tipos"
+    }
+  ]
+}

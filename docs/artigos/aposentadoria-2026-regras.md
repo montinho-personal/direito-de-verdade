@@ -46,6 +46,8 @@ do gov.br pedindo login).
 
 ## Pendente
 
+- **Aplicar na próxima revisão (08/12/2026):** link para `/artigos/aposentadoria-pcd` onde o texto cita regras próprias (pessoa com deficiência: LC 142).
+
 - **Aplicar na próxima revisão (08/12/2026):** link para o artigo novo da aposentadoria especial
   (`/artigos/aposentadoria-especial`), onde o texto fala de quem trabalha exposto a agentes
   nocivos, se houver frase para isso; sem frase nova só para o link.
