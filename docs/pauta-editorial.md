@@ -288,6 +288,31 @@ Buscas que ficaram de fora em `barulho do vizinho` e `lei do silêncio horário`
   nacional); meu vizinho reclama do barulho do meu filho (sem fonte que fixe o tolerável);
   horários de outras cidades (RJ, Curitiba, Recife...: uma página por cidade seria rasa).
 
+## Candidatos vindos das buscas que ficaram de fora (08/12/2026, aposentadoria PcD e do professor)
+
+Só pauta; criar continua sendo pedido do Renato. Na ordem em que faria:
+
+**Vale um artigo (ferramenta):** "Calculadora de aposentadoria: em qual regra de transição eu me
+encaixo" (pontos, idade mínima, pedágios de 50% e 100%, professor e PcD por tempo) —
+"calculadora aposentadoria professor" e "simulação de aposentadoria" em outras pesquisas; o site
+não tem calculadora de aposentadoria. Regras todas na EC 103 e nas páginas do INSS já lidas. Antes,
+pesquisar `calculadora de aposentadoria` e `simulador aposentadoria inss` no SerpApi (formato: se
+os primeiros forem ferramentas, a peça é ferramenta).
+
+**Não recomendo:** aposentadoria de servidor público, municipal, estadual, federal ou do DF
+(cada regime próprio tem regra própria; uma página por regime seria rasa e fora do INSS);
+"professores podem ter 3 aposentadorias?" (acúmulo de cargos públicos, sem fonte lida);
+"aposentadoria professor pcd" (combinação sem fonte oficial); "aposentadoria proporcional do
+professor" (regra anterior a 1998, sem fonte lida); "quem tem 47 anos e 30 de contribuição" e
+"56 anos e 30 de contribuição" (casos pessoais; as regras estão nos artigos).
+
+**Cabe em página existente:**
+- Decisões do STF sobre o professor (redução de 5 anos, combinação de regras) → doc do professor
+  (Pendente), só com o STF lido.
+- Divergência 25 ou 30 anos do homem na regra permanente do professor → doc do professor (Pendente).
+- Média da PcD (100% ou 80% maiores) → doc da PcD (Pendente).
+- Links para PcD e professor → doc da aposentadoria 2026 (próxima revisão).
+
 ## Candidatos vindos das buscas que ficaram de fora (08/12/2026, 3 artigos novos)
 
 Dos artigos de aposentadoria especial, consumação mínima e multa de cancelamento de academia e
