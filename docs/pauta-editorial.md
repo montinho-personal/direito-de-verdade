@@ -288,6 +288,37 @@ Buscas que ficaram de fora em `barulho do vizinho` e `lei do silêncio horário`
   nacional); meu vizinho reclama do barulho do meu filho (sem fonte que fixe o tolerável);
   horários de outras cidades (RJ, Curitiba, Recife...: uma página por cidade seria rasa).
 
+## Candidatos vindos das buscas que ficaram de fora (08/12/2026, 3 artigos novos)
+
+Dos artigos de aposentadoria especial, consumação mínima e multa de cancelamento de academia e
+faculdade. Só pauta; criar continua sendo pedido do Renato. Na ordem em que faria:
+
+**Vale um artigo:**
+1. "Aposentadoria da pessoa com deficiência: regras e tempo" — `aposentadoria pcd` no
+   autocompletar de `aposentadoria especial`. O site não tem. Fonte: Lei Complementar 142/2013
+   (Câmara) e página do INSS. Pesquisar `aposentadoria pcd` e `aposentadoria da pessoa com
+   deficiência` no SerpApi antes.
+2. "Aposentadoria do professor 2026" — `aposentadoria especial professor` no autocompletar. Hoje
+   é só uma FAQ no artigo de aposentadoria 2026. Fonte: EC 103, art. 19 e 20, e INSS. Atenção para
+   não canibalizar: o artigo novo aprofunda; a FAQ passa a linkar.
+
+**Não recomendo:** "aposentadoria especial do vigilante foi aprovada" (sem fonte oficial lida;
+volta se o STF ou o INSS publicarem algo); "últimas notícias sobre a Previdência" (genérico);
+"sou obrigado a pagar antes de consumir?" (ficha pré-paga, sem fonte oficial); consumação
+mínima em praias com nome (Praia Grande, Porto Seguro, Porto de Galinhas: local, sem fonte) e
+casas noturnas e redes de cinema com nome (marca); "qual foi o primeiro filme do mundo?" (fora do
+tema); "é possível trancar a faculdade e voltar depois?" (regra de cada faculdade, sem fonte
+geral); "tem como uma multa ser anulada?" (multa de trânsito, já coberta pelo recurso de multa).
+
+**Cabe em página existente:**
+- As 4 regras de transição da aposentadoria comum → já estão em `/artigos/aposentadoria-2026-regras`
+  (link para a aposentadoria especial anotado no doc dela).
+- Data do acórdão da ADI 6.309 e lista de agentes por tempo → doc da aposentadoria especial (Pendente).
+- Cinema e consumação mínima como exemplos → doc da venda casada (próxima revisão).
+- Academia e faculdade → doc da multa de fidelidade (próxima revisão, um link).
+- Lei do Paraná (multa de matrícula até 20%) → doc da multa de academia e faculdade (Pendente).
+- "Consumação mínima pode voltar" (projeto não identificado) → alerta de regra da rotina mensal.
+
 ## Candidatos vindos das buscas que ficaram de fora (28/11/2026, rotina diária)
 
 Da revisão de usucapião. Só pauta.
