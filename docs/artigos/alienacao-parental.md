@@ -42,6 +42,8 @@ autocompletares (visões de IA completas).
 
 ## Pendente
 
+- **Aplicar na próxima revisão (08/12/2026):** no H3 do BO, onde cita o Conselho Tutelar, linkar `/artigos/conselho-tutelar-barueri` só se fizer sentido para o leitor nacional (provavelmente não: o artigo é nacional). Decidir na revisão.
+
 - **Revogação:** acompanhar a votação da redação final na CCJC e a chegada ao Senado. Entra na
   rotina mensal de alerta de regra; mudou, revisar o lead, a FAQ e o H2 da revogação no mesmo dia.
 - **Art. 699 do CPC:** citado só como "o projeto muda"; o texto atual do artigo não foi lido.

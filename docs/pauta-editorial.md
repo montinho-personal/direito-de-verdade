@@ -242,7 +242,18 @@ próprio, com pesquisa no SerpApi em Barueri; um de cada vez.
 | ordem | página | buscas | status |
 |---|---|---|---|
 | 1 | Fórum de Barueri | `fórum de barueri` (autocompletar com telefone, endereço, horário, varas, consulta) | **publicado em 08/12/2026** — [doc](artigos/forum-de-barueri.md), `/artigos/forum-de-barueri` |
-| 2 | Conselho Tutelar de Barueri | `conselho tutelar barueri` (telefone, WhatsApp, 1 e 2, endereço, denúncia, 24 horas) | em produção |
+| 2 | Conselho Tutelar de Barueri | `conselho tutelar barueri` (telefone, WhatsApp, 1 e 2, endereço, denúncia, 24 horas) | **publicado em 08/12/2026** — [doc](artigos/conselho-tutelar-barueri.md), `/artigos/conselho-tutelar-barueri` |
+
+**Buscas que ficaram de fora (08/12/2026):**
+
+1. **Vale um artigo (local):** "Lei do silêncio em Barueri" — apareceu no PAA de `conselho
+   tutelar barueri` e junta com o candidato do PSIU de São Paulo (03/12). Só com a lei municipal
+   de Barueri lida (Câmara ou Prefeitura); pesquisar `lei do silêncio barueri` antes.
+2. **Cabe em página existente:** telefones das varas do Fórum de Barueri, quando o TJSP publicar
+   (anotado no doc do fórum); qual Conselho Tutelar atende cada bairro, quando achar a lei
+   municipal (anotado no doc do conselho).
+3. **Não recomendo:** e-mail da Ouvidoria de Barueri (outro serviço, sem relação com direito);
+   "conselho tutelar fotos"; nomes de conselheiros e de juízes (mudam e não ajudam quem procura).
 
 ## Pautas do lançamento do GTA 6 (20/11/2026)
 
