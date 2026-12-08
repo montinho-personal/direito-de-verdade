@@ -1,0 +1,123 @@
+{
+  "busca": "fórum de barueri",
+  "autocompletar_de": "fórum de barueri",
+  "data": "2026-12-08",
+  "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+  "autocompletar": [
+    "fórum de barueri 1 vara cível telefone",
+    "fórum de barueri endereço",
+    "fórum de barueri horário de funcionamento",
+    "fórum de barueri 2 vara cível telefone",
+    "fórum de barueri telefone",
+    "fórum de barueri consulta de processos",
+    "forum de barueri sp",
+    "forum de barueri trabalhista",
+    "forum cível de barueri",
+    "forum de barueri sp telefone",
+    "forum de barueri abre hoje",
+    "fórum de barueri está aberto",
+    "fórum de barueri está aberto hoje",
+    "forum de barueri civil",
+    "forum de barueri criminal"
+  ],
+  "as_pessoas_tambem_perguntam": [
+    "Que horas abre o Fórum de Barueri?",
+    "O que o forum resolve?",
+    "Qual é a comarca de Barueri?",
+    "Qual é o número de telefone do Forum Barueri?"
+  ],
+  "outras_pessoas_pesquisaram": [
+    "Fórum de barueri consulta de processos",
+    "Novo fórum de Barueri telefone",
+    "Fórum de Barueri horário de funcionamento",
+    "Fórum de Barueri endereço",
+    "Fórum de Barueri 1 vara cível telefone",
+    "Fórum de Barueri 2 vara cível telefone",
+    "Fórum de Barueri Trabalhista",
+    "Fórum Barueri Civil",
+    "Fórum Barueri pequenas causas",
+    "Forum barueri alphaville",
+    "Forum barueri criminal",
+    "Endereço forum Trabalhista barueri"
+  ],
+  "visao_de_ia": {
+    "texto": [],
+    "fontes": []
+  },
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "Poder Judiciário - Prefeitura de Barueri",
+      "endereco": "https://portal.barueri.sp.gov.br/cidadao/conheca-barueri/poder-judiciario-de-barueri"
+    },
+    {
+      "posicao": 2,
+      "titulo": "Inaugurado novo fórum de Barueri",
+      "endereco": "https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=56448"
+    },
+    {
+      "posicao": 3,
+      "titulo": "Telefones Úteis - 117ª OAB/SP - Barueri",
+      "endereco": "https://oabbarueri.org.br/telefones-uteis"
+    },
+    {
+      "posicao": 4,
+      "titulo": "Foto do Fórum da Comarca de Barueri visto de cima, enviada pela seguidora @disimoess. ...",
+      "endereco": "https://www.instagram.com/p/DKo5gN8BzLh/"
+    },
+    {
+      "posicao": 5,
+      "titulo": "Foro de Barueri",
+      "endereco": "https://www.jusbrasil.com.br/busca?q=foro de barueri"
+    },
+    {
+      "posicao": 6,
+      "titulo": "Fórum de Barueri",
+      "endereco": "https://www.apatej.org.br/tag/forum-de-barueri/"
+    },
+    {
+      "posicao": 7,
+      "titulo": "Inauguração - Fórum Barueri",
+      "endereco": "https://www.youtube.com/watch?v=VtRBW09yho8"
+    },
+    {
+      "posicao": 8,
+      "titulo": "Fórum de Barueri em Jardim dos Camargos, Barueri | Comercial | Construtora",
+      "endereco": "https://www.mpd.com.br/construtora/comercial/forum-de-barueri"
+    },
+    {
+      "posicao": 9,
+      "titulo": "Fórum de Barueri/SP: endereço, telefone e varas",
+      "endereco": "https://smargiassi.com.br/sp/barueri/"
+    }
+  ],
+  "mapa": [
+    {
+      "position": 1,
+      "title": null,
+      "address": null,
+      "phone": null,
+      "rating": null,
+      "reviews": null,
+      "type": null
+    },
+    {
+      "position": 2,
+      "title": "Tribunal de Justiça - Fórum da Comarca de Barueri",
+      "address": "Barueri - SP",
+      "phone": "01146355229",
+      "rating": null,
+      "reviews": null,
+      "type": "Tribunal distrital"
+    },
+    {
+      "position": 3,
+      "title": "Fórum Criminal Barueri",
+      "address": "Barueri - SP",
+      "phone": "01146355262",
+      "rating": 4.2,
+      "reviews": 89,
+      "type": "Escritório da empresa"
+    }
+  ]
+}

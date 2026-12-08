@@ -34,6 +34,8 @@ rendimentos líquidos usa o líquido como base (artigo de pensão, STJ Informati
 
 ## Pendente
 
+- **Aplicar na próxima revisão (08/12/2026):** a página [Fórum de Barueri](forum-de-barueri.md) reúne as unidades, as varas, o CEJUSC e o horário com fonte do TJSP e da Prefeitura; trocar a menção solta ao fórum por um link para `/artigos/forum-de-barueri`.
+
 - Endereço exato das varas de família do Fórum de Barueri (o TJSP traz endereços diferentes); a página diz "Vila Porto" e manda conferir.
 - Divórcio em cartório com filhos menores: há notícia de mudança em norma do CNJ, não conferida; a página fica na regra do CPC.
 

@@ -47,6 +47,8 @@ Alphaville; o formato vai ser conferido pelo Renato antes das próximas.
 
 ## Pendente
 
+- **Aplicar na próxima revisão (08/12/2026):** a página [Fórum de Barueri](forum-de-barueri.md) reúne as unidades, as varas, o CEJUSC e o horário com fonte do TJSP e da Prefeitura; trocar a menção solta ao fórum por um link para `/artigos/forum-de-barueri`.
+
 - **Endereço do Juizado Especial Cível e das varas do Fórum de Barueri:** o TJSP lista endereços diferentes (Rua Des. Celso Luiz Limongi, 84; Av. Henriqueta Mendes Guerra, 550; Rua Ministro Rafael de Barros Monteiro, 110). A página diz só "Vila Porto" e manda conferir no TJSP.
 - **OAB-SP 117ª Subseção (Barueri):** endereço só em site de terceiros; `oabsp.org.br` está bloqueado na rede da sessão.
 - **Defensoria Pública:** unidade e telefone que atendem Barueri não confirmados (`defensoria.sp.def.br` bloqueado na rede da sessão); critério de renda (3 salários mínimos) só em fontes não oficiais.

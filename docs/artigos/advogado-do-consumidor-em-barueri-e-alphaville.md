@@ -29,6 +29,8 @@ calculadora de cobrança indevida e simulador de voo atrasado ou cancelado.
 
 ## Pendente
 
+- **Aplicar na próxima revisão (08/12/2026):** a página [Fórum de Barueri](forum-de-barueri.md) reúne as unidades, as varas, o CEJUSC e o horário com fonte do TJSP e da Prefeitura; trocar a menção solta ao fórum por um link para `/artigos/forum-de-barueri`.
+
 - Tempo médio de processo: sem número oficial conferido; a página não dá prazo.
 - Endereço exato do JEC no Fórum de Barueri (o TJSP traz endereços diferentes).
 

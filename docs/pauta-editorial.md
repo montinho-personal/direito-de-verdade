@@ -234,6 +234,16 @@ Pedido do Renato em 09/11/2026: "Pode criar próximos 3 artigos de seo local". S
 | 2 | Advogado gratuito em Barueri | `advogado gratuito barueri`; `defensoria pública barueri`; `oab barueri atendimento gratuito`; `justiça gratuita` | **publicado em 09/11/2026; revisado com prints em 10/11/2026** — [doc](artigos/advogado-gratuito-em-barueri.md), `/artigos/advogado-gratuito-em-barueri` |
 | 3 | Juizado Especial Federal de Barueri | `juizado especial federal barueri`; `justiça federal barueri`; `jef barueri telefone` | **publicado em 09/11/2026; revisado com prints em 10/11/2026** — [doc](artigos/juizado-especial-federal-de-barueri.md), `/artigos/juizado-especial-federal-de-barueri` |
 
+## Páginas locais, 4ª rodada (pedido em 08/12/2026)
+
+Pedido do Renato ("Criar próximos 2 artigos" + "De seo local"). Serviços públicos com fato local
+próprio, com pesquisa no SerpApi em Barueri; um de cada vez.
+
+| ordem | página | buscas | status |
+|---|---|---|---|
+| 1 | Fórum de Barueri | `fórum de barueri` (autocompletar com telefone, endereço, horário, varas, consulta) | **publicado em 08/12/2026** — [doc](artigos/forum-de-barueri.md), `/artigos/forum-de-barueri` |
+| 2 | Conselho Tutelar de Barueri | `conselho tutelar barueri` (telefone, WhatsApp, 1 e 2, endereço, denúncia, 24 horas) | em produção |
+
 ## Pautas do lançamento do GTA 6 (20/11/2026)
 
 Pedido do Renato ("pode fazer os 3"): 1) jogo digital → seção nova em `/artigos/direito-de-arrependimento` (sem página separada, para não canibalizar); 2) `/artigos/classificacao-indicativa-jogos` (publicado em 20/11/2026); 3) jogos e consoles na calculadora de compra internacional.
