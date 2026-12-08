@@ -299,7 +299,7 @@ faculdade. Só pauta; criar continua sendo pedido do Renato. Na ordem em que far
    (Câmara) e página do INSS. Pesquisar `aposentadoria pcd` e `aposentadoria da pessoa com
    deficiência` no SerpApi antes.
 2. "Aposentadoria do professor 2026" — `aposentadoria especial professor` no autocompletar. Hoje
-   é só uma FAQ no artigo de aposentadoria 2026. Fonte: EC 103, art. 19 e 20, e INSS. Atenção para
+   é só uma FAQ no artigo de aposentadoria 2026. Fonte: EC 103 (Câmara) e INSS. Atenção para
    não canibalizar: o artigo novo aprofunda; a FAQ passa a linkar.
 
 **Não recomendo:** "aposentadoria especial do vigilante foi aprovada" (sem fonte oficial lida;
