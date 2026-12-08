@@ -36,7 +36,9 @@ da Receita (R$ 179,75), mas o exemplo usa o INSS de 2025.
 ## Pendente
 
 - **Carnê-leão (autônomo e aluguel):** o texto só diz que é pago pelo
-  carnê-leão, sem detalhar deduções; não pesquisado.
+  carnê-leão, sem detalhar deduções; não pesquisado. Aluguel coberto em 08/12/2026 pelo artigo
+  `/artigos/imposto-de-renda-aluguel` (aplicar na próxima revisão: um link para ele onde o
+  texto cita o carnê-leão; a calculadora não serve para aluguel, porque desconta INSS).
 - **Link do simulador da Receita** citado pela IA: endereço não conferido.
 
 ### Auditoria de 27/11/2026: não corrigido (baixo)

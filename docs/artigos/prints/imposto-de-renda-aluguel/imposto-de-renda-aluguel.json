@@ -1,0 +1,120 @@
+{
+  "busca": "imposto de renda aluguel",
+  "autocompletar_de": "imposto de renda aluguel",
+  "data": "2026-12-08",
+  "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+  "autocompletar": [
+    "imposto de renda aluguel pessoa fisica",
+    "imposto de renda aluguel reforma tributária",
+    "imposto de renda aluguel pessoa juridica",
+    "imposto de renda aluguel 2026",
+    "imposto de renda aluguel 2027",
+    "imposto de renda aluguel airbnb",
+    "imposto de renda aluguel pessoa fisica aliquota",
+    "imposto de renda aluguel imovel pessoa juridica",
+    "imposto de renda aluguel de imóveis",
+    "imposto de renda aluguel pessoa juridica para pessoa fisica",
+    "imposto de renda aluguel por temporada",
+    "imposto de renda aluguel de imovel pessoa fisica",
+    "imposto de renda aluguel recebido",
+    "imposto de renda aluguel 2025",
+    "imposto de renda aluguel não residente"
+  ],
+  "as_pessoas_tambem_perguntam": [
+    "Qual a alíquota de Imposto de Renda para aluguel?",
+    "Como faço para declarar o aluguel?",
+    "Onde lançar aluguel recebido no IR 2026?",
+    "É verdade que vai ser cobrado imposto sobre o aluguel?"
+  ],
+  "outras_pessoas_pesquisaram": [],
+  "visao_de_ia": {
+    "texto": [
+      "Aluguel recebido [Início do texto destacado] é considerado rendimento tributável no Imposto de Renda [Fim do texto destacado] , e a forma de pagar e declarar depende de quem paga o aluguel (pessoa física ou jurídica) e do valor total recebido.",
+      "1. Recebido de Pessoa Física (PF)",
+      "Mês a mês (Carnê-Leão): Se o valor ficar acima da faixa de isenção mensal (somando outros rendimentos tributáveis), você deve apurar e pagar o imposto mensalmente pelo Carnê-Leão até o último dia útil do mês seguinte ao recebimento. ; Na declaração anual: Os dados lançados no Carnê-Leão são importados para a ficha \"Rendimentos Tributáveis Recebidos de PF/Exterior\".",
+      "2. Recebido de Pessoa Jurídica (PJ)",
+      "Sem Carnê-Leão: Quando o inquilino é empresa, o recolhimento não é feito pelo proprietário via Carnê-Leão. ; Na declaração anual: Informe o valor total recebido e o CNPJ da empresa (não o da imobiliária) na ficha \"Rendimentos Tributáveis Recebidos de Pessoa Jurídica\", com base no informe de rendimentos.",
+      "3. O que pode ser abatido e o que não pode esquecer",
+      "Despesas dedutíveis (quando pagas pelo proprietário e sem reembolso do inquilino): IPTU, condomínio, taxa de administração da imobiliária e despesas ordinárias de cobrança podem ser descontados na apuração do aluguel tributável, desde que haja comprovação. ; Imóvel e cruzamento de dados: Declare o imóvel na ficha \"Bens e Direitos\". A Receita Federal cruza dados da DIMOB (imobiliárias), informes de PJ e declarações de inquilinos; omissão pode levar à malha fina, multa e juros.",
+      "Para conferir orientações oficiais sobre divergências e taxas de administração, veja a página de Imposto de Renda da Receita Federal, ou o guia de Imposto de Renda sobre aluguel do QuintoAndar.",
+      "Se você quiser, me diga:",
+      "Se o inquilino é pessoa física ou pessoa jurídica ; O valor mensal do aluguel (e se há taxa de imobiliária, IPTU ou condomínio por sua conta) ; Se você já fez o recolhimento no Carnê-Leão ou precisa regularizar algum período atrasado",
+      "Assim eu te mostro o passo a passo exato para o seu caso."
+    ],
+    "fontes": [
+      {
+        "fonte": "QuintoAndar",
+        "url": "https://www.quintoandar.com.br/guias/como-alugar/declarar-aluguel-recebido-no-imposto-de-renda-em-2026/"
+      },
+      {
+        "fonte": "C6 Bank",
+        "url": "https://www.c6bank.com.br/blog/como-declarar-aluguel-recebido-no-imposto-de-renda"
+      },
+      {
+        "fonte": "YouTube",
+        "url": "https://www.youtube.com/watch?v=1tzv-3HLdvg"
+      },
+      {
+        "fonte": "YouTube",
+        "url": "https://www.youtube.com/watch?v=od6muN7riRk"
+      },
+      {
+        "fonte": "GOV.BR",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/malha-fiscal/antecipacao/rendimentos-recebidos-de-empresa/recebo-alugueis-de-uma-imobiliaria"
+      },
+      {
+        "fonte": "meutudo",
+        "url": "https://meutudo.com.br/blog/imposto-de-renda-sobre-aluguel/"
+      },
+      {
+        "fonte": "stays.net",
+        "url": "https://stays.net/blog/imposto-de-renda-para-aluguel-de-temporada-2/"
+      },
+      {
+        "fonte": "IOB Notícias",
+        "url": "https://noticias.iob.com.br/declarar-alugueis-no-imposto-de-renda/"
+      },
+      {
+        "fonte": "Lokatell",
+        "url": "https://lokatell.com.br/blog/aluguel/como-declarar-aluguel-no-imposto-de-renda-2026/"
+      }
+    ]
+  },
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "Como Declarar Imposto de Renda de Aluguel Recebido?",
+      "endereco": "https://exclusivesul.com.br/blog/como-declarar-imposto-de-renda-de-aluguel-recebido/"
+    },
+    {
+      "posicao": 2,
+      "titulo": "5 perguntas sobre a declaração do aluguel no Imposto de Renda",
+      "endereco": "https://www.vivaliimoveis.com.br/noticia/blog/5-perguntas-sobre-a-declaracao-do-aluguel-no-imposto-de-renda"
+    },
+    {
+      "posicao": 3,
+      "titulo": "Imposto de renda sobre aluguel: o básico para o proprietário",
+      "endereco": "https://megabrasilimoveis.com.br/blog/imposto-de-renda-sobre-aluguel-basico-proprietario"
+    },
+    {
+      "posicao": 4,
+      "titulo": "Imposto de Renda: como declarar aluguel recebido",
+      "endereco": "https://blog.econeteditora.com.br/imposto-de-renda-como-declarar-aluguel-recebido/"
+    },
+    {
+      "posicao": 5,
+      "titulo": "Aluguel entra no Imposto de Renda?",
+      "endereco": "https://ambitojuridico.com.br/aluguel-entra-no-imposto-de-renda/"
+    },
+    {
+      "posicao": 6,
+      "titulo": "Como declarar aluguéis no Imposto de Renda?",
+      "endereco": "https://market4u.com.br/blog/como-declarar-alugueis-no-imposto-de-renda/"
+    },
+    {
+      "posicao": 7,
+      "titulo": "IRPF 2020: Como Declarar Recebimento e Pagamento de Aluguel",
+      "endereco": "https://www.contabeis.com.br/noticias/42290/irpf-2020-como-declarar-recebimento-e-pagamento-de-aluguel/"
+    }
+  ]
+}

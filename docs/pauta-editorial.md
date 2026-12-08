@@ -249,7 +249,8 @@ Buscas que ficaram de fora em `calculadora de reajuste de aluguel`, `reajuste al
   descontado" (PAA "Como não pagar imposto de renda sobre aluguel recebido em 2026?"; o doc
   da calculadora de IR já tem o carnê-leão como pendente). Só com as regras da Receita lidas
   (carnê-leão e despesas dedutíveis do aluguel). Antes, pesquisar `imposto de renda aluguel
-  recebido` e `carnê leão aluguel` no SerpApi.
+  recebido` e `carnê leão aluguel` no SerpApi. **Publicado em 08/12/2026** — [doc](artigos/imposto-de-renda-aluguel.md),
+  `/artigos/imposto-de-renda-aluguel`.
 - **Cabe em página existente:** IVAR como índice embutido na calculadora de reajuste (hoje só
   pelo "Outro índice"), quando a série da FGV for lida (anotado no "Pendente" do doc da
   calculadora); tabela mensal do artigo do reajuste com novembro de 2026 (anotado no doc do
