@@ -46,6 +46,10 @@ do gov.br pedindo login).
 
 ## Pendente
 
+- **Aplicar na próxima revisão (08/12/2026):** link para o artigo novo da aposentadoria especial
+  (`/artigos/aposentadoria-especial`), onde o texto fala de quem trabalha exposto a agentes
+  nocivos, se houver frase para isso; sem frase nova só para o link.
+
 - Da pesquisa de 18/11/2026: calendário e reajuste dos aposentados em 2026 ("aposentadoria 2026 calendário", "pagamento", "datas", "reajuste"); aposentadoria especial 2026 (pauta). "Regra antiga" (direito adquirido até 13/11/2019): **Aplicado em 19/11/2026** (FAQ, EC 103, art. 3º, conferido na Câmara).
 
 - Texto da EC 103 (arts. 15 a 26) não abriu (Planalto fora do ar; Câmara 404): a

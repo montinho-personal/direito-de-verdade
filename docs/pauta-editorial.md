@@ -387,7 +387,7 @@ Das revisões de aposentadoria 2026 e divórcio. Só pauta.
 | ordem | artigo | de onde veio | buscas | status |
 |---|---|---|---|---|
 | 1 | Calendário de pagamento do INSS 2026 (aposentados acima do mínimo) e reajuste | autocompletar de `aposentadoria 2026`: calendário, pagamento, datas, reajuste | `calendário inss 2026`; `pagamento aposentados dezembro 2026`; `reajuste aposentadoria 2026` | **publicado em 24/11/2026** — [doc](artigos/calendario-inss-2026.md), `/artigos/calendario-inss-2026` |
-| 2 | Aposentadoria especial 2026 | autocompletar de `regra de transição aposentadoria 2026` e "nova lei da aposentadoria especial 2026" | `aposentadoria especial 2026`; `aposentadoria especial regra de transição`; `aposentadoria especial pontos` | a fazer, com a EC 103 e o INSS |
+| 2 | Aposentadoria especial 2026 | autocompletar de `regra de transição aposentadoria 2026` e "nova lei da aposentadoria especial 2026" | `aposentadoria especial 2026`; `aposentadoria especial regra de transição`; `aposentadoria especial pontos` | **publicado em 08/12/2026** — [doc](artigos/aposentadoria-especial.md), `/artigos/aposentadoria-especial` |
 
 **Não recomendo:** filme "Divórcio em Família", Netflix, Bíblia, "divórcio energético" (fora do tema); "como dar entrada no divórcio pela Defensoria online" e "pelo Ministério Público" (variam por estado; cabe a frase da Defensoria que já está no artigo); tempo do divórcio gratuito (não há prazo na lei).
 
