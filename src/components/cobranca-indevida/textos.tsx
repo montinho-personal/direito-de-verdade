@@ -65,7 +65,8 @@ export const TEXTO_DO_AVISO: Record<Aviso, ReactNode> = {
   "mais-de-5-anos": (
     <>
       Há pagamento com mais de 5 anos. O prazo para pedir a devolução não é igual para todo caso: o STJ aplica 10 anos
-      para água, esgoto e telefonia (<Fora href={FONTES.sumula412}>Súmula 412</Fora>), mas em outros contratos o prazo
+      para água e esgoto (<Fora href={FONTES.sumula412}>Súmula 412</Fora>) e para telefonia (
+      <Fora href={FONTES.earesp}>EAREsp 676.608</Fora>), mas em outros contratos o prazo
       pode ser discutido. Não deixe para depois.
     </>
   ),

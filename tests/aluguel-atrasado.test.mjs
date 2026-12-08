@@ -3,9 +3,9 @@
 // (IGP-M: SGS 189 do Banco Central; IPCA: número-índice do IBGE).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calcularAtraso, dataValida } from "../src/lib/aluguel/atraso.ts";
+import { calcularAtraso, dataValida, erroDoVencimento, lerPercentual } from "../src/lib/aluguel/atraso.ts";
 
-const base = { valorEmCentavos: 200_000, multaPorMil: 100, jurosAoMesPorCemMil: 1000, indice: "nenhum" };
+const base = { valorEmCentavos: 200_000, multaPorCemMil: 10_000, jurosAoMesPorCemMil: 1000, indice: "nenhum" };
 
 test("15 dias de atraso, sem correção: multa de 10% e juros de 1% ao mês pro rata", () => {
   const r = calcularAtraso({ ...base, vencimento: "2026-08-10", pagamento: "2026-08-25" });
@@ -72,7 +72,7 @@ test("vencimento no dia 31: o mês completo fecha no último dia do mês curto",
 test("avisos de multa acima de 10% e de juros acima de 1% ao mês", () => {
   const r = calcularAtraso({
     ...base,
-    multaPorMil: 200,
+    multaPorCemMil: 20_000,
     jurosAoMesPorCemMil: 2000,
     vencimento: "2026-08-10",
     pagamento: "2026-08-20",
@@ -87,4 +87,57 @@ test("datas e valores inválidos", () => {
   assert.equal(calcularAtraso({ ...base, valorEmCentavos: 0, vencimento: "2026-02-10", pagamento: "2026-03-10" }), null);
   assert.equal(dataValida("2026-13-01"), false);
   assert.equal(dataValida("2026-12-01"), true);
+});
+
+// Auditoria das ferramentas de 08/12/2026
+test("multa com centésimos: 2,55% de R$ 1.234,56 é R$ 31,48 (antes saía 2,6%)", () => {
+  const r = calcularAtraso({
+    ...base,
+    valorEmCentavos: 123_456,
+    multaPorCemMil: lerPercentual("2,55").porCemMil,
+    jurosAoMesPorCemMil: 500,
+    vencimento: "2026-10-05",
+    pagamento: "2026-10-20",
+  });
+  assert.equal(r.multaEmCentavos, 3_148);
+  assert.equal(r.jurosEmCentavos, 309);
+  assert.equal(r.totalEmCentavos, 126_913);
+  const r2 = calcularAtraso({ ...base, valorEmCentavos: 300_000, multaPorCemMil: lerPercentual("0,333").porCemMil, vencimento: "2026-08-10", pagamento: "2026-08-10" });
+  assert.equal(r2.totalEmCentavos, 300_000);
+  assert.equal(
+    calcularAtraso({ ...base, valorEmCentavos: 300_000, multaPorCemMil: 333, vencimento: "2026-08-10", pagamento: "2026-08-11" }).multaEmCentavos,
+    999,
+  );
+});
+
+test("percentual: casas decimais demais e acima de 100 têm mensagens próprias", () => {
+  assert.deepEqual(lerPercentual("10"), { porCemMil: 10_000 });
+  assert.deepEqual(lerPercentual("2,25%"), { porCemMil: 2_250 });
+  assert.deepEqual(lerPercentual(""), { porCemMil: 0 });
+  assert.match(lerPercentual("1,0005").erro, /3 casas/);
+  assert.match(lerPercentual("101").erro, /0 a 100/);
+  assert.match(lerPercentual("abc").erro, /número/);
+});
+
+test("vencimento antes do início da série do índice é recusado com mensagem do índice", () => {
+  assert.match(erroDoVencimento("2014-06-10", "igpm"), /IGP-M.*jan\/2015/);
+  assert.match(erroDoVencimento("2009-12-10", "ipca"), /IPCA.*jan\/2010/);
+  assert.equal(erroDoVencimento("2015-01-10", "igpm"), undefined);
+  assert.equal(erroDoVencimento("2014-06-10", "nenhum"), undefined);
+  // Ano fora do plausível
+  assert.match(erroDoVencimento("0999-01-10", "nenhum"), /ano/);
+  assert.match(erroDoVencimento("2101-01-10", "nenhum"), /ano/);
+  assert.match(erroDoVencimento("2026-02-30", "nenhum"), /impossível/);
+});
+
+test("vencimento antes de 30/08/2024 com regra da lei (sem índice ou juros no contrato): aviso", () => {
+  const r = calcularAtraso({ ...base, indice: "ipca", indicePelaLei: true, vencimento: "2024-05-10", pagamento: "2024-10-10" });
+  assert.ok(r.avisos.includes("antes-da-lei-14905"));
+  const r2 = calcularAtraso({ ...base, jurosAoMesPorCemMil: null, vencimento: "2024-08-29", pagamento: "2024-10-10" });
+  assert.ok(r2.avisos.includes("antes-da-lei-14905"));
+  const r3 = calcularAtraso({ ...base, indice: "ipca", indicePelaLei: true, jurosAoMesPorCemMil: null, vencimento: "2024-08-30", pagamento: "2024-10-10" });
+  assert.ok(!r3.avisos.includes("antes-da-lei-14905"));
+  // Índice e juros do contrato: a lei nova não entra, sem aviso
+  const r4 = calcularAtraso({ ...base, indice: "igpm", vencimento: "2024-05-10", pagamento: "2024-10-10" });
+  assert.ok(!r4.avisos.includes("antes-da-lei-14905"));
 });

@@ -108,6 +108,7 @@ multa zerada e alta, encargos e crédito, datas inválidas, meses incompletos. P
 - Despejo por falta de pagamento: multa compensatória depende do juiz (STJ admite).
 - Lei 8.245, art. 42 (PAA): **aplicado em 18/11/2026**, H3 "O que diz o artigo 42 da Lei do Inquilinato?" (texto conferido na Câmara; aluguel adiantado na locação sem garantia, art. 20).
 - Dispensa da multa por defeito grave do imóvel não consertado (visão de IA): sem fonte lida; seria descumprimento do locador (art. 22), a confirmar com jurisprudência.
+- **Para a próxima auditoria (anotado em 08/12/2026):** o aviso "multa-alta" em `src/components/aluguel/textos.tsx` diz que "o juiz pode reduzir" a multa excessiva; o CC art. 413 diz que ela "deve ser reduzida". Corrigido na calculadora de aluguel atrasado; aqui, trocar "pode reduzir" por "deve reduzir" e subir `atualizadoEm`.
 
 ## Decisões
 

@@ -6,8 +6,10 @@
 // - os juros seguem a taxa do contrato; se ele não disser, a taxa legal (Selic menos IPCA,
 //   divulgada pelo Banco Central, art. 406). A taxa legal muda todo mês e não está embutida
 //   aqui: sem taxa no contrato, a calculadora não calcula juros e manda conferir no BC;
-// - a multa é a do contrato; a lei do inquilinato não fixa limite, e o juiz pode reduzir a
-//   multa manifestamente excessiva (art. 413).
+// - a multa é a do contrato; a lei do inquilinato não fixa limite, e a multa manifestamente
+//   excessiva "deve ser reduzida" pelo juiz (art. 413);
+// - o IPCA e a taxa legal "quando o contrato não diz" valem desde 30/08/2024 (Lei 14.905/2024,
+//   art. 5º, II: 60 dias depois do DOU de 01/07/2024); antes disso, a calculadora só avisa.
 //
 // Convenções desta calculadora (explicadas na página):
 // - multa sobre o valor em atraso, sem correção;
@@ -28,11 +30,13 @@ export type PedidoDeAtraso = {
   // AAAA-MM-DD
   vencimento: string;
   pagamento: string;
-  // Multa do contrato em décimos de ponto percentual: 10% = 100
-  multaPorMil: number;
+  // Multa do contrato em milésimos de ponto percentual: 10% = 10.000 (aceita 2,55%)
+  multaPorCemMil: number;
   // Juros do contrato ao mês, em milésimos de ponto percentual: 1% = 1000; null = o contrato não diz
   jurosAoMesPorCemMil: number | null;
   indice: Indice;
+  // true quando o contrato não diz o índice e vale o IPCA da lei (art. 389, par. único)
+  indicePelaLei?: boolean;
 };
 
 export type Aviso =
@@ -41,7 +45,8 @@ export type Aviso =
   | "indice-incompleto"
   | "correcao-negativa"
   | "multa-alta"
-  | "juros-altos";
+  | "juros-altos"
+  | "antes-da-lei-14905";
 
 export type ResultadoDoAtraso = {
   diasDeAtraso: number;
@@ -70,6 +75,46 @@ function lerData(texto: string): Data | null {
 
 export function dataValida(texto: string) {
   return lerData(texto) !== null;
+}
+
+// Anos aceitos nas datas: fora disso é erro de digitação (auditoria de 08/12/2026)
+const ANO_MINIMO = 2000;
+const ANO_MAXIMO = 2100;
+const NOME_DO_MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+// Mensagem de erro de uma data (vencimento ou pagamento); undefined = ok
+export function erroDaData(texto: string): string | undefined {
+  if (!texto) return undefined;
+  const d = lerData(texto);
+  if (!d) return "Data impossível. Confira dia, mês e ano.";
+  if (d.ano < ANO_MINIMO || d.ano > ANO_MAXIMO) return `Confira o ano: use de ${ANO_MINIMO} a ${ANO_MAXIMO}.`;
+  return undefined;
+}
+
+// O vencimento precisa estar dentro da série do índice escolhido; antes dela a correção
+// sairia zero
+export function erroDoVencimento(texto: string, indice: Indice): string | undefined {
+  const erro = erroDaData(texto);
+  if (erro || !texto || indice === "nenhum") return erro;
+  const d = lerData(texto)!;
+  const inicio = indice === "igpm" ? PRIMEIRO_MES_DO_IGPM : { ano: PRIMEIRO_MES_DO_IPCA.ano, mes: PRIMEIRO_MES_DO_IPCA.mes + 1 };
+  const ini = inicio.mes > 12 ? { ano: inicio.ano + 1, mes: inicio.mes - 12 } : inicio;
+  if (d.ano * 12 + d.mes < ini.ano * 12 + ini.mes) {
+    const nome = indice === "igpm" ? "IGP-M" : "IPCA";
+    return `O ${nome} desta calculadora começa em ${NOME_DO_MES[ini.mes - 1]}/${ini.ano}. Para vencimento anterior, escolha "Sem correção" e corrija o valor na Calculadora do Cidadão do Banco Central.`;
+  }
+  return undefined;
+}
+
+// "10" → 10.000; "2,55%" → 2.550. Vazio = 0. Até 3 casas decimais e no máximo 100%.
+export function lerPercentual(texto: string): { porCemMil: number; erro?: undefined } | { porCemMil?: undefined; erro: string } {
+  const limpo = texto.replace("%", "").trim().replace(",", ".");
+  if (!limpo) return { porCemMil: 0 };
+  if (!/^\d+(\.\d+)?$/.test(limpo)) return { erro: "Digite só o número, como 10 ou 2,5." };
+  if (/\.\d{4,}$/.test(limpo)) return { erro: "Use até 3 casas depois da vírgula." };
+  const porCemMil = Math.round(Number(limpo) * 1000);
+  if (porCemMil > 100_000) return { erro: "Use um percentual de 0 a 100." };
+  return { porCemMil };
 }
 
 const emDias = (d: Data) => Date.UTC(d.ano, d.mes - 1, d.dia) / 86_400_000;
@@ -139,8 +184,8 @@ export function calcularAtraso(pedido: PedidoDeAtraso): ResultadoDoAtraso | null
   const correcaoEmCentavos = arredondar(pedido.valorEmCentavos * (fator - 1));
   const corrigido = pedido.valorEmCentavos + correcaoEmCentavos;
 
-  const multaEmCentavos = arredondar((pedido.valorEmCentavos * pedido.multaPorMil) / 1000);
-  if (pedido.multaPorMil > 100) avisos.push("multa-alta");
+  const multaEmCentavos = arredondar((pedido.valorEmCentavos * pedido.multaPorCemMil) / 100_000);
+  if (pedido.multaPorCemMil > 10_000) avisos.push("multa-alta");
 
   let jurosEmCentavos: number | null = null;
   if (pedido.jurosAoMesPorCemMil === null) {
@@ -151,6 +196,10 @@ export function calcularAtraso(pedido: PedidoDeAtraso): ResultadoDoAtraso | null
     );
     if (pedido.jurosAoMesPorCemMil > 1000) avisos.push("juros-altos");
   }
+
+  // Regra da lei (IPCA ou taxa legal) num atraso que começou antes de ela valer
+  const pelaLei = pedido.indicePelaLei || pedido.jurosAoMesPorCemMil === null;
+  if (pelaLei && emDias(vencimento) < emDias({ ano: 2024, mes: 8, dia: 30 })) avisos.push("antes-da-lei-14905");
 
   return {
     diasDeAtraso,

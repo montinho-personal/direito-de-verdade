@@ -292,19 +292,28 @@ function montarMemoria(r: Extract<ResultadoDaCobranca, { ok: true }>, dataDaDevo
             : "; sem correção (a inflação acumulada no período ficou negativa)";
     m.push(`${texto}.`);
   }
+  // Devolução informada sem pagamento a mais: dizer, em vez de ignorar (auditoria de 08/12/2026)
+  const devolucaoSemExcesso = `A empresa devolveu ${reais(r.devolvido)}, mas, pelo que você informou, não houve pagamento a mais: confira os valores.`;
   if (r.situacao === "sem-pagamento") {
     m.push(`Total cobrado acima do correto: ${reais(r.contestavel)}. Sem pagamento, não há valor a restituir: o caminho é contestar.`);
+    if (r.devolvido > 0) m.push(devolucaoSemExcesso);
     return m;
   }
   m.push(`Total pago a mais: ${reais(r.excesso)}.`);
+  if (r.situacao === "sem-excesso") {
+    if (r.devolvido > 0) m.push(devolucaoSemExcesso);
+    return m;
+  }
   if (r.devolvido > 0)
     m.push(`Já devolvido pela empresa${dataDaDevolucao ? ` em ${formatarData(dataDaDevolucao)}` : ""}: ${reais(r.devolvido)}, abatido de cada cenário.`);
-  m.push(
-    `Restituição simples: ${reais(r.excesso)}${r.devolvido > 0 ? ` − ${reais(r.devolvido)}` : ""} = ${reais(r.simples.principal)}; com correção pelo IPCA (${reais(r.simples.correcao)}): ${reais(r.simples.total)}.`,
-  );
-  m.push(
-    `Restituição em dobro: 2 × ${reais(r.excesso)}${r.devolvido > 0 ? ` − ${reais(r.devolvido)}` : ""} = ${reais(r.dobro.principal)}; com correção pelo IPCA (${reais(r.dobro.correcao)}): ${reais(r.dobro.total)}.`,
-  );
+  const linhaDoCenario = (nome: string, conta: string, c: Cenario) => {
+    if (c.total === 0 && r.devolvido > 0)
+      return `${nome}: ${conta} − ${reais(r.devolvido)}: a devolução já cobre este cenário, nada a receber.`;
+    const principal = r.devolvido > 0 ? `${conta} − ${reais(r.devolvido)} = ${reais(c.principal)}` : conta;
+    return `${nome}: ${principal}; com correção pelo IPCA (${reais(c.correcao)}): ${reais(c.total)}.`;
+  };
+  m.push(linhaDoCenario("Restituição simples", reais(r.excesso), r.simples));
+  m.push(linhaDoCenario("Restituição em dobro", `2 × ${reais(r.excesso)}`, r.dobro));
   m.push("Os dois cenários são alternativos: não se somam.");
   m.push(
     `Correção: IPCA do mês seguinte a cada pagamento até ${nomeDoMes(r.ultimoIpca)}, último índice divulgado pelo IBGE. Nunca reduz o valor.`,

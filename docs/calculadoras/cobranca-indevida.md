@@ -101,6 +101,12 @@ datas, nomes ou respostas da etapa 4.
 - **Prazo fora de água, esgoto e telefonia:** não fixado; só aviso de 5 e 10 anos.
 - **Planalto fora do ar** em parte da pesquisa: textos do CDC e do CC lidos nos
   arquivos baixados em 22/10/2026.
+- **Auditoria de 08/12/2026, sem fonte que decida (para o Renato):**
+  - mês do pagamento na correção: a calculadora corrige a partir do mês seguinte ao pagamento; a Calculadora do Cidadão do BC, consultada pelo especialista, incluiu o mês inicial (R$ 150 de 03/2025 a 10/2026 dá R$ 160,44 lá e R$ 159,55 aqui). Nem o CC art. 389 nem a Res. CMN 5.171 decidem. Avaliar uma nota na página;
+  - ferramenta nos artigos de INSS e do Juizado Especial Federal: o dobro do CDC é contra o fornecedor (associação ou banco), não contra o INSS; contra a Fazenda a correção e os juros têm regra própria (pista: EC 113/2021, art. 3º, Selic; texto oficial não abriu). Rever a frase "calcule o valor a pedir de volta" no artigo do JEF;
+  - devolução feita fora da Justiça e o dobro do restante: depende da prova (Tema 929 fala de omissão ou recusa);
+  - telecom, juros de 1% ao mês pela regra da Anatel: a página da Anatel não abriu (proteção contra robôs).
+- **Rotina do IPCA:** ao atualizar `src/lib/cobranca-indevida/ipca.ts`, atualizar o exemplo de R$ 150 da página; o teste "exemplo da página" falha até isso ser feito.
 
 ## Decisões
 

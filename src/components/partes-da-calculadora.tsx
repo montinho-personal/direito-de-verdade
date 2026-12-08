@@ -30,6 +30,7 @@ export function Campo({
   modo = "decimal",
   tipo = "text",
   exemplo,
+  aoInvalidarData,
 }: {
   id: string;
   rotulo: string;
@@ -40,12 +41,18 @@ export function Campo({
   modo?: "decimal" | "numeric";
   tipo?: "text" | "date";
   exemplo?: string;
+  // Avisa o formulário que a data digitada é impossível (o valor chega vazio): sem isto, o
+  // formulário calculava como se o campo estivesse em branco (auditoria de 08/12/2026)
+  aoInvalidarData?: (invalida: boolean) => void;
 }) {
   // Data digitada pela metade ou impossível: o navegador devolve valor vazio e marca
   // badInput; sem isto, a calculadora seguia como se não houvesse data
   const [dataInvalida, setDataInvalida] = useState(false);
   const verificarData = (evento: { currentTarget: HTMLInputElement }) => {
-    if (tipo === "date") setDataInvalida(evento.currentTarget.validity.badInput);
+    if (tipo !== "date") return;
+    const invalida = evento.currentTarget.validity.badInput;
+    setDataInvalida(invalida);
+    aoInvalidarData?.(invalida);
   };
   const erro =
     erroRecebido ?? (dataInvalida && !valor ? "Data incompleta ou impossível. Confira dia, mês e ano." : undefined);

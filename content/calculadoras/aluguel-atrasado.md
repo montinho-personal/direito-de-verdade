@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de aluguel atrasado: multa, juros e IGP-M"
 descricao: "Calculadora de aluguel atrasado: some multa, juros por dia e correção pelo IGP-M ou IPCA do contrato, com as regras do Código Civil. Grátis e sem cadastro."
 categoria: moradia
 publicadoEm: 2026-11-16
-atualizadoEm: 2026-11-16
+atualizadoEm: 2026-12-08
 faq:
   - pergunta: "Pode cobrar multa de 3 aluguéis por atraso?"
     resposta: "Os 3 aluguéis são, em geral, a multa por sair do imóvel antes do fim do contrato, e não a multa por atraso. Essa outra multa é proporcional ao tempo que falta e tem calculadora própria. A multa por atraso é um percentual do valor atrasado, cobrado uma vez."

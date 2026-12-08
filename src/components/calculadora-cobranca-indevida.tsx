@@ -43,16 +43,10 @@ const PERGUNTAS: { chave: Pergunta; texto: string }[] = [
   { chave: "processo", texto: "Já existe processo na Justiça sobre essa cobrança?" },
 ];
 
-// Máscara de moeda: os dígitos entram pela direita, como no app do banco (1 → 0,01).
-// Um 0 sozinho vira 0,00; apagar o 0,00 limpa o campo.
-function mascararReais(texto: string, anterior: string) {
-  const bruto = texto.replace(/\D/g, "");
-  const digitos = bruto.replace(/^0+/, "").slice(0, 10);
-  if (!digitos) return bruto && texto.length >= anterior.length ? "0,00" : "";
-  const cheio = digitos.padStart(3, "0");
-  const inteiros = cheio.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return `${inteiros},${cheio.slice(-2)}`;
-}
+// Valores em texto livre, lidos por lerReais ("150,5", "1.234,56", "1234.5"). A máscara de
+// app de banco ignorava a vírgula digitada e mudava valores colados (150 virava 1,50):
+// auditoria de 08/12/2026. O limite de caracteres evita colar texto enorme.
+const textoDeReais = (texto: string) => texto.slice(0, 20);
 
 const centavos = (texto: string) => {
   const leitura = lerReais(texto);
@@ -87,6 +81,8 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
   });
   const [faltando, setFaltando] = useState("");
   const [erros, setErros] = useState<ErroDaCobranca[]>([]);
+  const [datasRecusadas, setDatasRecusadas] = useState<ReadonlySet<number>>(new Set());
+  const botaoDeOutraCobranca = useRef<HTMLButtonElement>(null);
   const proximaChave = useRef(1);
   const tituloDaEtapa = useRef<HTMLHeadingElement>(null);
   const mudouDeEtapa = useRef(false);
@@ -146,16 +142,31 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
           return [];
         }),
       );
+      const leituraDoDevolvido = lerReais(devolvido);
       const devolvidoInvalido =
-        pagou && devolveu === "sim" && centavos(devolvido) === 0
-          ? [{ linha: null, campo: "devolvido" as const, mensagem: "Informe quanto foi devolvido." }]
+        pagou && devolveu === "sim"
+          ? leituraDoDevolvido.tipo === "invalido"
+            ? [{ linha: null, campo: "devolvido" as const, mensagem: leituraDoDevolvido.mensagem }]
+            : centavos(devolvido) === 0
+              ? [{ linha: null, campo: "devolvido" as const, mensagem: "Informe quanto foi devolvido." }]
+              : []
           : [];
-      const todos = [...invalidos, ...devolvidoInvalido, ...(r.ok ? [] : r.erros)];
+      // Data impossível digitada: o navegador entrega vazio e o motor diria "Informe a data"
+      const datasImpossiveis = linhas.flatMap((l, i) =>
+        datasRecusadas.has(l.chave) && !l.data
+          ? [{ linha: i, campo: "data" as const, mensagem: "Data incompleta ou impossível. Confira dia, mês e ano." }]
+          : [],
+      );
+      // Um erro por campo: o da tela vem antes do motor (que lê valor inválido como zero)
+      const vistos = new Set<string>();
+      const todos = [...datasImpossiveis, ...invalidos, ...devolvidoInvalido, ...(r.ok ? [] : r.erros)].filter((e) => {
+        const chave = `${e.linha}|${e.campo}`;
+        if (vistos.has(chave)) return false;
+        vistos.add(chave);
+        return true;
+      });
       setErros(todos);
-      if (todos.length > 0) {
-        setFaltando(`Confira ${todos.length === 1 ? "o campo marcado" : `os ${todos.length} campos marcados`}.`);
-        return;
-      }
+      if (todos.length > 0) return;
     }
     registrar("calculadora_cobranca_etapa_concluida", { etapa });
     if (etapa === 4) {
@@ -173,9 +184,16 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
   const erroDe = (linha: number | null, campo: CampoComErro) =>
     erros.find((e) => e.linha === linha && e.campo === campo)?.mensagem;
 
+  // Tira só os erros do campo mexido (antes sumiam os de todos os campos, ainda vazios) e o
+  // alerta é contado a partir do que sobrou: auditoria de 08/12/2026
+  const limparErro = (linha: number | null, ...campos: CampoComErro[]) =>
+    setErros((atuais) => atuais.filter((e) => !(e.linha === linha && campos.includes(e.campo))));
+
   const mudarLinha = (chave: number, campo: keyof Omit<LinhaDigitada, "chave">, valor: string) => {
     setLinhas((atuais) => atuais.map((l) => (l.chave === chave ? { ...l, [campo]: valor } : l)));
-    setErros([]);
+    // Só o erro do campo mexido sai; os outros campos continuam marcados até o próximo Continuar
+    limparErro(linhas.findIndex((l) => l.chave === chave), campo);
+    limparErro(null, "linhas");
     setFaltando("");
   };
 
@@ -194,6 +212,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
     setDataDaDevolucao("");
     setRespostas({ reclamou: "", justificativa: "", continua: "", negativado: "", processo: "" });
     setErros([]);
+    setDatasRecusadas(new Set());
     irPara(1);
   };
 
@@ -273,6 +292,14 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                       valor={l.data}
                       aoMudar={(v) => mudarLinha(l.chave, "data", v)}
                       erro={erroDe(i, "data")}
+                      aoInvalidarData={(invalida) =>
+                        setDatasRecusadas((atuais) => {
+                          const novas = new Set(atuais);
+                          if (invalida) novas.add(l.chave);
+                          else novas.delete(l.chave);
+                          return novas;
+                        })
+                      }
                     />
                     <Campo
                       id={`${id}-repeticoes-${l.chave}`}
@@ -288,7 +315,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                       rotulo="Valor cobrado (R$)"
                       exemplo="0,00"
                       valor={l.cobrado}
-                      aoMudar={(v) => mudarLinha(l.chave, "cobrado", mascararReais(v, l.cobrado))}
+                      aoMudar={(v) => mudarLinha(l.chave, "cobrado", textoDeReais(v))}
                       erro={erroDe(i, "cobrado")}
                     />
                     <Campo
@@ -296,7 +323,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                       rotulo="Valor que deveria ser cobrado (R$)"
                       exemplo="0,00"
                       valor={l.devido}
-                      aoMudar={(v) => mudarLinha(l.chave, "devido", mascararReais(v, l.devido))}
+                      aoMudar={(v) => mudarLinha(l.chave, "devido", textoDeReais(v))}
                       erro={erroDe(i, "devido")}
                       dica="0,00 se nada era devido (serviço não contratado, cobrança repetida)."
                     />
@@ -306,7 +333,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                         rotulo="Valor que você pagou (R$)"
                         exemplo="0,00"
                         valor={l.pago}
-                        aoMudar={(v) => mudarLinha(l.chave, "pago", mascararReais(v, l.pago))}
+                        aoMudar={(v) => mudarLinha(l.chave, "pago", textoDeReais(v))}
                         erro={erroDe(i, "pago")}
                       />
                     )}
@@ -318,6 +345,9 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                       onClick={() => {
                         setLinhas((atuais) => atuais.filter((x) => x.chave !== l.chave));
                         setErros([]);
+                        setFaltando("");
+                        // O botão some com a linha: o foco vai para "+ Outra cobrança"
+                        requestAnimationFrame(() => botaoDeOutraCobranca.current?.focus());
                       }}
                     >
                       Remover cobrança {i + 1}
@@ -329,11 +359,12 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
             {erroDe(null, "linhas") && <p className="mt-2 text-sm text-red-700">{erroDe(null, "linhas")}</p>}
             {linhas.length < R.maximoDeLinhas && (
               <button
+                ref={botaoDeOutraCobranca}
                 type="button"
                 className={`${estiloDoBotao} mt-4`}
                 onClick={() => {
                   setLinhas((atuais) => [...atuais, linhaVazia(proximaChave.current++)]);
-                  setErros([]);
+                  limparErro(null, "linhas");
                 }}
               >
                 + Outra cobrança, com outra data ou valor
@@ -353,7 +384,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                   ]}
                   aoMudar={(v) => {
                     setDevolveu(v);
-                    setErros([]);
+                    limparErro(null, "devolvido", "dataDaDevolucao");
                   }}
                   emLinha
                 />
@@ -365,8 +396,8 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                       exemplo="0,00"
                       valor={devolvido}
                       aoMudar={(v) => {
-                        setDevolvido(mascararReais(v, devolvido));
-                        setErros([]);
+                        setDevolvido(textoDeReais(v));
+                        limparErro(null, "devolvido");
                       }}
                       erro={erroDe(null, "devolvido")}
                       dica="Estorno, crédito na conta ou desconto na fatura."
@@ -378,7 +409,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                       valor={dataDaDevolucao}
                       aoMudar={(v) => {
                         setDataDaDevolucao(v);
-                        setErros([]);
+                        limparErro(null, "dataDaDevolucao");
                       }}
                       erro={erroDe(null, "dataDaDevolucao")}
                     />
@@ -420,7 +451,11 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
         {etapa <= 4 && (
           <div className="mt-6 print:hidden">
             <p role="alert" className="min-h-6 text-sm text-red-700">
-              {faltando}
+              {erros.length === 0
+                ? faltando
+                : erros.length === 1 && erros[0].campo === "linhas"
+                  ? erros[0].mensagem
+                  : `Confira ${erros.length === 1 ? "o campo marcado" : `os ${erros.length} campos marcados`}.`}
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               {etapa > 1 && (
@@ -431,7 +466,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
               <button
                 type="button"
                 onClick={avancar}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
               >
                 {etapa === 4 ? "Ver o resultado" : "Continuar"}
               </button>
@@ -565,7 +600,9 @@ function Resultado({
 
   const titulo =
     r.situacao === "com-excesso"
-      ? "Simulação da restituição"
+      ? r.dobro.total === 0
+        ? "A devolução da empresa já cobre o que você pagou a mais"
+        : "Simulação da restituição"
       : r.situacao === "sem-pagamento"
         ? "Sem pagamento, não há valor a restituir"
         : "Pelo que você informou, não houve pagamento a mais";
@@ -574,7 +611,7 @@ function Resultado({
   const documentos = [...DOCUMENTOS[tipo], ...DOCUMENTOS.geral];
 
   const resumo = [
-    `Simulação de cobrança indevida (${formatarData(lerData(hoje)!)}): ${NOME_DO_PROBLEMA[tipo].toLowerCase()}; pagamento: ${PAGAMENTOS.find((p) => p.valor === pagamento)?.nome.toLowerCase()}.`,
+    `Simulação de cobrança indevida (${formatarData(lerData(hoje)!)}): ${NOME_DO_PROBLEMA[tipo].charAt(0).toLowerCase() + NOME_DO_PROBLEMA[tipo].slice(1)}; pagamento: ${PAGAMENTOS.find((p) => p.valor === pagamento)?.nome.toLowerCase()}.`,
     ...r.memoria,
     "A restituição em dobro depende dos requisitos previstos na legislação e da análise das circunstâncias da cobrança. Os valores apresentados são simulações, não uma garantia de recebimento.",
     `Calculado em ${endereco}`,
@@ -635,20 +672,33 @@ function Resultado({
 
       {r.situacao === "sem-pagamento" && (
         <p className="text-sm leading-6">
-          O direito à devolução, simples ou em dobro, é sobre o que foi <strong>pago</strong> (CDC, artigo 42). Como
-          você não pagou, o caminho é <strong>contestar</strong> a cobrança
+          O direito à devolução, simples ou em dobro, é sobre o que foi <strong>pago</strong> (CDC, artigo 42).{" "}
+          {pagamento === "nao" ? "Como você não pagou" : "Como nenhum valor pago foi informado"}, o caminho é{" "}
+          <strong>contestar</strong> a cobrança
           {r.contestavel > 0 && (
             <>
               : pelo que você informou, <strong>{reais(r.contestavel)}</strong> foram cobrados acima do correto
             </>
           )}
           .
+          {r.devolvido > 0 && (
+            <>
+              {" "}
+              A empresa devolveu <strong>{reais(r.devolvido)}</strong>: confira os valores informados.
+            </>
+          )}
         </p>
       )}
 
       {r.situacao === "sem-excesso" && (
         <p className="text-sm leading-6">
           Você pagou até o valor correto, então não há o que restituir.
+          {r.devolvido > 0 && (
+            <>
+              {" "}
+              A empresa devolveu <strong>{reais(r.devolvido)}</strong>: confira os valores informados.
+            </>
+          )}
           {r.contestavel > 0 && (
             <>
               {" "}
@@ -664,7 +714,11 @@ function Resultado({
           <Menor className="font-semibold">Atenção ao seu caso</Menor>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
             {r.avisos.map((a) => (
-              <li key={a}>{TEXTO_DO_AVISO[a]}</li>
+              <li key={a}>
+                {a === "devolvido-maior-que-excesso" && r.dobro.total === 0
+                  ? "A empresa já devolveu mais do que o dobro do que você pagou a mais: nos dois cenários, não sobra nada a receber."
+                  : TEXTO_DO_AVISO[a]}
+              </li>
             ))}
           </ul>
         </div>

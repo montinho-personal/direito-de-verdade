@@ -130,3 +130,44 @@ test("limites: no máximo 24 linhas e 240 cobranças", () => {
   const longas = Array.from({ length: 3 }, () => linha("2016-01-10", 1000, 0, 0, 120));
   assert.equal(calcularCobrancaIndevida(entrada(longas)).erros[0].mensagem, "Use no máximo 240 cobranças no total.");
 });
+
+// Auditoria das ferramentas de 08/12/2026: o exemplo escrito na página ficou com o IPCA até
+// set/2026 depois da atualização da série. Este teste falha quando a série muda e o texto não.
+test("exemplo da página (R$ 150 em 15/03/2025) bate com o motor e com o último mês do IPCA", () => {
+  const r = calcularCobrancaIndevida(entrada([linha("2025-03-15", 15_000, 0)], { tipo: "tarifa", hoje: "2026-12-08" }));
+  const md = fs.readFileSync(new URL("../content/calculadoras/cobranca-indevida.md", import.meta.url), "utf8");
+  const reais = (c) => `R$ ${(c / 100).toFixed(2).replace(".", ",")}`;
+  const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const trecho = md.split("\n").find((l) => l.includes("15/03/2025"));
+  assert.ok(trecho.includes(`${reais(r.simples.total)} com a correção pelo IPCA até ${MESES[ULTIMO_MES_DO_IPCA.mes - 1]} de ${ULTIMO_MES_DO_IPCA.ano}`), trecho);
+  assert.ok(trecho.includes(`${reais(r.dobro.total)} com a correção`), trecho);
+});
+
+// Auditoria de 08/12/2026: memória de cálculo com devolução
+test("memória: devolução que cobre os dois cenários diz 'nada a receber', sem conta falsa", () => {
+  const r = calcularCobrancaIndevida(entrada([linha("2026-05-10", 10000, 4000)], { devolvido: 50000, dataDaDevolucao: "2026-05-20", hoje: "2026-12-08" }));
+  assert.deepEqual([r.simples.total, r.dobro.total], [0, 0]);
+  const simples = r.memoria.find((l) => l.startsWith("Restituição simples"));
+  const dobro = r.memoria.find((l) => l.startsWith("Restituição em dobro"));
+  assert.ok(!simples.includes("= R$"), simples);
+  assert.match(simples, /nada a receber/);
+  assert.match(dobro, /nada a receber/);
+});
+
+test("memória: sem devolução, não escreve 'R$ 100,00 = R$ 100,00'", () => {
+  const r = calcularCobrancaIndevida(entrada([linha("2025-01-15", 20000, 10000)], { hoje: "2026-12-08" }));
+  const simples = r.memoria.find((l) => l.startsWith("Restituição simples"));
+  assert.ok(!/R\$\s100,00 = R\$\s100,00/.test(simples), simples);
+});
+
+test("memória: valor devolvido sem pagamento a mais é mencionado, não ignorado", () => {
+  const semExcesso = calcularCobrancaIndevida(entrada([linha("2026-05-10", 10000, 10000)], { devolvido: 5000, dataDaDevolucao: "2026-05-20", hoje: "2026-12-08" }));
+  assert.equal(semExcesso.situacao, "sem-excesso");
+  assert.ok(semExcesso.memoria.some((l) => /devolveu R\$\s50,00.*não houve pagamento a mais/.test(l)), semExcesso.memoria.join("\n"));
+  assert.ok(!semExcesso.memoria.some((l) => l.startsWith("Restituição simples")));
+  const parcialSemPagar = calcularCobrancaIndevida(
+    entrada([linha("2026-05-10", 10000, 0, 0)], { pagamento: "parcial", devolvido: 5000, dataDaDevolucao: "2026-05-20", hoje: "2026-12-08" }),
+  );
+  assert.equal(parcialSemPagar.situacao, "sem-pagamento");
+  assert.ok(parcialSemPagar.memoria.some((l) => /devolveu R\$\s50,00/.test(l)), parcialSemPagar.memoria.join("\n"));
+});

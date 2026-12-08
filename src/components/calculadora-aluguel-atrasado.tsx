@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Campo, Escolha, Linha } from "@/components/partes-da-calculadora";
-import { calcularAtraso, dataValida, type Aviso, type Indice } from "@/lib/aluguel/atraso";
+import { calcularAtraso, erroDaData, erroDoVencimento, lerPercentual, type Aviso, type Indice } from "@/lib/aluguel/atraso";
 import { ULTIMO_MES_DO_IGPM } from "@/lib/aluguel/igpm";
 import { ULTIMO_MES_DO_IPCA } from "@/lib/cobranca-indevida/ipca";
 import { lerReais, reais } from "@/lib/dinheiro";
@@ -20,21 +20,13 @@ const INDICES: { valor: EscolhaDoIndice; nome: string }[] = [
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const mesAno = ({ ano, mes }: { ano: number; mes: number }) => `${MESES[mes - 1]}/${ano}`;
 
-// "10" → 100 (décimos de ponto); "2,5" → 25. Vazio = 0; inválido = null
-function lerPercentual(texto: string, escala: number): number | null {
-  const limpo = texto.replace("%", "").trim().replace(",", ".");
-  if (!limpo) return 0;
-  if (!/^\d{1,3}(\.\d{1,3})?$/.test(limpo)) return null;
-  return Math.round(Number(limpo) * escala);
-}
-
 function hoje() {
   const d = new Date();
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-const TEXTO_DO_AVISO: Record<Aviso, React.ReactNode> = {
+const TEXTO_DO_AVISO: Record<Exclude<Aviso, "indice-incompleto">, React.ReactNode> = {
   "sem-atraso": "Pagamento no vencimento ou antes: não há multa, juros nem correção.",
   "juros-pela-taxa-legal": (
     <>
@@ -52,14 +44,18 @@ const TEXTO_DO_AVISO: Record<Aviso, React.ReactNode> = {
       .
     </>
   ),
-  "indice-incompleto": `O índice dos últimos meses ainda não foi divulgado (IGP-M até ${mesAno(ULTIMO_MES_DO_IGPM)}; IPCA até ${mesAno(ULTIMO_MES_DO_IPCA)}): a correção desses meses ficou de fora.`,
   "correcao-negativa":
     "O índice caiu no período (deflação). A calculadora não reduz a dívida: a correção ficou em zero.",
   "multa-alta":
-    "Multa acima de 10%. A Lei do Inquilinato não fixa limite, mas o juiz pode reduzir a multa manifestamente excessiva (Código Civil, artigo 413).",
+    "Multa acima de 10%. A Lei do Inquilinato não fixa limite, mas a multa manifestamente excessiva deve ser reduzida pelo juiz (Código Civil, artigo 413).",
   "juros-altos":
     "Juros acima de 1% ao mês. Confira a cláusula do contrato: juros fora do comum podem ser questionados.",
+  "antes-da-lei-14905":
+    "O atraso começou antes de 30/08/2024. O IPCA e a taxa legal para contrato que não diz o índice ou os juros valem desde essa data (Lei 14.905/2024). Para os meses anteriores, a regra pode ser outra: confira com advogado ou Defensoria.",
 };
+
+const textoDoIndiceIncompleto = (indice: Indice) =>
+  `O ${indice === "igpm" ? `IGP-M dos últimos meses ainda não foi divulgado (há até ${mesAno(ULTIMO_MES_DO_IGPM)})` : `IPCA dos últimos meses ainda não foi divulgado (há até ${mesAno(ULTIMO_MES_DO_IPCA)})`}: a correção desses meses ficou de fora.`;
 
 // Aluguel atrasado: multa, correção e juros pelo contrato
 export function CalculadoraAluguelAtrasado({ nivelDoTitulo = 2 }: { nivelDoTitulo?: 2 | 3 }) {
@@ -72,33 +68,43 @@ export function CalculadoraAluguelAtrasado({ nivelDoTitulo = 2 }: { nivelDoTitul
   const [juros, setJuros] = useState("1");
   const [jurosNoContrato, setJurosNoContrato] = useState<"sim" | "nao">("sim");
   const [indice, setIndice] = useState<EscolhaDoIndice>("igpm");
+  const [vencimentoImpossivel, setVencimentoImpossivel] = useState(false);
+  const [pagamentoImpossivel, setPagamentoImpossivel] = useState(false);
 
+  const indiceDaConta: Indice = indice === "nao-diz" ? "ipca" : indice;
   const leituraDoValor = lerReais(valor);
-  const multaPorMil = lerPercentual(multa, 10);
-  const jurosPorCemMil = lerPercentual(juros, 1000);
+  const leituraDaMulta = lerPercentual(multa);
+  const leituraDosJuros = lerPercentual(juros);
   const erros = {
-    valor: leituraDoValor.tipo === "invalido" ? leituraDoValor.mensagem : undefined,
-    vencimento: vencimento && !dataValida(vencimento) ? "Data inválida." : undefined,
-    pagamento: pagamento && !dataValida(pagamento) ? "Data inválida." : undefined,
-    multa: multaPorMil === null || (multaPorMil ?? 0) > 1000 ? "Use um percentual de 0 a 100." : undefined,
+    valor:
+      leituraDoValor.tipo === "invalido"
+        ? leituraDoValor.mensagem
+        : leituraDoValor.tipo === "valido" && leituraDoValor.centavos <= 0
+          ? "Informe um valor maior que zero."
+          : undefined,
+    vencimento: erroDoVencimento(vencimento, indiceDaConta),
+    pagamento: erroDaData(pagamento),
+    multa: leituraDaMulta.erro,
     juros:
-      jurosNoContrato === "sim" && (jurosPorCemMil === null || (jurosPorCemMil ?? 0) > 100_000)
-        ? "Use um percentual de 0 a 100."
-        : undefined,
+      jurosNoContrato !== "sim"
+        ? undefined
+        : !juros.trim()
+          ? 'Informe os juros do contrato ou escolha "Não diz".'
+          : leituraDosJuros.erro,
   };
+  const temErro = Object.values(erros).some(Boolean) || vencimentoImpossivel || pagamentoImpossivel;
 
   const resultado =
-    leituraDoValor.tipo === "valido" &&
-    vencimento &&
-    !Object.values(erros).some(Boolean)
+    leituraDoValor.tipo === "valido" && vencimento && !temErro
       ? calcularAtraso({
           valorEmCentavos: leituraDoValor.centavos,
           vencimento,
           // Em branco: hoje (só calcula no navegador, depois que a pessoa digita o valor)
           pagamento: pagamento || hoje(),
-          multaPorMil: multaPorMil ?? 0,
-          jurosAoMesPorCemMil: jurosNoContrato === "sim" ? (jurosPorCemMil ?? 0) : null,
-          indice: indice === "nao-diz" ? "ipca" : indice,
+          multaPorCemMil: leituraDaMulta.porCemMil ?? 0,
+          jurosAoMesPorCemMil: jurosNoContrato === "sim" ? (leituraDosJuros.porCemMil ?? 0) : null,
+          indice: indiceDaConta,
+          indicePelaLei: indice === "nao-diz",
         })
       : null;
 
@@ -132,6 +138,7 @@ export function CalculadoraAluguelAtrasado({ nivelDoTitulo = 2 }: { nivelDoTitul
           valor={vencimento}
           aoMudar={setVencimento}
           erro={erros.vencimento}
+          aoInvalidarData={setVencimentoImpossivel}
         />
         <Campo
           id={`${id}-pagamento`}
@@ -141,6 +148,7 @@ export function CalculadoraAluguelAtrasado({ nivelDoTitulo = 2 }: { nivelDoTitul
           valor={pagamento}
           aoMudar={setPagamento}
           erro={erros.pagamento}
+          aoInvalidarData={setPagamentoImpossivel}
         />
         <Campo
           id={`${id}-multa`}
@@ -192,7 +200,7 @@ export function CalculadoraAluguelAtrasado({ nivelDoTitulo = 2 }: { nivelDoTitul
                     ? `Correção (${nomeDoIndice}, ${resultado.mesesCorrigidos} ${resultado.mesesCorrigidos === 1 ? "mês" : "meses"})`
                     : "Correção"
                 }
-                valor={reais(resultado.correcaoEmCentavos)}
+                valor={nomeDoIndice ? reais(resultado.correcaoEmCentavos) : "sem correção"}
               />
               <Linha nome="Multa por atraso" valor={reais(resultado.multaEmCentavos)} />
               <Linha
@@ -205,12 +213,16 @@ export function CalculadoraAluguelAtrasado({ nivelDoTitulo = 2 }: { nivelDoTitul
               <ul className="mt-4 space-y-2 text-sm leading-6">
                 {resultado.avisos.map((aviso) => (
                   <li key={aviso} className="rounded-lg border border-border bg-white px-4 py-3">
-                    {TEXTO_DO_AVISO[aviso]}
+                    {aviso === "indice-incompleto" ? textoDoIndiceIncompleto(indiceDaConta) : TEXTO_DO_AVISO[aviso]}
                   </li>
                 ))}
               </ul>
             )}
           </>
+        ) : temErro ? (
+          <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
+            Corrija o campo marcado acima para ver o resultado.
+          </p>
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
             Digite o valor em atraso e as datas para ver a multa, os juros, a correção e o total.

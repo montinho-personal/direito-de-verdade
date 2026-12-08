@@ -29,7 +29,7 @@
 //   de telefonia (EAREsp 676.608). Nos demais casos, varia: a calculadora só avisa.
 
 export const REGRAS_DA_COBRANCA = {
-  revisadoEm: "2026-11-16",
+  revisadoEm: "2026-12-08",
   // Publicação do EAREsp 676.608 no DJe; a regra nova vale para o que foi pago depois
   publicacaoDoEaresp676608: "2021-03-30",
   // Início da vigência da Lei 14.905/2024 (60 dias depois de 01/07/2024)

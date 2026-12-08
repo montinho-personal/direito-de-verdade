@@ -55,6 +55,12 @@ JSON em `prints/aluguel-atrasado/`. Celular, São Paulo.
 - Lei de Usura (Decreto 22.626/1933), arts. 1º e 9º: não lida (Planalto e Câmara fora do ar). Se confirmada e aplicável a aluguel entre pessoas físicas, pode limitar juros e multa: rever o texto e os avisos.
 - Aplicação do CDC (multa de 2%) ao aluguel: entendimento do STJ não conferido; o texto manda avaliar com advogado ou Defensoria.
 - ~~IPCA de out/2026 já saiu no BC (série 433), mas o número-índice da tabela compartilhada vai até set/2026~~: **atualizado em 06/12/2026** (IPCA até out/2026, IGP-M até nov/2026), com a calculadora de reajuste de aluguel; referência da cobrança indevida regenerada.
+- **Auditoria de 08/12/2026, sem fonte que decida (para o Renato):**
+  - vencimento em domingo ou feriado: o CC art. 132, § 1º, prorroga "até o seguinte dia útil" o prazo que vence em **feriado**, "salvo disposição legal ou convencional em contrário". Hoje a calculadora cobra multa e juros de quem paga no dia útil seguinte. Falta fonte oficial que diga se domingo conta como feriado para isso e como o STJ aplica ao aluguel. Pista: jurisprudência do STJ sobre art. 132 e vencimento de aluguel;
+  - regra para dívidas anteriores a 30/08/2024 (art. 406 antigo, Selic ou 1% ao mês; índice anterior ao IPCA): não há regra de transição na Lei 14.905. Por ora, só um aviso;
+  - dia 31: a calculadora fecha o mês completo no último dia do mês curto (31/01 → 29/02); a leitura do art. 132, § 3º, daria 01/03. É convenção de correção, não prazo de mora;
+  - só meses completos entram na correção (a Calculadora do Cidadão pode contar de outro jeito: não conferido).
+- Faltam na lista os índices INPC, IGP-DI e IVAR (o `inpc.ts` existe e bate com o IBGE). Decidir se entram.
 
 ## Decisões
 
