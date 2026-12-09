@@ -4,7 +4,7 @@ tituloSeo: "Multa por quebra de contrato de aluguel: cálculo e isenção"
 descricao: "Multa por sair antes do fim do contrato de aluguel: é proporcional ao tempo que falta (Lei 8.245). Veja a conta, o aviso de 30 dias e quando não paga."
 categoria: moradia
 publicadoEm: 2026-10-23
-atualizadoEm: 2026-11-18
+atualizadoEm: 2026-12-09
 faq:
   - pergunta: "O proprietário pode pedir o imóvel antes do fim do contrato?"
     resposta: "Durante o prazo do contrato, **não**, salvo exceções da lei, como acordo, falta de pagamento, infração do contrato ou reparos urgentes exigidos pelo poder público (Lei 8.245, artigos 4º e 9º). Depois do prazo, com o contrato por tempo indeterminado, as regras de retomada mudam (artigos 46, 47 e 57)."
@@ -62,7 +62,7 @@ Para fazer a conta com as datas do seu contrato, inclusive com meses incompletos
 
 ### Pode cobrar 3 aluguéis ou 20% de multa?
 
-Pode estar no contrato: a lei não fixa o valor. Mas a multa cheia, seja de 3 aluguéis, 20% ou outro número, **sempre tem de ser reduzida pela parte do contrato já cumprida** (artigo 4º), e o juiz pode reduzir a multa manifestamente excessiva (Código Civil, artigo 413). Os percentuais de 20% e 30% estão explicados na [calculadora de multa de aluguel](/calculadoras/multa-rescisao-aluguel).
+Pode estar no contrato: a lei não fixa o valor. Mas a multa cheia, seja de 3 aluguéis, 20% ou outro número, **sempre tem de ser reduzida pela parte do contrato já cumprida** (artigo 4º), e a multa manifestamente excessiva deve ser reduzida pelo juiz (Código Civil, artigo 413). Os percentuais de 20% e 30% estão explicados na [calculadora de multa de aluguel](/calculadoras/multa-rescisao-aluguel).
 
 ### Vale para aluguel comercial?
 

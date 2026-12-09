@@ -31,22 +31,23 @@ import { compararDatas, formatarData, lerData, numeroDoDia, paraTexto, somarMese
 
 const nadaParaOuvir = () => () => {};
 const botaoPrincipal =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
 const cartao =
   "flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-border bg-white px-4 py-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/60";
 const pilula =
   "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/60";
 
-function mascararReais(texto: string) {
-  const digitos = texto.replace(/\D/g, "").replace(/^0+/, "").slice(0, 10);
-  if (!digitos) return "";
-  const cheio = digitos.padStart(3, "0");
-  return `${cheio.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${cheio.slice(-2)}`;
-}
-const centavos = (t: string) => {
+// Valores em reais como texto livre, lidos por lerReais: a máscara de dígitos transformava
+// "1500" em R$ 15,00 (auditoria de 09/12/2026)
+const textoDeReais = (texto: string) => texto.slice(0, 20);
+// Vazio vale 0 nos campos opcionais; inválido vira -1, que o motor recusa
+const centavos = (t: string, obrigatorio = false) => {
   const l = lerReais(t);
-  return l.tipo === "valido" ? l.centavos : 0;
+  return l.tipo === "valido" ? l.centavos : l.tipo === "vazio" && !obrigatorio ? 0 : -1;
 };
+type CampoComErro = CampoDaMulta | "encargosMensais" | "alugueisPendentes" | "condominio" | "iptu" | "contas" | "outros" | "jaPagos";
+type ErroDoForm = { campo: CampoComErro; mensagem: string };
+const MENSAGEM_DATA_IMPOSSIVEL = "Data incompleta ou impossível. Confira dia, mês e ano.";
 
 const PERFIS: { valor: Perfil; nome: string }[] = [
   { valor: "inquilino", nome: "Sou inquilino" },
@@ -151,7 +152,9 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
   const [perfil, setPerfil] = useState<Perfil | "">("");
   const [situacao, setSituacao] = useState<Situacao | "">("");
   const [d, setD] = useState<Dados>(VAZIO);
-  const [erros, setErros] = useState<ErroDaMulta[]>([]);
+  const [erros, setErros] = useState<ErroDoForm[]>([]);
+  // Datas digitadas impossíveis (o navegador entrega o campo vazio)
+  const [datasImpossiveis, setDatasImpossiveis] = useState<Partial<Record<"inicio" | "termino" | "devolucao", boolean>>>({});
   const [aviso, setAviso] = useState("");
   const titulo = useRef<HTMLHeadingElement>(null);
   const mudou = useRef(false);
@@ -175,11 +178,29 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
     setAviso("");
     setEtapa(nova);
   };
+  // Mexer num campo apaga só o erro dele; os outros continuam marcados (auditoria de 09/12/2026)
+  const ERROS_DO_CAMPO: Partial<Record<keyof Dados, CampoComErro[]>> = {
+    termino: ["termino", "prazoMeses"],
+    prazoMeses: ["termino", "prazoMeses"],
+    usarMeses: ["termino", "prazoMeses"],
+    alugueis: ["alugueisDeMulta"],
+    forma: ["alugueisDeMulta", "multaFixa"],
+    valorAcordo: ["valorDoAcordo"],
+    acordo: ["valorDoAcordo"],
+    somarEncargos: ["encargos", "alugueisPendentes", "condominio", "iptu", "contas", "outros", "jaPagos"],
+  };
   const mudar = <K extends keyof Dados>(campo: K, valor: Dados[K]) => {
     setD((a) => ({ ...a, [campo]: valor }));
-    setErros([]);
-    setAviso("");
+    const limpar = new Set<string>(ERROS_DO_CAMPO[campo] ?? [campo]);
+    if (["alugueisPendentes", "condominio", "iptu", "contas", "outros", "jaPagos"].includes(campo)) limpar.add("encargos");
+    setErros((atuais) => {
+      const restantes = atuais.filter((e) => !limpar.has(e.campo));
+      if (!restantes.length) setAviso("");
+      return restantes;
+    });
   };
+  const marcarData = (campo: "inicio" | "termino" | "devolucao") => (invalida: boolean) =>
+    setDatasImpossiveis((a) => ({ ...a, [campo]: invalida }));
 
   const retomada = situacao === "proprietario-pediu";
   const termino = d.usarMeses ? null : lerData(d.termino);
@@ -193,21 +214,21 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
     perfil: perfil || "inquilino",
     situacao: situacao || "outro",
     tipo: d.tipo,
-    aluguel: centavos(d.aluguel),
+    aluguel: centavos(d.aluguel, true),
     inicio: d.inicio,
     termino: d.usarMeses ? "" : d.termino,
     prazoMeses: d.usarMeses && /^\d+$/.test(d.prazoMeses) ? Number(d.prazoMeses) : 0,
     devolucao: d.devolucao,
     forma: retomada ? "sem-multa" : d.forma,
     alugueisDeMultaDecimos: d.forma === "alugueis" ? decimosDeAluguel(d.alugueis) : 0,
-    multaFixa: d.forma === "fixa" ? centavos(d.multaFixa) : 0,
+    multaFixa: d.forma === "fixa" ? centavos(d.multaFixa, true) : 0,
     clausulaSemProporcao: d.semProporcao,
     transferenciaPeloEmpregador: situacao === "transferencia" ? d.transferencia : "",
     outraLocalidade: situacao === "transferencia" ? d.outraLocalidade : "",
     avisoEscrito30Dias: d.aviso,
     acordo: retomada ? "" : d.acordo,
-    valorDoAcordo: d.acordo === "sim" ? centavos(d.valorAcordo) : 0,
-    encargosMensais: centavos(d.encargosMensais),
+    valorDoAcordo: d.acordo === "sim" ? centavos(d.valorAcordo, true) : 0,
+    encargosMensais: Math.max(0, centavos(d.encargosMensais)),
     encargos: d.somarEncargos
       ? {
           alugueisPendentes: centavos(d.alugueisPendentes),
@@ -221,6 +242,40 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
     hoje,
   });
 
+  // Erros que o motor não vê: data impossível e o motivo de um valor em reais não valer.
+  // Um erro por campo, com a mensagem mais útil primeiro
+  const errosDoForm = (motor: ErroDaMulta[], etapaAtual: number): ErroDoForm[] => {
+    const lista: ErroDoForm[] = [];
+    if (etapaAtual === 3) {
+      (["inicio", "termino", "devolucao"] as const).forEach((c) => {
+        if (datasImpossiveis[c] && !d[c] && !(c === "termino" && d.usarMeses)) lista.push({ campo: c, mensagem: MENSAGEM_DATA_IMPOSSIVEL });
+      });
+      const valores: [CampoComErro, string, boolean][] = [["aluguel", d.aluguel, true]];
+      if (!retomada && d.forma === "fixa") valores.push(["multaFixa", d.multaFixa, true]);
+      valores.forEach(([c, t]) => {
+        const l = lerReais(t);
+        if (l.tipo === "invalido") lista.push({ campo: c, mensagem: l.mensagem });
+      });
+    } else {
+      const valores: [CampoComErro, string][] = [];
+      if (d.acordo === "sim" && !retomada) valores.push(["valorDoAcordo", d.valorAcordo]);
+      if ((depoisDoPrazo || situacao === "contrato-terminou") && d.aviso === "nao") valores.push(["encargosMensais", d.encargosMensais]);
+      if (d.somarEncargos) (["alugueisPendentes", "condominio", "iptu", "contas", "outros", "jaPagos"] as const).forEach((c) => valores.push([c, d[c]]));
+      valores.forEach(([c, t]) => {
+        const l = lerReais(t);
+        if (l.tipo === "invalido") lista.push({ campo: c, mensagem: l.mensagem });
+      });
+      if (d.acordo === "sim" && !retomada && lerReais(d.valorAcordo).tipo === "vazio")
+        lista.push({ campo: "valorDoAcordo", mensagem: "Informe o valor combinado (0,00 se a multa foi dispensada)." });
+    }
+    for (const e of motor) {
+      if (e.campo === "encargos" && lista.some((l) => ["alugueisPendentes", "condominio", "iptu", "contas", "outros", "jaPagos"].includes(l.campo))) continue;
+      if (!lista.some((l) => l.campo === e.campo)) lista.push(e);
+    }
+    return lista;
+  };
+  const confira = (n: number) => `Confira ${n === 1 ? "o campo marcado" : "os campos marcados"}.`;
+
   const avancar = () => {
     if (etapa === 1) {
       if (!perfil) return setAviso("Escolha uma opção.");
@@ -233,23 +288,25 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
     }
     if (etapa === 3) {
       const r = calcularMultaDoAluguel(entrada());
-      const errosDaEtapa = r.ok ? [] : r.erros.filter((e) => e.campo !== "valorDoAcordo" && e.campo !== "encargos");
+      const errosDaEtapa = errosDoForm(r.ok ? [] : r.erros.filter((e) => e.campo !== "valorDoAcordo" && e.campo !== "encargos"), 3);
       if (errosDaEtapa.length) {
         setErros(errosDaEtapa);
-        return setAviso(`Confira ${errosDaEtapa.length === 1 ? "o campo marcado" : "os campos marcados"}.`);
+        return setAviso(confira(errosDaEtapa.length));
       }
       return ir(4);
     }
     const r = calcularMultaDoAluguel(entrada());
-    if (!r.ok) {
-      setErros(r.erros);
-      return setAviso("Confira os campos marcados.");
+    const errosDaEtapa = errosDoForm(r.ok ? [] : r.erros, 4);
+    if (errosDaEtapa.length) {
+      setErros(errosDaEtapa);
+      return setAviso(confira(errosDaEtapa.length));
     }
+    if (!r.ok) return;
     registrar("multa_aluguel_resultado", { perfil: perfil || "", situacao: situacao || "", desfecho: r.desfecho }, true);
     ir(5);
   };
 
-  const erroDe = (campo: CampoDaMulta) => erros.find((e) => e.campo === campo)?.mensagem;
+  const erroDe = (campo: CampoComErro) => erros.find((e) => e.campo === campo)?.mensagem;
   const resultado = etapa === 5 ? calcularMultaDoAluguel(entrada()) : null;
 
   type CampoSimNao = "transferencia" | "outraLocalidade" | "aviso" | "acordo" | "renovado";
@@ -354,11 +411,19 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                 rotulo="Valor mensal do aluguel (R$)"
                 exemplo="0,00"
                 valor={d.aluguel}
-                aoMudar={(v) => mudar("aluguel", mascararReais(v))}
+                aoMudar={(v) => mudar("aluguel", textoDeReais(v))}
                 erro={erroDe("aluguel")}
                 dica="Só o aluguel, sem condomínio e IPTU."
               />
-              <Campo id={`${id}-inicio`} rotulo="Início do contrato" tipo="date" valor={d.inicio} aoMudar={(v) => mudar("inicio", v)} erro={erroDe("inicio")} />
+              <Campo
+                id={`${id}-inicio`}
+                rotulo="Início do contrato"
+                tipo="date"
+                valor={d.inicio}
+                aoMudar={(v) => mudar("inicio", v)}
+                erro={erroDe("inicio")}
+                aoInvalidarData={marcarData("inicio")}
+              />
               {d.usarMeses ? (
                 <Campo
                   id={`${id}-meses`}
@@ -377,6 +442,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                   valor={d.termino}
                   aoMudar={(v) => mudar("termino", v)}
                   erro={erroDe("termino") ?? erroDe("prazoMeses")}
+                  aoInvalidarData={marcarData("termino")}
                 />
               )}
               <Campo
@@ -386,6 +452,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                 valor={d.devolucao}
                 aoMudar={(v) => mudar("devolucao", v)}
                 erro={erroDe("devolucao")}
+                aoInvalidarData={marcarData("devolucao")}
                 dica={retomada ? undefined : "O dia da entrega das chaves (pretendido ou já feito)."}
               />
             </div>
@@ -421,7 +488,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                     modo="decimal"
                     exemplo="Ex.: 3"
                     valor={d.alugueis}
-                    aoMudar={(v) => mudar("alugueis", v.replace(/[^\d,]/g, "").slice(0, 4))}
+                    aoMudar={(v) => mudar("alugueis", v.replace(/[^\d,.]/g, "").slice(0, 4))}
                     erro={erroDe("alugueisDeMulta")}
                     dica="É o valor da cláusula, antes da proporção. A lei não fixa um número: três é só comum."
                   />
@@ -432,7 +499,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                     rotulo="Multa integral prevista (R$)"
                     exemplo="0,00"
                     valor={d.multaFixa}
-                    aoMudar={(v) => mudar("multaFixa", mascararReais(v))}
+                    aoMudar={(v) => mudar("multaFixa", textoDeReais(v))}
                     erro={erroDe("multaFixa")}
                   />
                 )}
@@ -493,13 +560,18 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                   rotulo="Encargos mensais (condomínio, IPTU) pagos com o aluguel (R$)"
                   exemplo="0,00"
                   valor={d.encargosMensais}
-                  aoMudar={(v) => mudar("encargosMensais", mascararReais(v))}
+                  aoMudar={(v) => mudar("encargosMensais", textoDeReais(v))}
+                  erro={erroDe("encargosMensais")}
                   dica="Opcional: entram no valor de um mês de aluguel e encargos."
                 />
               )}
-              {situacao === "contrato-terminou" && (
-simNao("renovado", "O contrato foi renovado por escrito, com um novo prazo?")
+              {situacao === "contrato-terminou" && devolucao && fim && compararDatas(devolucao, fim) < 0 && (
+                <p className="rounded-xl border border-gold/50 bg-gold/10 px-4 py-3 text-sm leading-6">
+                  Pelas datas informadas, a devolução é antes do fim do prazo ({formatarData(fim)}): a conta usa a multa
+                  proporcional. Se o contrato já terminou, volte e confira as datas.
+                </p>
               )}
+              {situacao === "contrato-terminou" && simNao("renovado", "O contrato foi renovado por escrito, com um novo prazo?")}
               {d.renovado === "sim" && situacao === "contrato-terminou" && (
                 <p className="rounded-xl border border-gold/50 bg-gold/10 px-4 py-3 text-sm leading-6">
                   Se houve renovação com novo prazo, volte e use as datas do contrato renovado: a multa proporcional vale durante o
@@ -513,7 +585,7 @@ simNao("renovado", "O contrato foi renovado por escrito, com um novo prazo?")
                   rotulo="Valor combinado para a saída (R$)"
                   exemplo="0,00"
                   valor={d.valorAcordo}
-                  aoMudar={(v) => mudar("valorAcordo", mascararReais(v))}
+                  aoMudar={(v) => mudar("valorAcordo", textoDeReais(v))}
                   erro={erroDe("valorDoAcordo")}
                   dica="0,00 se a multa foi dispensada."
                 />
@@ -540,7 +612,15 @@ simNao("renovado", "O contrato foi renovado por escrito, com um novo prazo?")
                         ["jaPagos", "Valores já pagos (R$)"],
                       ] as const
                     ).map(([campo, rotulo]) => (
-                      <Campo key={campo} id={`${id}-${campo}`} rotulo={rotulo} exemplo="0,00" valor={d[campo]} aoMudar={(v) => mudar(campo, mascararReais(v))} />
+                      <Campo
+                        key={campo}
+                        id={`${id}-${campo}`}
+                        rotulo={rotulo}
+                        exemplo="0,00"
+                        valor={d[campo]}
+                        aoMudar={(v) => mudar(campo, textoDeReais(v))}
+                        erro={erroDe(campo)}
+                      />
                     ))}
                   </div>
                   {erroDe("encargos") && <p className="mt-2 text-sm text-red-700">{erroDe("encargos")}</p>}
@@ -738,11 +818,27 @@ function Resultado({
   }
   passos.push("Sem acordo, o Juizado Especial Cível julga causas de até 40 salários mínimos, sem advogado até 20 (Lei 9.099/1995).");
 
+  // A mesma explicação na tela e no resumo copiado: o resumo dizia "proporcionalmente" em
+  // todos os casos, inclusive sem multa (auditoria de 09/12/2026)
+  const calculouProporcao = (r.desfecho === "multa-proporcional" || r.desfecho === "descumprimento") && !terminou && r.multaEstimada !== null;
+  const explicacao = calculouProporcao
+    ? "O valor foi calculado proporcionalmente ao período restante do contrato, considerando as informações fornecidas. O valor efetivamente devido depende das cláusulas contratuais e das circunstâncias jurídicas."
+    : r.desfecho === "descumprimento"
+      ? terminou
+        ? "A devolução foi depois do fim do prazo: não há multa por devolução antecipada. Na falta de pagamento ou infração, os demais valores dependem do contrato e da decisão judicial."
+        : "Quando a locação termina por falta de pagamento ou infração, a multa e os demais valores dependem do contrato e da decisão judicial. Sem multa definida no contrato, a calculadora não estima esse valor."
+      : r.desfecho === "sem-valor-no-contrato"
+        ? "Sem multa no contrato, a lei diz que vale a multa que o juiz fixar (artigo 4º). Não há um número a calcular: negocie e registre o acordo por escrito."
+        : r.desfecho === "clausula-a-analisar"
+          ? "A calculadora não converte cláusulas com outras fórmulas. Leia a cláusula com atenção e, na dúvida, peça orientação a um advogado ou à Defensoria Pública."
+          : "O valor depende das informações fornecidas e das cláusulas do contrato; não é uma decisão jurídica.";
+  const multaDaRescisao = r.multaEstimada === null && r.valorSemAviso === null ? null : (r.multaEstimada ?? 0) + (r.valorSemAviso ?? 0);
+
   const resumo = [
     `${TITULO_DO_DESFECHO[r.desfecho]}.`,
     ...linhas.map(([n, v]) => `${n}: ${v}.`),
     ...r.memoria,
-    "O valor foi calculado proporcionalmente ao período restante do contrato, considerando as informações fornecidas. O valor efetivamente devido depende das cláusulas contratuais e das circunstâncias jurídicas.",
+    ...(r.desfecho === "retomada-pelo-proprietario" ? [] : [explicacao]),
     `Calculado em ${endereco}`,
   ].join("\n");
 
@@ -775,15 +871,7 @@ function Resultado({
       {r.desfecho === "retomada-pelo-proprietario" ? (
         <TextoDaRetomada perfil={perfil} terminou={terminou} />
       ) : (
-        <p className="text-sm leading-6">
-          {r.desfecho === "multa-proporcional" || r.desfecho === "descumprimento"
-            ? "O valor foi calculado proporcionalmente ao período restante do contrato, considerando as informações fornecidas. O valor efetivamente devido depende das cláusulas contratuais e das circunstâncias jurídicas."
-            : r.desfecho === "sem-valor-no-contrato"
-              ? "Sem multa no contrato, a lei diz que vale a multa que o juiz fixar (artigo 4º). Não há um número a calcular: negocie e registre o acordo por escrito."
-              : r.desfecho === "clausula-a-analisar"
-                ? "A calculadora não converte cláusulas com outras fórmulas. Leia a cláusula com atenção e, na dúvida, peça orientação a um advogado ou à Defensoria Pública."
-                : "O valor depende das informações fornecidas e das cláusulas do contrato; não é uma decisão jurídica."}
-        </p>
+        <p className="text-sm leading-6">{explicacao}</p>
       )}
 
       <LinhaDoTempo r={r} />
@@ -793,11 +881,11 @@ function Resultado({
           <Menor className="font-semibold">Valores do encerramento</Menor>
           <dl className="mt-2 divide-y divide-border rounded-xl border border-border bg-white text-sm">
             {[
-              ["Multa por rescisão", reais((r.multaEstimada ?? 0) + (r.valorSemAviso ?? 0))],
+              ["Multa por rescisão", multaDaRescisao === null ? "sem valor calculado" : reais(multaDaRescisao)],
               ...r.encargos.itens.map((i) => [i.nome, reais(i.valor)]),
               ["Outros valores informados", reais(r.encargos.soma)],
               ...(r.encargos.jaPagos ? [["Já pagos", `− ${reais(r.encargos.jaPagos)}`]] : []),
-              ["Total financeiro estimado", reais(Math.max(0, r.encargos.total))],
+              [multaDaRescisao === null ? "Total estimado, sem a multa" : "Total financeiro estimado", reais(Math.max(0, r.encargos.total))],
             ].map(([n, v], i, todos) => (
               <div key={n} className="flex items-baseline justify-between gap-4 px-4 py-2.5">
                 <dt className={i === todos.length - 1 ? "font-semibold" : "text-muted"}>{n}</dt>

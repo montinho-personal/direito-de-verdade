@@ -4,14 +4,14 @@ tituloSeo: "Calculadora de multa de rescisão de aluguel proporcional"
 descricao: "Calculadora de multa de rescisão de aluguel: multa × meses que faltam ÷ prazo. Conta com as datas e os meses incompletos, e mostra quando não há multa."
 categoria: moradia
 publicadoEm: 2026-10-27
-atualizadoEm: 2026-11-18
+atualizadoEm: 2026-12-09
 faq:
   - pergunta: "Como calcular a multa de 3 aluguéis proporcional?"
     resposta: "Multiplique o aluguel por 3 para ter a multa integral e depois multiplique pelo tempo que falta, dividido pelo prazo do contrato. Com aluguel de R$ 2.000, 30 meses de contrato e 10 meses faltando: R$ 6.000 × 10 ÷ 30 = **R$ 2.000**."
   - pergunta: "Qual a fórmula da multa rescisória do aluguel?"
     resposta: "Multa devida = multa do contrato × meses que faltam ÷ prazo total do contrato (Lei 8.245, artigo 4º). Com multa de 3 aluguéis: 3 × aluguel × meses que faltam ÷ prazo. Os meses que faltam contam da entrega das chaves até o fim do contrato."
   - pergunta: "Pode cobrar multa de 20% ou 30% por quebra de contrato de aluguel?"
-    resposta: "A Lei do Inquilinato não fixa um percentual para a multa de quem devolve o imóvel antes do prazo: vale o que o contrato prevê, sempre proporcional ao tempo que falta (artigo 4º). Se a multa for manifestamente excessiva, o juiz pode reduzi-la (Código Civil, artigo 413). A multa por atraso no pagamento do aluguel é outra cláusula, com outra regra."
+    resposta: "A Lei do Inquilinato não fixa um percentual para a multa de quem devolve o imóvel antes do prazo: vale o que o contrato prevê, sempre proporcional ao tempo que falta (artigo 4º). Se a multa for manifestamente excessiva, ela deve ser reduzida pelo juiz (Código Civil, artigo 413). A multa por atraso no pagamento do aluguel é outra cláusula, com outra regra."
   - pergunta: "Saí depois que o contrato venceu. Pago multa?"
     resposta: "Não há multa por devolução antecipada depois do fim do prazo. Se você continuou no imóvel e o contrato passou a valer por prazo indeterminado, basta avisar por escrito com 30 dias; sem o aviso, o proprietário pode cobrar um mês de aluguel e encargos (artigo 6º)."
   - pergunta: "O proprietário paga multa se pedir o imóvel antes?"
@@ -31,7 +31,7 @@ fontes:
     url: "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm"
 ---
 
-Quem devolve o imóvel alugado **antes do fim do prazo** paga a multa do contrato **proporcional ao tempo que falta**: multa integral × tempo restante ÷ prazo total ([Lei 8.245/1991, artigo 4º](https://www2.camara.leg.br/legin/fed/lei/1991/lei-8245-18-outubro-1991-322506-normaatualizada-pl.html)). Com aluguel de R$ 2.000, multa de 3 aluguéis e 10 dos 30 meses ainda por cumprir, a multa é de **R$ 2.000**. Não há multa na **transferência de trabalho** pelo empregador, com aviso escrito de 30 dias, nem **depois do fim do prazo**. A calculadora faz a conta com as datas do seu contrato, separa os outros valores do encerramento e serve para inquilinos, proprietários e corretores.
+Quem devolve o imóvel alugado **antes do fim do prazo** paga a multa do contrato **proporcional ao tempo que falta**: multa integral × tempo restante ÷ prazo total ([Lei 8.245/1991, artigo 4º](https://www2.camara.leg.br/legin/fed/lei/1991/lei-8245-18-outubro-1991-322506-normaatualizada-pl.html)). Com aluguel de R$ 2.000, multa de 3 aluguéis e 10 dos 30 meses ainda por cumprir, a multa é de **R$ 2.000**. Não há multa na **transferência de trabalho** pelo empregador para outra localidade, com aviso escrito de 30 dias, nem **depois do fim do prazo**. A calculadora faz a conta com as datas do seu contrato, separa os outros valores do encerramento e serve para inquilinos, proprietários e corretores.
 
 <!-- ferramenta: calculadora-multa-aluguel -->
 
@@ -90,15 +90,15 @@ Na locação **não residencial sob medida** (built to suit), a regra é outra: 
 
 ## O que acontece após o término do contrato?
 
-Se o inquilino continua no imóvel por mais de 30 dias depois do prazo, sem oposição do proprietário, a locação passa a valer **por prazo indeterminado** (artigos 46, 47 e 56). Aí não há multa por sair: basta **avisar por escrito com 30 dias** de antecedência. Sem o aviso, o proprietário pode exigir **um mês de aluguel e encargos** (artigo 6º). Se o contrato foi **renovado por escrito** com novo prazo, a multa proporcional volta a valer durante esse novo prazo.
+Depois do prazo, a locação passa a valer **por prazo indeterminado**: no contrato residencial de menos de 30 meses, automaticamente (artigo 47); no de 30 meses ou mais e no não residencial, se o inquilino ficar mais de 30 dias no imóvel sem oposição do proprietário (artigos 46, § 1º, e 56, parágrafo único). Antes disso, o contrato de 30 meses ou mais e o não residencial simplesmente acabam no fim do prazo, sem aviso. Aí não há multa por sair: basta **avisar por escrito com 30 dias** de antecedência. Sem o aviso, o proprietário pode exigir **um mês de aluguel e encargos** (artigo 6º). Se o contrato foi **renovado por escrito** com novo prazo, a multa proporcional volta a valer durante esse novo prazo.
 
 ## O proprietário pode encerrar o contrato antes do prazo?
 
 **Durante o prazo, não**, salvo acordo, infração, falta de pagamento ou reparos urgentes (artigos 4º e 9º); sem acordo, a retomada é por ação de despejo. **Depois do prazo:**
 
-- contrato escrito de **30 meses ou mais**: o proprietário pode pedir o imóvel a qualquer tempo, com 30 dias para a desocupação (artigo 46, § 2º);
+- contrato escrito de **30 meses ou mais**: no fim do prazo, o contrato acaba sem aviso (artigo 46); depois da prorrogação, o proprietário pode pedir o imóvel a qualquer tempo, com 30 dias para a desocupação (artigo 46, § 2º);
 - contrato de **menos de 30 meses** ou verbal: só nos casos do artigo 47, como uso próprio ou da família, obras aprovadas ou locação com mais de 5 anos seguidos;
-- locação **não residencial**: com 30 dias (artigo 57).
+- locação **não residencial**: no fim do prazo, o contrato acaba sem aviso (artigo 56); depois da prorrogação, com 30 dias para a desocupação (artigo 57).
 
 Se o imóvel for **vendido**, o comprador pode pedir a desocupação com 90 dias, salvo contrato por prazo determinado com cláusula de vigência averbada na matrícula (artigo 8º). A multa do artigo 4º é do inquilino que decide sair: a calculadora não a aplica a quem foi pedido para sair.
 
@@ -122,4 +122,4 @@ Mais detalhes sobre aviso, vistoria, caução e fiador estão em [multa por queb
 - Não calcula danos ao imóvel nem desconta a caução automaticamente.
 - Não aplica a fórmula da multa do inquilino ao proprietário que pede o imóvel.
 
-Regras revisadas em 16/11/2026. Esta simulação é informativa: o valor devido depende das cláusulas do contrato e das circunstâncias de cada caso.
+Regras revisadas em 09/12/2026. Esta simulação é informativa: o valor devido depende das cláusulas do contrato e das circunstâncias de cada caso.

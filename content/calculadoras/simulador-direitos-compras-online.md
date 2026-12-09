@@ -4,12 +4,12 @@ tituloSeo: "Direitos do Consumidor em Compras Online: Simulador Grátis"
 descricao: "Direitos do consumidor em compras online: 7 dias para desistir, entrega no prazo e garantia contra defeito. Simule seu caso e veja prazos e onde reclamar."
 categoria: consumidor
 publicadoEm: 2026-10-26
-atualizadoEm: 2026-10-27
+atualizadoEm: 2026-12-09
 faq:
   - pergunta: "O arrependimento de compra online é de 7 ou de 30 dias?"
     resposta: "De **7 dias**, sem precisar dar motivo (CDC, artigo 49). Os 30 dias são outra coisa: o prazo para reclamar de defeito em produto não durável, ou o prazo de troca que algumas lojas oferecem por conta própria. Depois dos 7 dias, a devolução depende de defeito, de produto diferente do anúncio, de atraso na entrega ou da política da loja."
   - pergunta: "Os 7 dias para desistir são úteis ou corridos?"
-    resposta: "Corridos, contados a partir do dia seguinte ao recebimento, segundo o Procon-SP. Para não correr risco, faça o pedido de cancelamento dentro dos 7 dias e guarde o comprovante."
+    resposta: "Corridos, contados a partir do dia seguinte ao recebimento, segundo o Procon-SP. Se a loja não tem expediente no último dia (fim de semana ou feriado), o prazo vai para o 1º dia útil seguinte. Para não correr risco, faça o pedido de cancelamento dentro dos 7 dias e guarde o comprovante."
   - pergunta: "O que diz o artigo 42 do CDC?"
     resposta: "Que o consumidor não pode ser exposto ao ridículo nem ameaçado na cobrança de uma dívida, e que quem pagou uma cobrança indevida tem direito a receber em dobro o que pagou a mais, com correção e juros, salvo engano justificável. Simule na [calculadora de cobrança indevida](/calculadoras/cobranca-indevida)."
   - pergunta: "Posso cancelar uma compra online antes do envio?"
@@ -63,14 +63,14 @@ Se o prazo prometido passou, a loja descumpriu a oferta, e você escolhe entre *
 
 ## O que diz o artigo 49 do CDC sobre o arrependimento?
 
-Na compra feita **fora da loja** (site, aplicativo, telefone, rede social), você pode desistir em até **7 dias** da compra ou do recebimento, sem dar motivo, e recebe de volta tudo o que pagou, de imediato e corrigido (CDC, artigo 49). Os dias são corridos e contam a partir do dia seguinte ([Procon-SP](https://www.procon.sp.gov.br/perguntas-frequentes/)). O frete de devolução é da loja, e no cartão a compra deve ser estornada (Decreto 7.962/2013, artigo 5º).
+Na compra feita **fora da loja** (site, aplicativo, telefone, rede social), você pode desistir em até **7 dias** da compra ou do recebimento, sem dar motivo, e recebe de volta tudo o que pagou, de imediato e corrigido (CDC, artigo 49). Os dias são corridos e contam a partir do dia seguinte; se a loja não tem expediente no último dia, o prazo vai para o 1º dia útil seguinte ([Procon-SP](https://www.procon.sp.gov.br/perguntas-frequentes/)). O frete de devolução é da loja, segundo o Procon-SP, e no cartão a compra deve ser estornada (Decreto 7.962/2013, artigo 5º, § 3º).
 
 O direito **não vale** na compra feita dentro da loja física. Para produtos personalizados, feitos sob encomenda ou perecíveis, o Procon-SC entende que pode não valer, mas isso não está escrito na lei ([Procon-SC](https://www.procon.sc.gov.br/procon-sc-explica-direito-de-arrependimento-vale-por-7-dias-para-compras-online/)). Os detalhes estão em [direito de arrependimento: como desistir de uma compra](/artigos/direito-de-arrependimento).
 
 ## Qual o prazo de garantia para compras online?
 
 - **Até 7 dias do recebimento**, você pode simplesmente desistir da compra.
-- **Depois**, vale a garantia: a loja e o fabricante têm **30 dias para consertar**; sem conserto, você escolhe a **troca**, o **dinheiro de volta** ou o **abatimento** no preço (CDC, artigo 18).
+- **Depois**, vale a garantia: a loja e o fabricante têm **30 dias para consertar** (o contrato pode combinar de 7 a 180 dias, artigo 18, § 2º); sem conserto, você escolhe a **troca**, o **dinheiro de volta** ou o **abatimento** no preço (CDC, artigo 18).
 - O prazo para reclamar é de **30 dias** para produto não durável e **90 dias** para durável, contados da entrega ou, no defeito que só aparece com o uso, de quando ele aparece (CDC, artigo 26). A reclamação comprovada suspende o prazo até a resposta da loja.
 
 Veja os prazos e a garantia estendida em [produto com defeito: o que fazer](/artigos/produto-com-defeito). Produto **diferente do anunciado** também é descumprimento da oferta: veja [propaganda enganosa](/artigos/propaganda-enganosa).

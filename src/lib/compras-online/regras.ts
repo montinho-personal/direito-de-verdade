@@ -11,6 +11,10 @@
 //   estabelecimento, com devolução imediata e atualizada (CDC, art. 49). O fornecedor deve
 //   comunicar o cartão para não lançar ou estornar (Decreto 7.962, art. 5º, § 3º). A lei não
 //   lista exceções; a lista de personalizados e perecíveis é entendimento de Procon.
+//   Contagem (Procon-SP, perguntas frequentes, item 27): corridos, do dia seguinte; se não há
+//   expediente do fornecedor no último dia, vai para o 1º dia útil seguinte. O simulador leva
+//   o fim de sábado, domingo e feriado nacional fixo (Lei 662/1949, com a Lei 10.607/2002;
+//   Lei 6.802/1980; Lei 14.759/2023) para o dia útil seguinte. Feriado local não entra.
 // - Vício: fornecedores respondem solidariamente; 30 dias para sanar e, depois, troca,
 //   restituição ou abatimento à escolha do consumidor; uso imediato dessas opções quando a
 //   troca de partes comprometer o produto ou se for produto essencial (CDC, art. 18, §§ 1º e
@@ -26,8 +30,13 @@
 //   até 7 dias (Guia do MED, Banco Central).
 
 export const REGRAS_DAS_COMPRAS = {
-  revisadoEm: "2026-10-26",
+  revisadoEm: "2026-12-09",
   arrependimentoDias: 7,
+  // Feriados nacionais fixos (mês, dia): Lei 662/1949, art. 1º (redação da Lei 10.607/2002),
+  // Lei 6.802/1980 (12/10) e Lei 14.759/2023 (20/11), textos conferidos na Câmara em 09/12/2026
+  feriadosNacionais: [
+    [1, 1], [4, 21], [5, 1], [9, 7], [10, 12], [11, 2], [11, 15], [11, 20], [12, 25],
+  ] as ReadonlyArray<readonly [number, number]>,
   prazoDoConsertoDias: 30,
   reclamacaoNaoDuravelDias: 30,
   reclamacaoDuravelDias: 90,
@@ -62,6 +71,16 @@ export const FONTES = {
     curto: "Procon-SP",
     nome: "Procon-SP: Guia de Comércio Eletrônico (2024)",
     url: "https://www.procon.sp.gov.br/wp-content/uploads/2024/08/Guia_de_Comercio_Eletronico.pdf",
+  },
+  proconSpPerguntas: {
+    curto: "Procon-SP",
+    nome: "Procon-SP: perguntas frequentes (item 27, prazo de arrependimento)",
+    url: "https://www.procon.sp.gov.br/perguntas-frequentes/",
+  },
+  feriadosNacionais: {
+    curto: "Lei 662/1949",
+    nome: "Lei 662/1949, feriados nacionais, com a redação da Lei 10.607/2002 (Câmara dos Deputados)",
+    url: "https://www2.camara.leg.br/legin/fed/lei/1940-1949/lei-662-6-abril-1949-347136-normaatualizada-pl.html",
   },
   proconSpEviteSites: {
     curto: "Procon-SP",

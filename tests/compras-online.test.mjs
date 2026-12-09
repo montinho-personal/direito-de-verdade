@@ -126,7 +126,8 @@ test("desistir: loja física não tem os 7 dias; pela internet, 7 dias corridos 
   const ultimoDia = d("desistir", base);
   assert.equal(ultimoDia.situacao, "dentro-dos-7-dias");
   assert.equal(prazo(ultimoDia, "arrependimento").ate, HOJE);
-  assert.equal(d("desistir", { ...base, recebimento: "2026-10-18" }).situacao, "fora-dos-7-dias");
+  // 16/10: o 7º dia é sexta, 23/10. (18/10 terminava num domingo e agora vai para 26/10.)
+  assert.equal(d("desistir", { ...base, recebimento: "2026-10-16" }).situacao, "fora-dos-7-dias");
 });
 
 test("desistir: antes de chegar, serviço conta da contratação, exceções e recusa", () => {
@@ -150,7 +151,7 @@ test("cancelei e não recebi: fundamento conforme o motivo; cartão e cobrança 
   const pix = d("cancelei-sem-reembolso", { motivo: "defeito", dataCancelamento: HOJE, meio: "pix", contato: "nao" });
   assert.ok(temId(pix.alternativas, "devolucao-defeito") && temId(pix.avisos, "pix-boleto"));
   assert.ok(!pix.links.some((l) => l.href === "/calculadoras/cobranca-indevida"));
-  assert.match(pix.resumo, /há 0 dias/);
+  assert.match(pix.resumo, /cancelada hoje/);
 });
 
 test("loja não troca: sem defeito na loja física não há obrigação, salvo se anunciou; com defeito, conserto primeiro", () => {
@@ -219,4 +220,84 @@ test("toda fonte citada existe e toda frase de prazo tem fonte", () => {
     for (const pr of diag.prazos) assert.ok(pr.fontes.length > 0, pr.id);
     for (const l of diag.links) assert.match(l.href, /^\/(artigos|calculadoras)\/[a-z0-9-]+$/);
   }
+});
+
+// Auditoria de 09/12/2026: o 7º dia em fim de semana ou feriado nacional passa para o
+// 1º dia útil seguinte (Procon-SP, perguntas frequentes, item 27; feriados nacionais da
+// Lei 662/1949, Lei 6.802/1980 e Lei 14.759/2023)
+test("desistir: 7º dia no sábado ou no feriado vai para o 1º dia útil", () => {
+  const base = { onde: "internet", tipo: "produto", chegou: "sim", especial: "nao", pedido: "nao" };
+  const em = (recebimento, hoje) => {
+    const res = diagnosticar("desistir", { ...base, recebimento }, hoje);
+    assert.equal(res.ok, true, JSON.stringify(res.erros));
+    return res.diagnostico;
+  };
+  // Recebeu 26/12/2026: o 7º dia é sábado, 02/01/2027; vai para segunda, 04/01/2027
+  const sabado = em("2026-12-26", "2027-01-04");
+  assert.equal(sabado.situacao, "dentro-dos-7-dias");
+  assert.equal(prazo(sabado, "arrependimento").ate, "2027-01-04");
+  assert.match(prazo(sabado, "arrependimento").texto, /02\/01\/2027.*sábado/);
+  assert.equal(em("2026-12-26", "2027-01-05").situacao, "fora-dos-7-dias");
+  // Recebeu 18/12/2026: o 7º dia é o Natal (sexta); sábado e domingo; vai para 28/12
+  const natal = em("2026-12-18", "2026-12-26");
+  assert.equal(prazo(natal, "arrependimento").ate, "2026-12-28");
+  assert.match(prazo(natal, "arrependimento").texto, /feriado nacional/);
+  // 20/11 (Lei 14.759/2023) e 12/10 (Lei 6.802/1980) também
+  assert.equal(prazo(em("2026-11-13", "2026-11-14"), "arrependimento").ate, "2026-11-23");
+  assert.equal(prazo(em("2026-10-05", "2026-10-06"), "arrependimento").ate, "2026-10-13");
+  // Dia útil: nada muda
+  assert.equal(prazo(em("2026-12-01", "2026-12-08"), "arrependimento").ate, "2026-12-08");
+  assert.doesNotMatch(prazo(em("2026-12-01", "2026-12-08"), "arrependimento").texto, /dia útil/);
+});
+
+// Auditoria de 09/12/2026: em "a loja não quer trocar", a pessoa já pediu a troca; o prazo
+// do art. 26 fica obstado até a resposta negativa (§ 2º, I) e, no defeito oculto, conta de
+// quando ele apareceu (§ 3º). Não dá para dizer "já passou" contando só da entrega.
+test("loja não troca com defeito: não declara o prazo vencido contando da entrega", () => {
+  const diag = d("loja-nao-troca", { motivo: "defeito", durabilidade: "duravel", recebimento: "2026-06-01" });
+  const p = prazo(diag, "reclamacao");
+  assert.ok(!p.passou, p.texto);
+  assert.match(p.texto, /§ 2º/);
+  assert.match(p.texto, /apareceu/);
+});
+
+test("desistir fora dos 7 dias: o plano não fala mais de devolução por arrependimento", () => {
+  const fora = d("desistir", { onde: "internet", tipo: "produto", chegou: "sim", recebimento: "2026-10-16", especial: "nao", pedido: "nao" });
+  assert.equal(fora.situacao, "fora-dos-7-dias");
+  assert.ok(!fora.plano.some((p) => /arrependimento|estorno/.test(p)), fora.plano.join(" | "));
+});
+
+test("desistir de serviço: sem textos de produto (recebimento, frete, embalagem)", () => {
+  const servico = d("desistir", { onde: "telefone", tipo: "servico", contratacao: "2026-10-20", pedido: "recusado" });
+  const textos = [...servico.alternativas, ...servico.avisos].map((i) => i.texto).concat(servico.plano).join(" | ");
+  assert.doesNotMatch(textos, /recebimento|frete|embalagem|Devolva o produto/);
+  assert.match(textos, /contratação/);
+});
+
+test("defeito nos 7 dias com produto essencial: o resumo não promete 30 dias de conserto", () => {
+  const r = { onde: "internet", recebimento: "2026-10-24", durabilidade: "duravel", quando: "logo", essencial: "sim", tentativa: "nao-reclamei", marketplace: "nao" };
+  const res = diagnosticar("defeito", r, HOJE);
+  if (!res.ok) return assert.fail(JSON.stringify(res.erros));
+  assert.equal(res.diagnostico.situacao, "dentro-dos-7-dias");
+  assert.doesNotMatch(res.diagnostico.resumo, /têm 30 dias para consertar/);
+  assert.match(res.diagnostico.resumo, /troca, o dinheiro de volta ou o abatimento/);
+});
+
+// Auditoria QA de 09/12/2026: a data do defeito escondida (a pessoa trocou para "logo que
+// chegou") não pode travar o diagnóstico com erro de uma pergunta que nem aparece.
+test("defeito: data do defeito escondida não conta na checagem de ordem", () => {
+  const r = diagnosticar("defeito", { durabilidade: "duravel", recebimento: "2026-10-01", quando: "logo", dataDefeito: "2026-09-01", tentativa: "nao-reclamei", essencial: "nao", marketplace: "nao" }, HOJE);
+  assert.ok(r.ok, JSON.stringify(r.erros));
+});
+
+test("loja sumiu com Pix fora dos 80 dias: avisa que o MED passou e não manda contestar agora", () => {
+  const antigo = d("loja-sumiu", { meio: "pix", pagamento: "2026-07-01", dados: "sim", marketplace: "nao" });
+  assert.ok(temId(antigo.avisos, "med-passou"));
+  assert.ok(!antigo.plano.some((p) => /agora/.test(p)), antigo.plano.join(" | "));
+});
+
+test("cancelei hoje: diz 'hoje', não 'há 0 dias'", () => {
+  const hoje = d("cancelei-sem-reembolso", { motivo: "defeito", dataCancelamento: HOJE, meio: "pix", contato: "nao" });
+  assert.doesNotMatch(hoje.resumo, /há 0 dias/);
+  assert.match(hoje.resumo, /hoje/);
 });

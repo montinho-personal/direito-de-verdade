@@ -112,7 +112,7 @@ sai de `_etapa_concluida`.
 
 ## Testes
 
-18 testes em `tests/compras-online.test.mjs`: perguntas visíveis por fluxo, prazos (7
+26 testes em `tests/compras-online.test.mjs` (8 da auditoria de 09/12/2026: dia útil, loja não troca, desistir fora do prazo e de serviço, produto essencial, data escondida, MED vencido na loja sumida, cancelado hoje): perguntas visíveis por fluxo, prazos (7
 dias, 30/90, oculto, MED 80), dia limite, exceções, combinações, validação de datas e de
 respostas fora da lista, respostas escondidas sem efeito, fontes existentes. Playwright a
 320 px: axe sem violação no início, nas perguntas, no resultado; foco no título de cada
@@ -123,7 +123,9 @@ pergunta; eventos sem dados pessoais.
 - **Exceções ao arrependimento:** só entendimento de Procon; não há regra na lei. Rever se
   sair norma ou tese do STJ.
 - **Produto essencial:** o CDC não lista; o simulador não decide.
-- **Dias corridos nos 30/90 dias:** escolha conservadora, o CDC não diz.
+- **Dias corridos nos 30/90 dias:** escolha conservadora, o CDC não diz. O 7º dia do arrependimento já passa para o dia útil seguinte (Procon-SP, perguntas frequentes, item 27, desde 09/12/2026); para os 30/90 dias do art. 26 que acabam em feriado, nenhuma fonte lida diz o mesmo.
+- **Da auditoria de 09/12/2026, sem fonte que decida:** loja que recusou o conserto tratada como "não consertou em 30 dias" (art. 18, § 1º); arrependimento de serviço contado só da contratação (o art. 49 fala em "assinatura ou ato de recebimento"); site estrangeiro e marketplace sem regra específica lida; feriado estadual ou municipal fora da conta do dia útil (só os nacionais das Leis 662/1949, 6.802/1980 e 14.759/2023).
+- **Da auditoria de 09/12/2026, uso, para a próxima:** a ordem das datas (defeito antes do recebimento) só é conferida no fim, não na própria pergunta; rádios sem `aria-invalid` (o erro já fica ligado ao grupo pelo `aria-describedby`); avisos de "copiado" se acumulam; o total de perguntas muda no caminho ("1 de 5" vira "de 7").
 - **Marketplace:** citado o Procon-SP; não há tese repetitiva do STJ lida.
 - **AdSense:** só anúncios automáticos; sem espaço manual reservado (mesma limitação das
   outras calculadoras).

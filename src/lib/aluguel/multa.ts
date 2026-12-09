@@ -20,12 +20,12 @@
 // Proporção: multa integral × tempo que falta ÷ prazo total. O tempo é contado em meses e
 // fração de mês: meses completos, mais os dias que sobram divididos pelos dias daquele mês
 // do contrato. Assim, datas no mesmo dia do mês dão meses exatos (20 de 30 → 1/3).
-import { compararDatas, type Data, deNumero, formatarData, lerData, numeroDoDia, somarMeses } from "../trabalhista/datas.ts";
+import { compararDatas, type Data, deNumero, formatarData, lerData, numeroDoDia, somarDias, somarMeses } from "../trabalhista/datas.ts";
 import { dividirArredondando } from "../tributos/calculo.ts";
 import { reais } from "../dinheiro.ts";
 
 export const REGRAS_DA_MULTA = {
-  revisadoEm: "2026-10-27",
+  revisadoEm: "2026-12-09",
   avisoDias: 30,
   prazoDoArtigo46Meses: 30,
   maximoDeMeses: 600,
@@ -247,6 +247,13 @@ export function calcularMultaDoAluguel(e: EntradaDaMulta): ResultadoDaMulta {
   let multaEstimada: number | null = null;
   let valorSemAviso: number | null = null;
   const terminou = compararDatas(devolucao, termino) >= 0;
+  // 30 meses ou mais (art. 46). Tolerância de 1 dia: contratos escrevem o término no dia
+  // anterior (15/01 a 14/07), o que dava 29 meses e 29 dias (auditoria de 09/12/2026)
+  const trintaMeses = periodoEntre(inicio, somarDias(termino, 1)).fracao >= REGRAS_DA_MULTA.prazoDoArtigo46Meses;
+  // Arts. 46 e 56: o contrato acaba no fim do prazo, sem aviso; só se prorroga se o
+  // inquilino ficar mais de 30 dias sem oposição
+  const acabaSemAviso = trintaMeses || e.tipo !== "residencial";
+  const diasDepoisDoFim = numeroDoDia(devolucao) - numeroDoDia(termino);
 
   if (e.situacao === "proprietario-pediu") {
     desfecho = "retomada-pelo-proprietario";
@@ -255,18 +262,24 @@ export function calcularMultaDoAluguel(e: EntradaDaMulta): ResultadoDaMulta {
         ? "O pedido de desocupação veio depois do fim do prazo: valem as regras de retomada do contrato por prazo indeterminado, não a multa do inquilino."
         : "Durante o prazo do contrato, o proprietário não pode reaver o imóvel (art. 4º), salvo nos casos do art. 9º. A multa do art. 4º é do inquilino que decide sair, não se aplica a quem foi pedido para sair.",
     );
-    if (terminou) avisos.push(prazoTotal.fracao >= REGRAS_DA_MULTA.prazoDoArtigo46Meses ? "artigo-46" : "artigo-47");
+    if (terminou) avisos.push(trintaMeses ? "artigo-46" : "artigo-47");
   } else if (e.situacao === "descumprimento") {
     desfecho = "descumprimento";
     multaEstimada = terminou ? 0 : proporcional();
     memoria.push(
-      "Quando a locação termina por falta de pagamento ou infração, a multa e os demais valores dependem do contrato e da decisão judicial; a proporção acima é só uma referência.",
+      terminou
+        ? "Quando a locação termina por falta de pagamento ou infração, a multa e os demais valores dependem do contrato e da decisão judicial. Como a devolução foi depois do fim do prazo, não há multa por devolução antecipada a estimar."
+        : "Quando a locação termina por falta de pagamento ou infração, a multa e os demais valores dependem do contrato e da decisão judicial; a proporção acima é só uma referência.",
     );
   } else if (terminou) {
     desfecho = "sem-multa-prazo-terminou";
     multaEstimada = 0;
     memoria.push("Na data da devolução, o prazo do contrato já terminou: não há multa por devolução antecipada (art. 4º).");
-    if (compararDatas(devolucao, termino) > 0) {
+    if (diasDepoisDoFim > 0 && acabaSemAviso && diasDepoisDoFim <= REGRAS_DA_MULTA.avisoDias) {
+      memoria.push(
+        `O contrato ${e.tipo === "residencial" ? "escrito de 30 meses ou mais" : "não residencial"} acaba no fim do prazo, sem aviso (art. ${e.tipo === "residencial" ? "46" : "56"}). A prorrogação só se presume se o inquilino ficar mais de 30 dias sem oposição do proprietário: com a devolução ${diasDepoisDoFim} ${diasDepoisDoFim === 1 ? "dia" : "dias"} depois, não há o mês do art. 6º a pagar.`,
+      );
+    } else if (diasDepoisDoFim > 0) {
       // Ficou depois do prazo: em regra, prorrogação por prazo indeterminado (arts. 46, 47 e 56)
       avisos.push("contrato-prorrogado");
       desfecho = "aviso-de-30-dias";

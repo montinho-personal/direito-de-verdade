@@ -64,15 +64,16 @@ export const TEXTO_DO_AVISO: Record<Aviso, ReactNode> = {
   "multa-alta": (
     <>
       A multa prevista passa de 3 aluguéis. Três aluguéis é um valor comum nos contratos, não uma regra da lei, que não fixa
-      limite; mas o juiz pode reduzir a multa manifestamente excessiva (
+      limite; mas a multa manifestamente excessiva deve ser reduzida pelo juiz (
       <Fora href={FONTES.cc.url}>Código Civil, artigo 413</Fora>).
     </>
   ),
   "contrato-prorrogado": (
     <>
-      Se o inquilino continuou no imóvel por mais de 30 dias depois do fim do prazo, sem oposição do proprietário, a locação
-      passou a valer por prazo indeterminado (<Lei>artigos 46, 47 e 56</Lei>). Aí não há multa por sair: basta o aviso por
-      escrito com 30 dias de antecedência (<Lei>artigo 6º</Lei>).
+      Depois do fim do prazo, a locação passa a valer por prazo indeterminado: no contrato residencial de menos de 30 meses,
+      isso é automático (<Lei>artigo 47</Lei>); no de 30 meses ou mais e no não residencial, quando o inquilino fica mais de
+      30 dias no imóvel sem oposição do proprietário (<Lei>artigos 46, § 1º, e 56, parágrafo único</Lei>). Aí não há multa
+      por sair: basta o aviso por escrito com 30 dias de antecedência (<Lei>artigo 6º</Lei>).
     </>
   ),
   "sem-aviso-um-aluguel": (

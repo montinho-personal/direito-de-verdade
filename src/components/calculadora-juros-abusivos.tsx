@@ -20,7 +20,7 @@ import { formatarData, lerData, paraTexto } from "@/lib/trabalhista/datas.ts";
 
 const nadaParaOuvir = () => () => {};
 const botaoPrincipal =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
 const nomeDoMes = (m: { ano: number; mes: number }) =>
   `${["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][m.mes - 1]} de ${m.ano}`;
 

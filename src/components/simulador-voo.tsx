@@ -34,7 +34,7 @@ import { FONTES, type IdDaFonte, REGRAS_DO_VOO as R } from "@/lib/voo/regras.ts"
 
 const link = "text-accent underline underline-offset-2";
 const botaoPrincipal =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
 const cartao =
   "flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-border bg-white px-4 py-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/60";
 const ORDEM: Categoria[] = ["informacao", "assistencia", "alternativas", "reembolso", "compensacao", "ressarcimento", "indenizacao"];

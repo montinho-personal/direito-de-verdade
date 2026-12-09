@@ -91,7 +91,7 @@ Lei 8.245/1991, texto atualizado da Câmara baixado em 27/10/2026 (arts. 3º, 4�
 
 ## Testes
 
-14 testes: referência Python com frações exatas (9 casos: exemplo do prompt e do artigo,
+18 testes (3 da auditoria de 09/12/2026: contrato de 30 meses que acaba sem aviso, não residencial, término inclusivo; 1 do descumprimento depois do prazo): referência Python com frações exatas (9 casos: exemplo do prompt e do artigo,
 mês incompleto, 31/01, saída no 1º e no último dia, valor fixo com arredondamento, prazo de
 1 mês, valores extremos de 10 anos e R$ 1 milhão), aluguéis e fixo, prazo em meses,
 encerrado/prorrogado/sem aviso, transferência completa e incompleta, indeterminado,
@@ -108,7 +108,13 @@ multa zerada e alta, encargos e crédito, datas inválidas, meses incompletos. P
 - Despejo por falta de pagamento: multa compensatória depende do juiz (STJ admite).
 - Lei 8.245, art. 42 (PAA): **aplicado em 18/11/2026**, H3 "O que diz o artigo 42 da Lei do Inquilinato?" (texto conferido na Câmara; aluguel adiantado na locação sem garantia, art. 20).
 - Dispensa da multa por defeito grave do imóvel não consertado (visão de IA): sem fonte lida; seria descumprimento do locador (art. 22), a confirmar com jurisprudência.
-- **Para a próxima auditoria (anotado em 08/12/2026):** o aviso "multa-alta" em `src/components/aluguel/textos.tsx` diz que "o juiz pode reduzir" a multa excessiva; o CC art. 413 diz que ela "deve ser reduzida". Corrigido na calculadora de aluguel atrasado; aqui, trocar "pode reduzir" por "deve reduzir" e subir `atualizadoEm`.
+- "O juiz pode reduzir" (anotado em 08/12/2026): **aplicado em 09/12/2026** no aviso "multa-alta", na FAQ desta página e no artigo da multa de aluguel ("deve ser reduzida", CC art. 413).
+- **Da auditoria de 09/12/2026, sem fonte que decida:**
+  - contagem de meses que terminam no fim do mês (31/01 a 28/02): a página usa dias do mês; o CC art. 132, § 3º, fala em vencimento "no dia de igual número", sem regra para a fração;
+  - término escrito como inclusivo (15/01/2026 a 14/07/2028): a fração dá 29,97 meses e a multa difere em centavos (3 × R$ 2.000 com 18 meses restantes: R$ 3.597,33 em vez de R$ 3.600,00); a regra dos 30 meses já tolera 1 dia, a conta não;
+  - contrato de menos de 30 meses devolvido poucos dias depois do fim sem aviso: a prorrogação é automática (art. 47) e a calculadora mostra o mês do art. 6º; nenhuma fonte lida diz se o mês vale nos primeiros dias;
+  - locação sob medida (art. 54-A) com transferência pelo empregador: a lei não diz se a dispensa do art. 4º, parágrafo único, se aplica;
+  - teto do CC art. 412 (multa não pode passar a obrigação principal) não é conferido; só o aviso de multa alta.
 
 ## Decisões
 

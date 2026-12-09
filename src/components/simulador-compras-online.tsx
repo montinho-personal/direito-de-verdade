@@ -30,7 +30,7 @@ const link = "text-accent underline underline-offset-2";
 const revisao = formatarData(lerData(R.revisadoEm)!);
 const nadaParaOuvir = () => () => {};
 const botaoPrincipal =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
 
 type Fase = "problema" | "perguntas" | "resultado";
 
@@ -46,6 +46,9 @@ export function SimuladorComprasOnline({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   const [respostas, setRespostas] = useState<Respostas>({});
   const [indice, setIndice] = useState(0);
   const [erro, setErro] = useState("");
+  // Data digitada impossível ou pela metade: o navegador entrega o campo vazio e marca
+  // badInput; sem isto, o simulador dizia "Informe a data." (auditoria de 09/12/2026)
+  const [dataImpossivel, setDataImpossivel] = useState(false);
   const titulo = useRef<HTMLHeadingElement>(null);
   const mudou = useRef(false);
 
@@ -70,6 +73,7 @@ export function SimuladorComprasOnline({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   const ir = (novaFase: Fase, novoIndice = 0) => {
     mudou.current = true;
     setErro("");
+    setDataImpossivel(false);
     setFase(novaFase);
     setIndice(novoIndice);
   };
@@ -80,7 +84,7 @@ export function SimuladorComprasOnline({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
     if (!r.ok) {
       // Leva de volta à primeira pergunta com problema
       const i = perguntas.findIndex((p) => p.id === r.erros[0].pergunta);
-      ir("perguntas", Math.max(0, i));
+      ir("perguntas", i >= 0 ? i : Math.max(0, perguntas.length - 1));
       setErro(r.erros[0].mensagem);
       return;
     }
@@ -96,6 +100,7 @@ export function SimuladorComprasOnline({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
       return ir("perguntas", 0);
     }
     if (!atual || !problema) return;
+    if (atual.tipo === "data" && dataImpossivel && !respostas[atual.id]) return setErro(MENSAGEM_DATA_IMPOSSIVEL);
     const mensagem = validarResposta(atual, respostas[atual.id], hoje);
     if (mensagem) return setErro(mensagem);
     registrar("simulador_compras_etapa_concluida", { problema, etapa: indice + 1, pergunta: atual.id });
@@ -108,7 +113,12 @@ export function SimuladorComprasOnline({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   const responder = (valor: string) => {
     if (!atual) return;
     setRespostas((r) => ({ ...r, [atual.id]: valor }));
+    if (valor) setDataImpossivel(false);
     setErro("");
+  };
+  const marcarData = (invalida: boolean) => {
+    setDataImpossivel(invalida);
+    if (invalida) setErro(MENSAGEM_DATA_IMPOSSIVEL);
   };
 
   const escolherProblema = (p: Problema) => {
@@ -164,6 +174,7 @@ export function SimuladorComprasOnline({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
             valor={problema}
             opcoes={PROBLEMAS.map((p) => ({ valor: p, nome: NOME_DO_PROBLEMA[p] }))}
             aoMudar={(v) => escolherProblema(v as Problema)}
+            descricao={erro ? `${id}-erro-problema` : undefined}
           />
         )}
 
@@ -178,12 +189,13 @@ export function SimuladorComprasOnline({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
             refDoTitulo={titulo}
             erro={erro}
             aoMudar={responder}
+            aoInvalidarData={marcarData}
           />
         )}
 
         {fase !== "resultado" && (
           <div className="mt-6 print:hidden">
-            <p role="alert" className="min-h-6 text-sm text-red-700">
+            <p id={`${id}-erro-problema`} role="alert" className="min-h-6 text-sm text-red-700">
               {fase === "problema" ? erro : ""}
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
@@ -287,6 +299,7 @@ function PerguntaAtual({
   refDoTitulo,
   erro,
   aoMudar,
+  aoInvalidarData,
 }: {
   idBase: string;
   pergunta: Pergunta;
@@ -296,6 +309,7 @@ function PerguntaAtual({
   refDoTitulo: Ref<HTMLHeadingElement>;
   erro: string;
   aoMudar: (v: string) => void;
+  aoInvalidarData: (invalida: boolean) => void;
 }) {
   const idDoErro = `${idBase}-erro-${pergunta.id}`;
   if (pergunta.tipo === "opcoes")
@@ -331,6 +345,7 @@ function PerguntaAtual({
         value={naoSei ? "" : valor}
         max={pergunta.id === "prometida" ? undefined : hoje}
         onChange={(e) => aoMudar(e.target.value)}
+        onBlur={(e) => aoInvalidarData(e.currentTarget.validity.badInput)}
         aria-invalid={erro ? true : undefined}
         aria-describedby={erro ? idDoErro : undefined}
         className={`${estiloDoCampo} mt-4 sm:max-w-xs`}
@@ -382,6 +397,7 @@ function Lista({ itens, ordenada = false }: { itens: ReactNode[]; ordenada?: boo
   );
 }
 
+const MENSAGEM_DATA_IMPOSSIVEL = "Data incompleta ou impossível. Confira dia, mês e ano.";
 const textoDoItem = (i: Item) => (i.titulo ? `${i.titulo}: ${i.texto}` : i.texto);
 
 function Resultado({
@@ -410,11 +426,14 @@ function Resultado({
     "",
     "O que você pode fazer:",
     ...d.alternativas.map((a) => `- ${textoDoItem(a)}`),
-    ...(d.prazos.length ? ["", "Prazos:", ...d.prazos.map((p) => `- ${p.texto}`)] : []),
+    // "Já passou" entra no texto copiado, como na tela (auditoria de 09/12/2026)
+    ...(d.prazos.length ? ["", "Prazos:", ...d.prazos.map((p) => `- ${p.passou ? "Já passou: " : ""}${p.texto}`)] : []),
     ...(d.avisos.length ? ["", "Atenção:", ...d.avisos.map((a) => `- ${a.texto}`)] : []),
     "",
     "Seu plano de ação:",
     ...d.plano.map((p, i) => `${i + 1}. ${p}`),
+    ...(d.documentos.length ? ["", "Documentos para reunir:", ...d.documentos.map((doc) => `- ${doc}`)] : []),
+    ...(d.canais.length ? ["", "Onde reclamar:", ...d.canais.map((c) => `- ${textoDoItem(c)}`)] : []),
     "",
     "Diagnóstico informativo; não substitui a orientação de um advogado ou da Defensoria Pública.",
     `Simulador: ${endereco}`,

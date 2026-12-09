@@ -165,3 +165,38 @@ test("meses incompletos: fração de dias do mês, sem multa negativa", () => {
   assert.ok(r.memoria.some((l) => l.startsWith("Meses incompletos entram como fração")));
   assert.ok(calc({ devolucao: "2026-12-01" }).multaEstimada === 0);
 });
+
+// Auditoria de 09/12/2026 (Lei 8.245, arts. 46 e 56, texto da Câmara)
+test("contrato de 30 meses: saída até 30 dias depois do fim não cobra o mês do art. 6º", () => {
+  // base: 10/01/2024 a 10/07/2026 (30 meses)
+  const cinco = calc({ devolucao: "2026-07-15", avisoEscrito30Dias: "nao", encargosMensais: 50_000 });
+  assert.equal(cinco.ok, true);
+  assert.equal(cinco.desfecho, "sem-multa-prazo-terminou");
+  assert.equal(cinco.valorSemAviso, null);
+  assert.ok(!cinco.avisos.includes("sem-aviso-um-aluguel"));
+  assert.ok(cinco.memoria.some((l) => /art\. 46/.test(l)), cinco.memoria.join("\n"));
+  // Mais de 30 dias depois: prorrogou, vale o art. 6º
+  const quarenta = calc({ devolucao: "2026-08-20", avisoEscrito30Dias: "nao" });
+  assert.equal(quarenta.desfecho, "aviso-de-30-dias");
+  assert.equal(quarenta.valorSemAviso, 200_000);
+});
+
+test("não residencial: saída até 30 dias depois do fim também não cobra o art. 6º (art. 56)", () => {
+  const r = calc({ tipo: "nao-residencial", inicio: "2025-07-10", termino: "2026-07-10", devolucao: "2026-07-20", avisoEscrito30Dias: "nao" });
+  assert.equal(r.desfecho, "sem-multa-prazo-terminou");
+  assert.equal(r.valorSemAviso, null);
+});
+
+test("30 meses com término inclusivo (15/01/2026 a 14/07/2028) conta como 30 meses (art. 46)", () => {
+  const r = calc({ situacao: "proprietario-pediu", inicio: "2026-01-15", termino: "2028-07-14", devolucao: "2028-09-01" });
+  assert.ok(r.avisos.includes("artigo-46"), r.avisos.join(","));
+  assert.ok(!r.avisos.includes("artigo-47"));
+});
+
+// Auditoria de 09/12/2026: descumprimento com a devolução depois do fim do prazo não tem
+// proporção calculada; a memória não pode falar em "a proporção acima".
+test("descumprimento depois do fim do prazo: memória sem proporção", () => {
+  const r = calc({ situacao: "descumprimento", devolucao: "2029-01-10" });
+  assert.ok(r.ok);
+  assert.ok(!r.memoria.some((m) => /proporção acima/.test(m)), r.memoria.join(" | "));
+});

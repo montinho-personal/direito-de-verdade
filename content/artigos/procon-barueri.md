@@ -4,7 +4,7 @@ tituloSeo: "Procon Barueri: telefone, horário e agendamento online"
 descricao: "Procon Barueri: telefone (11) 4199-1324, no Ganha Tempo, das 8h às 17h. Veja como agendar online, os documentos impressos exigidos e como reclamar de casa."
 categoria: ajuda-juridica
 publicadoEm: 2026-11-06
-atualizadoEm: 2026-11-06
+atualizadoEm: 2026-12-09
 faq:
   - pergunta: "Qual é o telefone do Procon de Barueri?"
     resposta: "(11) 4199-1324. O e-mail é procon1@barueri.sp.gov.br."
@@ -79,10 +79,10 @@ Antes de reclamar, veja quais são os seus direitos. O simulador mostra prazos d
 
 ## Procon Barueri online: reclamar sem sair de casa
 
-A própria Prefeitura indica dois canais eletrônicos, em que a empresa responde em até **15 dias** ([Ganha Tempo](https://www.barueri.sp.gov.br/ganhatempo/Servicos.aspx?setor=amarelo&servico=565)):
+A própria Prefeitura indica dois canais eletrônicos ([Ganha Tempo](https://www.barueri.sp.gov.br/ganhatempo/Servicos.aspx?setor=amarelo&servico=565)):
 
 - **Procon-SP Digital:** para quem mora no estado de São Paulo, com a conta **gov.br nível prata ou ouro**, 24 horas por dia ([Carta de Serviços do Procon-SP](https://www.procon.sp.gov.br/carta-de-servicos/)). É o caminho para quem mora em **Santana de Parnaíba, Jandira, Carapicuíba ou Osasco** e não quer ir ao Procon da sua cidade.
-- **Consumidor.gov.br:** plataforma do governo federal em que a empresa cadastrada responde direto ao consumidor ([Senacon](https://www.consumidor.gov.br/pages/conteudo/publico/1)).
+- **Consumidor.gov.br:** plataforma do governo federal em que a empresa cadastrada responde direto ao consumidor, em até **10 dias** ([Senacon](https://www.consumidor.gov.br/pages/conteudo/publico/1)).
 
 O passo a passo de cada canal está em [como reclamar no Procon](/artigos/como-reclamar-procon).
 
