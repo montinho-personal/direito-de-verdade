@@ -44,7 +44,7 @@ Revisão da rotina diária, 2 buscas, celular, São Paulo. JSON em `prints/guard
 
 - Mudança de cidade com o filho (casos do STJ): só a regra geral do Código Civil (arts. 1.583, § 3º, e 1.634, V).
 - "O que o juiz pergunta na audiência de pensão" (PAA de 20/11/2026): sem fonte oficial.
-- Alienação parental (Lei 12.318/2010): tema próprio, publicado em 08/12/2026 (`/artigos/alienacao-parental`). Aplicar na próxima revisão: um link para ele onde o texto fala do risco de violência e da convivência.
+- Alienação parental (Lei 12.318/2010): tema próprio, publicado em 08/12/2026 (`/artigos/alienacao-parental`). Aplicar na próxima revisão: um link para ele onde o texto fala do risco de violência e da convivência. **Aplicado em 09/12/2026:** parágrafo no H3 "O que mudou com a nova lei", depois da exceção da violência, com a Lei 12.318, art. 6º, V (mudança para guarda compartilhada ou inversão), conferido no texto da Câmara; a lei entrou nas fontes.
 - Guarda na união estável e de avós: fora.
 
 ## Decisões

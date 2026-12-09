@@ -4,7 +4,7 @@ tituloSeo: "Guarda compartilhada: como funciona e se paga pensão"
 descricao: "Guarda compartilhada é a regra e não acaba com a pensão. Veja como funciona, quantos dias com cada, os 15 dias com cada e o que mudou com a lei de 2023."
 categoria: familia
 publicadoEm: 2026-10-26
-atualizadoEm: 2026-11-20
+atualizadoEm: 2026-12-09
 faq:
   - pergunta: "Qual é a lei da guarda compartilhada?"
     resposta: "O Código Civil, nos artigos 1.583 a 1.590. A guarda compartilhada entrou nele com a Lei 11.698/2008; a Lei 13.058/2014 deu a redação atual da divisão equilibrada do convívio e da cidade de referência; e a Lei 14.713/2023 incluiu a exceção do risco de violência doméstica."
@@ -23,6 +23,8 @@ fontes:
     url: "https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html"
   - nome: "STJ: guarda compartilhada foi consolidada no STJ antes de virar lei (notícia de 04/06/2017)"
     url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias-antigas/2017/2017-06-04_08-00_Guarda-compartilhada-foi-consolidada-no-STJ-antes-de-virar-lei.aspx"
+  - nome: "Lei nº 12.318/2010 (Lei da Alienação Parental), artigo 6º, texto atualizado (Câmara dos Deputados)"
+    url: "https://www2.camara.leg.br/legin/fed/lei/2010/lei-12318-26-agosto-2010-608120-normaatualizada-pl.html"
   - nome: "Código de Processo Civil, artigos 693 a 699 (ações de família) (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html"
 ---
@@ -69,6 +71,8 @@ O STJ já entendia que não é preciso consenso entre os pais para a guarda comp
 ### O que mudou com a nova lei da guarda compartilhada?
 
 A mudança mais recente é a **Lei 14.713/2023**: ela incluiu o **risco de violência doméstica ou familiar** como exceção à guarda compartilhada (Código Civil, artigo 1.584, § 2º). Quando há elementos que mostram esse risco, o juiz não aplica o compartilhamento, mesmo que os dois queiram a guarda.
+
+O caso oposto também tem regra própria: quando um dos pais **dificulta a convivência** do filho com o outro sem motivo, pode ser [alienação parental, que tem lei própria](/artigos/alienacao-parental), e uma das medidas que o juiz pode tomar é **mudar a guarda para compartilhada** ou invertê-la ([Lei 12.318/2010, artigo 6º, V](https://www2.camara.leg.br/legin/fed/lei/2010/lei-12318-26-agosto-2010-608120-normaatualizada-pl.html)). Proteger o filho de um risco real de violência não é alienação.
 
 Quando o juiz entende que o filho não deve ficar nem com o pai nem com a mãe, a guarda pode ir para outra pessoa, de preferência um parente com quem a criança tenha afeto (artigo 1.584, § 5º).
 
