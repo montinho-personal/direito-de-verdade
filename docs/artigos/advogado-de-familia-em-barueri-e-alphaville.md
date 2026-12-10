@@ -34,9 +34,9 @@ rendimentos líquidos usa o líquido como base (artigo de pensão, STJ Informati
 
 ## Pendente
 
-- **Aplicar na próxima revisão (08/12/2026):** a página [Fórum de Barueri](forum-de-barueri.md) reúne as unidades, as varas, o CEJUSC e o horário com fonte do TJSP e da Prefeitura; trocar a menção solta ao fórum por um link para `/artigos/forum-de-barueri`.
+- ~~**Aplicar na próxima revisão (08/12/2026):** link para `/artigos/forum-de-barueri`.~~ **Aplicado em 10/12/2026:** a linha do fórum na tabela "Endereços da Justiça de família em Barueri" agora diz Fórum Desembargador Celso Luiz Limongi, com a 1ª e a 2ª Varas da Família e das Sucessões (TJSP, notícia 85956, de 20/10/2022: "seis varas cíveis, duas criminais, duas da Família…"), a rua citada pelo TJSP, o aviso de que a Prefeitura cita outra e o link para a página do Fórum.
 
-- Endereço exato das varas de família do Fórum de Barueri (o TJSP traz endereços diferentes); a página diz "Vila Porto" e manda conferir.
+- Número do endereço das varas de família: TJSP e Prefeitura dão ruas diferentes e nenhuma traz o número; a página dá a rua do TJSP e manda conferir (10/12/2026).
 - Divórcio em cartório com filhos menores: há notícia de mudança em norma do CNJ, não conferida; a página fica na regra do CPC.
 
 ## Para medir

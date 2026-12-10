@@ -254,6 +254,9 @@ próprio, com pesquisa no SerpApi em Barueri; um de cada vez.
    municipal (anotado no doc do conselho).
 3. **Não recomendo:** e-mail da Ouvidoria de Barueri (outro serviço, sem relação com direito);
    "conselho tutelar fotos"; nomes de conselheiros e de juízes (mudam e não ajudam quem procura).
+4. **Link para a página do fórum** nos artigos de advogado em Barueri (família, consumidor e o
+   geral), anotado nos docs com "Aplicar na próxima revisão": família **aplicado em 10/12/2026**;
+   consumidor e o geral continuam na fila.
 
 ## Pautas do lançamento do GTA 6 (20/11/2026)
 

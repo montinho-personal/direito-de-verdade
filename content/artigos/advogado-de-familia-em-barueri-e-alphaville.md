@@ -4,7 +4,7 @@ tituloSeo: "Advogado de família em Barueri: gratuito, valor e divórcio"
 descricao: "Advogado de família em Barueri: onde conseguir gratuito, quanto cobra um advogado familiar, como escolher, a conciliação do fórum e o cálculo da pensão."
 categoria: ajuda-juridica
 publicadoEm: 2026-11-05
-atualizadoEm: 2026-11-10
+atualizadoEm: 2026-12-10
 faq:
   - pergunta: "Dá para fazer divórcio sem advogado?"
     resposta: "Não. Mesmo o divórcio consensual no cartório exige advogado ou defensor público, que assina a escritura (CPC, artigo 733, § 2º). Na Justiça, as partes também vão à audiência acompanhadas de advogado ou defensor (artigo 695, § 4º)."
@@ -29,6 +29,8 @@ fontes:
     url: "https://prefeitura.sp.gov.br/assistencia_social/cras/"
   - nome: "TJSP: inaugurado novo fórum de Barueri"
     url: "https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=56448"
+  - nome: "TJSP: Baruerienses recebem fórum reformado (20/10/2022): varas do fórum da Vila Porto"
+    url: "https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=85956"
 ---
 
 O **advogado de família em Barueri e Alphaville** cuida de divórcio, pensão alimentícia, guarda, visitas, união estável e inventário. Na área de família, o advogado costuma ser **obrigatório**: até o **divórcio consensual no cartório** precisa de advogado ou defensor público ([CPC, artigo 733](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html)). Quem **não pode pagar** é atendido pela **Defensoria Pública**, que tem convênio com a OAB-SP. E o **CEJUSC do Fórum de Barueri** tenta um acordo de pensão, guarda ou divórcio **antes do processo**. Este site não indica escritórios.
@@ -87,7 +89,7 @@ Depois, aplique o percentual combinado ou fixado pelo juiz sobre o líquido. A p
 | onde | endereço e contato |
 | --- | --- |
 | **CEJUSC de Barueri** (conciliação pré-processual de família e cível) | Rua Ministro Raphael de Barros Monteiro, 110, Jardim dos Camargos. Telefone: (11) 3164-1036; e-mail cejusc.barueri@tjsp.jus.br; das 9h às 17h ([TJSP](https://www.tjsp.jus.br/Download/Conciliacao/Nucleo/Enderecos_Cejusc.pdf)) |
-| **Fórum de Barueri** (Justiça Estadual, inclusive as ações de família) | Vila Porto, Barueri ([TJSP](https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=56448)); confira o endereço de cada vara no site do TJSP |
+| **Fórum de Barueri** (Fórum Desembargador Celso Luiz Limongi, com a 1ª e a 2ª Varas da Família e das Sucessões) | Vila Porto, Barueri: o [TJSP](https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=85956) cita a Rua Desembargador Celso Luiz Limongi, e a Prefeitura cita outra rua. Confira na intimação ou no Balcão Virtual; unidades, varas e horário estão na página do [Fórum de Barueri](/artigos/forum-de-barueri) |
 
 Quem mora do lado de Santana de Parnaíba usa o fórum de lá: veja [advogado em Santana de Parnaíba e Aldeia da Serra](/artigos/advogado-em-santana-de-parnaiba-e-aldeia-da-serra). Para conferir o registro de um advogado na OAB e outros cuidados ao contratar, veja [como escolher um advogado em Barueri](/artigos/advogado-em-barueri-e-alphaville).
 
