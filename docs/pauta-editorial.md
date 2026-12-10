@@ -807,3 +807,17 @@ Só pauta, na ordem em que faria.
    oficial lida); "imposto de renda aluguel 2025" (ano passado); "alienação parental da cadeia",
    "idoso" e "inversa" (sem lei própria; a Lei 12.318 trata de criança e adolescente); "valor de
    uma ação de alienação parental" (honorário sem tabela oficial; o site não indica escritório).
+
+## Candidatos vindos das buscas que ficaram de fora (10/12/2026, denunciação caluniosa)
+
+Só pauta, na ordem em que faria.
+
+1. **Vale um artigo (conferir a busca antes):** "Calúnia, difamação e injúria: diferença e como
+   processar" — a calúnia aparece no PAA e nas outras pesquisas de `denunciação caluniosa`; o site não
+   tem página dos crimes contra a honra. Fonte: Código Penal, arts. 138 a 145 (Câmara, já lido em parte).
+   Pesquisar `calúnia difamação e injúria` antes.
+2. **Cabe em página existente:** link para o artigo novo no de alienação parental (anotado no doc dela
+   com "Aplicar na próxima revisão").
+3. **Não recomendo:** "tenho direito a saber quem me denunciou?" (sem fonte oficial; depende do
+   procedimento); "denúncia falsa no Conselho Tutelar" e "de assédio" (sem fonte que diga o crime em
+   cada caso); valor da indenização (o site não promete valor).
