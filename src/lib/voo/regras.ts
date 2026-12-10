@@ -19,7 +19,7 @@
 //   transporte aéreo internacional) e Tema 1.240 (não se aplicam aos danos morais).
 
 export const REGRAS_DO_VOO = {
-  revisadoEm: "2026-10-27",
+  revisadoEm: "2026-12-10",
   // A partir deste dia (data do voo), vale o art. 27 da Resolução 813
   vigenciaDoNovoArt27: "2026-10-26",
   vigenciaDoNovoArt20: "2026-11-25",

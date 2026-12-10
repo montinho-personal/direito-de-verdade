@@ -360,6 +360,8 @@ function Resultado({
   const id = useId();
   const [despesas, setDespesas] = useState<LinhaDeDespesa[]>([]);
   const [proxima, setProxima] = useState(1);
+  const [despesasAbertas, setDespesasAbertas] = useState(false);
+  const botaoDeAdicionar = useRef<HTMLButtonElement>(null);
   const [tenho, setTenho] = useState<Set<string>>(new Set());
   const [aviso, setAviso] = useState("");
   const caixa = useRef<HTMLDivElement>(null);
@@ -435,6 +437,12 @@ function Resultado({
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-muted">B. Quais direitos podem ser aplicáveis</p>
         <div className="mt-2 space-y-4">
+          {porCategoria.length === 0 && (
+            <p className="rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6">
+              Pelas suas respostas, nenhum direito da regra brasileira se aplica a este caso.
+              {d.avisos.length > 0 ? " Veja os avisos abaixo." : ""}
+            </p>
+          )}
           {porCategoria.map((g) => (
             <div key={g.c}>
               <Menor className="font-semibold">{NOME_DA_CATEGORIA[g.c]}</Menor>
@@ -479,11 +487,13 @@ function Resultado({
             <li key={i}>{p}</li>
           ))}
         </ol>
-        <p className="mt-2 text-sm">
-          <a href={FONTES.consumidorGov.url} target="_blank" rel="noopener noreferrer" className={link}>
-            Abrir o Consumidor.gov.br
-          </a>
-        </p>
+        {d.plano.some((p) => p.includes("Consumidor.gov.br")) && (
+          <p className="mt-2 text-sm">
+            <a href={FONTES.consumidorGov.url} target="_blank" rel="noopener noreferrer" className={link}>
+              Abrir o Consumidor.gov.br
+            </a>
+          </p>
+        )}
       </div>
 
       <fieldset>
@@ -514,8 +524,12 @@ function Resultado({
         </p>
       </fieldset>
 
-      <details className="rounded-xl border border-border bg-white px-4 py-3" open={despesas.length > 0}>
-        <summary className="cursor-pointer text-sm font-medium">Calculadora de despesas (opcional)</summary>
+      <details
+        className="rounded-xl border border-border bg-white px-4 py-3"
+        open={despesasAbertas}
+        onToggle={(e) => setDespesasAbertas(e.currentTarget.open)}
+      >
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium">Calculadora de despesas (opcional)</summary>
         <p className="mt-2 text-xs leading-5 text-muted">
           Anote os gastos que o problema causou. Não precisa enviar comprovante; guarde as notas com você.
         </p>
@@ -570,13 +584,19 @@ function Resultado({
                   aoMudar={(v) => setDespesas((l) => l.map((y) => (y.chave === x.chave ? { ...y, data: v } : y)))}
                 />
               </div>
-              <button type="button" className={`${estiloDoBotao} mt-3`} onClick={() => setDespesas((l) => l.filter((y) => y.chave !== x.chave))}>
+              <button type="button" className={`${estiloDoBotao} mt-3`} onClick={() => {
+                  setDespesas((l) => l.filter((y) => y.chave !== x.chave));
+                  // O botão some com a despesa: o foco vai para "Adicionar despesa"
+                  botaoDeAdicionar.current?.focus();
+                }}
+              >
                 Remover despesa {i + 1}
               </button>
             </fieldset>
           ))}
         </div>
         <button
+          ref={botaoDeAdicionar}
           type="button"
           className={`${estiloDoBotao} mt-3`}
           onClick={() => {

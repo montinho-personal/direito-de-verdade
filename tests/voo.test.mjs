@@ -263,3 +263,45 @@ test("atraso curto já decolado: sem aviso de 'passará de 4 horas' e sem plano 
   delete esperando.efetivo;
   assert.ok(avisos(d("atraso", esperando)).includes("previsao-mais-4h"));
 });
+
+// ---------- Auditoria de 10/12/2026, engenheiro de qualidade ----------
+
+test("resposta velha de 'quanto tempo esperou' não vale depois de mudar para 'já saiu'", () => {
+  const r = { ...atraso(310), espera: "ate-1h" };
+  assert.equal(esperaEmMinutos(r), 310);
+  assert.ok(perguntasVisiveis("atraso", r).some((q) => q.id === "pernoite"));
+  const inverso = { ...atraso(10), espera: "mais-4h" };
+  assert.equal(esperaEmMinutos(inverso), 10);
+  assert.ok(!perguntasVisiveis("atraso", inverso).some((q) => q.id === "assistencia"));
+});
+
+test("motivo do passageiro: sem 'gastos podem ser cobrados' nem indenização", () => {
+  const meu = d("conexao", { rota: "nacional", dataVoo: "2026-11-20", mesmaReserva: "sim", causa: "passageiro", despesas: "sim" });
+  assert.ok(!ids(meu).includes("ressarcimento") && !ids(meu).includes("indenizacao"));
+  const doc = d("pretericao", { rota: "nacional", dataVoo: "2026-11-20", motivo: "documentacao", despesas: "sim" });
+  assert.ok(!ids(doc).includes("ressarcimento") && !ids(doc).includes("indenizacao"));
+});
+
+test("conexão em reservas separadas: valem a informação e a assistência do voo que atrasou", () => {
+  const diag = d("conexao", conexao({ mesmaReserva: "nao" }));
+  assert.ok(ids(diag).includes("informacao") && ids(diag).includes("alimentacao"));
+  assert.ok(!ids(diag).includes("alternativas"));
+});
+
+test("voo entre outros países: o plano não manda ao Consumidor.gov.br nem ao Juizado", () => {
+  const diag = d("pretericao", { rota: "exterior", dataVoo: "2026-11-20", motivo: "overbooking", apresentou: "sim", compensacao: "nao", espera: "2-4h", assistencia: "nada", despesas: "nao" });
+  assert.ok(!diag.plano.some((p) => /Consumidor\.gov|Juizado/.test(p)));
+});
+
+test("voo que saiu no horário ou antes: sem 'atraso de 0 min' e sem alternativas pela conexão", () => {
+  const diag = d("atraso", atraso(0, { conexao: "sim" }));
+  assert.doesNotMatch(diag.resumo, /0 min/);
+  assert.ok(!ids(diag).includes("alternativas"));
+});
+
+test("bagagem danificada: aviso quando o prazo de 7 dias para reclamar já passou", () => {
+  const diag = diagnosticar("avaria", { rota: "nacional", recebimento: "2026-11-01", tipoDano: "avaria", protesto: "nao", fragil: "nao" }, "2026-12-10").diagnostico;
+  assert.ok(avisos(diag).includes("prazo-de-reclamacao-passou"));
+  const noPrazo = diagnosticar("avaria", { rota: "nacional", recebimento: "2026-12-08", tipoDano: "avaria", protesto: "nao", fragil: "nao" }, "2026-12-10").diagnostico;
+  assert.ok(!avisos(noPrazo).includes("prazo-de-reclamacao-passou"));
+});

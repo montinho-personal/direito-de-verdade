@@ -356,7 +356,9 @@ const minutosDesde1970 = (d: DataHora) => numeroDoDia(d) * 1440 + d.hora * 60 + 
 // Espera em minutos: as duas horas são locais do mesmo aeroporto, então a diferença não
 // depende do fuso do aparelho. Saída antes do previsto conta zero.
 export function esperaEmMinutos(r: Respostas): number | null {
-  if (r.espera) return MINUTOS_DA_FAIXA[r.espera] ?? null;
+  // No atraso, a faixa de espera só vale quando o voo acabou cancelado; uma resposta velha
+  // (de antes de mudar "O voo já saiu?") não pode valer mais que os horários
+  if (r.espera && (r.saiu === undefined || r.saiu === "cancelado")) return MINUTOS_DA_FAIXA[r.espera] ?? null;
   const previsto = lerDataHora(r.previsto);
   const fim = lerDataHora(r.saiu === "sim" ? r.efetivo : r.saiu === "esperando" ? r.agora : undefined);
   if (!previsto || !fim) return null;
@@ -587,6 +589,14 @@ const PLANO_BASE = (extra: string[] = []) => [
   "Se houve prejuízo relevante, procure o Juizado Especial Cível (até 20 salários mínimos sem advogado), um advogado ou a Defensoria Pública.",
 ];
 
+// Voo entre outros países: sem os canais brasileiros da ANAC
+const PLANO_FORA = [
+  "Peça à companhia, por escrito, a solução prevista nas regras do país e no contrato de transporte.",
+  "Guarde o bilhete, o cartão de embarque e prints dos avisos e do painel do aeroporto.",
+  "Anote o protocolo de cada atendimento.",
+  "Sem solução, procure o órgão de defesa do consumidor ou de aviação civil do país onde o problema aconteceu.",
+];
+
 const LINK_ARTIGO = { id: "artigo-voo", href: "/artigos/voo-atrasado-ou-cancelado", texto: "Voo atrasado ou cancelado: direitos do passageiro" };
 
 function avisosGerais(r: Respostas, regime: "original" | "r813"): Aviso[] {
@@ -665,10 +675,12 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
     resumo =
       r.saiu === "cancelado"
         ? `Seu voo atrasou e acabou cancelado${assistenciaTexto}.`
-        : `Seu voo teve atraso ${r.saiu === "esperando" ? "de " + horasEmTexto(m) + " até agora" : "de " + horasEmTexto(m)}${assistenciaTexto}.`;
+        : m === 0
+          ? "Pelos horários informados, o voo não atrasou."
+          : `Seu voo teve atraso ${r.saiu === "esperando" ? "de " + horasEmTexto(m) + " até agora" : "de " + horasEmTexto(m)}${assistenciaTexto}.`;
     blocoDeEspera(
       r.saiu === "cancelado" ? "No cancelamento," : r.conexao === "sim" ? "Com a conexão perdida por causa do atraso," : "Com atraso de mais de 4 horas,",
-      r.saiu === "cancelado" || m > R.minutosHospedagem || r.conexao === "sim",
+      r.saiu === "cancelado" || m > R.minutosHospedagem || (r.conexao === "sim" && m > 0),
     );
     if (m > 0 && m <= R.minutosHospedagem && r.saiu === "esperando" && r.conexao !== "sim")
       avisos.push({
@@ -741,7 +753,7 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
     const mesma = r.mesmaReserva === "sim";
     situacao = daCompanhia ? (mesma ? "conexao-por-culpa-da-companhia" : "conexao-reservas-separadas") : "conexao-por-motivo-do-passageiro";
     resumo = daCompanhia ? `Você perdeu a conexão porque ${r.causa === "troca" ? "a companhia mudou o portão ou o aeroporto" : "o primeiro voo atrasou ou foi cancelado"}${assistenciaTexto.replace(/^ e /, "; ")}.` : "Você perdeu a conexão por um motivo seu.";
-    if (daCompanhia && r.mesmaReserva !== "nao") blocoDeEspera("Quando a causa da perda da conexão é da companhia,", true);
+    if (daCompanhia) blocoDeEspera("Quando a causa da perda da conexão é da companhia,", r.mesmaReserva !== "nao");
     if (daCompanhia && r.mesmaReserva !== "sim")
       avisos.push({
         id: "reservas-separadas",
@@ -826,6 +838,12 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
       excecoes: r.fragil === "sim" ? "Danos a item frágil despachado podem deixar de ser indenizados, conforme o contrato de transporte." : undefined,
       fontes: ["r400"],
     });
+    if (r.protesto === "nao" && compararDatas(lerData(hoje)!, limite) > 0)
+      avisos.push({
+        id: "prazo-de-reclamacao-passou",
+        texto: `O prazo de 7 dias para reclamar terminou em ${formatarData(limite)}. Reclame mesmo assim, por escrito, e guarde o protocolo; a companhia pode recusar, e aí cabe orientação de advogado ou da Defensoria.`,
+        fontes: ["r400"],
+      });
     checklist.push("fotos da mala e do dano", "etiqueta da bagagem", "registro da reclamação");
   } else if (problema === "alteracao") {
     const curto = r.aviso === "menos-72h";
@@ -874,8 +892,11 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
     });
   }
 
-  if (["atraso", "cancelamento", "conexao", "pretericao", "alteracao"].includes(problema) && r.despesas === "sim") direitos.push(ressarcimento(r, regime, brasil));
-  if (problema !== "extravio" && problema !== "avaria" && problema !== "outro") direitos.push(indenizacao(r, intl));
+  // Perda da conexão ou embarque negado por motivo do próprio passageiro: nada a cobrar da companhia
+  const motivoDoPassageiro = (problema === "conexao" && r.causa === "passageiro") || (problema === "pretericao" && !preterido(r));
+  if (["atraso", "cancelamento", "conexao", "pretericao", "alteracao"].includes(problema) && r.despesas === "sim" && !motivoDoPassageiro)
+    direitos.push(ressarcimento(r, regime, brasil));
+  if (problema !== "extravio" && problema !== "avaria" && problema !== "outro" && !motivoDoPassageiro) direitos.push(indenizacao(r, intl));
   if (problema === "outro") direitos.push(indenizacao(r, intl));
   if (r.despesas === "sim") checklist.push("notas fiscais e recibos das despesas");
   // Voo entre outros países: a Resolução 400 não alcança (art. 1º); fica só o aviso
@@ -892,7 +913,7 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
       regime,
       direitos,
       avisos,
-      plano: PLANO_BASE(extraPlano),
+      plano: fora ? PLANO_FORA : PLANO_BASE(extraPlano),
       checklist,
       links,
     },

@@ -88,6 +88,12 @@ agora diz isso e manda pedir a assistência assim mesmo.
   e avisa isso na tela. Pista: orientação da ANAC ou decisão do STJ sobre o art. 27 original
   em aeroporto estrangeiro.
 - Valor do DES em reais: não embutido (muda todo dia).
+- Achados baixos do QA de 10/12/2026, sem correção por ora: datas implausíveis aceitas ("já
+  saiu" até 2 dias no futuro; cancelamento "no dia" com data em 2027); perguntas que não mudam
+  o resultado ("o que a companhia ofereceu" entre 1 e 2 horas no regime novo ou com espera no
+  exterior; "aceitou" e "viagem com conexão" no cancelamento; as perguntas do voo entre outros
+  países); o botão vira "Continuar" quando aparece uma pergunta nova e o total de perguntas
+  muda; extravio sem aviso de prazo vencido (o art. 32 não diz de quando conta).
 - Limites de indenização de bagagem no internacional (Convenção de Montreal): não
   embutidos; o texto manda ao tratado aplicável.
 - Prazo para ação (CBA 2 anos x CDC 5 anos; STF Tema 1.240 para dano moral): não
@@ -115,7 +121,14 @@ agora diz isso e manda pedir a assistência assim mesmo.
   - bagagem: o art. 32, § 2º não diz de quando conta o prazo de 7/21 dias; a tela diz isso e
     mostra a data contando do desembarque só como referência;
   - Juizado: até 40 salários mínimos (Lei 9.099, art. 3º, I), sem advogado até 20 (art. 9º),
-    lido na Câmara em 10/12/2026 (o Planalto não abriu).
+    lido na Câmara em 10/12/2026 (o Planalto não abriu);
+  - QA: a faixa "quanto tempo esperou" só vale no atraso que virou cancelamento (resposta
+    velha não manda mais nas perguntas); motivo do passageiro (conexão ou embarque negado)
+    sem cartão de gastos nem de indenização; conexão em reservas separadas mostra a informação
+    e a assistência do voo que atrasou; voo que não atrasou não diz "atraso de 0 min" nem abre
+    alternativas pela conexão; bagagem danificada avisa quando o prazo de 7 dias passou; voo
+    entre outros países com plano próprio, sem Consumidor.gov.br e Juizado; foco volta ao
+    "Adicionar despesa" ao remover uma despesa; "regras revisadas em 10/12/2026".
 
 ## Analytics
 
