@@ -265,7 +265,19 @@ Pedido do Renato ("Pode criar próximos 2 artigos"). Um de cada vez, publicado e
 | ordem | artigo | buscas | status |
 |---|---|---|---|
 | 1 | Denunciação caluniosa e denúncia falsa | `denunciação caluniosa`, `denúncia falsa é crime` | **publicado em 10/12/2026** — [doc](artigos/denunciacao-caluniosa.md), `/artigos/denunciacao-caluniosa` |
-| 2 | Lei do silêncio em Barueri (local) | `lei do silêncio barueri` e uma secundária | em pesquisa |
+| 2 | Lei do silêncio em Barueri (local) | `lei do silêncio barueri`, `barulho de vizinho barueri`, `som alto barueri denúncia` | **parado em 10/12/2026: fonte essencial não abre daqui** |
+
+**Por que parou (10/12/2026):** a lei de Barueri sobre ruído (Lei 2.310/2013, citada pela visão de IA
+com limites de 70, 60 e 45 dB e multa em UFIBs) não foi lida. O sistema de leis da Prefeitura
+(`barueri.sp.gov.br/sistemas/leis/`) redireciona para o Leis Municipais, e esse site e o leis.org
+estão bloqueados pela rede desta sessão; o site da Câmara Municipal não respondeu. O pedido para
+liberar `leismunicipais.com.br` foi recusado pelo serviço de ambientes. A pesquisa no SerpApi está
+guardada em `artigos/prints/lei-do-silencio-barueri/` (3 buscas, celular, Barueri): retomar sem gastar
+cota quando a lei abrir. O que já se sabe: autocompletar quase vazio ("lei municipal do silêncio",
+"denúncia barulho", "denunciar som alto"), sem PAA, um orgânico só (Lei Orgânica no site da Prefeitura),
+visão de IA cita GCM (153), Ouvidoria (0800) e o art. 42 da Lei das Contravenções; busca pequena.
+O plano B ("CNH suspensa") também ficou parado: a Resolução Contran 723/2018 abre no gov.br, mas não
+achei fonte oficial que diga se ela segue em vigor depois das consolidações de 2022.
 
 ## Pautas do lançamento do GTA 6 (20/11/2026)
 
