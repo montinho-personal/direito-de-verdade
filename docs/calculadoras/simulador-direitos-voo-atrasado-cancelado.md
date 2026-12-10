@@ -79,8 +79,14 @@ agora diz isso e manda pedir a assistência assim mesmo.
 
 ## Pendente
 
-- Texto compilado oficial da Res. 400 com as alterações (o PDF compilado não abriu no site
-  da ANAC); conferir o caput do art. 27 e a frase "a bordo com portas abertas".
+- ~~Texto compilado oficial da Res. 400 com as alterações~~: resolvido na auditoria de
+  10/12/2026. O compilado da Res. 813 na ANAC confirma que o novo caput do art. 27 não repete
+  "a bordo com portas abertas" e que o § 2º do art. 20 (motivo por escrito) continua.
+- Voo até 25/10/2026 com espera num aeroporto no exterior (auditoria de 10/12/2026): o art. 27
+  original não tinha o limite "no território nacional", mas não diz como a assistência se
+  aplica fora do Brasil. Sem fonte que decida, o simulador não lista a assistência nesse caso
+  e avisa isso na tela. Pista: orientação da ANAC ou decisão do STJ sobre o art. 27 original
+  em aeroporto estrangeiro.
 - Valor do DES em reais: não embutido (muda todo dia).
 - Limites de indenização de bagagem no internacional (Convenção de Montreal): não
   embutidos; o texto manda ao tratado aplicável.
@@ -93,6 +99,23 @@ agora diz isso e manda pedir a assistência assim mesmo.
 - Uma pergunta por tela; checklist e despesas só no resultado, sem guardar nada.
 - Sem SoftwareApplication (sem avaliações reais); Article, FAQPage e BreadcrumbList.
 - AdSense só automático, sem bloco manual (mesma limitação das outras ferramentas).
+- Auditoria de 10/12/2026:
+  - cancelamento avisado antes do dia do voo (com mais ou menos de 72 horas) é alteração
+    programada (Res. 400, art. 25: atraso e cancelamento são contingências "na data do voo";
+    art. 12, § 1º): outro voo ou reembolso integral, sem o "outro transporte" e sem o
+    reembolso proporcional do art. 30, que é só de atraso, cancelamento no dia e preterição;
+  - pergunta nova na conexão perdida em viagem internacional: onde a pessoa está esperando,
+    porque desde 26/10/2026 a assistência é "no território nacional" (art. 27, Res. 813);
+  - pergunta da pessoa com deficiência também no cancelamento, na conexão e na preterição
+    (art. 27, § 2º, que vale para todos os casos do art. 26);
+  - voo entre outros países: só o aviso, sem cartões de direito (a Res. 400 vale para o
+    transporte doméstico e o internacional que sai do Brasil ou chega a ele, art. 1º);
+  - reembolso de despesas do art. 27-B: escrito como opção da companhia ("poderá adotar"),
+    só para voos desde 26/10/2026 com espera no Brasil;
+  - bagagem: o art. 32, § 2º não diz de quando conta o prazo de 7/21 dias; a tela diz isso e
+    mostra a data contando do desembarque só como referência;
+  - Juizado: até 40 salários mínimos (Lei 9.099, art. 3º, I), sem advogado até 20 (art. 9º),
+    lido na Câmara em 10/12/2026 (o Planalto não abriu).
 
 ## Analytics
 

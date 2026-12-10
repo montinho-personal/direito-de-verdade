@@ -105,6 +105,20 @@ function variacaoDoMesX100(indice: Exclude<IndiceDoReajuste, "outro">, mes: Mes)
   return Number(dividir((atual - anterior) * BigInt(10_000), anterior));
 }
 
+// "Outro índice": "6,26" → 626; "-1,5" → -150. Vazio, ou só o sinal de menos (no meio da
+// digitação), = null sem erro; texto inválido = NaN
+export function lerPercentualInformado(texto: string): number | null {
+  const limpo = texto.replace("%", "").replace(/\s/g, "").replace("−", "-").replace(",", ".");
+  if (!limpo || limpo === "-") return null;
+  if (!/^-?\d{1,3}(\.\d{1,2})?$/.test(limpo)) return Number.NaN;
+  return Math.round(Number(limpo) * 100);
+}
+
+// Variação em 12 meses aceita no "Outro índice": de −50% a 100%, inclusive
+export function percentualInformadoValido(x100: number) {
+  return !Number.isNaN(x100) && x100 >= -5000 && x100 <= 10_000;
+}
+
 export function aplicarPercentual(valorEmCentavos: number, percentualX100: number) {
   const aumentoEmCentavos = Number(dividir(BigInt(valorEmCentavos) * BigInt(percentualX100), BigInt(10_000)));
   return { aumentoEmCentavos, novoEmCentavos: valorEmCentavos + aumentoEmCentavos };

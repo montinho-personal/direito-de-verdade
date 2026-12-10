@@ -4,7 +4,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { calcularReajuste, ultimoMesDivulgado } from "../src/lib/aluguel/reajuste.ts";
+import {
+  calcularReajuste,
+  lerPercentualInformado,
+  percentualInformadoValido,
+  ultimoMesDivulgado,
+} from "../src/lib/aluguel/reajuste.ts";
 
 const ref = JSON.parse(fs.readFileSync(new URL("./referencia/reajuste_aluguel.json", import.meta.url), "utf8"));
 const x100 = (texto) => Math.round(Number(texto) * 100);
@@ -86,4 +91,24 @@ test("valor zero, negativo ou percentual de −100% ou menos: inválido", () => 
   assert.equal(calcularReajuste({ ...base, valorEmCentavos: 0 }).ok, false);
   assert.equal(calcularReajuste({ ...base, valorEmCentavos: -5 }).ok, false);
   assert.equal(calcularReajuste({ ...base, indice: "outro", valorEmCentavos: 100, percentualInformadoX100: -10_000 }).ok, false);
+});
+
+// Auditoria de 10/12/2026: o campo "Outro índice" recusava −50 (a mensagem diz "entre −50 e
+// 100") e marcava erro com o sinal de menos sozinho, no meio da digitação.
+test("outro índice: leitura do percentual digitado", () => {
+  assert.equal(lerPercentualInformado(""), null);
+  assert.equal(lerPercentualInformado("-"), null);
+  assert.equal(lerPercentualInformado("−"), null);
+  assert.equal(lerPercentualInformado("5,5"), 550);
+  assert.equal(lerPercentualInformado("-1,2"), -120);
+  assert.equal(lerPercentualInformado("−1,2%"), -120);
+  assert.ok(Number.isNaN(lerPercentualInformado("abc")));
+});
+
+test("outro índice: limites de −50% a 100%, inclusive", () => {
+  assert.equal(percentualInformadoValido(-5000), true);
+  assert.equal(percentualInformadoValido(-5001), false);
+  assert.equal(percentualInformadoValido(10_000), true);
+  assert.equal(percentualInformadoValido(10_001), false);
+  assert.equal(percentualInformadoValido(Number.NaN), false);
 });

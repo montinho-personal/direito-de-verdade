@@ -38,7 +38,7 @@ export function Campo({
   erro?: string;
   valor: string;
   aoMudar: (valor: string) => void;
-  modo?: "decimal" | "numeric";
+  modo?: "decimal" | "numeric" | "text";
   tipo?: "text" | "date";
   exemplo?: string;
   // Avisa o formulário que a data digitada é impossível (o valor chega vazio): sem isto, o

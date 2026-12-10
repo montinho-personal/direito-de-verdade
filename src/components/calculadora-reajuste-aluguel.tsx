@@ -5,7 +5,9 @@ import { useId, useState } from "react";
 import { Campo, Escolha, Linha } from "@/components/partes-da-calculadora";
 import {
   calcularReajuste,
+  lerPercentualInformado,
   NOMES_DOS_INDICES,
+  percentualInformadoValido,
   ultimoMesDivulgado,
   type IndiceDoReajuste,
   type Mes,
@@ -44,14 +46,6 @@ const ULTIMO_INPC = ultimoMesDivulgado("inpc");
 const MES_PADRAO = ULTIMO_IGPM.mes === 12 ? { ano: ULTIMO_IGPM.ano + 1, mes: 1 } : { ...ULTIMO_IGPM, mes: ULTIMO_IGPM.mes + 1 };
 const ANOS = Array.from({ length: MES_PADRAO.ano + 1 - 2016 + 1 }, (_, i) => String(2016 + i)).reverse();
 
-// "6,26" → 626; "-1,5" → -150. Vazio = null sem erro; inválido = NaN
-function lerPercentual(texto: string): number | null {
-  const limpo = texto.replace("%", "").replace(/\s/g, "").replace("−", "-").replace(",", ".");
-  if (!limpo) return null;
-  if (!/^-?\d{1,3}(\.\d{1,2})?$/.test(limpo)) return Number.NaN;
-  return Math.round(Number(limpo) * 100);
-}
-
 function percentual(x100: number) {
   const absoluto = Math.abs(x100);
   const texto = `${Math.floor(absoluto / 100)},${String(absoluto % 100).padStart(2, "0")}%`;
@@ -70,7 +64,7 @@ export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitul
   const [informado, setInformado] = useState("");
 
   const leituraDoValor = lerReais(valor);
-  const percentualInformado = lerPercentual(informado);
+  const percentualInformado = lerPercentualInformado(informado);
   const erros = {
     valor:
       leituraDoValor.tipo === "invalido"
@@ -81,7 +75,7 @@ export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitul
     informado:
       indice === "outro" &&
       percentualInformado !== null &&
-      (Number.isNaN(percentualInformado) || percentualInformado <= -5000 || percentualInformado > 10_000)
+      !percentualInformadoValido(percentualInformado)
         ? "Digite a variação em 12 meses, entre −50 e 100, com vírgula para as casas (ex.: 5,5 ou -1,2)."
         : undefined,
   };
@@ -112,7 +106,7 @@ export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitul
         ? "Digite o aluguel atual e a variação do índice em 12 meses para ver o novo valor."
         : "Digite o aluguel atual para ver o novo valor.";
   } else if (!resultado.ok && resultado.motivo === "ainda-nao-divulgado") {
-    mensagem = `O ${nomeDoIndice} de ${mesAno(resultado.falta)} ainda não foi divulgado ou ainda não entrou na calculadora, que vai até ${mesAno(resultado.ultimo)}. Se o contrato usa o último índice divulgado, escolha "dois meses antes" em "Os 12 meses do índice vão até"; ou digite o acumulado em "Outro índice".`;
+    mensagem = `O ${nomeDoIndice} de ${mesAno(resultado.falta)} ainda não foi divulgado ou ainda não entrou na calculadora, que vai até ${mesAno(resultado.ultimo)}. ${defasagem === "2" ? 'Se você já tem o acumulado de outra fonte, digite-o em "Outro índice".' : 'Se o contrato usa o último índice divulgado, escolha "dois meses antes" em "Os 12 meses do índice vão até"; ou digite o acumulado em "Outro índice".'}`;
   } else if (!resultado.ok && resultado.motivo === "antes-da-tabela") {
     mensagem = `A calculadora tem o ${nomeDoIndice} para reajustes a partir de ${mesAno(resultado.primeiro)}. Para antes disso, use a Calculadora do Cidadão do Banco Central.`;
   } else if (!resultado.ok) {
@@ -150,7 +144,7 @@ export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitul
         <Escolha
           id={`${id}-indice`}
           rotulo="Índice de reajuste do contrato"
-          dica="Está na cláusula de reajuste. O aluguel não pode ser reajustado pelo dólar nem pelo salário mínimo."
+          dica="Está na cláusula de reajuste. O aluguel não pode ser reajustado pela variação do câmbio nem pelo salário mínimo."
           valor={indice}
           opcoes={INDICES}
           aoMudar={setIndice}
@@ -164,6 +158,7 @@ export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitul
             valor={informado}
             aoMudar={setInformado}
             erro={erros.informado}
+            modo="text"
           />
         ) : (
           <>

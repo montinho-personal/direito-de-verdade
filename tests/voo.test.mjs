@@ -77,7 +77,7 @@ test("ainda esperando: espera até agora; virada de dia; fuso não muda a conta"
 });
 
 test("conexão perdida: mesma reserva por culpa da companhia; reservas separadas; motivo do passageiro", () => {
-  const base = { rota: "nacional", dataVoo: "2026-10-27", mesmaReserva: "sim", causa: "transportador", espera: "mais-4h", assistencia: "nada", pernoite: "sim", reside: "nao", despesas: "sim" };
+  const base = { rota: "nacional", dataVoo: "2026-10-27", mesmaReserva: "sim", causa: "transportador", espera: "mais-4h", assistencia: "nada", pernoite: "sim", reside: "nao", pnae: "nao", despesas: "sim" };
   const diag = d("conexao", base);
   assert.equal(diag.situacao, "conexao-por-culpa-da-companhia");
   assert.ok(ids(diag).includes("alternativas") && ids(diag).includes("ressarcimento"));
@@ -94,7 +94,7 @@ test("cancelamento: com antecedência é alteração programada; no aeroporto, a
   const cedo = d("cancelamento", { rota: "nacional", dataVoo: "2026-11-20", aviso: "mais-72h", ofereceu: "sim", aceitou: "nenhuma", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao" });
   assert.equal(cedo.situacao, "cancelamento-com-antecedencia");
   assert.ok(ids(cedo).includes("alteracao-programada") && !ids(cedo).includes("alimentacao"));
-  const noDia = d("cancelamento", { rota: "nacional", dataVoo: "2026-10-27", aviso: "no-dia", ofereceu: "nao", espera: "mais-4h", assistencia: "alimentacao", pernoite: "sim", reside: "nao", finalidade: "sim", conexao: "nao", compra: "intermediario", despesas: "sim" });
+  const noDia = d("cancelamento", { rota: "nacional", dataVoo: "2026-10-27", aviso: "no-dia", ofereceu: "nao", espera: "mais-4h", assistencia: "alimentacao", pernoite: "sim", reside: "nao", pnae: "nao", finalidade: "sim", conexao: "nao", compra: "intermediario", despesas: "sim" });
   assert.equal(noDia.situacao, "cancelamento-no-dia");
   for (const id of ["informacao", "alimentacao", "hospedagem", "alternativas", "reembolso", "ressarcimento", "indenizacao"]) assert.ok(ids(noDia).includes(id), id);
   for (const id of ["intermediario", "finalidade"]) assert.ok(avisos(noDia).includes(id), id);
@@ -163,7 +163,7 @@ test("força maior afasta a indenização, não a assistência; motivo técnico 
 
 test("informação: regra antiga até 24/11/2026, nova (Resolução 813) a partir de 25/11/2026", () => {
   assert.match(d("atraso", atraso(30)).direitos[0].texto, /a cada 30 minutos/);
-  const novo = d("cancelamento", { rota: "nacional", dataVoo: "2026-11-25", aviso: "menos-72h", ofereceu: "nao", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao" });
+  const novo = d("cancelamento", { rota: "nacional", dataVoo: "2026-11-25", aviso: "no-dia", espera: "1-2h", assistencia: "nada", ofereceu: "nao", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao" });
   assert.match(novo.direitos[0].texto, /data e a hora da última atualização/);
 });
 
@@ -191,11 +191,75 @@ test("despesas: soma por categoria, ignora valores inválidos", () => {
 });
 
 test("toda fonte citada existe; nenhum texto promete indenização", () => {
-  const casos = [["atraso", atraso(300)], ["pretericao", { rota: "saida-brasil", dataVoo: "2026-10-27", motivo: "overbooking", apresentou: "sim", compensacao: "nao", espera: "mais-4h", assistencia: "nada", pernoite: "sim", reside: "nao", despesas: "sim" }]];
+  const casos = [["atraso", atraso(300)], ["pretericao", { rota: "saida-brasil", dataVoo: "2026-10-27", motivo: "overbooking", apresentou: "sim", compensacao: "nao", espera: "mais-4h", assistencia: "nada", pernoite: "sim", reside: "nao", pnae: "nao", despesas: "sim" }]];
   for (const [p, r] of casos) {
     const diag = d(p, r);
     for (const x of [...diag.direitos, ...diag.avisos]) for (const f of x.fontes) assert.ok(FONTES[f], f);
     const texto = JSON.stringify(diag).toLowerCase();
     for (const proibido of ["você tem direito à indenização", "indenização garantida", "receberá r$"]) assert.ok(!texto.includes(proibido), proibido);
   }
+});
+
+// ---------- Auditoria de 10/12/2026 (Res. 400 arts. 1º, 12, 25, 26, 27 e 30; Res. 813 arts. 27 e 27-B) ----------
+
+const cancel = (extra = {}) => ({ rota: "nacional", dataVoo: "2026-11-20", aviso: "no-dia", ofereceu: "nao", espera: "mais-4h", assistencia: "nada", pernoite: "nao", reside: "nao", pnae: "nao", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao", ...extra });
+const conexao = (extra = {}) => ({ rota: "nacional", dataVoo: "2026-11-20", mesmaReserva: "sim", causa: "transportador", espera: "2-4h", assistencia: "nada", despesas: "nao", ...extra });
+
+test("pessoa com deficiência: hospedagem sem pernoite também no cancelamento, na conexão e na preterição (art. 27, § 2º)", () => {
+  assert.ok(perguntasVisiveis("cancelamento", cancel()).some((q) => q.id === "pnae"));
+  assert.ok(ids(d("cancelamento", cancel({ pnae: "sim" }))).includes("hospedagem"));
+  assert.ok(ids(d("conexao", conexao({ espera: "mais-4h", pernoite: "nao", pnae: "sim" }))).includes("hospedagem"));
+  const pret = { rota: "nacional", dataVoo: "2026-11-20", motivo: "overbooking", apresentou: "sim", compensacao: "nao", espera: "mais-4h", assistencia: "nada", pernoite: "nao", pnae: "sim", despesas: "nao" };
+  assert.ok(ids(d("pretericao", pret)).includes("hospedagem"));
+});
+
+test("conexão perdida: a assistência depende de onde a pessoa espera (Res. 813, art. 27: no território nacional)", () => {
+  const noBrasil = conexao({ rota: "chegada-brasil", local: "brasil" });
+  assert.ok(perguntasVisiveis("conexao", noBrasil).some((q) => q.id === "local"));
+  assert.ok(ids(d("conexao", noBrasil)).includes("alimentacao"));
+  assert.ok(!avisos(d("conexao", noBrasil)).includes("territorio"));
+  const noExterior = conexao({ rota: "saida-brasil", local: "exterior" });
+  assert.ok(!ids(d("conexao", noExterior)).includes("alimentacao"));
+  assert.ok(avisos(d("conexao", noExterior)).includes("territorio"));
+  assert.ok(!perguntasVisiveis("conexao", conexao()).some((q) => q.id === "local"));
+});
+
+test("voo entre outros países: sem direitos da ANAC na tela, só o aviso (Res. 400, art. 1º)", () => {
+  const diag = d("pretericao", { rota: "exterior", dataVoo: "2026-11-20", motivo: "overbooking", apresentou: "sim", compensacao: "nao", espera: "2-4h", assistencia: "nada", despesas: "nao" });
+  assert.deepEqual(ids(diag), []);
+  assert.ok(avisos(diag).includes("territorio"));
+});
+
+test("cancelamento avisado antes do dia do voo é alteração programada: outro voo ou reembolso integral (arts. 12, § 1º, e 25)", () => {
+  for (const aviso of ["mais-72h", "menos-72h"]) {
+    const diag = d("cancelamento", cancel({ aviso }));
+    assert.ok(ids(diag).includes("alteracao-programada"), aviso);
+    assert.ok(ids(diag).includes("reembolso-integral"), aviso);
+    assert.ok(!ids(diag).includes("alternativas") && !ids(diag).includes("reembolso"), aviso);
+  }
+  assert.ok(ids(d("cancelamento", cancel())).includes("alternativas"));
+});
+
+test("alteração programada: reembolso integral, não proporcional (art. 12, § 1º)", () => {
+  const diag = d("alteracao", { rota: "nacional", dataVoo: "2026-11-20", aviso: "menos-72h", diferenca: "mais-60", concorda: "nao", despesas: "nao" });
+  const r = diag.direitos.find((x) => x.id === "reembolso-integral");
+  assert.ok(r && !/proporcional/.test(r.texto));
+  assert.ok(!ids(diag).includes("reembolso"));
+});
+
+test("gastos: o reembolso de despesas do art. 27-B é opção da companhia e só para voos desde 26/10/2026", () => {
+  const novo = d("atraso", atraso(300, { despesas: "sim" })).direitos.find((x) => x.id === "ressarcimento");
+  assert.match(novo.texto, /pode/);
+  assert.doesNotMatch(novo.texto, /a própria norma prevê/);
+  const antigo = d("atraso", atraso(300, { despesas: "sim", previsto: "2026-10-20T10:00", efetivo: "2026-10-20T15:00" })).direitos.find((x) => x.id === "ressarcimento");
+  assert.doesNotMatch(antigo.texto, /27-B|território|em até 7 dias da apresentação/);
+});
+
+test("atraso curto já decolado: sem aviso de 'passará de 4 horas' e sem plano de reembolso", () => {
+  const diag = d("atraso", atraso(60));
+  assert.ok(!avisos(diag).includes("previsao-mais-4h"));
+  assert.ok(!diag.plano.some((p) => /reembolso/.test(p)));
+  const esperando = { ...atraso(60), saiu: "esperando", agora: "2026-10-27T11:00" };
+  delete esperando.efetivo;
+  assert.ok(avisos(d("atraso", esperando)).includes("previsao-mais-4h"));
 });

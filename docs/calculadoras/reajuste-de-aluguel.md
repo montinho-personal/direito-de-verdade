@@ -86,6 +86,16 @@ aluguel atrasado. Entra na revisão de índices da pauta.
 - Visão de IA cita só calculadoras privadas; o lead e o 1º H2 respondem no mesmo formato,
   com o Banco Central e o IBGE como fonte.
 - Sem SoftwareApplication; Article, FAQPage e BreadcrumbList como as outras.
+- Auditoria de 10/12/2026: as três tabelas conferidas mês a mês com o BC (SGS 189, 143 meses)
+  e o IBGE (Sidra 1737, 203 meses; Sidra 1736, 143 meses), sem diferença; 16 casos à mão
+  batem ao centavo. Textos corrigidos pela Lei 8.245: o art. 17 proíbe moeda estrangeira,
+  variação cambial e salário mínimo (não "só o dólar"); o art. 19 deixa o locador ou o
+  locatário pedir a revisão, com o prazo contado do contrato ou do último acordo; o art. 1º
+  diz "imóvel urbano", e a locação não residencial está nos arts. 51 a 57. "Outro índice":
+  −50% passou a ser aceito (a mensagem diz "entre −50 e 100"), o sinal de menos sozinho não
+  marca erro e o campo abre o teclado de texto, porque o decimal do iPhone não tem o menos.
+- O seletor de ano começa em 2016, embora o IPCA dê para reajustes desde 2011: mantido, por
+  ser o mesmo limite dos três índices na tela.
 
 ## Para medir
 

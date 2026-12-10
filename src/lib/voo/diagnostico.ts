@@ -174,6 +174,7 @@ const FLUXOS: Record<Problema, Pergunta[]> = {
     { ...ASSISTENCIA, visivel: (r) => noDia(r) && r.espera !== "ate-1h" },
     { ...PERNOITE, visivel: (r) => noDia(r) && r.espera === "mais-4h" },
     { ...RESIDE, visivel: (r) => noDia(r) && r.espera === "mais-4h" && r.pernoite === "sim" },
+    { ...PNAE, visivel: (r) => noDia(r) && r.espera === "mais-4h" },
     { id: "finalidade", texto: "A viagem perdeu a finalidade?", ajuda: "Por exemplo, o compromisso já terá passado.", tipo: "opcoes", opcoes: SIM_NAO },
     { id: "conexao", texto: "O voo fazia parte de uma viagem com conexão?", tipo: "opcoes", opcoes: SIM_NAO },
     {
@@ -207,10 +208,22 @@ const FLUXOS: Record<Problema, Pergunta[]> = {
         { valor: "passageiro", nome: "Por motivo meu", dica: "Por exemplo, demora na imigração ou cheguei tarde ao portão." },
       ],
     },
+    {
+      id: "local",
+      texto: "Onde você está esperando o próximo voo?",
+      ajuda: "Desde 26/10/2026, a assistência da ANAC é assegurada no território nacional.",
+      tipo: "opcoes",
+      opcoes: [
+        { valor: "brasil", nome: "Num aeroporto no Brasil" },
+        { valor: "exterior", nome: "Num aeroporto no exterior" },
+      ],
+      visivel: (r) => r.causa !== "passageiro" && (r.rota === "saida-brasil" || r.rota === "chegada-brasil"),
+    },
     { ...ESPERA, visivel: (r) => r.causa !== "passageiro" },
     { ...ASSISTENCIA, visivel: (r) => r.causa !== "passageiro" && !!r.espera && r.espera !== "ate-1h" },
     { ...PERNOITE, visivel: (r) => r.causa !== "passageiro" && r.espera === "mais-4h" },
     { ...RESIDE, visivel: (r) => r.causa !== "passageiro" && r.espera === "mais-4h" && r.pernoite === "sim" },
+    { ...PNAE, visivel: (r) => r.causa !== "passageiro" && r.espera === "mais-4h" },
     DESPESAS,
   ],
   "pretericao": [
@@ -247,6 +260,7 @@ const FLUXOS: Record<Problema, Pergunta[]> = {
     { ...ASSISTENCIA, visivel: (r) => preterido(r) && !!r.espera && r.espera !== "ate-1h" },
     { ...PERNOITE, visivel: (r) => preterido(r) && r.espera === "mais-4h" },
     { ...RESIDE, visivel: (r) => preterido(r) && r.espera === "mais-4h" && r.pernoite === "sim" },
+    { ...PNAE, visivel: (r) => preterido(r) && r.espera === "mais-4h" },
     DESPESAS,
   ],
   extravio: [
@@ -391,7 +405,7 @@ export type Categoria = "informacao" | "assistencia" | "alternativas" | "reembol
 export const NOME_DA_CATEGORIA: Record<Categoria, string> = {
   informacao: "Informação",
   assistencia: "Assistência material (direito regulatório)",
-  alternativas: "Outro voo, reembolso ou outro transporte (direito regulatório)",
+  alternativas: "Suas alternativas: outro voo, reembolso e, em alguns casos, outro transporte (direito regulatório)",
   reembolso: "Reembolso da passagem",
   ressarcimento: "Ressarcimento de despesas comprovadas",
   compensacao: "Compensação prevista na regulamentação",
@@ -424,7 +438,8 @@ export type Diagnostico = {
   links: { id: string; href: string; texto: string }[];
 };
 
-const nacionalOuDoBrasil = (r: Respostas) => r.rota === "nacional" || r.rota === "saida-brasil";
+// Onde a pessoa espera: na conexão de viagem internacional, a resposta "local" decide
+const nacionalOuDoBrasil = (r: Respostas) => (r.local ? r.local === "brasil" : r.rota === "nacional" || r.rota === "saida-brasil");
 const internacional = (r: Respostas) => r.rota !== "nacional";
 const ofereceu = (r: Respostas, item: string) => (r.assistencia ?? "").split(",").includes(item);
 
@@ -516,6 +531,16 @@ const REEMBOLSO: Direito = {
   fontes: ["r400"],
 };
 
+// Alteração programada (art. 12, § 1º e § 2º): o reembolso é sempre integral
+const REEMBOLSO_INTEGRAL: Direito = {
+  id: "reembolso-integral",
+  categoria: "reembolso",
+  titulo: "Reembolso integral em até 7 dias",
+  texto:
+    "Se escolher o reembolso: integral, com as taxas, pago em até 7 dias do pedido, pelo meio de pagamento da compra. Crédito para outra passagem só se você aceitar.",
+  fontes: ["r400"],
+};
+
 const INFORMACAO = (data: Data | null): Direito => {
   const novo = data ? compararDatas(data, lerData(R.vigenciaDoNovoArt20)!) >= 0 : false;
   return {
@@ -529,15 +554,15 @@ const INFORMACAO = (data: Data | null): Direito => {
   };
 };
 
-function ressarcimento(r: Respostas): Direito {
+function ressarcimento(r: Respostas, regime: "original" | "r813", brasil: boolean): Direito {
+  const art27B = regime === "r813" && brasil;
   return {
     id: "ressarcimento",
     categoria: "ressarcimento",
     titulo: "Gastos que você teve",
-    texto:
-      "Gastos necessários causados pelo problema, como refeições, hotel e transporte que a companhia não forneceu, podem ser cobrados dela com os comprovantes. Quando falta estrutura no aeroporto ou fornecedor no local, a própria norma prevê o reembolso das despesas razoáveis em até 7 dias da apresentação das notas.",
+    texto: `Gastos necessários causados pelo problema, como refeições, hotel e transporte que a companhia não forneceu, podem ser cobrados dela com os comprovantes.${art27B ? " Desde 26/10/2026, quando falta estrutura no aeroporto, fornecedor no local ou há uma emergência imprevisível, a norma permite que a companhia, em vez de fornecer a assistência, reembolse as despesas necessárias e razoáveis em até 7 dias da apresentação das notas." : ""}`,
     condicoes: r.despesas === "sim" ? "Guarde as notas fiscais e anote data e motivo de cada gasto." : undefined,
-    fontes: ["r813", "cdc"],
+    fontes: art27B ? ["r813", "cdc"] : ["cdc"],
   };
 }
 
@@ -566,14 +591,17 @@ const LINK_ARTIGO = { id: "artigo-voo", href: "/artigos/voo-atrasado-ou-cancelad
 
 function avisosGerais(r: Respostas, regime: "original" | "r813"): Aviso[] {
   const a: Aviso[] = [];
-  if (r.rota === "chegada-brasil" || r.rota === "exterior")
+  const esperaNoExterior = r.local ? r.local === "exterior" : r.rota === "chegada-brasil";
+  if (r.rota === "exterior" || esperaNoExterior)
     a.push({
       id: "territorio",
       texto:
         r.rota === "exterior"
-          ? "Voo entre outros países, sem passar pelo Brasil: as regras da ANAC em geral não se aplicam. Valem as normas do país e o contrato; esta simulação não cobre esse caso."
-          : "Voo que parte do exterior: a assistência da Resolução 400 é assegurada no território nacional. No aeroporto estrangeiro, valem as regras do país de partida e o contrato; confira com a companhia e o órgão local.",
-      fontes: ["r813"],
+          ? "Voo entre outros países, sem passar pelo Brasil: a Resolução 400 da ANAC vale para voos domésticos e para os que saem do Brasil ou chegam a ele. Valem as normas do país e o contrato; esta simulação não cobre esse caso."
+          : regime === "original"
+            ? "Espera num aeroporto no exterior: para voos até 25/10/2026, o texto anterior da Resolução 400 não limitava a assistência ao território nacional, mas não diz como ela se aplica fora do Brasil. Esta simulação não lista a assistência nesse caso; peça à companhia e guarde o protocolo."
+            : "Espera num aeroporto no exterior: desde 26/10/2026, a assistência da Resolução 400 é assegurada no território nacional. Fora do Brasil, valem as regras do país e o contrato; confira com a companhia e o órgão local.",
+      fontes: regime === "original" && r.rota !== "exterior" ? ["r400"] : ["r400", "r813"],
     });
   if (regime === "original")
     a.push({
@@ -642,7 +670,7 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
       r.saiu === "cancelado" ? "No cancelamento," : r.conexao === "sim" ? "Com a conexão perdida por causa do atraso," : "Com atraso de mais de 4 horas,",
       r.saiu === "cancelado" || m > R.minutosHospedagem || r.conexao === "sim",
     );
-    if (m > 0 && m <= R.minutosHospedagem && r.saiu !== "cancelado" && r.conexao !== "sim")
+    if (m > 0 && m <= R.minutosHospedagem && r.saiu === "esperando" && r.conexao !== "sim")
       avisos.push({
         id: "previsao-mais-4h",
         texto: "Se a companhia já souber que o atraso passará de 4 horas, deve oferecer o outro voo, o reembolso ou outro transporte na hora, sem esperar completar as 4 horas.",
@@ -672,8 +700,10 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
       });
     checklist.push("foto do painel do aeroporto com o horário", "avisos da companhia (e-mail, app, SMS)");
   } else if (problema === "cancelamento") {
-    const programado = r.aviso === "mais-72h";
-    situacao = programado ? "cancelamento-com-antecedencia" : r.aviso === "menos-72h" ? "cancelamento-menos-72h" : "cancelamento-no-dia";
+    // Atraso e cancelamento são contingências da data do voo (art. 25): avisado antes do dia,
+    // o cancelamento é alteração programada (art. 12)
+    const programado = r.aviso === "mais-72h" || r.aviso === "menos-72h";
+    situacao = r.aviso === "mais-72h" ? "cancelamento-com-antecedencia" : r.aviso === "menos-72h" ? "cancelamento-menos-72h" : "cancelamento-no-dia";
     resumo = `Seu voo foi cancelado, com aviso ${r.aviso === "mais-72h" ? "de mais de 72 horas" : r.aviso === "menos-72h" ? "de menos de 72 horas" : "no dia do voo"}${assistenciaTexto}.`;
     if (programado) {
       direitos.push({
@@ -681,13 +711,15 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
         categoria: "alternativas",
         titulo: "Mudança programada: outro voo ou reembolso integral",
         texto:
-          "Cancelamento avisado com mais de 72 horas costuma ser uma alteração programada: se o novo horário mudar mais de 30 minutos (nacional) ou 1 hora (internacional) e você não concordar, a companhia deve oferecer reacomodação ou reembolso integral, à sua escolha.",
-        excecoes: "Se a companhia cancelou e não ofereceu voo equivalente, as alternativas do cancelamento também podem ser pedidas.",
+          r.aviso === "menos-72h"
+            ? "Cancelamento avisado antes do dia do voo é uma alteração programada. Avisada com menos de 72 horas, a companhia deve oferecer reacomodação ou reembolso integral, à sua escolha."
+            : "Cancelamento avisado antes do dia do voo é uma alteração programada: se o novo horário mudar mais de 30 minutos (nacional) ou 1 hora (internacional) e você não concordar, a companhia deve oferecer reacomodação ou reembolso integral, à sua escolha.",
+        excecoes: "Se você for ao aeroporto porque a companhia falhou em avisar, ela deve dar a assistência material e oferecer também a viagem por outro meio de transporte.",
         fontes: ["r400"],
       });
-      direitos.push(REEMBOLSO);
+      direitos.push(REEMBOLSO_INTEGRAL);
     } else {
-      blocoDeEspera(r.aviso === "menos-72h" ? "Com aviso de menos de 72 horas," : "No cancelamento,", true);
+      blocoDeEspera("No cancelamento,", true);
     }
     if (r.aceitou === "credito")
       avisos.push({ id: "credito", texto: "Crédito no lugar do reembolso só vale se você concordou; o uso do crédito é livre, inclusive para outra pessoa.", fontes: ["r400"] });
@@ -757,7 +789,7 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
       id: "devolucao-bagagem",
       categoria: "informacao",
       titulo: `Devolução em até ${dias} dias`,
-      texto: `A companhia deve devolver a bagagem no local que você indicar em até ${dias} dias (voo ${intl ? "internacional" : "doméstico"}). Contando do desembarque, até ${formatarData(prazo)}. Se não encontrar no prazo, deve indenizar em até 7 dias.`,
+      texto: `A companhia deve devolver a bagagem no local que você indicar em até ${dias} dias (voo ${intl ? "internacional" : "doméstico"}). A norma não diz de quando o prazo conta; contando do desembarque, iria até ${formatarData(prazo)}. Se não encontrar no prazo, deve indenizar em até 7 dias.`,
       condicoes: r.registro === "nao" ? "O extravio deve ser registrado de imediato na companhia. Faça o registro agora pelos canais dela e guarde o protocolo." : undefined,
       fontes: ["r400"],
     });
@@ -810,7 +842,7 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
         texto: "Se você foi ao aeroporto por falha da companhia em avisar a mudança, ela deve dar a assistência material e oferecer, à sua escolha, reacomodação, reembolso integral ou outro meio de transporte.",
         fontes: ["r400"],
       });
-      direitos.push(REEMBOLSO);
+      direitos.push(REEMBOLSO_INTEGRAL);
     } else if (curto || (grande && r.concorda === "nao")) {
       direitos.push({
         id: "alteracao",
@@ -821,7 +853,7 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
           : `Mudança de mais de ${intl ? "1 hora (internacional)" : "30 minutos (nacional)"} que não serve para você: a companhia deve oferecer reacomodação ou reembolso integral, à sua escolha.`,
         fontes: ["r400"],
       });
-      direitos.push(REEMBOLSO);
+      direitos.push(REEMBOLSO_INTEGRAL);
     } else
       avisos.push({
         id: "alteracao-aceitavel",
@@ -842,11 +874,13 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
     });
   }
 
-  if (["atraso", "cancelamento", "conexao", "pretericao", "alteracao"].includes(problema) && r.despesas === "sim") direitos.push(ressarcimento(r));
+  if (["atraso", "cancelamento", "conexao", "pretericao", "alteracao"].includes(problema) && r.despesas === "sim") direitos.push(ressarcimento(r, regime, brasil));
   if (problema !== "extravio" && problema !== "avaria" && problema !== "outro") direitos.push(indenizacao(r, intl));
   if (problema === "outro") direitos.push(indenizacao(r, intl));
   if (r.despesas === "sim") checklist.push("notas fiscais e recibos das despesas");
-  if (problema === "cancelamento" || problema === "atraso") extraPlano.push("Se escolher o reembolso, peça pelo canal da companhia e anote a data: o prazo é de 7 dias.");
+  // Voo entre outros países: a Resolução 400 não alcança (art. 1º); fica só o aviso
+  if (fora) direitos.length = 0;
+  if (direitos.some((x) => x.id === "reembolso" || x.id === "reembolso-integral")) extraPlano.push("Se escolher o reembolso, peça pelo canal da companhia e anote a data: o prazo é de 7 dias.");
 
   return {
     ok: true,

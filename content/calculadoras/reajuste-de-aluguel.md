@@ -4,16 +4,16 @@ tituloSeo: "Calculadora de reajuste de aluguel 2026: IGP-M, IPCA e INPC"
 descricao: "Calculadora de reajuste de aluguel 2026: IGP-M de 6,26% e IPCA de 4,63% em 12 meses. Veja o novo valor e a variação de cada mês, com índices oficiais."
 categoria: moradia
 publicadoEm: 2026-12-06
-atualizadoEm: 2026-12-06
+atualizadoEm: 2026-12-10
 faq:
   - pergunta: "Qual o IGP-M dos últimos 12 meses para o reajuste do aluguel?"
     resposta: "6,26%, de dezembro de 2025 a novembro de 2026, para os contratos que reajustam em dezembro de 2026 pelo mês anterior. Um aluguel de R$ 2.000 passa a R$ 2.125,20. Para outro mês, escolha o mês do reajuste na calculadora."
   - pergunta: "Pode aumentar 400 reais de aluguel?"
-    resposta: "Só pelo índice do contrato, a cada 12 meses, ou por acordo. Um aumento de valor fixo, como R$ 400, precisa da concordância do inquilino (Lei do Inquilinato, artigo 18). Sem acordo, depois de 3 anos de contrato, o proprietário pode pedir à Justiça a revisão do aluguel para o preço de mercado (artigo 19)."
+    resposta: "Só pelo índice do contrato, a cada 12 meses, ou por acordo. Um aumento de valor fixo, como R$ 400, precisa da concordância do inquilino (Lei do Inquilinato, artigo 18). Sem acordo, depois de 3 anos de contrato, o proprietário ou o inquilino pode pedir à Justiça a revisão do aluguel para o preço de mercado; o prazo conta do início do contrato ou do último acordo de valor (artigo 19)."
   - pergunta: "O reajuste vale também para o condomínio e o IPTU?"
     resposta: "Não. O índice do contrato reajusta o aluguel. O condomínio e o IPTU têm valores próprios, definidos pelo condomínio e pela prefeitura. Por isso, digite na calculadora só o valor do aluguel."
   - pergunta: "A calculadora serve para aluguel comercial?"
-    resposta: "Serve. A Lei do Inquilinato vale para a locação de imóvel urbano, residencial ou não (artigo 1º), e o reajuste segue o índice do contrato a cada 12 meses. A conta é a mesma."
+    resposta: "Serve. A Lei do Inquilinato vale para a locação de imóvel urbano (artigo 1º) e tem uma seção própria para a locação não residencial (artigos 51 a 57), e o reajuste segue o índice do contrato a cada 12 meses. A conta é a mesma."
   - pergunta: "Dá para calcular o reajuste de 2027?"
     resposta: "Sim, assim que o índice do período for divulgado. A calculadora mostra até que mês tem cada índice. Se o seu ainda não saiu, ela avisa qual mês falta."
   - pergunta: "A calculadora guarda os meus dados?"
@@ -39,7 +39,7 @@ Para calcular o **reajuste do aluguel**, multiplique o aluguel atual por 1 mais 
 
 ## Como fazer o cálculo do reajuste de aluguel?
 
-1. **Veja o índice no contrato.** Em geral, é o IGP-M ou o IPCA; às vezes, o INPC ou o IVAR. A lei proíbe só o reajuste pelo dólar ou pelo salário mínimo ([Lei do Inquilinato, artigo 17](https://www2.camara.leg.br/legin/fed/lei/1991/lei-8245-18-outubro-1991-322506-normaatualizada-pl.html)).
+1. **Veja o índice no contrato.** Em geral, é o IGP-M ou o IPCA; às vezes, o INPC ou o IVAR. A lei proíbe fixar o aluguel em moeda estrangeira e reajustá-lo pela variação do câmbio ou do salário mínimo ([Lei do Inquilinato, artigo 17](https://www2.camara.leg.br/legin/fed/lei/1991/lei-8245-18-outubro-1991-322506-normaatualizada-pl.html)).
 2. **Ache o mês do reajuste.** É o aniversário do contrato ou do último reajuste: o aumento só pode acontecer uma vez a cada 12 meses ([Lei 10.192/2001, artigo 2º](https://www2.camara.leg.br/legin/fed/lei/2001/lei-10192-14-fevereiro-2001-365669-normaatualizada-pl.pdf)).
 3. **Pegue o acumulado em 12 meses.** São os 12 meses anteriores ao reajuste, ou o período que o contrato indicar: alguns usam o último índice já divulgado, que pode ser de dois meses antes.
 4. **Faça a conta:** novo aluguel = aluguel atual × (1 + acumulado ÷ 100).
