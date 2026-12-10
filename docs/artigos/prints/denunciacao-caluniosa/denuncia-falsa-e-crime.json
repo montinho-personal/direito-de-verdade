@@ -1,0 +1,105 @@
+{
+  "busca": "denúncia falsa é crime",
+  "autocompletar_de": "denúncia falsa é crime",
+  "data": "2026-12-10",
+  "parametros": "google.com.br, pt-br, gl=br, celular, Sao Paulo,State of Sao Paulo,Brazil",
+  "autocompletar": [
+    "denuncia falsa é crime",
+    "falsa denuncia é crime artigo",
+    "falsa denuncia é crime no brasil",
+    "denúncia anônima falsa é crime",
+    "falsa denunciação de crime pena",
+    "denuncia falsa no conselho tutelar é crime",
+    "falsa denúncia de assédio também é crime",
+    "denúncia falsa crime",
+    "denúncia falsa consequências"
+  ],
+  "pessoas_tambem_perguntam": [
+    "O que acontece quando uma pessoa faz uma denúncia falsa?",
+    "Tenho direito a saber quem me denunciou?",
+    "O que fazer quando uma pessoa te acusa de algo que você não fez?",
+    "Como provar uma denúncia falsa?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": {
+    "texto": [
+      "Sim, acusação falsa é crime no Brasil, e o enquadramento depende de como a mentira é feita e direcionada.",
+      "Os principais tipos previstos no Código Penal são:",
+      "- Denunciação caluniosa (art. 339): Acusar alguém de um crime, infração ou ato de improbidade sabendo que a pessoa é inocente, provocando inquérito policial, processo judicial ou procedimento administrativo. Pena de reclusão de 2 a 8 anos e multa. (Veja mais detalhes no guia Denunciação caluniosa x Comunicação falsa de crime do TJDFT.)",
+      "- Comunicação falsa de crime ou contravenção (art. 340): Acionar a autoridade relatando um crime ou contravenção que sabe não ter ocorrido, sem direcionar a acusação a uma pessoa inocente específica. Pena de detenção de 1 a 6 meses ou multa.",
+      "- Calúnia (art. 138): Imputar falsamente a alguém um fato definido como crime, fora do contexto de provocar investigação oficial contra um inocente. Pena de detenção de 6 meses a 2 anos e multa.",
+      "Para configurar denunciação caluniosa, não basta a falta de provas ou a absolvição no caso original: é preciso demonstrar que quem acusou sabia da falsidade e agiu para movimentar as autoridades ou atingir a vítima. Além da esfera criminal, a vítima também pode buscar reparação por danos morais na Justiça cível.",
+      "Se você quiser, me conte um pouco mais sobre a situação (por exemplo, se houve boletim de ocorrência ou investigação, ou se a acusação ocorreu em redes sociais ou trabalho) para eu te mostrar o que costuma se aplicar a esse cenário."
+    ],
+    "fontes": [
+      {
+        "fonte": "Vieira Rios Advocacia",
+        "url": "https://vieirariosadvogados.com.br/falsa-acusacao-de-violencia-domestica-e-crime/"
+      },
+      {
+        "fonte": "www.tjdft.jus.br",
+        "url": "https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/denunciacao-caluniosa-x-comunicacao-falsa-de-crime"
+      },
+      {
+        "fonte": "VLV Advogados",
+        "url": "https://vlvadvogados.com/calunia/"
+      },
+      {
+        "fonte": "Jusbrasil",
+        "url": "https://www.jusbrasil.com.br/artigos/art-339-do-codigo-penal-decreto-lei-2848-40-comunicacao-falsa-de-crime-ou-de-contravencao/760208168"
+      },
+      {
+        "fonte": "Instagram",
+        "url": "https://www.instagram.com/p/DZ-WCeGx3fJ/"
+      },
+      {
+        "fonte": "Ouvidoria da Ufes",
+        "url": "https://ouvidoria.ufes.br/denunciacao-caluniosa-entenda-o-crime-consequencias-e-importancia-da-responsabilidade-ao-denunciar"
+      },
+      {
+        "fonte": "Instagram",
+        "url": "https://www.instagram.com/reel/Dfe38G7Ix6L/"
+      },
+      {
+        "fonte": "Instagram",
+        "url": "https://www.instagram.com/reel/DXU8tiKEWEM/"
+      },
+      {
+        "fonte": "YouTube",
+        "url": "https://www.youtube.com/shorts/koBwXKkAa38"
+      }
+    ]
+  },
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "DENÚNCIA CALUNIOSA (art. 339, CP) Acusar uma pessoa específica de um crime, sabendo que ela é inocente. Você apont",
+      "url": "https://www.instagram.com/p/DQb1FfTEfYb/"
+    },
+    {
+      "posicao": 2,
+      "titulo": "Câmara aprova alterações no Código Penal para facilitar punição a quem faz denúncia falsa",
+      "url": "https://ptnacamara.org.br/camara-aprova-alteracoes-no-codigo-penal-para-facilitar-punicao-a-quem-faz-denuncia-falsa/"
+    },
+    {
+      "posicao": 3,
+      "titulo": "Falsa acusação de assédio",
+      "url": "https://ambitojuridico.com.br/falsa-acusacao-de-assedio/"
+    },
+    {
+      "posicao": 4,
+      "titulo": "Denunciação caluniosa e comunicação falsa de crime ou contravenção, Artigo de revista",
+      "url": "https://www.lexml.gov.br/urn/urn:lex:br:rede.virtual.bibliotecas:artigo.revista:1949;2000419539"
+    },
+    {
+      "posicao": 5,
+      "titulo": "Falsa acusação de crime: direito à indenização por danos morais",
+      "url": "https://advogadoscarneiro.com.br/falsa-acusacao-de-crime/"
+    },
+    {
+      "posicao": 6,
+      "titulo": "Senado aprova PL que muda definição da denunciação caluniosa",
+      "url": "https://conjur.com.br/2020-dez-03/senado-aprova-pl-muda-definicao-denunciacao-caluniosa/"
+    }
+  ]
+}

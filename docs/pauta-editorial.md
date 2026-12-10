@@ -258,6 +258,15 @@ próprio, com pesquisa no SerpApi em Barueri; um de cada vez.
    geral), anotado nos docs com "Aplicar na próxima revisão": família **aplicado em 10/12/2026**;
    consumidor e o geral continuam na fila.
 
+## Próximos dois (pedido em 10/12/2026)
+
+Pedido do Renato ("Pode criar próximos 2 artigos"). Um de cada vez, publicado e conferido no ar.
+
+| ordem | artigo | buscas | status |
+|---|---|---|---|
+| 1 | Denunciação caluniosa e denúncia falsa | `denunciação caluniosa`, `denúncia falsa é crime` | **publicado em 10/12/2026** — [doc](artigos/denunciacao-caluniosa.md), `/artigos/denunciacao-caluniosa` |
+| 2 | Lei do silêncio em Barueri (local) | `lei do silêncio barueri` e uma secundária | em pesquisa |
+
 ## Pautas do lançamento do GTA 6 (20/11/2026)
 
 Pedido do Renato ("pode fazer os 3"): 1) jogo digital → seção nova em `/artigos/direito-de-arrependimento` (sem página separada, para não canibalizar); 2) `/artigos/classificacao-indicativa-jogos` (publicado em 20/11/2026); 3) jogos e consoles na calculadora de compra internacional.
@@ -773,7 +782,8 @@ Só pauta, na ordem em que faria.
    aluguel` cita uma calculadora de imobiliária e o autocompletar pede "tabela 2026" e "o que pode
    ser deduzido". Motor já existe (`parametros-2026.ts`, redução do art. 3º-A); falta o modo sem
    INSS, com as quatro exclusões e o desconto simplificado. Só se o Renato quiser ferramenta.
-2. **Vale um artigo (conferir a busca antes):** "Denúncia falsa: denunciação caluniosa e
+2. **Publicado em 10/12/2026** — [doc](artigos/denunciacao-caluniosa.md), `/artigos/denunciacao-caluniosa`.
+   **Vale um artigo (conferir a busca antes):** "Denúncia falsa: denunciação caluniosa e
    comunicação falsa de crime" — citados pela cartilha do MPCE no artigo de alienação parental,
    com fonte no Código Penal (Câmara). Pesquisar `denunciação caluniosa` e `denúncia falsa é crime`.
 3. **Cabe em página existente:** redução anual do IR (art. 11-A) na declaração de 2027 → artigo da

@@ -42,6 +42,8 @@ autocompletares (visões de IA completas).
 
 ## Pendente
 
+- **Aplicar na próxima revisão (10/12/2026):** no trecho "denunciação caluniosa e comunicação falsa de crime, quando a denúncia é falsa", linkar `/artigos/denunciacao-caluniosa` (artigo novo, com os arts. 339 e 340 lidos na Câmara).
+
 - **Aplicar na próxima revisão (08/12/2026):** no H3 do BO, onde cita o Conselho Tutelar, linkar `/artigos/conselho-tutelar-barueri` só se fizer sentido para o leitor nacional (provavelmente não: o artigo é nacional). Decidir na revisão.
 
 - **Revogação:** acompanhar a votação da redação final na CCJC e a chegada ao Senado. Entra na
