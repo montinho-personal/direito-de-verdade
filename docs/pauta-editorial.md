@@ -474,7 +474,7 @@ Das revisões de guarda compartilhada e licença-paternidade. Só pauta.
 
 Da revisão da CNH sem autoescola. Só pauta.
 
-**Vale um artigo:** "É obrigatório ter a CNH física?" (CNH digital, PAA) — só com resolução do Contran ou página do gov.br lida.
+**Vale um artigo:** "É obrigatório ter a CNH física?" (CNH digital, PAA) — só com resolução do Contran ou página do gov.br lida. **Publicado em 11/12/2026** (`/artigos/cnh-fisica-e-obrigatoria`).
 
 **Não recomendo:** CNH sem autoescola por estado (RJ, SC, Ceará: a regra é nacional; cada Detran tem as suas taxas); videoaula; "tirar a CNH em 1 mês" (sem prazo oficial); carro automático (sem fonte lida).
 
