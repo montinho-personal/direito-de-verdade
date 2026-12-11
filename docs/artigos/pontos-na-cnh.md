@@ -51,3 +51,7 @@ Revisão da rotina diária, 2 buscas, celular, São Paulo. JSON em `prints/ponto
 ## Para medir
 
 A partir de ~15/11/2026: "pontos na cnh", "quantos pontos suspende a cnh", "consultar pontos cnh", "cnh suspensa".
+
+## Aplicar na próxima revisão (11/12/2026)
+
+- Linkar `/artigos/cnh-fisica-e-obrigatoria` no meio de uma frase sobre CNH digital ou porte da carteira, se couber sem forçar.

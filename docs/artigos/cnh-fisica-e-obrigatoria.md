@@ -62,3 +62,7 @@ autocompletares e 1 visão de IA pedida à parte (veio só com o código da pág
 A partir de 25/12/2026, no Search Console: `cnh física é obrigatória`, `é obrigatório ter a cnh
 física`, `cnh digital vale como documento`, `sou obrigado a portar a cnh física`, `cnh digital na
 blitz`, `cnh física ou digital`.
+
+## Aplicar na próxima revisão
+
+- FAQ sobre CNH digital para votar (TSE) e para embarque em voo nacional (ANAC), só com a página oficial de cada órgão lida.

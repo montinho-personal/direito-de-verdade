@@ -60,3 +60,7 @@ Também entrou, da notícia da Agência Brasil de fevereiro de 2026 (já citada)
 A partir de ~9/11/2026: "cnh sem autoescola", "como tirar cnh sem autoescola",
 "instrutor autônomo cnh", "cnh 2026 regras", "prova prática detran pontuação".
 Revisar a cada nova resolução do Contran ou decisão judicial.
+
+## Aplicar na próxima revisão (11/12/2026)
+
+- Linkar `/artigos/cnh-fisica-e-obrigatoria` no meio de uma frase sobre CNH digital ou porte da carteira, se couber sem forçar.
