@@ -89,7 +89,10 @@ test("datas: anos bissextos e virada de mês", () => {
   assert.deepEqual(somarMeses({ ano: 2024, mes: 2, dia: 29 }, 12), { ano: 2025, mes: 2, dia: 28 });
   assert.deepEqual(somarMeses({ ano: 2026, mes: 1, dia: 31 }, 1), { ano: 2026, mes: 2, dia: 28 });
   assert.equal(anosCompletos(lerData("2024-02-29"), lerData("2025-02-27")), 0);
-  assert.equal(anosCompletos(lerData("2024-02-29"), lerData("2025-02-28")), 1);
+  // Lei 810/1949, art. 3º: sem o dia 29 em 2025, o ano termina no primeiro dia seguinte
+  // (01/03/2025), como já fazia o motor de férias (auditoria de 11/12/2026)
+  assert.equal(anosCompletos(lerData("2024-02-29"), lerData("2025-02-28")), 0);
+  assert.equal(anosCompletos(lerData("2024-02-29"), lerData("2025-03-01")), 1);
   assert.equal(anosCompletos(lerData("2023-10-20"), lerData("2026-10-19")), 2);
   assert.equal(anosCompletos(lerData("2023-10-20"), lerData("2026-10-20")), 3);
 });
@@ -118,4 +121,21 @@ test("rescisão: acordo com saque-aniversário não libera o saque", () => {
   assert.equal(com.ok, true);
   assert.equal(com.fgts.saque, "nao");
   assert.equal(com.fgts.saqueEstimado, null);
+});
+
+test("auditoria de 11/12/2026: férias proporcionais com admissão nos dias 29 a 31 (Lei 810/1949, art. 3º)", () => {
+  const avos = (admissao, saida) => {
+    const r = calcularRescisao({ motivo: "pedido", aviso: "trabalhado", salario: 300000, admissao, saida });
+    assert.equal(r.ok, true, JSON.stringify(r.erros));
+    return r.verbas.find((v) => v.id === "ferias-proporcionais")?.quantidade ?? 0;
+  };
+  // 31/01 a 14/03: o 1º mês vai até 28/02 (fecha em 01/03 − 1); sobram 14 dias em março: 1/12
+  assert.equal(avos("2026-01-31", "2026-03-14"), 1);
+  assert.equal(avos("2026-01-31", "2026-03-15"), 2);
+  // 30/08/2025 a 14/03/2026: 6 meses até 28/02 e 14 dias em março: 6/12
+  assert.equal(avos("2025-08-30", "2026-03-14"), 6);
+  // Admissão em 29/02/2024 e saída em 28/02/2025: o ano ainda não fechou; aviso de 30 dias
+  const r = calcularRescisao({ motivo: "sem-justa-causa", aviso: "indenizado", salario: 300000, admissao: "2024-02-29", saida: "2025-02-28" });
+  assert.equal(r.ok, true);
+  assert.equal(r.verbas.find((v) => v.id === "aviso")?.quantidade, 30);
 });

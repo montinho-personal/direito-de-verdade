@@ -114,6 +114,7 @@ export function Calculadora13Salario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
             tipo="date"
             valor={f.admissao}
             aoMudar={(admissao) => mudarFormulario13({ admissao })}
+            aoInvalidarData={(admissaoInvalida) => mudarFormulario13({ admissaoInvalida })}
             erro={erro("admissao")}
           />
           <Campo
@@ -122,6 +123,7 @@ export function Calculadora13Salario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
             tipo="date"
             valor={f.saida}
             aoMudar={(saida) => mudarFormulario13({ saida })}
+            aoInvalidarData={(saidaInvalida) => mudarFormulario13({ saidaInvalida })}
             erro={erro("saida")}
             dica="Na saída, o 13º proporcional vem na rescisão."
           />
@@ -246,7 +248,11 @@ export function Calculadora13Salario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
           </p>
         )}
         <p aria-live="polite" className="sr-only">
-          {r ? `13º líquido estimado: ${reais(r.totalLiquido)}.` : ""}
+          {r
+            ? `13º líquido estimado: ${reais(r.totalLiquido)}.`
+            : (Object.keys(erros).length || errosDoMotor.length) && f.salario
+              ? "Há um campo com erro; o resultado foi escondido até a correção."
+              : ""}
         </p>
       </div>
 
@@ -443,9 +449,12 @@ function Memoria({ r }: { r: ResultadoDo13 }) {
     ["IRRF final", `${reais(ir.impostoPelaTabela)} − ${reais(ir.reducao)} = ${reais(ir.imposto)}.`],
     [
       r.saiuNoAno ? "13º na rescisão" : "2ª parcela",
-      `${reais(r.bruto)} − ${reais(r.primeira.valor)} − ${reais(r.inss.total)} − ${reais(ir.imposto)}${r.pensao ? ` − ${reais(r.pensao)}` : ""} = ${reais(r.segunda)}.`,
+      `${reais(r.bruto)} − ${reais(r.primeira.valor)} − ${reais(r.inss.total)} − ${reais(ir.imposto)}${r.pensao ? ` − ${reais(r.pensao)}` : ""} = ${r.faltouDescontar ? `− ${reais(r.faltouDescontar)}; fica em ${reais(r.segunda)}` : reais(r.segunda)}.`,
     ],
-    ["Total líquido", `${reais(r.primeira.valor)} + ${reais(r.segunda)} = ${reais(r.totalLiquido)}.`],
+    [
+      "Total líquido",
+      `${reais(r.primeira.valor)} + ${reais(r.segunda)}${r.faltouDescontar ? ` − ${reais(r.faltouDescontar)} a compensar` : ""} = ${reais(r.totalLiquido)}.`,
+    ],
   ];
   return (
     <details className="group rounded-xl border border-border bg-white">

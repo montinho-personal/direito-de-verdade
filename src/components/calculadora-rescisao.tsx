@@ -109,6 +109,7 @@ export function CalculadoraRescisao({
           tipo="date"
           valor={f.admissao}
           aoMudar={(admissao) => mudarFormulario({ admissao })}
+          aoInvalidarData={(admissaoInvalida) => mudarFormulario({ admissaoInvalida })}
           erro={erro("admissao")}
         />
         <Campo
@@ -117,6 +118,7 @@ export function CalculadoraRescisao({
           tipo="date"
           valor={f.saida}
           aoMudar={(saida) => mudarFormulario({ saida })}
+          aoInvalidarData={(saidaInvalida) => mudarFormulario({ saidaInvalida })}
           erro={erro("saida")}
           dica={
             empresaEncerrou && f.avisoEmpresa === "indenizado"

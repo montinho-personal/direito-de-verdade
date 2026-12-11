@@ -47,10 +47,18 @@ export function somarMeses(data: Data, meses: number): Data {
   return { ano, mes, dia: Math.min(data.dia, diasDoMes(ano, mes)) };
 }
 
+// Aniversário do contrato n meses depois da data inicial: quando o dia não existe no mês de
+// destino (29/02 em ano comum, 31 em abril), o prazo termina no primeiro dia seguinte
+// (Lei 810/1949, arts. 1º a 3º), e não no último dia do mês
+export function aniversario(inicio: Data, meses: number): Data {
+  const d = somarMeses(inicio, meses);
+  return d.dia < inicio.dia ? somarDias(d, 1) : d;
+}
+
 // Anos completos entre a admissão e a data (o aniversário de contrato conta como completo)
 export function anosCompletos(admissao: Data, data: Data) {
   let anos = data.ano - admissao.ano;
-  if (compararDatas(data, somarMeses(admissao, anos * 12)) < 0) anos -= 1;
+  if (compararDatas(data, aniversario(admissao, anos * 12)) < 0) anos -= 1;
   return Math.max(0, anos);
 }
 

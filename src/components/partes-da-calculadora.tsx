@@ -1,15 +1,20 @@
 // Peças de formulário e de resultado usadas pelas calculadoras de imposto de renda,
 // salário e rescisão.
 import Link from "next/link";
-import { type ReactNode, type RefObject, useEffect, useState } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { PARAMETROS_2026 } from "@/lib/tributos/parametros-2026.ts";
 
 // Abre um <details> quando ele esconde um campo com erro, para a mensagem não ficar
 // invisível (auditoria das ferramentas de 26/11/2026)
+// Só abre quando o erro aparece: se a pessoa fechar a caixa com o erro dentro, ela fica
+// fechada (antes, reabria a cada tecla em outro campo; auditoria de 11/12/2026)
 export function useAbrirSeTiverErro(ref: RefObject<HTMLDetailsElement | null>) {
+  const tinhaErro = useRef(false);
   useEffect(() => {
     const d = ref.current;
-    if (d && !d.open && d.querySelector('[aria-invalid="true"]')) d.open = true;
+    const temErro = Boolean(d?.querySelector('[aria-invalid="true"]'));
+    if (temErro && !tinhaErro.current && d && !d.open) d.open = true;
+    tinhaErro.current = temErro;
   });
 }
 

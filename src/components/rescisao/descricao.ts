@@ -12,6 +12,9 @@ export type LinhaDaMemoria = {
   explicacao: string;
 };
 
+// "1 dia", e não "1 dias" (auditoria de 11/12/2026)
+const dias = (n: number) => `${n} ${n === 1 ? "dia" : "dias"}`;
+
 export function descreverVerba(v: Verba, r: ResultadoDaRescisao): LinhaDaMemoria {
   const base = reais(v.base);
   const comMedia = r.usouMediaVariaveis && v.id !== "saldo" && v.id !== "terco" ? " (salário + média informada)" : "";
@@ -19,7 +22,7 @@ export function descreverVerba(v: Verba, r: ResultadoDaRescisao): LinhaDaMemoria
     case "saldo":
       return {
         nome: "Saldo de salário",
-        quantidade: `${v.quantidade} dias`,
+        quantidade: dias(v.quantidade),
         formula: `${base} ÷ 30 × ${v.quantidade}`,
         valor: v.valor,
         explicacao: "Os dias trabalhados no mês da saída, contando o mês como 30 dias.",
@@ -27,7 +30,7 @@ export function descreverVerba(v: Verba, r: ResultadoDaRescisao): LinhaDaMemoria
     case "aviso":
       return {
         nome: r.motivo === "acordo" ? "Metade do aviso prévio indenizado" : "Aviso prévio indenizado",
-        quantidade: `${v.quantidade} dias`,
+        quantidade: dias(v.quantidade),
         formula: `${base}${comMedia} ÷ 30 × ${v.quantidade}${v.divisor === 60 ? " ÷ 2" : ""}`,
         valor: v.valor,
         explicacao: `30 dias + 3 por ano completo de empresa (${r.datas.anosDeServico} ${r.datas.anosDeServico === 1 ? "ano" : "anos"}), até 90.${r.motivo === "acordo" ? " No acordo, a empresa paga a metade." : ""} Sem INSS e sem imposto de renda.`,
@@ -104,7 +107,7 @@ export function descreverDesconto(d: Desconto): { nome: string; explicacao: stri
     case "aviso-nao-cumprido":
       return {
         nome: "Desconto do aviso não cumprido",
-        explicacao: `${d.base} dias que faltaram para os 30 dias do aviso (CLT, art. 487, § 2º), até um mês de remuneração.`,
+        explicacao: `${dias(d.base ?? 0)} que faltaram para os 30 dias do aviso (CLT, art. 487, § 2º), até um mês de remuneração.`,
       };
     case "adiantamento-13":
       return { nome: "1ª parcela do 13º já recebida", explicacao: "Informada por você." };

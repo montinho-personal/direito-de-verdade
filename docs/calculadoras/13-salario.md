@@ -56,6 +56,20 @@ R$ 5.358,49, imposto pela tabela R$ 564,85, redução 978,62 − 0,133145 ×
 
 ## Pendente
 
+
+- **Auditoria de 11/12/2026 (sem fonte que decida, avisar o Renato):**
+  - 1ª parcela de quem foi admitido entre 02/01 e 17/01: a calculadora conta 12/12 ("ano todo") e
+    paga metade do salário (art. 78, caput); pelo § 4º ("admitido no curso do ano", mês com mais de
+    15 dias) seriam 11/24 em novembro (R$ 1.375 em vez de R$ 1.500 com salário de R$ 3.000). O
+    total não muda; muda só a divisão. A lei não diz se o admitido em janeiro entra no § 4º;
+  - prazo da 2ª parcela em 2026 (20/12 é domingo): "até sexta, 18" vem de 2 veículos; nem a Lei
+    4.749 nem o Decreto 10.854 tratam do prazo em fim de semana. O acerto de variáveis vence em
+    10/01/2027, domingo, e o texto não comenta;
+  - acidente de trabalho: a calculadora tira do 13º da empresa os meses de benefício e avisa; a
+    Súmula 46 do TST (página do TST deu 404) diz que as ausências por acidente não contam para o
+    13º. Ler a súmula e decidir se a calculadora soma esses meses;
+  - ids duplicados (`calculadora-do-13`, `perguntas-frequentes`) depois de navegar do artigo para a
+    calculadora pelo próprio site (a página anterior fica escondida no DOM); sem efeito visível.
 - ~~**1ª parcela de quem foi contratado no ano:** o decreto não diz até que
   mês contar.~~ Resolvido em 20/10: o § 4º do art. 78 fala em "mês de serviço";
   a conta usa os meses de serviço até o mês do pagamento. Sistemas de folha citados em buscas (Sólides, TOTVS) contam

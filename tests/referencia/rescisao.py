@@ -68,9 +68,16 @@ def add_meses(d, n):
     return date(a, m, min(d.day, calendar.monthrange(a, m)[1]))
 
 
+def aniv(d, n):
+    # Lei 810/1949, art. 3º: sem o dia correspondente no mês de destino (29/02, 31), o
+    # prazo termina no primeiro dia subsequente (auditoria de 11/12/2026)
+    r = add_meses(d, n)
+    return r + timedelta(days=1) if r.day < d.day else r
+
+
 def anos_completos(adm, d):
     n = 0
-    while add_meses(adm, 12 * (n + 1)) <= d:
+    while aniv(adm, 12 * (n + 1)) <= d:
         n += 1
     return n
 
@@ -87,9 +94,9 @@ def avos13(ano, ini, fim):
 
 def avos_ferias(ini, fim):
     k = 0
-    while add_meses(ini, k + 1) - timedelta(days=1) <= fim:
+    while aniv(ini, k + 1) - timedelta(days=1) <= fim:
         k += 1
-    resto = (fim - add_meses(ini, k)).days + 1
+    resto = (fim - aniv(ini, k)).days + 1
     return k + (1 if resto > 14 else 0)
 
 
@@ -124,14 +131,14 @@ def calcular(c):
     dobro = 0
     for i in range(venc):
         j = anos - 1 - i
-        prox = add_meses(adm, 12 * (j + 1))
-        fim_prazo = add_meses(prox, 12) - timedelta(days=1)
+        prox = aniv(adm, 12 * (j + 1))
+        fim_prazo = aniv(adm, 12 * (j + 2)) - timedelta(days=1)
         if fim_prazo < sai:
             dobro += 1
     if venc:
         v["ferias-vencidas"] = rem * (venc + dobro)
     if motivo != "justa-causa":
-        ini = add_meses(adm, 12 * anos)
+        ini = aniv(adm, 12 * anos)
         f_sai, f_tot = avos_ferias(ini, sai), avos_ferias(ini, fim)
         v["ferias-proporcionais"] = rd(D(rem) * f_sai / 12)
         v["ferias-aviso"] = rd(D(rem) * (f_tot - f_sai) / 12)
@@ -200,6 +207,10 @@ CASOS = [
     ("modo detalhado: médias, 13º adiantado, outros descontos, dependentes",
      dict(motivo="sem-justa-causa", salario=R(4500), mediaVariaveis=R(820.5), adiantamento13=R(2600), outrosDescontos=R(300),
           dependentes=1, feriasVencidas=1, admissao="2019-08-19", saida="2026-12-04", fgtsParaFinsRescisorios=R(42000))),
+    ("pedido com admissão em 31/01: 1º mês até 28/02, 14 dias em março não contam (Lei 810)",
+     dict(motivo="pedido", aviso="trabalhado", salario=R(3000), admissao="2026-01-31", saida="2026-03-14", fgtsParaFinsRescisorios=R(400))),
+    ("pedido com admissão em 30/08: 6/12 de férias até 14/03 (Lei 810)",
+     dict(motivo="pedido", aviso="trabalhado", salario=R(3000), admissao="2025-08-30", saida="2026-03-14", fgtsParaFinsRescisorios=R(1500))),
     ("acordo com aviso trabalhado", dict(motivo="acordo", aviso="trabalhado", salario=R(3800), admissao="2022-11-07", saida="2026-06-12", fgtsParaFinsRescisorios=R(14000))),
 ]
 

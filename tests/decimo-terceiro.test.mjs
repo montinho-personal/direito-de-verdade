@@ -93,3 +93,23 @@ test("13º: 1ª parcela com variáveis mês a mês usa a média até o mês ante
   assert.equal(julho.bruto, novembro.bruto);
   assert.equal(julho.primeira.valor + julho.inss.total + julho.irrf.imposto + julho.segunda, julho.bruto);
 });
+
+test("13º: 1ª parcela maior que o 13º não infla o total líquido (auditoria de 11/12/2026)", () => {
+  // R$ 3.000, ano todo, 1ª parcela informada de R$ 5.000: o total líquido é o bruto menos
+  // os descontos (3.000 − 248,60 de INSS = 2.751,40), e o excesso aparece em faltouDescontar
+  const r = calcular13({ salario: 300000, adiantamentoRecebido: 500000 });
+  assert.equal(r.ok, true);
+  assert.equal(r.segunda, 0);
+  assert.equal(r.faltouDescontar, 224860);
+  assert.equal(r.totalLiquido, 275140);
+});
+
+test("13º: o erro aparece no campo que a pessoa preencheu (auditoria de 11/12/2026)", () => {
+  const campos = (e) => calcular13(e).erros?.map((x) => x.campo) ?? [];
+  // Só a saída, em 10/01: o erro vai para a saída, não para a admissão vazia
+  assert.deepEqual(campos({ salario: 300000, saida: "2026-01-10" }), ["saida"]);
+  // Afastamento pelo INSS cobrindo todos os meses, sem faltas: o erro vai para o INSS
+  assert.deepEqual(campos({ salario: 300000, meses: 3, mesesAfastadoPeloInss: 3 }), ["mesesAfastadoPeloInss"]);
+  // Com faltas, continua nas faltas
+  assert.deepEqual(campos({ salario: 300000, meses: 2, mesesComFaltas: 2 }), ["mesesComFaltas"]);
+});

@@ -4,7 +4,7 @@ tituloSeo: "13º salário 2026: datas, antecipação e quanto você recebe"
 descricao: "13º salário 2026: a 1ª parcela cai até 30/11 e a 2ª foi antecipada para 18/12, porque o dia 20 é domingo. Veja quanto você recebe e o 13º dos aposentados."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-11-01
+atualizadoEm: 2026-12-11
 faq:
   - pergunta: "Quem ganha R$ 1.600 recebe quanto de décimo terceiro?"
     resposta: "Quem ganha R$ 1.600 por mês e trabalhou o ano todo tem R$ 1.600 de 13º bruto: **R$ 800 na 1ª parcela** e **R$ 680 na 2ª**, depois do desconto de R$ 120 de INSS. No total, caem R$ 1.480 na conta, sem imposto de renda."
@@ -95,7 +95,7 @@ O 13º não é calculado só sobre o salário fixo. O que você recebe com frequ
 - **Comissões** e outras partes variáveis do salário;
 - **Adicionais**, como insalubridade (Súmula 139 do TST) e adicional noturno.
 
-Para quem é **horista** ou **comissionado**, a base do 13º é a média do que recebeu ao longo do ano, e não um salário fixo. Na calculadora acima, informe essa média no campo "horas extras, comissões ou adicionais".
+Para a parte **variável** do salário (horas, comissões), a lei manda somar o que foi pago até novembro e dividir por 11; em janeiro, a empresa refaz a conta com dezembro, dividindo por 12, e acerta a diferença. Essa parte se soma à do salário fixo, quando houver ([Decreto nº 10.854/2021, artigo 77](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm)). Se você tem salário fixo e uma parte variável, informe a média mensal das variáveis no campo "horas extras, comissões ou adicionais" da calculadora. Quem é só horista ou só comissionado, sem fixo, não consegue usar a calculadora: a conta depende das horas e das comissões de cada mês.
 
 ### 13º da empregada doméstica
 
@@ -176,7 +176,7 @@ O 13º é direito de quem é **empregado**, mesmo que só tenha trabalhado parte
 
 ### Quanto tempo precisa trabalhar para receber o 13º?
 
-Basta **15 dias de trabalho em um mês** para ganhar 1/12 do 13º. Não existe tempo mínimo de empresa: quem foi contratado em novembro já recebe os avos de novembro e dezembro.
+Basta **15 dias de trabalho em um mês** para ganhar 1/12 do 13º. Não existe tempo mínimo de empresa: quem foi contratado até 16 de novembro já recebe os avos de novembro e dezembro, porque trabalhou ao menos 15 dias no mês ([Lei nº 4.090/1962, artigo 1º, § 2º](https://www.planalto.gov.br/ccivil_03/leis/l4090.htm)). Quem entra depois disso recebe só o avo de dezembro.
 
 ### Afastado pelo INSS ou de licença-maternidade
 

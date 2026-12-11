@@ -235,24 +235,25 @@
   "esperado": {
    "verbas": {
     "saldo": 253789,
-    "aviso": 304547,
+    "aviso": 279168,
     "decimo-proporcional": 42298,
     "decimo-aviso": 21149,
+    "ferias-proporcionais": 253789,
     "ferias-aviso": 21149,
-    "terco": 7050
+    "terco": 91646
    },
-   "bruto": 649982,
+   "bruto": 962988,
    "descontos": {
     "inss-saldo": 20410,
     "inss-13": 4759
    },
-   "liquido": 624813,
+   "liquido": 937819,
    "fgts": {
-    "depositos": 49743,
-    "multa": 219897
+    "depositos": 47712,
+    "multa": 219085
    },
-   "diasDeAviso": 36,
-   "fimProjetado": "2026-04-05",
+   "diasDeAviso": 33,
+   "fimProjetado": "2026-04-02",
    "prazo": "2026-03-10"
   }
  },
@@ -558,6 +559,70 @@
    "diasDeAviso": 51,
    "fimProjetado": "2027-01-24",
    "prazo": "2026-12-14"
+  }
+ },
+ {
+  "nome": "pedido com admissão em 31/01: 1º mês até 28/02, 14 dias em março não contam (Lei 810)",
+  "entrada": {
+   "motivo": "pedido",
+   "aviso": "trabalhado",
+   "salario": 300000,
+   "admissao": "2026-01-31",
+   "saida": "2026-03-14",
+   "fgtsParaFinsRescisorios": 40000
+  },
+  "esperado": {
+   "verbas": {
+    "saldo": 140000,
+    "decimo-proporcional": 25000,
+    "ferias-proporcionais": 25000,
+    "terco": 8333
+   },
+   "bruto": 198333,
+   "descontos": {
+    "inss-saldo": 10500,
+    "inss-13": 1875
+   },
+   "liquido": 185958,
+   "fgts": {
+    "depositos": 13200,
+    "multa": 0
+   },
+   "diasDeAviso": 30,
+   "fimProjetado": null,
+   "prazo": "2026-03-24"
+  }
+ },
+ {
+  "nome": "pedido com admissão em 30/08: 6/12 de férias até 14/03 (Lei 810)",
+  "entrada": {
+   "motivo": "pedido",
+   "aviso": "trabalhado",
+   "salario": 300000,
+   "admissao": "2025-08-30",
+   "saida": "2026-03-14",
+   "fgtsParaFinsRescisorios": 150000
+  },
+  "esperado": {
+   "verbas": {
+    "saldo": 140000,
+    "decimo-proporcional": 50000,
+    "ferias-proporcionais": 150000,
+    "terco": 50000
+   },
+   "bruto": 390000,
+   "descontos": {
+    "inss-saldo": 10500,
+    "inss-13": 3750
+   },
+   "liquido": 375750,
+   "fgts": {
+    "depositos": 15200,
+    "multa": 0
+   },
+   "diasDeAviso": 30,
+   "fimProjetado": null,
+   "prazo": "2026-03-24"
   }
  },
  {

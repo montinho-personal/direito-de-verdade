@@ -36,6 +36,17 @@ o motor `src/lib/trabalhista/rescisao.ts`.
 
 ## Pendente
 
+
+- **Auditoria de 11/12/2026 (sem fonte que decida, avisar o Renato):**
+  - prazo de concessão das férias que vence durante a projeção do aviso (ex.: admissão 10/02/2024,
+    saída 20/01/2026, prazo 09/02/2026, projeção até 22/02/2026): a conta paga simples; a dobra
+    nesse caso é controversa (Súmula 371 do TST, não aberta);
+  - 1ª parcela do 13º informada maior que o 13º devido é aceita sem aviso (os descontos maiores que
+    as verbas já têm nota na tela);
+  - `aria-live` lê o líquido a cada tecla (já anotado); sem botão "Limpar" (o cálculo é ao vivo);
+  - "3.00" é lido como R$ 3,00 (coerente com o leitor de valores de todo o site).
+- ~~Data apagada pela metade: o aviso dizia "Preencha o salário e as datas".~~ **Corrigido em
+  11/12/2026** (o formulário recebe o aviso do campo e pede para corrigir).
 - **Projeção do aviso no acordo:** fontes divergem; a calculadora não
   projeta e o texto diz isso.
 - **Auditoria de 04/12/2026 (conferir TRCT e comparador; sem fonte que decida, avisar o Renato):**

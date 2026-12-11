@@ -28,7 +28,7 @@ import {
   type DetalheDoIrrf,
   dividirArredondando,
 } from "../tributos/calculo.ts";
-import { compararDatas, type Data, lerData, numeroDoDia, somarDias, somarMeses } from "./datas.ts";
+import { aniversario, compararDatas, type Data, lerData, numeroDoDia, somarDias } from "./datas.ts";
 
 export type EntradaDasFerias = {
   // Salário mensal fixo, em centavos
@@ -106,10 +106,6 @@ export type ErroDasFerias = { ok: false; erros: { campo: string; mensagem: strin
 // Período aquisitivo número n, contado da admissão
 // Aniversário do contrato: quando o dia não existe no ano (admissão em 29/02), o prazo
 // termina no primeiro dia seguinte (Lei 810/1949, art. 3º), e não no dia 28
-function aniversario(admissao: Data, meses: number): Data {
-  const d = somarMeses(admissao, meses);
-  return d.dia < admissao.dia ? somarDias(d, 1) : d;
-}
 
 export function periodoAquisitivo(admissao: Data, numero: number): PeriodoDeFerias {
   const inicio = aniversario(admissao, 12 * (numero - 1));

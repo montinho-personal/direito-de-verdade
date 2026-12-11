@@ -6,6 +6,7 @@
 // Regras e fontes: src/lib/trabalhista/parametros.ts e docs/calculadoras/rescisao.md.
 import { calcularInss, calcularIrrf, dividirArredondando } from "../tributos/calculo.ts";
 import {
+  aniversario,
   anosCompletos,
   compararDatas,
   type Data,
@@ -13,7 +14,6 @@ import {
   lerData,
   numeroDoDia,
   somarDias,
-  somarMeses,
 } from "./datas.ts";
 import { REGRAS_DA_RESCISAO as R } from "./parametros.ts";
 
@@ -143,8 +143,10 @@ function avosDe13(ano: number, inicio: Data, fim: Data) {
 // a projeção do aviso completa um período e começa outro.
 function avosDeFerias(inicio: Data, fim: Data) {
   let meses = 0;
-  while (compararDatas(somarDias(somarMeses(inicio, meses + 1), -1), fim) <= 0) meses++;
-  const restante = numeroDoDia(fim) - numeroDoDia(somarMeses(inicio, meses)) + 1;
+  // Cada mês fecha na véspera do "aniversário" do mês seguinte (Lei 810/1949, art. 3º): de
+  // 31/01, o 1º mês vai até 28/02, e não até 27/02 (auditoria de 11/12/2026)
+  while (compararDatas(somarDias(aniversario(inicio, meses + 1), -1), fim) <= 0) meses++;
+  const restante = numeroDoDia(fim) - numeroDoDia(aniversario(inicio, meses)) + 1;
   return meses + (restante > 14 ? 1 : 0);
 }
 
@@ -164,7 +166,8 @@ export function calcularRescisao(
   if (admissao && saida && compararDatas(saida, admissao) < 0) {
     erros.push({ campo: "saida", mensagem: "A saída não pode ser antes da admissão." });
   }
-  if (admissao && saida && saida.ano - admissao.ano > 60) {
+  // Pelas datas, e não só pelos anos: 01/01/1960 a 31/12/2020 passa de 60 anos (auditoria de 11/12/2026)
+  if (admissao && saida && compararDatas(saida, aniversario(admissao, 12 * 60)) > 0) {
     erros.push({ campo: "admissao", mensagem: "Confira os anos da admissão e da saída: o contrato passaria de 60 anos." });
   }
   const vencidas = Math.floor(entrada.feriasVencidas ?? 0);
@@ -283,9 +286,9 @@ export function calcularRescisao(
   const periodosVencidos: { inicio: Data; fim: Data; emDobro: boolean }[] = [];
   for (let i = 0; i < vencidas; i++) {
     const indice = anos - 1 - i;
-    const inicio = somarMeses(admissao, 12 * indice);
-    const proximo = somarMeses(admissao, 12 * (indice + 1));
-    const fimDoPrazo = somarDias(somarMeses(proximo, 12), -1);
+    const inicio = aniversario(admissao, 12 * indice);
+    const proximo = aniversario(admissao, 12 * (indice + 1));
+    const fimDoPrazo = somarDias(aniversario(admissao, 12 * (indice + 2)), -1);
     periodosVencidos.unshift({
       inicio,
       fim: somarDias(proximo, -1),
@@ -309,7 +312,7 @@ export function calcularRescisao(
   // Férias proporcionais: só não são devidas na justa causa (Súmula 171 do TST);
   // no pedido de demissão, também com menos de 1 ano (Súmula 261)
   if (motivo !== "justa-causa") {
-    const inicioDoPeriodo = somarMeses(admissao, 12 * anos);
+    const inicioDoPeriodo = aniversario(admissao, 12 * anos);
     const avosAteSaida = avosDeFerias(inicioDoPeriodo, saida);
     const avosComProjecao = avosDeFerias(inicioDoPeriodo, fim);
     adicionar({

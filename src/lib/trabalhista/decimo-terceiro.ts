@@ -138,10 +138,16 @@ export function calcular13(entrada: EntradaDo13): ResultadoDo13 | ErroDo13 {
   }
   const avosDoPeriodo = dias ? dias.filter((d) => d >= 15).length : 0;
   if (dias && avosDoPeriodo === 0) {
-    erros.push({ campo: "admissao", mensagem: "Nenhum mês do ano tem 15 dias de trabalho: não há 13º." });
+    // O erro vai para o campo que a pessoa preencheu: só com a saída, é ela que zera os meses
+    // (auditoria de 11/12/2026)
+    const campo = !entrada.admissao && entrada.saida ? "saida" : "admissao";
+    erros.push({ campo, mensagem: "Nenhum mês do ano tem 15 dias de trabalho: não há 13º." });
   }
   if (dias && avosDoPeriodo > 0 && faltas + afastado >= avosDoPeriodo) {
-    erros.push({ campo: "mesesComFaltas", mensagem: "Os meses descontados não podem ser todos os meses trabalhados." });
+    erros.push({
+      campo: faltas > 0 ? "mesesComFaltas" : "mesesAfastadoPeloInss",
+      mensagem: "Os meses descontados não podem ser todos os meses trabalhados.",
+    });
   }
   if (erros.length || !dias) return { ok: false, erros };
 
@@ -252,7 +258,9 @@ export function calcular13(entrada: EntradaDo13): ResultadoDo13 | ErroDo13 {
     pensao,
     segunda: Math.max(0, restante),
     faltouDescontar: Math.max(0, -restante),
-    totalLiquido: primeira.valor + Math.max(0, restante),
+    // Com a 1ª parcela maior que o que sobra, o líquido é o bruto menos os descontos; o
+    // excesso fica em faltouDescontar (auditoria de 11/12/2026)
+    totalLiquido: Math.max(0, primeira.valor + restante),
     ajusteDeJaneiro,
     temVariavelSemAjuste: origemDaMedia !== "nenhuma" && ajusteDeJaneiro === null && !saiuNoAno,
     saiuNoAno,

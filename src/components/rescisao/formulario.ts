@@ -12,6 +12,10 @@ export type Formulario = {
   salario: string;
   admissao: string;
   saida: string;
+  // Data digitada pela metade ou impossível: o navegador devolve vazio; sem isto, o aviso
+  // dizia "Preencha as datas" com o campo marcado em vermelho (auditoria de 11/12/2026)
+  admissaoInvalida: boolean;
+  saidaInvalida: boolean;
   avisoEmpresa: "indenizado" | "trabalhado";
   avisoPedido: "trabalhado" | "parcial" | "nao-cumprido" | "dispensado";
   diasCumpridos: string;
@@ -30,6 +34,8 @@ const INICIAL: Formulario = {
   salario: "",
   admissao: "",
   saida: "",
+  admissaoInvalida: false,
+  saidaInvalida: false,
   avisoEmpresa: "indenizado",
   avisoPedido: "trabalhado",
   diasCumpridos: "",
@@ -94,6 +100,11 @@ export type CampoComErro = keyof Formulario;
 
 // Converte o formulário na entrada do motor. Erros de digitação ficam por campo; os
 // erros de regra (datas trocadas, férias demais) vêm do próprio motor.
+function hojeNoAparelho() {
+  const agora = new Date();
+  return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
+}
+
 export function lerFormulario(f: Formulario): {
   entrada: EntradaDaRescisao | null;
   erros: Partial<Record<CampoComErro, string>>;
@@ -130,7 +141,13 @@ export function lerFormulario(f: Formulario): {
       ? 'Se cumpriu os 30 dias, escolha "Cumpri os 30 dias".'
       : dias.mensagem;
   }
-  if (f.admissao && f.admissao > new Date().toISOString().slice(0, 10)) {
+  const dataImpossivel = "Data incompleta ou impossível. Confira dia, mês e ano.";
+  if (f.admissaoInvalida && !f.admissao) erros.admissao = dataImpossivel;
+  if (f.saidaInvalida && !f.saida) erros.saida = dataImpossivel;
+  // Hoje no horário do aparelho, e não em UTC: das 21h à meia-noite em Brasília, o UTC já
+  // está no dia seguinte (auditoria de 11/12/2026)
+  // (a data só é lida com a admissão preenchida: no pré-render, o campo está vazio)
+  if (f.admissao && f.admissao > hojeNoAparelho()) {
     erros.admissao = "A admissão não pode ser numa data futura.";
   }
 

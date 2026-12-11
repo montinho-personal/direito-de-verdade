@@ -131,4 +131,4 @@ salário, salário mínimo, data da revisão no rodapé da ferramenta e no texto
 - INSS e IR sobre o 1/3 do abono (Cosit 209/2021, Lei 8.212, art. 28, § 9º) e dobra com o 1/3 (Súmulas 81 e 328): fontes não lidas nesta auditoria.
 - Comparador com o 13º marcado: "Recibo (líquido)" inclui o 13º e "Total bruto no período" não (cosmético).
 - Comparador não acompanha a divisão escolhida nem a dobra; `aria-live` a cada tecla; `data-track` de artigo na página da calculadora.
-- Admissão em 29/02 na rescisão: a mesma regra da Lei 810/1949 (aplicada aqui em 27/11/2026) ainda não foi aplicada no motor da rescisão.
+- ~~Admissão em 29/02 na rescisão: a mesma regra da Lei 810/1949 (aplicada aqui em 27/11/2026) ainda não foi aplicada no motor da rescisão.~~ **Aplicada em 11/12/2026** (a função `aniversario` passou para `datas.ts` e vale nos dois motores).

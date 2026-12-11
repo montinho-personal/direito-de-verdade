@@ -18,6 +18,10 @@ export type Formulario13 = {
   dependentes: string;
   admissao: string;
   saida: string;
+  // Data digitada pela metade ou impossível: o navegador devolve vazio, e sem isto a conta
+  // seguia como se não houvesse data (auditoria de 11/12/2026)
+  admissaoInvalida: boolean;
+  saidaInvalida: boolean;
   mesDoAdiantamento: string;
   adiantamentoRecebido: string;
   novoSalario: string;
@@ -37,6 +41,8 @@ const INICIAL: Formulario13 = {
   dependentes: "",
   admissao: "",
   saida: "",
+  admissaoInvalida: false,
+  saidaInvalida: false,
   mesDoAdiantamento: "11",
   adiantamentoRecebido: "",
   novoSalario: "",
@@ -86,6 +92,14 @@ export function lerFormulario13(f: Formulario13): { entrada: EntradaDo13 | null;
   const media = f.usarMensais ? undefined : reais("mediaVariaveis", f.mediaVariaveis);
   const adiantamento = reais("adiantamentoRecebido", f.adiantamentoRecebido);
   const novoSalario = f.mesDoReajuste ? reais("novoSalario", f.novoSalario) : undefined;
+  // Mês do reajuste escolhido e novo salário em branco: avisa, em vez de calcular sem o
+  // reajuste (auditoria de 11/12/2026)
+  if (f.mesDoReajuste && !f.novoSalario.trim() && !erros.novoSalario) {
+    erros.novoSalario = "Informe o salário depois do reajuste.";
+  }
+  const dataImpossivel = "Data incompleta ou impossível. Confira dia, mês e ano.";
+  if (f.admissaoInvalida && !f.admissao) erros.admissao = dataImpossivel;
+  if (f.saidaInvalida && !f.saida) erros.saida = dataImpossivel;
   const pensao = reais("pensao", f.pensao);
   const dependentes = quantidade("dependentes", f.dependentes, 20);
   const faltas = quantidade("mesesComFaltas", f.mesesComFaltas, 11);
