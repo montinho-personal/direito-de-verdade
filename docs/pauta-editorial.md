@@ -831,11 +831,15 @@ Só pauta, na ordem em que faria.
    injúria`; o artigo novo não trata do tema porque a Lei 7.716/1989 (com a Lei 14.532/2023) não foi
    lida (Câmara deu 404, Planalto não abre). Pesquisar `injúria racial` antes e ler a lei numa fonte
    oficial que abra.
-2. **Cabe em página existente (CNH física):** FAQ "CNH digital vale para votar?" (fonte: TSE) e "vale
+2. **Vale um artigo (conferir a busca antes):** "Como remover post ofensivo da internet" — saiu do
+   "na internet" de `processar por difamação`; o site não cobre remoção de conteúdo. Fonte: Marco
+   Civil da Internet (Lei 12.965/2014, arts. 19 e 21), a ler na Câmara. Pesquisar `como tirar post
+   ofensivo da internet` antes.
+3. **Cabe em página existente (CNH física):** FAQ "CNH digital vale para votar?" (fonte: TSE) e "vale
    para embarque em voo nacional?" (fonte: ANAC), só com a página oficial de cada órgão lida. Anotado
    no doc do artigo.
-3. **Cabe em página existente:** link para `/artigos/cnh-fisica-e-obrigatoria` nos artigos de pontos na
+4. **Cabe em página existente:** link para `/artigos/cnh-fisica-e-obrigatoria` nos artigos de pontos na
    CNH e de CNH sem autoescola (anotado nos docs deles com "Aplicar na próxima revisão").
-4. **Não recomendo:** CNH digital no Enem, para passaporte ou nos EUA (fora do tema do site; regras do
+5. **Não recomendo:** CNH digital no Enem, para passaporte ou nos EUA (fora do tema do site; regras do
    Inep, da PF e de outro país); valor e prazo da CNH física e "CNH não chegou" (mudam por Detran, sem
    fonte nacional); valor de indenização por calúnia (o site não promete valor).
