@@ -4,7 +4,7 @@ tituloSeo: "Denunciação caluniosa: pena, artigo 339 e denúncia falsa"
 descricao: "Denunciação caluniosa é acusar quem você sabe inocente e gerar investigação (art. 339 do CP): 2 a 8 anos. Veja a diferença para calúnia e comunicação falsa."
 categoria: ajuda-juridica
 publicadoEm: 2026-12-10
-atualizadoEm: 2026-12-10
+atualizadoEm: 2026-12-11
 faq:
   - pergunta: "Qual o valor da indenização por denunciação caluniosa?"
     resposta: "Não existe valor fixo. Quem foi acusado falsamente pode pedir na Justiça a reparação do dano, inclusive moral (Código Civil, artigos 186 e 927). Na calúnia, se não houver prejuízo material provado, o juiz fixa o valor conforme as circunstâncias do caso (artigo 953). Cada caso tem um resultado diferente."
@@ -76,7 +76,7 @@ A pena máxima do artigo 340 é de 6 meses, então ele é **infração de menor 
 
 As duas envolvem acusar falsamente alguém de crime. O que muda é a quem a acusação é feita e o que ela provoca:
 
-- **Calúnia** (Código Penal, artigo 138): é **crime contra a honra**. A pessoa espalha que outra cometeu um crime (em conversa, em grupo de mensagens, na internet), sabendo que é falso. Não precisa haver investigação. Pena: detenção de 6 meses a 2 anos e multa.
+- **Calúnia** (Código Penal, artigo 138): é [**crime contra a honra**](/artigos/calunia-difamacao-e-injuria), ao lado da difamação e da injúria. A pessoa espalha que outra cometeu um crime (em conversa, em grupo de mensagens, na internet), sabendo que é falso. Não precisa haver investigação. Pena: detenção de 6 meses a 2 anos e multa.
 - **Denunciação caluniosa** (artigo 339): é **crime contra a administração da Justiça**. A acusação falsa é levada à autoridade e faz abrir investigação, processo ou procedimento contra a pessoa.
 
 A diferença muda também quem toca o caso, como mostra a próxima seção.

@@ -812,7 +812,7 @@ Só pauta, na ordem em que faria.
 
 Só pauta, na ordem em que faria.
 
-1. **Publicado em 11/12/2026** — [doc](artigos/calunia-difamacao-e-injuria.md), `/artigos/calunia-difamacao-e-injuria`.
+1. **Publicado em 11/12/2026** — [doc](artigos/calunia-difamacao-e-injuria.md), `/artigos/calunia-difamacao-e-injuria`. Link para ele na denunciação caluniosa: **aplicado em 11/12/2026**.
    **Vale um artigo (conferir a busca antes):** "Calúnia, difamação e injúria: diferença e como
    processar" — a calúnia aparece no PAA e nas outras pesquisas de `denunciação caluniosa`; o site não
    tem página dos crimes contra a honra. Fonte: Código Penal, arts. 138 a 145 (Câmara, já lido em parte).

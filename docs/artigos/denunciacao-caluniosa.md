@@ -47,6 +47,7 @@ autocompletares (visões de IA completas, sem pedido extra).
 
 - **Aplicar na próxima revisão (11/12/2026):** no H2 "Qual a diferença entre calúnia e denunciação
   caluniosa?", linkar `/artigos/calunia-difamacao-e-injuria` na palavra "crime contra a honra".
+  **Aplicado em 11/12/2026** (link no item da calúnia, com "ao lado da difamação e da injúria" para situar o leitor; art. 138 a 140 do CP, já lidos).
 - Projeto aprovado na Câmara para "facilitar a punição a quem faz denúncia falsa" (2º orgânico de
   `denúncia falsa é crime`, site de partido, sem data lida): não identificado nem lido na Câmara.
   Entra no alerta de regra da rotina mensal; o texto fica na lei em vigor.
