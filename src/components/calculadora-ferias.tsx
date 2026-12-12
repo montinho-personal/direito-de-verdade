@@ -38,6 +38,10 @@ type Formulario = {
   adiantar13: boolean;
   inicio: string;
   admissao: string;
+  // Data digitada pela metade ou impossível: o navegador devolve vazio; sem isto, a conta
+  // seguia como se não houvesse data (auditoria de 12/12/2026)
+  inicioInvalido: boolean;
+  admissaoInvalida: boolean;
   periodo: string; // "" = o último período completo antes do início
 };
 
@@ -53,6 +57,8 @@ const INICIAL: Formulario = {
   adiantar13: false,
   inicio: "",
   admissao: "",
+  inicioInvalido: false,
+  admissaoInvalida: false,
   periodo: "",
 };
 
@@ -78,7 +84,7 @@ export function CalculadoraFerias({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3
   const disponiveis = direito - vendidos;
   const opcoesDeVenda = Array.from({ length: maximoParaVender + 1 }, (_, n) => ({
     valor: String(n),
-    nome: n === 0 ? "Não vender" : n === maximoParaVender ? `${n} dias (1/3, o máximo)` : `${n} dias`,
+    nome: n === 0 ? "Não vender" : n === maximoParaVender ? `${dias(n)} (1/3, o máximo)` : dias(n),
   }));
   const opcoesDeDescanso = [
     { valor: "", nome: `${disponiveis} dias (todos)` },
@@ -110,6 +116,9 @@ export function CalculadoraFerias({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3
   const errosDeLeitura = Object.fromEntries(
     Object.entries(leituras).flatMap(([campo, l]) => (l.tipo === "invalido" ? [[campo, l.mensagem]] : [])),
   ) as Record<string, string>;
+  const dataImpossivel = "Data incompleta ou impossível. Confira dia, mês e ano.";
+  if (f.inicioInvalido && !f.inicio) errosDeLeitura.inicio = dataImpossivel;
+  if (f.admissaoInvalida && !f.admissao) errosDeLeitura.admissao = dataImpossivel;
   const centavos = (l: (typeof leituras)["salario"]) => (l.tipo === "valido" ? l.centavos : 0);
   const entrada: EntradaDasFerias | null =
     f.salario && !Object.keys(errosDeLeitura).length
@@ -134,8 +143,12 @@ export function CalculadoraFerias({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3
   const r = calculo?.ok ? calculo : null;
   // Tirar todos os dias ou vender 1/3, com os mesmos dados
   const comparacao = entrada && r ? compararVenda(entrada) : null;
+  // Recria os campos ao refazer: o aviso de data impossível mora dentro do campo e
+  // ficava no campo vazio (auditoria de 12/12/2026)
+  const [versao, setVersao] = useState(0);
   function refazer() {
     setF(INICIAL);
+    setVersao((v) => v + 1);
     document.getElementById(`${id}-salario`)?.focus();
   }
 
@@ -246,20 +259,24 @@ export function CalculadoraFerias({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3
             dica="Faltas justificadas por lei ou abonadas pela empresa não contam."
           />
           <Campo
+            key={`inicio-${versao}`}
             id={`${id}-inicio`}
             rotulo="Início das férias"
             tipo="date"
             valor={f.inicio}
             aoMudar={(inicio) => mudar({ inicio })}
+            aoInvalidarData={(inicioInvalido) => mudar({ inicioInvalido })}
             erro={erro("inicio")}
             dica="Para ver até quando a empresa precisa pagar e o dia da volta."
           />
           <Campo
+            key={`admissao-${versao}`}
             id={`${id}-admissao`}
             rotulo="Data de admissão"
             tipo="date"
             valor={f.admissao}
             aoMudar={(admissao) => mudar({ admissao, periodo: "" })}
+            aoInvalidarData={(admissaoInvalida) => mudar({ admissaoInvalida })}
             erro={erro("admissao")}
             dica="Com a admissão e o início, mostramos o período das férias e o prazo da empresa."
           />
@@ -329,7 +346,7 @@ export function CalculadoraFerias({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3
 
       <p className="mt-4 text-xs leading-5 text-muted">
         Estimativa do recibo de férias de quem tem carteira assinada e recebe por mês, com as
-        tabelas de INSS e imposto de renda de 2026, conferidas em 27/11/2026. O valor pode
+        tabelas de INSS e imposto de renda de 2026, conferidas em 12/12/2026. O valor pode
         variar com convenção coletiva e verbas que a calculadora não conhece.{" "}
         <Link href="/calculadoras/ferias#como-esta-calculadora-funciona" className="text-accent underline underline-offset-2">
           Como calculamos
@@ -364,19 +381,19 @@ function Resultado({
           <p className="mt-1 font-serif text-3xl tabular-nums [overflow-wrap:anywhere] min-[400px]:text-4xl sm:text-5xl">{reais(r.liquido)}</p>
           <p className="mt-1 text-sm text-muted">
             {r.diasDeDescanso} dias de descanso
-            {r.diasVendidos ? ` e ${r.diasVendidos} vendidos` : ""}
+            {r.diasVendidos ? ` e ${r.diasVendidos} ${r.diasVendidos === 1 ? "vendido" : "vendidos"}` : ""}
             {r.datas ? `, pagas até ${formatarData(r.datas.pagamentoAte)}` : ", pagas até 2 dias antes do início"}.
           </p>
         </div>
         <dl className="divide-y divide-border border-t border-border text-sm sm:text-base">
           <Linha
-            nome={`Remuneração de férias (${r.diasDeDescanso} dias)`}
+            nome={`Remuneração de férias (${dias(r.diasDeDescanso)})`}
             valor={reais(r.ferias)}
           />
           <Linha nome="Adicional de 1/3" valor={reais(r.tercoDasFerias)} />
           {r.diasVendidos > 0 && (
             <>
-              <Linha nome={`Abono pecuniário (${r.diasVendidos} dias vendidos)`} valor={reais(r.abono)} />
+              <Linha nome={`Abono pecuniário (${dias(r.diasVendidos)} ${r.diasVendidos === 1 ? "vendido" : "vendidos"})`} valor={reais(r.abono)} />
               <Linha nome="1/3 do abono" valor={reais(r.tercoDoAbono)} />
             </>
           )}
@@ -411,7 +428,7 @@ function Resultado({
             {r.diasVendidos ? (
               <>
                 {" "}
-                e o <strong>abono</strong> dos {r.diasVendidos} dias vendidos, com o 1/3 dele. Nos
+                e o <strong>abono</strong> {r.diasVendidos === 1 ? "do 1 dia vendido" : `dos ${r.diasVendidos} dias vendidos`}, com o 1/3 dele. Nos
                 dias vendidos, você trabalha e recebe também o salário normal, na folha do mês
               </>
             ) : null}
@@ -480,11 +497,16 @@ function Avisos({ r }: { r: ResultadoDasFerias }) {
       </>,
     );
   }
-  if (r.datas && r.datas.pagamentoAte.ano > 2026) {
+  // Também para o ano passado: em 2025 não havia a redução da Lei 15.270 (auditoria de 12/12/2026)
+  if (r.datas && r.datas.pagamentoAte.ano !== 2026) {
     itens.push(
       <>
         <strong>Pagamento em {r.datas.pagamentoAte.ano}:</strong> o INSS e o imposto seguem as
-        tabelas do ano do pagamento, que podem mudar. A conta usa as tabelas de 2026.
+        tabelas do ano do pagamento
+        {r.datas.pagamentoAte.ano > 2026
+          ? ", que podem mudar"
+          : ", diferentes das de 2026 (antes de 2026 não havia a redução do imposto até R$ 5 mil)"}
+        . A conta usa as tabelas de 2026.
       </>,
     );
   }
@@ -493,7 +515,7 @@ function Avisos({ r }: { r: ResultadoDasFerias }) {
       <>
         <strong>Férias fora do prazo:</strong> {r.diasForaDoPrazo} dia
         {r.diasForaDoPrazo > 1 ? "s caem" : " cai"} depois de {formatarData(r.periodo.concederAte)},
-        o último dia para a empresa conceder as férias desse período. Esses dias devem ser pagos{" "}
+        o último dia para a empresa conceder as férias desse período. {r.diasForaDoPrazo > 1 ? "Esses dias devem ser pagos" : "Esse dia deve ser pago"}{" "}
         <strong>em dobro</strong> (CLT, artigo 137; Súmula 81 do TST): mais{" "}
         <strong className="tabular-nums">{reais(r.dobra)}</strong> brutos, com o 1/3, que{" "}
         <strong>não estão</strong> no líquido acima.
@@ -508,6 +530,16 @@ function Avisos({ r }: { r: ResultadoDasFerias }) {
         para pedir a venda de dias desse período {paraTextoDeHoje() <= formatarIso(r.periodo.pedirAbonoAte) ? "vai até" : "era"}{" "}
         {formatarData(r.periodo.pedirAbonoAte)}, 15
         dias antes do fim do período aquisitivo.
+      </>,
+    );
+  }
+  if (r.feriadoVedado) {
+    itens.push(
+      <>
+        <strong>Atenção ao início:</strong> {formatarData(r.feriadoVedado)} é feriado nacional, e
+        as férias não podem começar nos 2 dias antes de um feriado (CLT, artigo 134, § 3º; Lei nº
+        662/1949). Feriados estaduais e municipais também contam: confira o calendário da sua
+        cidade.
       </>,
     );
   }
@@ -619,7 +651,7 @@ function Memoria({ r }: { r: ResultadoDasFerias }) {
     ],
     [
       "Dias",
-      `${r.diasDeDireito} de direito${r.diasVendidos ? `, ${r.diasVendidos} vendidos` : ""}; ${r.diasDeDescanso} de descanso agora.`,
+      `${r.diasDeDireito} de direito${r.diasVendidos ? `, ${r.diasVendidos} ${r.diasVendidos === 1 ? "vendido" : "vendidos"}` : ""}; ${r.diasDeDescanso} de descanso agora.`,
     ],
     ["Férias", `${reais(r.remuneracao)} ÷ 30 × ${r.diasDeDescanso} = ${reais(r.ferias)}.`],
     ["1/3", `${reais(r.ferias)} ÷ 3 = ${reais(r.tercoDasFerias)}.`],
@@ -686,8 +718,8 @@ function Memoria({ r }: { r: ResultadoDasFerias }) {
 function resumo(r: ResultadoDasFerias, endereco: string) {
   return [
     "Simulação de férias (estimativa, tabelas de 2026)",
-    `Férias (${r.diasDeDescanso} dias) + 1/3: ${reais(r.ferias + r.tercoDasFerias)}`,
-    ...(r.diasVendidos ? [`Abono (${r.diasVendidos} dias) + 1/3: ${reais(r.ganhoDaVenda)}`] : []),
+    `Férias (${dias(r.diasDeDescanso)}) + 1/3: ${reais(r.ferias + r.tercoDasFerias)}`,
+    ...(r.diasVendidos ? [`Abono (${dias(r.diasVendidos)}) + 1/3: ${reais(r.ganhoDaVenda)}`] : []),
     ...(r.adiantamento13 ? [`1ª parcela do 13º: ${reais(r.adiantamento13)}`] : []),
     `INSS: ${reais(r.inss.total)} · Imposto de renda: ${reais(r.irrf.imposto)}`,
     ...(r.pensao ? [`Pensão alimentícia: − ${reais(r.pensao)}`] : []),
@@ -699,8 +731,16 @@ function resumo(r: ResultadoDasFerias, endereco: string) {
 }
 
 // Data de hoje e datas do motor em AAAA-MM-DD, para comparar como texto
+// Hoje no horário do aparelho, e não em UTC: das 21h à meia-noite em Brasília, o UTC já
+// está no dia seguinte (auditoria de 12/12/2026)
 function paraTextoDeHoje() {
-  return new Date().toISOString().slice(0, 10);
+  const agora = new Date();
+  return formatarIso({ ano: agora.getFullYear(), mes: agora.getMonth() + 1, dia: agora.getDate() });
+}
+
+// "1 dia", e não "1 dias" (auditoria de 12/12/2026)
+function dias(n: number) {
+  return `${n} ${n === 1 ? "dia" : "dias"}`;
 }
 function formatarIso(d: { ano: number; mes: number; dia: number }) {
   return `${d.ano}-${String(d.mes).padStart(2, "0")}-${String(d.dia).padStart(2, "0")}`;

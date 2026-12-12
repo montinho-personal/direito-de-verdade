@@ -35,6 +35,14 @@ da Receita (R$ 179,75), mas o exemplo usa o INSS de 2025.
 
 ## Pendente
 
+- **Auditoria de 12/12/2026 (baixo, sem conta errada):**
+  - "Não deu para copiar... selecione o resumo": o resumo não aparece na página (componente compartilhado `Compartilhar`; vale para todas as calculadoras);
+  - valores da lei escritos no texto do componente (R$ 2.428,80, R$ 5.000, R$ 978,62, 0,133145): trocar por `parametros-2026.ts` antes das tabelas de 2027;
+  - caixa de detalhes fechada pela pessoa não mostra que tem erro dentro;
+  - ",," e ".." com mensagem de casas decimais; "1.234.56" aceito como R$ 1.234,56;
+  - na impressão, a memória de cálculo sai fechada;
+  - citação do exemplo 5 da Receita, no artigo da isenção, entre aspas mas não literal ("se utiliza nessa tabela de redução o valor do salário (R$ 7.607,20), e não o da base de cálculo"): ajustar na próxima revisão do artigo.
+
 - **Carnê-leão (autônomo e aluguel):** o texto só diz que é pago pelo
   carnê-leão, sem detalhar deduções; não pesquisado. Aluguel coberto em 08/12/2026 pelo artigo
   `/artigos/imposto-de-renda-aluguel` (aplicar na próxima revisão: um link para ele onde o

@@ -4,6 +4,7 @@ tituloSeo: "Calculadora de Férias 2026: Valor Líquido e 1/3"
 descricao: "Calculadora de férias 2026: veja o valor líquido com 1/3, venda de 10 dias, INSS e imposto de renda. Grátis, sem cadastro e com cada parcela explicada."
 categoria: trabalho
 publicadoEm: 2026-10-21
+atualizadoEm: 2026-12-12
 faq:
   - pergunta: "A calculadora de férias dá o valor exato?"
     resposta: "Dá uma estimativa muito próxima do recibo, com as tabelas de INSS e imposto de renda de 2026. O valor exato está no recibo de férias da empresa, que pode mudar alguns reais com o recálculo do INSS no holerite do mês, com regras da convenção coletiva e com verbas que a calculadora não conhece."
@@ -129,7 +130,7 @@ São as férias pagas **na saída da empresa**. As **vencidas** são as de perí
 - **Dobra:** quando a data de admissão e o início mostram dias fora do prazo de concessão, a calculadora mostra o valor da dobra à parte, sem somar ao líquido, porque o tratamento do imposto sobre ela não foi conferido em fonte oficial.
 - **Arredondamento:** cada etapa ao centavo; o recibo pode ter 1 centavo de diferença.
 - **Testes:** a conta é conferida com uma conta de referência escrita à parte, em 37 situações, mais testes de valores extremos, datas e campos inválidos.
-- **Revisão:** 21 de outubro de 2026. As tabelas mudam em janeiro de 2027.
+- **Revisão:** 12 de dezembro de 2026. As tabelas mudam em janeiro de 2027.
 - **Privacidade:** a conta é feita no seu navegador. Nada do que você digita é enviado ou guardado.
 
 Os resultados são estimativas baseadas nas informações fornecidas e nas regras aplicáveis. Valores efetivos podem variar conforme o recibo da empresa, a convenção coletiva e situações específicas. Esta ferramenta não substitui a análise individualizada de um profissional habilitado.

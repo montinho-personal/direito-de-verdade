@@ -147,3 +147,17 @@ test("férias: admissão em 29/02 segue a Lei 810/1949, art. 3º (auditoria de 2
   const q = periodoAquisitivo({ ano: 2024, mes: 3, dia: 10 }, 1);
   assert.equal(paraTexto(q.fim), "2025-03-09");
 });
+
+test("férias: início nos 2 dias antes de feriado nacional é avisado (CLT, art. 134, § 3º; Lei 662/1949; auditoria de 12/12/2026)", async () => {
+  const { calcularFerias } = await import("../src/lib/trabalhista/ferias.ts");
+  const feriado = (inicio) => calcularFerias({ salario: 300000, inicio }).feriadoVedado;
+  // 25/12/2026 é sexta: 23 e 24/12 são vedados; 22/12 não
+  assert.deepEqual(feriado("2026-12-23"), { ano: 2026, mes: 12, dia: 25 });
+  assert.deepEqual(feriado("2026-12-24"), { ano: 2026, mes: 12, dia: 25 });
+  assert.equal(feriado("2026-12-22"), null);
+  // 01/01/2027: 30 e 31/12/2026
+  assert.deepEqual(feriado("2026-12-31"), { ano: 2027, mes: 1, dia: 1 });
+  // 21/04/2027 (quarta): 19 e 20/04
+  assert.deepEqual(feriado("2027-04-19"), { ano: 2027, mes: 4, dia: 21 });
+  assert.equal(feriado("2027-04-18"), null);
+});

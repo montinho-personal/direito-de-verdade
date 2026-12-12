@@ -202,7 +202,7 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
                   {[
                     ["Salário bruto", comparacao.atual.bruto, comparacao.novo.bruto],
                     ["INSS", comparacao.atual.inss.total, comparacao.novo.inss.total],
-                    ["Imposto de renda", comparacao.atual.irrf.imposto, comparacao.novo.irrf.imposto],
+                    ["Imposto de renda", comparacao.atual.irrfRetido, comparacao.novo.irrfRetido],
                     ["Salário líquido", comparacao.atual.liquido, comparacao.novo.liquido],
                   ].map(([nome, a, n]) => (
                     <tr key={nome as string}>

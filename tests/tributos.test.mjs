@@ -141,3 +141,15 @@ test("leitura dos campos", () => {
   assert.equal(lerQuantidade("2,5", 20).tipo, "invalido");
   assert.equal(lerQuantidade("21", 20).tipo, "invalido");
 });
+
+test("salário: imposto de até R$ 10,00 não é retido (Lei 9.430/1996, art. 67; auditoria de 12/12/2026)", () => {
+  // R$ 7.400 com pensão de R$ 4.062,49: base R$ 2.500,00, imposto de R$ 5,34 (acima de
+  // R$ 7.350 não há redução). A retenção é dispensada; o imposto fica para a declaração.
+  const r = calcularSalario({ salario: c(7400), pensaoAlimenticia: 406249 });
+  assert.equal(r.irrf.imposto, 534);
+  assert.equal(r.irrfRetido, 0);
+  assert.equal(r.liquido, 250000); // 7.400 − 837,51 de INSS − 4.062,49 de pensão
+  // Acima de R$ 10,00, retém normalmente
+  const s = calcularSalario({ salario: c(7000) });
+  assert.equal(s.irrfRetido, s.irrf.imposto);
+});

@@ -157,16 +157,26 @@ export type EntradaDoSalario = {
 };
 
 export type ResultadoDoSalario = {
+  // Salário + horas extras, adicionais e comissões do mês
   bruto: number;
+  variaveis: number;
   inss: DetalheDoInss;
   irrf: DetalheDoIrrf;
   pensaoAlimenticia: number;
   totalDeDescontos: number;
+  // Imposto descontado no holerite: o de até R$ 10,00 no mês não é retido (Lei
+  // 9.430/1996, art. 67) e fica para a declaração de ajuste (auditoria de 12/12/2026)
+  irrfRetido: number;
   // Depois do INSS e do IR
   liquidoAntesDaPensao: number;
   // Depois do INSS, do IR e da pensão (o que cai na conta, sem outros descontos)
   liquido: number;
 };
+
+// Lei 9.430/1996, art. 67: "Fica dispensada a retenção de imposto de renda, de valor igual
+// ou inferior a R$ 10,00", nos rendimentos que entram na declaração de ajuste (o salário
+// do mês; não o 13º, que é tributado só na fonte)
+export const RETENCAO_DISPENSADA_ATE = 1000;
 
 // Salário líquido de quem tem carteira assinada: INSS, IRRF e, se houver, pensão
 export function calcularSalario(
@@ -185,14 +195,17 @@ export function calcularSalario(
     },
     parametros,
   );
-  const liquidoAntesDaPensao = bruto - inss.total - irrf.imposto;
-  const totalDeDescontos = inss.total + irrf.imposto + pensaoAlimenticia;
+  const irrfRetido = irrf.imposto <= RETENCAO_DISPENSADA_ATE ? 0 : irrf.imposto;
+  const liquidoAntesDaPensao = bruto - inss.total - irrfRetido;
+  const totalDeDescontos = inss.total + irrfRetido + pensaoAlimenticia;
   return {
     bruto,
+    variaveis: entrada.variaveis ?? 0,
     inss,
     irrf,
     pensaoAlimenticia,
     totalDeDescontos,
+    irrfRetido,
     liquidoAntesDaPensao,
     liquido: bruto - totalDeDescontos,
   };
@@ -226,7 +239,7 @@ export function compararSalarios(
     aumentoBruto,
     aumentoLiquido,
     diferencaInss: n.inss.total - a.inss.total,
-    diferencaIrrf: n.irrf.imposto - a.irrf.imposto,
+    diferencaIrrf: n.irrfRetido - a.irrfRetido,
     percentualQueFicaPorMil:
       aumentoBruto > 0 ? dividirArredondando(Math.max(0, aumentoLiquido) * 1000, aumentoBruto) : null,
   };

@@ -20,7 +20,8 @@
 //   líquido, porque o imposto sobre ela não está conferido em fonte oficial (sem INSS:
 //   Lei 8.212, art. 28, § 9º, "d")
 // - Início nos 2 dias antes do repouso semanal ou de feriado: vedado (art. 134, § 3º);
-//   a calculadora avisa quando cai na sexta ou no sábado, para quem folga no domingo
+//   a calculadora avisa quando cai na sexta ou no sábado, para quem folga no domingo, e
+//   nos 2 dias antes de feriado nacional (Lei 662/1949)
 import {
   calcularInss,
   calcularIrrf,
@@ -99,6 +100,8 @@ export type ResultadoDasFerias = {
   dobra: number;
   // Início na sexta ou no sábado: vedado para quem tem o repouso no domingo (art. 134, § 3º)
   inicioAntesDoDomingo: boolean;
+  // Feriado nacional nos 2 dias seguintes ao início (art. 134, § 3º; Lei 662/1949), ou null
+  feriadoVedado: Data | null;
 };
 
 export type ErroDasFerias = { ok: false; erros: { campo: string; mensagem: string }[] };
@@ -131,6 +134,20 @@ export function periodosCompletos(admissao: Data, data: Data): PeriodoDeFerias[]
 }
 
 // 0 = domingo ... 6 = sábado (1/1/1970 foi uma quinta)
+// Feriados nacionais da Lei 662/1949, art. 1º (redação da Lei 10.607/2002), como [mês, dia].
+// 12/10 (Lei 6.802/1980) e 20/11 (Lei 14.759/2023) ainda não foram lidos em fonte oficial.
+const FERIADOS_NACIONAIS: [number, number][] = [[1, 1], [4, 21], [5, 1], [9, 7], [11, 2], [11, 15], [12, 25]];
+
+// Início vedado nos 2 dias antes de feriado (art. 134, § 3º): o feriado do dia seguinte ou
+// do outro, se houver (auditoria de 12/12/2026)
+function feriadoNosDoisDias(inicio: Data): Data | null {
+  for (const n of [1, 2]) {
+    const d = somarDias(inicio, n);
+    if (FERIADOS_NACIONAIS.some(([mes, dia]) => d.mes === mes && d.dia === dia)) return d;
+  }
+  return null;
+}
+
 export function diaDaSemana(data: Data) {
   return (((numeroDoDia(data) + 4) % 7) + 7) % 7;
 }
@@ -276,6 +293,7 @@ export function calcularFerias(entrada: EntradaDasFerias): ResultadoDasFerias | 
     diasForaDoPrazo,
     dobra,
     inicioAntesDoDomingo: inicio ? [5, 6].includes(diaDaSemana(inicio)) : false,
+    feriadoVedado: inicio ? feriadoNosDoisDias(inicio) : null,
   };
 }
 

@@ -77,7 +77,7 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
         {
           nome: "Imposto de renda",
           informado: leituras.ir.tipo === "valido" ? leituras.ir.centavos : 0,
-          estimado: estimativa.irrf.imposto,
+          estimado: estimativa.irrfRetido,
         },
       ]
     : [];

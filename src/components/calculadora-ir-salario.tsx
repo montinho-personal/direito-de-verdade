@@ -145,7 +145,11 @@ export function CalculadoraIrSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
           </p>
         )}
         <p aria-live="polite" className="sr-only">
-          {resultado ? `Salário líquido estimado: ${reais(resultado.liquido)} por mês.` : ""}
+          {resultado
+            ? `Salário líquido estimado: ${reais(resultado.liquido)} por mês.`
+            : temErro && salario
+              ? "Há um campo com erro; o resultado foi escondido até a correção."
+              : ""}
         </p>
       </div>
 
@@ -162,6 +166,8 @@ function Resultado({
   dependentes: number;
 }) {
   const isento = r.irrf.imposto === 0;
+  // Imposto de até R$ 10,00: não é retido (Lei 9.430/1996, art. 67)
+  const dispensado = !isento && r.irrfRetido === 0;
   return (
     <div className="space-y-4">
       <div className="rounded-xl border border-border bg-white">
@@ -175,12 +181,18 @@ function Resultado({
           </p>
         </div>
         <dl className="divide-y divide-border border-t border-border text-sm sm:text-base">
-          <Linha nome="Salário bruto" valor={reais(r.bruto)} />
+          <Linha nome={nomeDoBruto(r)} valor={reais(r.bruto)} />
           <Linha nome="Desconto do INSS" valor={`− ${reais(r.inss.total)}`} />
           <Linha
             nome="Imposto de renda retido"
-            valor={isento ? "Isento" : `− ${reais(r.irrf.imposto)}`}
+            valor={isento ? "Isento" : dispensado ? "Não retido" : `− ${reais(r.irrfRetido)}`}
           />
+          {dispensado && (
+            <p className="px-4 py-2 text-xs leading-5 text-muted">
+              O imposto do mês daria {reais(r.irrf.imposto)}. Valor de até R$ 10,00 não é descontado
+              no holerite (Lei nº 9.430/1996, artigo 67); ele entra na declaração anual.
+            </p>
+          )}
           {r.pensaoAlimenticia > 0 && (
             <Linha nome="Pensão alimentícia" valor={`− ${reais(r.pensaoAlimenticia)}`} />
           )}
@@ -200,7 +212,7 @@ function Composicao({ resultado: r }: { resultado: ResultadoDoSalario }) {
   const partes = [
     { nome: "Salário líquido", valor: r.liquido, cor: "bg-navy" },
     { nome: "INSS", valor: r.inss.total, cor: "bg-gold" },
-    { nome: "Imposto de renda", valor: r.irrf.imposto, cor: "bg-accent" },
+    { nome: "Imposto de renda", valor: r.irrfRetido, cor: "bg-accent" },
     { nome: "Pensão alimentícia", valor: r.pensaoAlimenticia, cor: "bg-navy-muted" },
   ].filter((parte) => parte.valor > 0);
   const porMil = (valor: number) => Math.round((valor * 1000) / r.bruto);
@@ -250,7 +262,7 @@ function MemoriaDeCalculo({
       </summary>
       <ol className="list-decimal space-y-3 border-t border-border py-4 pl-9 pr-4 text-sm leading-6">
         <li>
-          <strong>Salário bruto do mês:</strong> {reais(r.bruto)}
+          <strong>{nomeDoBruto(r)} do mês:</strong> {reais(r.bruto)}
         </li>
         <li>
           <strong>INSS por faixa</strong> (cada alíquota vale só para a parte do salário dentro da faixa):
@@ -284,7 +296,7 @@ function MemoriaDeCalculo({
         </li>
         <li>
           <strong>Base do imposto:</strong> {reais(r.bruto)} − {reais(ir.deducaoUsada)} ={" "}
-          {reais(ir.base)}
+          {r.bruto < ir.deducaoUsada ? `${reais(0)} (as deduções passam do salário; a base não fica negativa)` : reais(ir.base)}
         </li>
         <li>
           <strong>Faixa da tabela:</strong>{" "}
@@ -312,10 +324,12 @@ function MemoriaDeCalculo({
         <li>
           <strong>Imposto de renda retido:</strong> {reais(ir.impostoPelaTabela)} −{" "}
           {reais(ir.reducao)} = {reais(ir.imposto)}
+          {ir.imposto > 0 && r.irrfRetido === 0 &&
+            "; como não passa de R$ 10,00, não é retido (Lei 9.430/1996, art. 67)"}
         </li>
         <li>
           <strong>Salário líquido:</strong> {reais(r.bruto)} − {reais(r.inss.total)} −{" "}
-          {reais(ir.imposto)}
+          {reais(r.irrfRetido)}
           {r.pensaoAlimenticia > 0 && ` − ${reais(r.pensaoAlimenticia)}`} = {reais(r.liquido)}
         </li>
       </ol>
@@ -328,12 +342,18 @@ function MemoriaDeCalculo({
   );
 }
 
+// Com horas extras, o "bruto" do resultado não é o salário digitado: o rótulo diz isso
+// (auditoria de 12/12/2026)
+function nomeDoBruto(r: ResultadoDoSalario) {
+  return r.variaveis > 0 ? "Salário + horas extras e adicionais" : "Salário bruto";
+}
+
 function resumoEmTexto(r: ResultadoDoSalario) {
   return [
     `Simulação de salário líquido ${PARAMETROS_2026.ano} (estimativa)`,
-    `Salário bruto: ${reais(r.bruto)}`,
+    `${nomeDoBruto(r)}: ${reais(r.bruto)}`,
     `INSS: ${reais(r.inss.total)}`,
-    `Imposto de renda: ${reais(r.irrf.imposto)}`,
+    `Imposto de renda: ${r.irrf.imposto > 0 && r.irrfRetido === 0 ? `não retido (${reais(r.irrf.imposto)}, até R$ 10,00)` : reais(r.irrfRetido)}`,
     ...(r.pensaoAlimenticia > 0 ? [`Pensão alimentícia: ${reais(r.pensaoAlimenticia)}`] : []),
     `Salário líquido estimado: ${reais(r.liquido)}`,
     "Estimativa com as regras de 2026; o holerite pode variar com outras verbas e descontos.",
