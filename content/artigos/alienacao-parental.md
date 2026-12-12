@@ -4,7 +4,7 @@ tituloSeo: "Alienação parental: o que é, exemplos e se a lei foi revogada"
 descricao: "Alienação parental é afastar o filho do outro pai ou mãe (Lei 12.318/2010). Veja os exemplos da lei, se é crime, como provar e onde está a revogação."
 categoria: familia
 publicadoEm: 2026-12-08
-atualizadoEm: 2026-12-08
+atualizadoEm: 2026-12-12
 faq:
   - pergunta: "Alienação parental é crime?"
     resposta: "Não existe um crime chamado alienação parental. O artigo da Lei 12.318/2010 que criava pena de prisão foi vetado em 2010. O que existe são medidas na Justiça de Família (advertência, multa, mudança de guarda) e, quando a conduta também é crime, como uma denúncia falsa, o processo criminal por esse crime."
@@ -71,7 +71,7 @@ Não existe crime de alienação parental. O artigo 10 da lei, que incluía no E
 
 Mas a conduta pode ser **também** um crime previsto em outra lei, e aí responde por esse crime. O artigo 6º da Lei 12.318 diz que as medidas valem "sem prejuízo da decorrente responsabilidade civil ou criminal". A cartilha do MP do Ceará cita, por exemplo:
 
-- denunciação caluniosa e comunicação falsa de crime, quando a denúncia é falsa;
+- [denunciação caluniosa e comunicação falsa de crime](/artigos/denunciacao-caluniosa), quando a denúncia é falsa;
 - calúnia, difamação e injúria;
 - falso testemunho.
 

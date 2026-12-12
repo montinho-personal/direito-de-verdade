@@ -42,9 +42,9 @@ autocompletares (visões de IA completas).
 
 ## Pendente
 
-- **Aplicar na próxima revisão (10/12/2026):** no trecho "denunciação caluniosa e comunicação falsa de crime, quando a denúncia é falsa", linkar `/artigos/denunciacao-caluniosa` (artigo novo, com os arts. 339 e 340 lidos na Câmara).
+- **Aplicar na próxima revisão (10/12/2026):** no trecho "denunciação caluniosa e comunicação falsa de crime, quando a denúncia é falsa", linkar `/artigos/denunciacao-caluniosa` (artigo novo, com os arts. 339 e 340 lidos na Câmara). **Aplicado em 12/12/2026** (link na lista de crimes que podem acompanhar o caso).
 
-- **Aplicar na próxima revisão (08/12/2026):** no H3 do BO, onde cita o Conselho Tutelar, linkar `/artigos/conselho-tutelar-barueri` só se fizer sentido para o leitor nacional (provavelmente não: o artigo é nacional). Decidir na revisão.
+- **Aplicar na próxima revisão (08/12/2026):** no H3 do BO, onde cita o Conselho Tutelar, linkar `/artigos/conselho-tutelar-barueri` só se fizer sentido para o leitor nacional (provavelmente não: o artigo é nacional). Decidir na revisão. **Decidido em 12/12/2026: não linkar** (artigo nacional; o conselho de Barueri só serve a quem mora lá, e o trecho fala do Conselho Tutelar em geral).
 
 - **Revogação:** acompanhar a votação da redação final na CCJC e a chegada ao Senado. Entra na
   rotina mensal de alerta de regra; mudou, revisar o lead, a FAQ e o H2 da revogação no mesmo dia.
