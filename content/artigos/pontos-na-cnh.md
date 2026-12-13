@@ -4,7 +4,7 @@ tituloSeo: "Pontos na CNH: limite, quando zeram e como consultar"
 descricao: "Pontos na CNH: a carteira é suspensa com 20, 30 ou 40 pontos em 12 meses, conforme as gravíssimas. Veja quando os pontos zeram, como consultar e a provisória."
 categoria: transito
 publicadoEm: 2026-11-01
-atualizadoEm: 2026-11-23
+atualizadoEm: 2026-12-13
 faq:
   - pergunta: "Os pontos da CNH vencem?"
     resposta: "Para a suspensão, contam só os pontos das infrações dos últimos 12 meses (CTB, artigo 261, I). Os pontos de infrações mais antigas deixam de contar para esse limite."
@@ -84,7 +84,7 @@ Dirigir com a CNH suspensa, depois de notificado, é infração gravíssima e le
 
 ## Como consultar os pontos da CNH?
 
-- **No aplicativo CNH do Brasil**, do governo federal (a antiga Carteira Digital de Trânsito): entre com a conta gov.br e toque em **"Infrações"**, depois em "Por Infrator". O serviço é gratuito e mostra o histórico e o detalhe das infrações ([gov.br](https://www.gov.br/pt-br/servicos/consultar-online-suas-infracoes-de-transito)). No mesmo aplicativo dá para aderir à notificação eletrônica de multas ([Detran-RS](https://www.detran.rs.gov.br/infracoes-multas/servicos/1473)).
+- **No aplicativo CNH do Brasil**, do governo federal (a antiga Carteira Digital de Trânsito, onde também fica a [CNH digital, que vale tanto quanto a física](/artigos/cnh-fisica-e-obrigatoria)): entre com a conta gov.br e toque em **"Infrações"**, depois em "Por Infrator". O serviço é gratuito e mostra o histórico e o detalhe das infrações ([gov.br](https://www.gov.br/pt-br/servicos/consultar-online-suas-infracoes-de-transito)). No mesmo aplicativo dá para aderir à notificação eletrônica de multas ([Detran-RS](https://www.detran.rs.gov.br/infracoes-multas/servicos/1473)).
 - **No Portal de Serviços da Senatran**, pelo computador: entre com o gov.br e clique em "Consultar Minhas Infrações".
 - **No site do Detran do seu estado**. Em São Paulo, a **certidão de pontos** sai na hora e de graça, com os pontos dos últimos 12 meses ou desde a emissão da CNH, com login gov.br e o número da CNH ([Detran-SP](https://servicos.sp.gov.br/fcarta/641256e2-21f4-4fc8-add8-1c5e60435b33)).
 

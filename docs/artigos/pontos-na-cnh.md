@@ -54,4 +54,4 @@ A partir de ~15/11/2026: "pontos na cnh", "quantos pontos suspende a cnh", "cons
 
 ## Aplicar na próxima revisão (11/12/2026)
 
-- Linkar `/artigos/cnh-fisica-e-obrigatoria` no meio de uma frase sobre CNH digital ou porte da carteira, se couber sem forçar.
+- Linkar `/artigos/cnh-fisica-e-obrigatoria` no meio de uma frase sobre CNH digital ou porte da carteira, se couber sem forçar. **Aplicado em 13/12/2026:** na frase do aplicativo CNH do Brasil (seção de consulta dos pontos), com a âncora "CNH digital, que vale tanto quanto a física" (gov.br, serviço "Emitir a CNH digital", e CTB art. 159 com a Lei 15.428/2026, conferidos em 11/12/2026).
