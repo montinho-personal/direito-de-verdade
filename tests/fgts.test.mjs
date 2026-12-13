@@ -160,3 +160,13 @@ test("conferência: 1ª parcela do 13º depositada em novembro confere com dezem
   assert.equal(r.divergentes, 0);
   assert.equal(r.diferenca, 0);
 });
+
+// Auditoria de 13/12/2026: o doméstico não tem multa de 20% na culpa recíproca (LC 150, art. 22, § 2º:
+// os 3,2% se dividem); o aviso da multa de 20% não pode aparecer para ele
+test("culpa recíproca do doméstico não fala em multa de 20%", () => {
+  const r = calcularMulta({ vinculo: "domestico", motivo: "culpa-reciproca", base: 0, indenizacaoDomestico: 100000 });
+  assert.equal(r.ok, true);
+  assert.equal(r.restricoes.some((t) => t.includes("20%")), false);
+  const clt = calcularMulta({ vinculo: "clt", motivo: "culpa-reciproca", base: 1000000 });
+  assert.equal(clt.restricoes.some((t) => t.includes("20%")), true);
+});

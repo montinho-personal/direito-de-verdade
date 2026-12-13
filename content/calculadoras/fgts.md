@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de FGTS 2026: Saldo, Depósitos e Multa"
 descricao: "Calculadora de FGTS 2026: calcule o depósito de 8% do mês, estime o saldo, confira os depósitos da empresa e simule a multa de 40% ou 20%."
 categoria: trabalho
 publicadoEm: 2026-10-22
-atualizadoEm: 2026-11-28
+atualizadoEm: 2026-12-13
 faq:
   - pergunta: "Quem ganha R$ 2.000 paga quanto de FGTS?"
     resposta: "Nada: o FGTS não é descontado do salário. Quem paga é a empresa, que deposita R$ 160 por mês (8% de R$ 2.000) na conta do trabalhador, mais R$ 160 sobre o 13º no fim do ano."
@@ -31,7 +31,7 @@ fontes:
     url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm"
   - nome: "Lei nº 8.212/1991, artigo 28, § 9º: verbas que não entram na base (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
-  - nome: "CLT, artigos 477, 483 e 484-A, texto atualizado (Câmara dos Deputados)"
+  - nome: "CLT, artigos 134, 477, 483 e 484-A, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html"
   - nome: "TST: Súmula 305, FGTS sobre o aviso prévio (Resolução 121/2003)"
     url: "https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf"
@@ -96,7 +96,7 @@ Durante a licença-maternidade, o afastamento por acidente de trabalho, os prime
 
 ## Trabalhei 1 ano, quanto vou receber de FGTS?
 
-Com salário de R$ 2.000 de janeiro a dezembro de 2025, a empresa deposita **R$ 2.133,33**: 12 × R$ 160, mais R$ 160 do 13º e R$ 53,33 do 1/3 das férias. Com os juros de 3% ao ano, o saldo estimado chega a cerca de **R$ 2.159,57**, um pouco menos que o extrato, que tem também a TR e a distribuição de lucros. Se o contrato terminar aí, numa demissão sem justa causa, a conta muda: as férias desse ano são pagas na rescisão e o 1/3 delas não tem FGTS, mas entram os 8% do aviso prévio e do 13º proporcional. A multa de 40% é calculada sobre todos esses depósitos, e dá para sacar tudo; a [calculadora de rescisão](/calculadoras/rescisao) faz a conta completa da saída.
+Com salário de R$ 2.000 de janeiro a dezembro de 2025, a calculadora soma **R$ 2.133,33** de depósitos: 12 × R$ 160, mais R$ 160 do 13º e R$ 53,33 do 1/3 das férias desse período. Esse último depósito, na prática, cai no mês em que as férias são tiradas, o que pode ser até 12 meses depois ([CLT, artigo 134](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html)); a calculadora já o conta no ano em que as férias são ganhas. Com os juros de 3% ao ano, o saldo estimado chega a cerca de **R$ 2.159,57**, um pouco menos que o extrato, que tem também a TR e a distribuição de lucros. Se o contrato terminar aí, numa demissão sem justa causa, a conta muda: as férias desse ano são pagas na rescisão e o 1/3 delas não tem FGTS, mas entram os 8% do aviso prévio e do 13º proporcional. A multa de 40% é calculada sobre todos esses depósitos, e dá para sacar tudo; a [calculadora de rescisão](/calculadoras/rescisao) faz a conta completa da saída.
 
 No mês de entrada e no de saída, o FGTS é sobre o salário proporcional aos **dias trabalhados**: admitido em 16 de março, com salário de R$ 3.000, o depósito de março é sobre R$ 1.600 (16 dias), ou R$ 128.
 

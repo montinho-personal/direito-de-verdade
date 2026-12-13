@@ -106,6 +106,21 @@ Pesquisa de 21–22/10/2026; downloads em `scratchpad/fgts/` da sessão (INDEX.t
 
 ## Pendente
 
+- **Auditoria de 13/12/2026 (não mexidos: sem fonte que decida ou mudança maior):**
+  - prazo da regra antiga (dia 7, até a competência de fevereiro de 2024) não antecipa em
+    feriado ou fim de semana (07/09/2023, 07/01/2024): o art. 15 antigo e o Decreto 99.684,
+    art. 27, dizem só "até o dia 7"; o manual da Caixa, que pode mandar antecipar, não abriu.
+    A frase "só feriados nacionais e bancários antecipam" agora aparece só na regra do dia 20;
+  - o 1/3 de férias entra no mês em que o período aquisitivo fecha, não no mês do gozo (CLT,
+    art. 134): a página agora diz isso no exemplo de 1 ano; mudar o motor pede a data das
+    férias, campo novo;
+  - acordo com saque-aniversário: a Multa diz "Só a multa" e o "Posso sacar?" diz "Não, por
+    enquanto" (o assunto já estava pendente; a contradição entre os modos é nova);
+  - o que foi preenchido num modo se perde ao trocar de modo (o estado mora em cada modo);
+  - admissão no futuro aceita, com mensagens enganosas nos modos Saldo, Multa e Conferência;
+  - remuneração inválida na Conferência fica vermelha, mas o resumo segue com a estimada;
+  - data final no futuro sem aviso de que é projeção;
+  - id duplicado depois da navegação sem recarregar (comportamento do Next no site todo).
 - **Auditoria de 28/11/2026 (sem fonte que decida ou baixa prioridade, não mexidos):**
   - juros: pelo art. 13, o depósito da competência entra no dia 21 do mês seguinte e
     rende a partir do outro; a simulação conta o mês da data final e um mês a mais de

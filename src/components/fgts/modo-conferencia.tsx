@@ -1,6 +1,7 @@
 "use client";
 
 // Modalidade 3: minha empresa está depositando meu FGTS corretamente?
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Campo, Compartilhar, Escolha, Linha } from "@/components/partes-da-calculadora";
 import { lerReais, reais } from "@/lib/dinheiro";
@@ -228,6 +229,8 @@ function Resumo({
 }) {
   const divergentes = linhas.filter((l) => l.diferenca !== null && l.status !== "confere");
   const pendentes = linhas.filter((l) => l.status === "nao-informado");
+  // Nos artigos a seção do passo a passo não existe: o link leva à página da calculadora
+  const naPaginaDaCalculadora = usePathname() === "/calculadoras/fgts";
   const primeiro = linhas[0].competencia;
   const ultimo = linhas[linhas.length - 1].competencia;
   return (
@@ -269,7 +272,7 @@ function Resumo({
       )}
       {pendentes.length > 0 && (
         <p className="text-sm leading-6 text-muted">
-          Faltam {pendentes.length} meses: {pendentes.map((l) => nomeDaCompetencia(l.competencia, true)).join(", ")}.
+          {pendentes.length === 1 ? "Falta 1 mês" : `Faltam ${pendentes.length} meses`}: {pendentes.map((l) => nomeDaCompetencia(l.competencia, true)).join(", ")}.
         </p>
       )}
       <ul className={lista}>
@@ -279,8 +282,8 @@ function Resumo({
             denúncia trabalhista no gov.br
           </a>{" "}
           ou procure o sindicato, a Defensoria Pública ou um advogado. Veja o passo a passo{" "}
-          <a href="#empresa-nao-depositou-o-fgts-o-que-fazer" className={link}>
-            mais abaixo
+          <a href={naPaginaDaCalculadora ? "#empresa-nao-depositou-o-fgts-o-que-fazer" : "/calculadoras/fgts#empresa-nao-depositou-o-fgts-o-que-fazer"} className={link}>
+            {naPaginaDaCalculadora ? "mais abaixo" : "na página da calculadora de FGTS"}
           </a>
           .
         </li>

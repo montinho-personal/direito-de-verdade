@@ -45,6 +45,7 @@ export function ModoSaldo({
   aoCalcular: (r: ResultadoDoSaldo | null, fim: string, encerrado: boolean) => void;
 }) {
   const [fim, setFim] = useState("");
+  const [fimInvalido, setFimInvalido] = useState(false);
   const [encerrado, setEncerrado] = useState(false);
   const [variaveis, setVariaveis] = useState("");
   const [incluir13, setIncluir13] = useState(true);
@@ -61,6 +62,10 @@ export function ModoSaldo({
   const erros: Record<string, string> = {};
   // "Saldo inicial" só vale no cálculo detalhado: escondido, não bloqueia (auditoria de 28/11/2026)
   for (const [k, l] of Object.entries(leituras)) if (l.tipo === "invalido" && (k !== "saldoInicial" || detalhado)) erros[k] = l.mensagem;
+  // Data pela metade ou impossível não pode virar "até hoje"; ano fora do alcance não é "vazio"
+  // (auditoria de 13/12/2026)
+  if (fimInvalido && !fim) erros.fim = "Data incompleta ou impossível. Confira dia, mês e ano.";
+  else if (fim && !lerData(fim)) erros.fim = "Data inválida. Confira o ano.";
   const lerItens = (itens: ItemComValor[], campo: string) =>
     itens.map((i) => {
       const l = lerReais(i.valor);
@@ -113,6 +118,7 @@ export function ModoSaldo({
           tipo="date"
           valor={fim}
           aoMudar={setFim}
+          aoInvalidarData={setFimInvalido}
           erro={erro("fim")}
           dica="Em branco, a conta vai até hoje. Ou digite o último dia do contrato."
         />
@@ -296,7 +302,7 @@ function Resultado({
         <Destaque
           rotulo="Total estimado de depósitos"
           valor={reais(r.depositos)}
-          detalhe={`${r.meses.length} competências, de ${periodo}, a ${percentualPorMil(r.aliquotaPorMil)} da remuneração.`}
+          detalhe={`${r.meses.length} ${r.meses.length === 1 ? "competência" : "competências"}, de ${periodo}, a ${percentualPorMil(r.aliquotaPorMil)} da remuneração.`}
         />
         <dl className="divide-y divide-border border-t border-border text-sm sm:text-base">
           {r.saldoInicial > 0 && <Linha nome="Saldo que já estava na conta" valor={reais(r.saldoInicial)} />}

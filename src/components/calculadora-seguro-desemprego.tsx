@@ -27,7 +27,17 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
   // Leitura com os mesmos limites das outras calculadoras (auditoria de 28/11/2026):
   // antes, "-2000" virava 2000, "1e5" virava 15 e letras sumiam sem aviso
   const leituras = salarios.map(lerReais);
-  const errosDosSalarios = leituras.map((l) => (l.tipo === "invalido" ? l.mensagem : undefined));
+  // Salário "0" não entra na média: o mês sem salário fica em branco (auditoria de 13/12/2026).
+  // No doméstico a parcela é sempre o mínimo: os salários nem aparecem e não travam a conta
+  const errosDosSalarios = leituras.map((l) =>
+    domestico
+      ? undefined
+      : l.tipo === "invalido"
+        ? l.mensagem
+        : l.tipo === "valido" && l.centavos === 0
+          ? "O salário precisa ser maior que zero. Deixe em branco o mês sem salário."
+          : undefined,
+  );
   const maximoDeMeses = domestico ? 24 : 36;
   const leituraDosMeses = meses.trim() === "" ? null : lerQuantidade(meses, maximoDeMeses);
   const erroDosMeses = leituraDosMeses?.tipo === "invalido" ? leituraDosMeses.mensagem : undefined;
@@ -49,6 +59,14 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
     meses.trim() === "" ? "os meses trabalhados" : null,
   ].filter(Boolean);
   const regra = PEDIDOS.find((item) => item.valor === pedido)!;
+  const camposComErro = [
+    ...MESES_DOS_SALARIOS.filter((_, indice) => errosDosSalarios[indice]).map((nome) => nome.toLowerCase()),
+    ...(erroDosMeses ? ["meses trabalhados"] : []),
+  ];
+  const listaDeCampos =
+    camposComErro.length > 1
+      ? `${camposComErro.slice(0, -1).join(", ")} e ${camposComErro.at(-1)}`
+      : camposComErro[0];
 
   return (
     <section
@@ -63,6 +81,7 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
         Calcule o seu seguro-desemprego de 2026
       </Titulo>
 
+      {!domestico && (
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {MESES_DOS_SALARIOS.map((nome, indice) => (
           <Campo
@@ -78,8 +97,9 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
           />
         ))}
       </div>
+      )}
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <div className={`${domestico ? "mt-6" : "mt-4"} grid gap-4 sm:grid-cols-2`}>
         <label className="block text-sm font-medium">
           Tipo de emprego
           <select
@@ -152,7 +172,7 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
             {temErro
-              ? "Corrija o campo marcado em vermelho para ver o resultado."
+              ? `Corrija ${camposComErro.length > 1 ? "os campos" : "o campo"} ${listaDeCampos} para ver o resultado.`
               : faltando.length === 2
                 ? "Digite os seus últimos salários e os meses trabalhados para ver o valor e as parcelas do seguro-desemprego."
                 : `Falta digitar ${faltando[0]}.`}

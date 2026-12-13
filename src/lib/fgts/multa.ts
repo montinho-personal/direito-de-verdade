@@ -93,7 +93,7 @@ export function calcularMulta(e: EntradaDaMulta): ResultadoDaMulta | ErroDaMulta
     }
   }
   if (e.motivo === "acordo") restricoes.push("No acordo, não há seguro-desemprego (CLT, art. 484-A, § 2º).");
-  if (e.motivo === "culpa-reciproca") restricoes.push("A multa de 20% vale quando a culpa recíproca ou a força maior é reconhecida pela Justiça do Trabalho.");
+  if (e.motivo === "culpa-reciproca" && !domestico) restricoes.push("A multa de 20% vale quando a culpa recíproca ou a força maior é reconhecida pela Justiça do Trabalho.");
   if (e.motivo === "termo-antecipado") {
     restricoes.push("No contrato a prazo encerrado antes pela empresa, há também a indenização da CLT, art. 479: metade dos salários até o fim previsto.");
   }

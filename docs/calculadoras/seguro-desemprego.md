@@ -25,12 +25,17 @@ imagem na conversa, sem arquivo; a pasta
 
 As do artigo, mais: tabela de 2024 (faixas, teto R$ 2.313,74, mínimo
 R$ 1.412, vigência 11/01/2024) na página do MTE "seguro-desemprego formal";
-teto de 2025 (R$ 2.424,11) e piso de 2025 (R$ 1.518) e "os novos montantes
+teto de 2025 (R$ 2.424,11) e piso de 2025 (R$ 1.518), **oficiais** na notícia do MTE "Seguro-Desemprego 2025: atualização das faixas e valores do benefício" (02/01/2025, https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2025/janeiro/seguro-desemprego-2025-atualizacao-das-faixas-e-valores-do-beneficio, lida em 13/12/2026: "invariável de R$ 2.424,11", vigência a partir de 11/01/2025), e "os novos montantes
 valem tanto para quem recebe o seguro-desemprego como para quem ainda dará
 entrada no pedido" na Agência Brasil de 12/01/2026. Exemplos: cálculo
 próprio com `src/lib/seguro-desemprego.ts`.
 
 ## Pendente
+
+- **Auditoria de 13/12/2026 (não mexidos):** "2.50" é lido como R$ 2,50 (leitura de valores
+  compartilhada por todas as calculadoras; a tela avisa quando a média fica abaixo do mínimo);
+  o `data-track` é o mesmo na página da calculadora e no artigo (padrão de todas as
+  ferramentas; o GA4 separa pela página); os campos voltam vazios ao navegar e voltar.
 
 - **Auditoria de 28/11/2026 (dúvidas sem fonte que decida, não mexidas):**
   - arredondamento no teto: a Lei 7.998, art. 4º, § 4º, manda arredondar para o real
@@ -46,7 +51,7 @@ próprio com `src/lib/seguro-desemprego.ts`.
   - Resolução Codefat 957/2022 não abriu (in.gov.br com erro 502); as mudanças das
     Resoluções 1.027/2025 e 1.043/2026 não foram lidas.
 - Prints em arquivo (reenvio).
-- Faixas completas de 2025: não conferidas; a tabela mostra só piso e teto.
+- Faixas completas de 2025: lidas em 13/12/2026 na mesma notícia do MTE (até R$ 2.138,76 × 0,8; até R$ 3.564,96, excedente × 0,5 + R$ 1.711,01); a tabela da página segue só com piso e teto.
 - INSS sobre a parcela: sem norma em vigor que mande descontar (a MP
   905/2019 perdeu a vigência); o texto não fala de INSS.
 

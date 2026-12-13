@@ -34,6 +34,23 @@ const SAQUE_EXPLICADO = {
   nada: "Não saca nada agora; o saldo fica na conta, rendendo.",
 } as const;
 
+// O "+ multa" do resumo só vale quando há multa; no doméstico, o que se soma é a indenização
+// dos 3,2% (LC 150, art. 22), quando vai para o empregado (auditoria de 13/12/2026)
+type Complemento = "multa" | "indenizacao" | "metade" | null;
+function complementoDoSaque(r: { percentualPorMil: number; indenizacaoDomestico: { paraOEmpregado: number; paraOEmpregador: number } | null }, domestico: boolean): Complemento {
+  const i = r.indenizacaoDomestico;
+  if (domestico) return i && i.paraOEmpregado > 0 ? (i.paraOEmpregador > 0 ? "metade" : "indenizacao") : null;
+  return r.percentualPorMil > 0 ? "multa" : null;
+}
+function textoDoSaque(texto: string, complemento: Complemento) {
+  if (complemento === "multa") return texto;
+  const troca = complemento === "indenizacao" ? "os 3,2% da indenização" : complemento === "metade" ? "metade dos 3,2% da indenização" : "";
+  return texto
+    .replace(/, mais a multa\./, troca ? `, mais ${troca}.` : ".")
+    .replace(/, mais a multa;/, troca ? `, mais ${troca};` : ";")
+    .replace(/ \+ multa$/, complemento === "metade" ? " + metade dos 3,2%" : troca ? " + 3,2%" : "");
+}
+
 export function ModoMulta({
   idBase,
   contrato,
@@ -169,11 +186,11 @@ export function ModoMulta({
                   <Linha nome="Multa" valor={reais(r.multa)} destaque />
                 </>
               )}
-              <Linha nome="O que dá para sacar" valor={SAQUE[r.saque]} />
+              <Linha nome="O que dá para sacar" valor={textoDoSaque(SAQUE[r.saque], complementoDoSaque(r, domestico))} />
               {r.valorSacavel !== null && <Linha nome="Valor que pode ser sacado (estimado)" valor={reais(r.valorSacavel)} destaque />}
             </dl>
           </div>
-          <p className="text-sm leading-6">{SAQUE_EXPLICADO[r.saque]}</p>
+          <p className="text-sm leading-6">{textoDoSaque(SAQUE_EXPLICADO[r.saque], complementoDoSaque(r, domestico))}</p>
           {(r.restricoes.length > 0 || origem === "estimada") && (
             <ul className={aviso}>
               {origem === "estimada" && !domestico && (

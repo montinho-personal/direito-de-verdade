@@ -154,7 +154,7 @@ export function ModoSaque({
         <ul className={aviso}>
           <li>
             O valor exato sai do saldo no dia do débito, somando todas as contas. As faixas são as do Anexo da Lei
-            8.036, sem mudança publicada para 2027 até {dataBr(contrato.hoje)}.
+            8.036, conferidas na auditoria de 28/11/2026.
           </li>
         </ul>
       )}

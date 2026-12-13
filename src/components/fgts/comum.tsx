@@ -7,7 +7,7 @@ import { type Competencia, MESES } from "@/lib/fgts/competencias.ts";
 import type { Vinculo } from "@/lib/fgts/parametros.ts";
 import { type Data, formatarData } from "@/lib/trabalhista/datas.ts";
 
-export type Nivel = "h3" | "h4";
+export type Nivel = "h3" | "h4" | "h5";
 
 export type Contrato = {
   vinculo: Vinculo;

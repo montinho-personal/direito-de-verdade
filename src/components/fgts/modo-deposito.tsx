@@ -113,9 +113,9 @@ export function ModoDeposito({
             <li>
               {r.vencimento.regra === "dia-20"
                 ? `Desde a competência de março de 2024, o depósito vence no dia 20 do mês seguinte${r.vencimento.antecipado ? "; como o dia 20 não é dia útil, o prazo é antecipado" : ""}.`
-                : "Até a competência de fevereiro de 2024, o prazo era o dia 7 do mês seguinte."}{" "}
-              Só feriados nacionais e bancários antecipam a data; os estaduais e municipais, não (FAQ do FGTS Digital,
-              03.20).
+                : "Até a competência de fevereiro de 2024, o prazo era o dia 7 do mês seguinte."}
+              {r.vencimento.regra === "dia-20" &&
+                " Só feriados nacionais e bancários antecipam a data; os estaduais e municipais, não (FAQ do FGTS Digital, 03.20)."}
             </li>
             {(extras.aviso > 0 || extras.decimo > 0) && (
               <li>

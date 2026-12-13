@@ -184,14 +184,14 @@ export function CalculadoraFgts({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }
             idBase={id}
             contrato={contrato}
             anos={anos}
-            Sub="h4"
+            Sub={nivelDoTitulo === 2 ? "h4" : "h5"}
             registrar={registrar}
             resumoBase={resumoBase}
             aoCalcular={(r, fim, encerrado) => setEstimativa({ r, fim, encerrado, chave: chaveDoContrato })}
           />
         )}
         {modo === "conferencia" && (
-          <ModoConferencia idBase={id} contrato={contrato} anos={anos} Sub="h4" registrar={registrar} resumoBase={resumoBase} />
+          <ModoConferencia idBase={id} contrato={contrato} anos={anos} Sub={nivelDoTitulo === 2 ? "h4" : "h5"} registrar={registrar} resumoBase={resumoBase} />
         )}
         {modo === "multa" && <ModoMulta idBase={id} contrato={contrato} estimativa={estimativaAtual} registrar={registrar} resumoBase={resumoBase} />}
         {modo === "saque" && <ModoSaque idBase={id} contrato={contrato} registrar={registrar} resumoBase={resumoBase} />}
