@@ -4,9 +4,10 @@ tituloSeo: "Calculadora de Horas Extras 2026: 50%, 100% e DSR"
 descricao: "Calculadora de horas extras 2026: calcule 50%, 100%, adicional noturno e DSR, com minutos. Confira o valor do holerite e quanto sobra no líquido."
 categoria: trabalho
 publicadoEm: 2026-10-21
+atualizadoEm: 2026-12-14
 faq:
   - pergunta: "Hora extra no sábado é 50% ou 100%?"
-    resposta: "Em regra, 50%. O sábado é dia útil, mesmo para quem não trabalha nele: o dobro (100%) vale para o dia de descanso, em geral o domingo, e para os feriados, quando a empresa não dá outra folga. A convenção coletiva pode prever um adicional maior para o sábado."
+    resposta: "Em regra, 50%. O sábado é dia útil, mesmo para quem não trabalha nele: o dobro (100%) vale para o dia de descanso, em geral o domingo, e para os feriados, quando a empresa não dá outra folga. A convenção coletiva pode prever um adicional maior para o sábado. Desde 16/12/2026, a Constituição garante 2 dias de repouso semanal remunerado (Emenda Constitucional 141); como pagar o trabalho no segundo dia de descanso ainda não foi regulamentado: confira a convenção e o RH."
   - pergunta: "Como calcular o DSR sem hora extra?"
     resposta: "Quem recebe salário por mês já tem o descanso semanal pago dentro do salário (Lei 605/1949, artigo 7º, § 2º): não há conta a fazer. O DSR em linha separada aparece para quem ganha por dia ou por hora e sobre as verbas que variam, como horas extras e comissões."
   - pergunta: "O DSR sobre horas extras tem desconto de INSS?"
@@ -16,6 +17,8 @@ faq:
   - pergunta: "A calculadora serve para a escala 12x36?"
     resposta: "Em parte. Na 12x36, o salário já paga o descanso semanal e os feriados (CLT, artigo 59-A). O divisor da 12x36 não está em lei nem em súmula: use o da sua convenção ou do holerite, na opção \"Outro divisor\", e confira o que a convenção diz sobre as horas além da escala e o DSR delas."
 fontes:
+  - nome: "Emenda Constitucional nº 141/2026 (jornada de 40 horas e 2 dias de repouso semanal remunerado), artigos 1º, 6º e 10 (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm"
   - nome: "Constituição Federal, artigo 7º, incisos XVI (adicional de 50%) e XXIX (prazo de 5 anos) (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   - nome: "CLT, artigos 58, 59, 59-A, 61, 64, 67, 73, 142 e 487, texto atualizado (Câmara dos Deputados)"
@@ -110,7 +113,7 @@ O **100%** é o trabalho em **domingo ou feriado sem folga compensatória**, pag
 
 ### Como calcular hora extra 100%
 
-Hora normal × 2 × horas. Com salário de R$ 3.000, 8 horas num domingo sem folga valem R$ 13,64 × 2 × 8 = **R$ 218,18**.
+Hora normal × 2 × horas. Com salário de R$ 3.000, 8 horas num domingo sem folga valem R$ 3.000 ÷ 220 × 2 × 8 = **R$ 218,18** (a hora normal, de R$ 13,64, aparece arredondada; a conta usa o valor exato).
 
 ## Hora extra noturna: como calcular com adicional noturno
 
@@ -139,7 +142,7 @@ A conta usada pelas empresas e pela Justiça do Trabalho ([acórdão do TST de 2
 
 **DSR = valor das horas extras do mês ÷ dias úteis × domingos e feriados**
 
-O sábado conta como dia útil. Exemplo: novembro de 2026 tem 30 dias, 5 domingos e 2 feriados nacionais em dia de semana (2/11 e 20/11; o 15/11 cai no domingo). São 23 dias úteis e 7 de descanso. Com R$ 150,00 de horas extras: R$ 150,00 ÷ 23 × 7 = **R$ 45,65**. A calculadora conta os domingos do mês; os feriados você informa, porque os estaduais e municipais mudam de cidade para cidade.
+O sábado conta como dia útil. A partir de 16/12/2026, a Constituição garante **2 dias de repouso semanal remunerado** ([Emenda Constitucional 141/2026](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm)), mas a Lei 605 ainda não diz como fica a conta do DSR com dois dias; até sair essa regra, a calculadora segue a conta de um repouso por semana e avisa isso na tela. Exemplo: novembro de 2026 tem 30 dias, 5 domingos e 2 feriados nacionais em dia de semana (2/11 e 20/11; o 15/11 cai no domingo). São 23 dias úteis e 7 de descanso. Com R$ 150,00 de horas extras: R$ 150,00 ÷ 23 × 7 = **R$ 45,65**. A calculadora conta os domingos do mês; os feriados você informa, porque os estaduais e municipais mudam de cidade para cidade.
 
 A conta não está escrita em lei: é a prática da folha de pagamento. A convenção coletiva pode trazer outra, e alguns regimes especiais têm regra própria.
 

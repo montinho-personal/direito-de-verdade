@@ -14,6 +14,7 @@ const TEXTO_DO_AVISO: Record<AvisoDoAuxilio, string> = {
   "piso-pelo-limite": `A média dos seus 12 últimos salários ficou abaixo do salário mínimo, mas o auxílio-doença não pode ser menor que ele: fica em ${MINIMO}, o piso de 2026 (Lei 8.213, artigo 33).`,
   "limite-12":
     "O valor ficou limitado à média dos seus 12 últimos salários de contribuição, porque ela é menor que 91% do salário de benefício (Lei 8.213, artigo 29, § 10).",
+  "teto-12": `A média dos 12 últimos que você digitou passou do teto do INSS: nenhum salário de contribuição passa de ${reais(tetoDoInss())} (Lei 8.212, artigo 28, § 5º), então o limite usa o teto.`,
   teto: `A sua média passou do teto do INSS (${reais(tetoDoInss())}): o cálculo usa o teto, e os 91% ficam em ${reais(noventaEUm(tetoDoInss()))}, o máximo de 2026.`,
 };
 
@@ -106,7 +107,11 @@ export function CalculadoraAuxilioDoenca({ nivelDoTitulo = 2 }: { nivelDoTitulo?
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
             {temErro
-              ? "Corrija o campo marcado em vermelho para ver o valor estimado."
+              ? erros.media && erros.media12
+                ? "Corrija os dois campos de média para ver o valor estimado."
+                : erros.media
+                  ? "Corrija o campo da média dos salários de contribuição para ver o valor estimado."
+                  : "Corrija o campo da média dos 12 últimos salários para ver o valor estimado."
               : "Digite a média dos seus salários de contribuição para ver o valor estimado."}
           </p>
         )}

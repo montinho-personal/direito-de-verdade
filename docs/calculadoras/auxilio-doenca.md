@@ -49,6 +49,10 @@ calculadora faz a conta com os números da pessoa, e os dois se linkam.
 
 ## Pendente
 
+- **Auditoria de 14/12/2026 (não mexidos):** leitura de "3,200.00" e "1,2,3" com a mensagem de
+  casas decimais, e "3.20" lido como R$ 3,20 (leitura de valores compartilhada por todas as
+  calculadoras); IN PRES/INSS 128/2022 não lida nesta auditoria.
+
 - Base de contribuição do MEI (para dizer que o auxílio é de um mínimo): ler a LC 123 ou a Lei 8.212.
 - Correção dos salários antigos: a calculadora não corrige; a pessoa informa a média.
 - Auditoria de 03/12/2026: arredondamento dos 91% ao centavo (meio centavo para cima). Nem a

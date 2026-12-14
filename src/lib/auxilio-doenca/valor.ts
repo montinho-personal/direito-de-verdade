@@ -13,7 +13,7 @@
 // Salário mínimo e teto de 2026 vêm de src/lib/tributos/parametros-2026.ts.
 import { PARAMETROS_2026, type ParametrosTributarios } from "../tributos/parametros-2026.ts";
 
-export type AvisoDoAuxilio = "minimo" | "piso" | "piso-pelo-limite" | "limite-12" | "teto";
+export type AvisoDoAuxilio = "minimo" | "piso" | "piso-pelo-limite" | "limite-12" | "teto" | "teto-12";
 
 export type ResultadoDoAuxilio = {
   salarioDeBeneficio: number;
@@ -59,6 +59,7 @@ export function calcularAuxilioDoenca(
     entrada.mediaDos12 === undefined || entrada.mediaDos12 === null
       ? null
       : Math.min(entrada.mediaDos12, teto);
+  if (limiteDos12 !== null && entrada.mediaDos12! > teto) avisos.push("teto-12");
   let limitado = false;
   if (limiteDos12 !== null && limiteDos12 < valor) {
     valor = limiteDos12;
@@ -67,6 +68,8 @@ export function calcularAuxilioDoenca(
   }
   if (valor < minimo) {
     valor = minimo;
+    // Quando o piso substitui o limite, o aviso do limite contradiria o valor final
+    if (limitado) avisos.splice(avisos.indexOf("limite-12"), 1);
     avisos.push(limitado ? "piso-pelo-limite" : "piso");
   }
   return { salarioDeBeneficio, noventaEUmPorCento, limiteDos12, valor, avisos };

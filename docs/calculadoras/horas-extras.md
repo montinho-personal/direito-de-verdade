@@ -85,6 +85,23 @@ Pesquisa de 21/10/2026 (22/10 UTC), downloads em `scratchpad/he/` e
 
 ## Pendente
 
+- **Auditoria de 14/12/2026 (não mexidos):**
+  - **DSR com 2 dias de repouso (EC 141/2026, art. 7º, XV, em vigor em 16/12/2026, lido no
+    Planalto):** a Lei 605 e o Decreto 10.854 não foram ajustados; nenhuma norma lida diz se o
+    segundo dia entra no denominador (no caso de fev/2027 com R$ 200,99, R$ 33,50 pela conta de
+    hoje contra R$ 80,40 se o sábado virar repouso). A tela e a página avisam e seguem a conta de
+    1 repouso; rever quando sair lei, decreto ou orientação do MTE ou do TST. O divisor do TST
+    (6 dias úteis) e a dobra no 2º dia de repouso (Súmula 146) também podem mudar;
+  - doméstico: o aviso dos 42 h aparece também para ele; a LC 150, art. 2º, § 2º, segue com o
+    divisor 220 no texto lido;
+  - "Como chegamos" com a hora arredondada na tela e a conta exata (37h59 × R$ 909,68 mostra
+    R$ 34.552,74; à mão pelos números da tela, R$ 34.549,65); "Total: X = X" sem DSR;
+  - fonte da Súmula 132, I (periculosidade entra na hora extra) no artigo de periculosidade:
+    tst.jus.br não abriu;
+  - uso (QA): soma acima de 200 h com o erro no campo de dias úteis vazio; "Outro divisor" vazio
+    já vermelho; mensagens de salário "0" e horas "0"; ",5" recusado nas horas; "7:5" vira 7h05;
+    palavras quebradas com R$ 10 milhões a 320 px.
+
 - **Divisor para 42 horas (EC 141):** sem texto oficial; a calculadora sugere
   210 com aviso. Revisar quando houver regulamentação ou súmula.
 - **Embargos da OJ 394 (22/05/2023):** acolhidos em parte "nos termos da

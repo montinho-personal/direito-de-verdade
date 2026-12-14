@@ -279,6 +279,13 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   if (r?.reflexos.regra === "transicao") {
     avisos.push("Em março de 2023 a regra dos reflexos mudou no dia 20: a conta abaixo usa a regra antiga para o mês inteiro.");
   }
+  // Auditoria de 14/12/2026: a EC 141 (art. 7º, XV, em vigor em 16/12/2026) garante 2 dias de
+  // repouso semanal remunerado, e a Lei 605 ainda não diz como fica a conta do DSR
+  if (f.habitual && ano * 12 + mes >= 2026 * 12 + 12) {
+    avisos.push(
+      "A partir de 16/12/2026, a Constituição garante 2 dias de repouso semanal remunerado (Emenda Constitucional 141). A lei do DSR ainda não diz como fica a conta com dois dias: a calculadora segue a conta de um repouso por semana, com o sábado como dia útil. Confira com o RH ou o sindicato.",
+    );
+  }
   if (horasSemanais === 44 && ano * 12 + mes >= 2026 * 12 + 12) {
     avisos.push(
       <>
@@ -503,7 +510,7 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
         </div>
         <p className="mt-2 text-xs leading-5 text-muted">
           {MESES[mes - 1]} de {ano}: {dias.diasUteis} dias úteis (o sábado conta) e {dias.repousos} de descanso
-          ({dias.domingos} domingos{dias.repousos > dias.domingos ? ` e ${dias.repousos - dias.domingos} feriado(s)` : ""}).
+          ({dias.domingos} domingos{dias.repousos > dias.domingos ? ` e ${dias.repousos - dias.domingos} ${dias.repousos - dias.domingos === 1 ? "feriado" : "feriados"}` : ""}).
           Conte os feriados nacionais, estaduais e da sua cidade.
         </p>
       </fieldset>
@@ -673,7 +680,9 @@ function Resultado({
               = {reais(l.valorDaHora)} por hora. {formatarHoras(l.minutos)}
               {l.minutosConsiderados !== l.minutos
                 ? ` de relógio: ${formatarHoras(l.minutosConsiderados)} de hora noturna (de 52min30s)`
-                : ` = ${(l.minutos / 60).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} h`}
+                : l.minutos % 60
+                  ? ` = ${(l.minutos / 60).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} h`
+                  : ""}
               ; × {reais(l.valorDaHora)} = {reais(l.valor)}.
             </li>
           ))}
@@ -696,23 +705,26 @@ function Resultado({
 
       <section aria-labelledby={`${idBase}-reflexos`} className="rounded-xl border border-border bg-white px-4 py-4">
         <Sub id={`${idBase}-reflexos`} className="font-serif text-lg">
-          Reflexos: o que as horas extras habituais somam em outras verbas
+          {f.habitual ? "Reflexos: o que as horas extras habituais somam em outras verbas" : "FGTS das horas extras"}
         </Sub>
         <p className="mt-1 text-sm leading-6 text-muted">
-          Não é dinheiro a receber agora: entra quando cada verba for paga, pela média das horas.
-          Estimativa para um mês como este.
+          {f.habitual
+            ? "Não é dinheiro a receber agora: entra quando cada verba for paga, pela média das horas. Estimativa para um mês como este."
+            : "Horas extras eventuais, que não se repetem, não entram na média do 13º e das férias. O FGTS de 8% incide sobre elas do mesmo jeito."}
         </p>
         <dl className="mt-2 divide-y divide-border text-sm sm:text-base">
-          <Linha nome="13º salário (1/12 por mês)" valor={`+ ${reais(r.reflexos.decimoTerceiro)}`} />
-          <Linha nome="Férias com 1/3 (1/12 por mês)" valor={`+ ${reais(r.reflexos.feriasComUmTerco)}`} />
+          {f.habitual && <Linha nome="13º salário (1/12 por mês)" valor={`+ ${reais(r.reflexos.decimoTerceiro)}`} />}
+          {f.habitual && <Linha nome="Férias com 1/3 (1/12 por mês)" valor={`+ ${reais(r.reflexos.feriasComUmTerco)}`} />}
           <Linha nome="FGTS do mês (8%)" valor={`+ ${reais(r.reflexos.fgts)}`} />
         </dl>
+        {f.habitual && (
         <p className="mt-2 text-xs leading-5 text-muted">
           {r.reflexos.regra === "nova"
             ? "Para horas trabalhadas desde 20/03/2023, o DSR das horas extras também entra nesses reflexos (OJ 394 do TST)."
             : "Para horas trabalhadas antes de 20/03/2023, só as horas extras entram nesses reflexos, sem o DSR (OJ 394 do TST, redação antiga)."}{" "}
           Na demissão com aviso prévio indenizado, a média também entra no aviso.
         </p>
+        )}
       </section>
 
       <details
@@ -741,8 +753,8 @@ function Resultado({
           <dl className="divide-y divide-border rounded-lg border border-border text-sm sm:text-base">
             <Linha nome="Salário bruto sem horas extras" valor={reais(simulacao.atual.bruto)} />
             <Linha nome="Salário bruto com horas extras" valor={reais(simulacao.novo.bruto)} />
-            <Linha nome="INSS a mais" valor={`− ${reais(simulacao.diferencaInss)}`} />
-            <Linha nome="Imposto de renda a mais" valor={`− ${reais(simulacao.diferencaIrrf)}`} />
+            <Linha nome="INSS a mais" valor={simulacao.diferencaInss ? `− ${reais(simulacao.diferencaInss)}` : reais(0)} />
+            <Linha nome="Imposto de renda a mais" valor={simulacao.diferencaIrrf ? `− ${reais(simulacao.diferencaIrrf)}` : reais(0)} />
             <Linha nome="Líquido sem horas extras" valor={reais(simulacao.atual.liquidoAntesDaPensao)} />
             <Linha nome="Líquido com horas extras" valor={reais(simulacao.novo.liquidoAntesDaPensao)} />
             <Linha nome="Aumento no líquido" valor={`+ ${reais(simulacao.aumentoLiquido)}`} destaque />
@@ -855,9 +867,11 @@ function resumo(r: ResultadoDasHorasExtras, f: Formulario, c: ResultadoDaConfere
       ? `DSR: ${reais(r.horasExtras)} ÷ ${r.diasUteis} dias úteis × ${r.repousos} domingos e feriados = ${reais(r.dsr)}`
       : "DSR: não incluído (horas extras não habituais)",
     `Total bruto: ${reais(r.total)}`,
-    `Reflexos por mês (não somados): 13º ${reais(r.reflexos.decimoTerceiro)}; férias + 1/3 ${reais(r.reflexos.feriasComUmTerco)}; FGTS ${reais(r.reflexos.fgts)}`,
+    f.habitual
+      ? `Reflexos por mês (não somados): 13º ${reais(r.reflexos.decimoTerceiro)}; férias + 1/3 ${reais(r.reflexos.feriasComUmTerco)}; FGTS ${reais(r.reflexos.fgts)}`
+      : `FGTS do mês sobre as horas extras: ${reais(r.reflexos.fgts)}`,
   ];
-  if (c) linhas.push(`Holerite: pago ${reais(c.pago)}; calculado ${reais(c.calculado)}; diferença ${reais(c.diferenca)}`);
+  if (c) linhas.push(`Holerite: pago ${reais(c.pago)}; calculado ${reais(c.calculado)}; diferença ${c.diferenca < 0 ? `− ${reais(-c.diferenca)}` : reais(c.diferenca)}`);
   linhas.push(
     `Regras revisadas em ${P.revisadoEm.split("-").reverse().join("/")}: CF art. 7º, XVI; CLT arts. 59 e 73; Lei 605/1949; Súmulas 172 e 264 e OJ 394 do TST. Convenção coletiva pode mudar o valor.`,
     `Calculado em ${endereco}`,

@@ -48,7 +48,7 @@ test("teto: média acima do teto dá no máximo R$ 7.712,75", () => {
 test("limite dos 12 abaixo do mínimo: o piso prevalece", () => {
   const r = calcularAuxilioDoenca({ mediaGeral: 300000, mediaDos12: 150000 });
   assert.equal(r.valor, 162100);
-  assert.deepEqual(r.avisos, ["limite-12", "piso-pelo-limite"]);
+  assert.deepEqual(r.avisos, ["piso-pelo-limite"]); // desde 14/12/2026, sem o "limite-12" que contradizia o valor
 });
 
 // Auditoria de 03/12/2026
@@ -56,7 +56,7 @@ test("piso causado pelo limite dos 12 últimos tem aviso próprio (não diz que 
   const r = calcularAuxilioDoenca({ mediaGeral: 300000, mediaDos12: 150000 });
   assert.equal(r.noventaEUmPorCento, 273000);
   assert.equal(r.valor, 162100);
-  assert.deepEqual(r.avisos, ["limite-12", "piso-pelo-limite"]);
+  assert.deepEqual(r.avisos, ["piso-pelo-limite"]); // desde 14/12/2026, sem o "limite-12" que contradizia o valor
 });
 
 test("média abaixo do mínimo avisa que o salário de benefício subiu ao mínimo", () => {
@@ -74,4 +74,21 @@ test("menos de 12 contribuições: média dos existentes (art. 29, § 10)", () =
   // 5 salários somando 12.000 → 2.400; 91% de 2.400 = 2.184
   const r = calcularAuxilioDoenca({ mediaGeral: 240000, mediaDos12: 240000 });
   assert.equal(r.valor, 218400);
+});
+
+// Auditoria de 14/12/2026: quando o piso substitui o limite dos 12, o aviso de "ficou limitado
+// à média dos 12" contradiz o valor final; e a média dos 12 acima do teto era trocada pelo teto
+// sem explicação (o salário de contribuição não passa do teto: Lei 8.212, art. 28, § 5º)
+test("piso pelo limite não repete o aviso de limite dos 12", () => {
+  const r = calcularAuxilioDoenca({ mediaGeral: 100000, mediaDos12: 80000 });
+  assert.equal(r.valor, 162100);
+  assert.deepEqual(r.avisos, ["minimo", "piso-pelo-limite"]);
+});
+
+test("média dos 12 acima do teto avisa que usa o teto", () => {
+  const r = calcularAuxilioDoenca({ mediaGeral: 1000000, mediaDos12: 900000 });
+  assert.equal(r.limiteDos12, 847555);
+  assert.ok(r.avisos.includes("teto-12"));
+  const s = calcularAuxilioDoenca({ mediaGeral: 320000, mediaDos12: 300000 });
+  assert.ok(!s.avisos.includes("teto-12"));
 });

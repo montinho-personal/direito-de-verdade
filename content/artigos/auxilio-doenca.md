@@ -4,10 +4,10 @@ tituloSeo: "Auxílio-doença 2026: valor de R$ 1.621 a R$ 7.712 e regras"
 descricao: "Auxílio-doença 2026: o INSS paga a partir do 16º dia de afastamento, 91% do salário de benefício, com mínimo de R$ 1.621. Veja carência, Atestmed e perícia."
 categoria: previdencia
 publicadoEm: 2026-10-22
-atualizadoEm: 2026-12-03
+atualizadoEm: 2026-12-14
 faq:
   - pergunta: "Quem paga os primeiros 15 dias de afastamento?"
-    resposta: "A empresa. Nos primeiros 15 dias seguidos de afastamento por doença, ela paga o salário integral; o INSS paga a partir do 16º dia (Lei 8.213/1991, artigo 60)."
+    resposta: "A empresa. Nos primeiros 15 dias seguidos de afastamento por doença, ela paga o salário integral; o INSS paga a partir do 16º dia (Lei 8.213/1991, artigo 60). O empregado doméstico fica de fora dessa regra: para ele, o INSS paga desde o início da incapacidade, se o afastamento passar de 15 dias (Decreto 3.048/1999, artigo 72)."
   - pergunta: "Autônomo e quem paga o INSS por conta própria têm auxílio-doença?"
     resposta: "Têm, desde que tenham a qualidade de segurado e as 12 contribuições de carência (quando exigida). Para eles, o benefício conta da data do início da incapacidade, porque não há empresa para pagar os primeiros 15 dias; se pedirem com mais de 30 dias de afastamento, conta da data do pedido (Lei 8.213, artigo 60, § 1º)."
   - pergunta: "Quanto tempo o INSS demora para responder o pedido?"
@@ -45,7 +45,7 @@ fontes:
     url: "https://www.gov.br/pt-br/servicos/solicitar-pericia-de-prorrogacao-e-transformacao-de-especie"
   - nome: "Ministério da Previdência: gestação de alto risco na lista de doenças sem carência (11/08/2026)"
     url: "https://www.gov.br/previdencia/pt-br/noticias/2026/agosto/gestacao-de-alto-risco-e-incluida-na-lista-de-doencas-que-garantem-beneficios-previdenciarios-sem-a-exigencia-de-carencia-minima"
-  - nome: "Decreto nº 3.048/1999 (Regulamento da Previdência), artigos 78 e 305 (Planalto)"
+  - nome: "Decreto nº 3.048/1999 (Regulamento da Previdência), artigos 72, 78 e 305 (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm"
   - nome: "CLT, artigo 133 (perda das férias), Planalto"
     url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
@@ -53,7 +53,7 @@ fontes:
     url: "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm"
 ---
 
-O auxílio-doença (hoje chamado de **auxílio por incapacidade temporária**) é pago pelo INSS a quem fica **mais de 15 dias seguidos** sem poder trabalhar por doença ou acidente. Para quem tem carteira assinada, a **empresa paga os primeiros 15 dias** e o INSS paga a partir do 16º. O valor é de **91% do salário de benefício**, limitado à média dos 12 últimos salários de contribuição, e nunca menor que o salário mínimo: **R$ 1.621 em 2026**. Em regra, é preciso ter **12 contribuições**. O pedido é feito no **Meu INSS**, por análise do atestado (Atestmed, até 90 dias) ou com perícia médica.
+O auxílio-doença (hoje chamado de **auxílio por incapacidade temporária**) é pago pelo INSS a quem fica **mais de 15 dias seguidos** sem poder trabalhar por doença ou acidente. Para quem tem carteira assinada numa empresa, a **empresa paga os primeiros 15 dias** e o INSS paga a partir do 16º. O valor é de **91% do salário de benefício**, limitado à média dos 12 últimos salários de contribuição, e nunca menor que o salário mínimo: **R$ 1.621 em 2026**. Em regra, é preciso ter **12 contribuições**. O pedido é feito no **Meu INSS**, por análise do atestado (Atestmed, até 90 dias) ou com perícia médica.
 
 ## Quais são as regras do auxílio-doença em 2026?
 
@@ -106,7 +106,7 @@ Para fazer a conta com os seus números, use a [calculadora do auxílio-doença]
 
 ### Quem paga os primeiros 15 dias?
 
-Para o empregado, a **empresa** paga o salário integral nos primeiros 15 dias seguidos de afastamento; o INSS começa no **16º dia** (artigo 60, § 3º). Para os outros segurados, o benefício conta da data em que a incapacidade começou. Se o pedido for feito com **mais de 30 dias** de afastamento, ele conta da data do pedido (artigo 60, § 1º).
+Para o empregado de empresa, a **empresa** paga o salário integral nos primeiros 15 dias seguidos de afastamento; o INSS começa no **16º dia** (artigo 60, § 3º). Para o **empregado doméstico** e os outros segurados, o benefício conta da data em que a incapacidade começou, se o afastamento passar de 15 dias ([Decreto 3.048/1999, artigo 72](https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm)). Se o pedido for feito com **mais de 30 dias** de afastamento, ele conta da data do pedido (artigo 60, § 1º).
 
 ## Como pedir o auxílio-doença pelo Meu INSS
 
