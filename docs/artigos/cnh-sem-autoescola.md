@@ -63,4 +63,4 @@ Revisar a cada nova resolução do Contran ou decisão judicial.
 
 ## Aplicar na próxima revisão (11/12/2026)
 
-- Linkar `/artigos/cnh-fisica-e-obrigatoria` no meio de uma frase sobre CNH digital ou porte da carteira, se couber sem forçar.
+- Linkar `/artigos/cnh-fisica-e-obrigatoria` no meio de uma frase sobre CNH digital ou porte da carteira, se couber sem forçar. **Aplicado em 14/12/2026:** no passo 9 do passo a passo, na CNH definitiva, com a âncora "só digital, com o mesmo valor da física" (CTB, art. 159, com a Lei 15.428/2026: "poderá ser emitida em meio físico ou digital, a critério do candidato ou do condutor", lido na Câmara em 11/12/2026).

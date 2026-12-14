@@ -4,7 +4,7 @@ tituloSeo: "CNH sem autoescola 2026: como tirar a carteira passo a passo"
 descricao: "CNH sem autoescola: desde dezembro de 2025, o curso teórico é gratuito e a aula prática mínima é de 2 horas, com instrutor autônomo. Veja o passo a passo."
 categoria: transito
 publicadoEm: 2026-10-26
-atualizadoEm: 2026-11-19
+atualizadoEm: 2026-12-14
 faq:
   - pergunta: "A CNH sem autoescola já está valendo?"
     resposta: "Está. A Resolução Contran 1.020/2025 foi publicada em dezembro de 2025, e em abril de 2026 a Justiça Federal de São Paulo negou o pedido das autoescolas para suspendê-la, segundo a AGU. Confira no Detran do seu estado como ele aplica as regras."
@@ -64,7 +64,7 @@ A resolução foi publicada em dezembro de 2025 e passou a valer na publicação
 6. **Faça a prova teórica** no Detran.
 7. **Faça as aulas práticas:** no mínimo 2 horas, com instrutor autônomo credenciado ou autoescola. Você pode fazer mais aulas, se precisar.
 8. **Faça a prova prática** no Detran.
-9. **Receba a Permissão para Dirigir**, válida por **1 ano**. Se nesse ano você não cometer infração grave ou gravíssima nem repetir infração média, recebe a CNH definitiva (CTB, artigo 148).
+9. **Receba a Permissão para Dirigir**, válida por **1 ano**. Se nesse ano você não cometer infração grave ou gravíssima nem repetir infração média, recebe a CNH definitiva (CTB, artigo 148), que pode ser [só digital, com o mesmo valor da física](/artigos/cnh-fisica-e-obrigatoria) (CTB, artigo 159, com a Lei 15.428/2026).
 
 As taxas, os prazos e a ordem exata das etapas podem variar um pouco de estado para estado: confira no site do Detran.
 

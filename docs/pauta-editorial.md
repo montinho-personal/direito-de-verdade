@@ -839,7 +839,7 @@ Só pauta, na ordem em que faria.
    para embarque em voo nacional?" (fonte: ANAC), só com a página oficial de cada órgão lida. Anotado
    no doc do artigo.
 4. **Cabe em página existente:** link para `/artigos/cnh-fisica-e-obrigatoria` nos artigos de pontos na
-   CNH e de CNH sem autoescola (anotado nos docs deles com "Aplicar na próxima revisão"). **Pontos na CNH: aplicado em 13/12/2026**; CNH sem autoescola segue pendente.
+   CNH e de CNH sem autoescola (anotado nos docs deles com "Aplicar na próxima revisão"). **Pontos na CNH: aplicado em 13/12/2026; CNH sem autoescola: aplicado em 14/12/2026.**
 5. **Não recomendo:** CNH digital no Enem, para passaporte ou nos EUA (fora do tema do site; regras do
    Inep, da PF e de outro país); valor e prazo da CNH física e "CNH não chegou" (mudam por Detran, sem
    fonte nacional); valor de indenização por calúnia (o site não promete valor).
