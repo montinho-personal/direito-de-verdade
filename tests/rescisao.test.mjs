@@ -139,3 +139,12 @@ test("auditoria de 11/12/2026: férias proporcionais com admissão nos dias 29 a
   assert.equal(r.ok, true);
   assert.equal(r.verbas.find((v) => v.id === "aviso")?.quantidade, 30);
 });
+
+// Auditoria de 15/12/2026: IR de até R$ 10,00 sobre o saldo de salário não é retido (Lei 9.430/1996,
+// art. 67); o 13º, tributado só na fonte, segue de fora da regra
+test("IR do saldo de até R$ 10 não é retido na rescisão", () => {
+  const r = calcularRescisao({ motivo: "pedido", aviso: "trabalhado", salario: 507000, dependentes: 1, admissao: "2026-03-01", saida: "2026-11-30" });
+  assert.equal(r.ok, true);
+  const ir = r.descontos.find((d) => d.id === "ir-saldo");
+  assert.equal(ir ? ir.valor : 0, 0);
+});

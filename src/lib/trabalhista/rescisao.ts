@@ -4,7 +4,7 @@
 // Não sabe nada de tela: a memória de cálculo sai em dados, e a interface escreve.
 //
 // Regras e fontes: src/lib/trabalhista/parametros.ts e docs/calculadoras/rescisao.md.
-import { calcularInss, calcularIrrf, dividirArredondando } from "../tributos/calculo.ts";
+import { calcularInss, calcularIrrf, dividirArredondando, RETENCAO_DISPENSADA_ATE } from "../tributos/calculo.ts";
 import {
   aniversario,
   anosCompletos,
@@ -360,7 +360,10 @@ export function calcularRescisao(
   const dependentes = Math.max(0, Math.floor(entrada.dependentes ?? 0));
   const inssSaldo = calcularInss(saldo).total;
   const inss13 = calcularInss(decimo).total;
-  const irSaldo = calcularIrrf({ rendimentos: saldo, previdencia: inssSaldo, dependentes }).imposto;
+  // IR de até R$ 10,00 sobre o saldo não é retido (Lei 9.430/1996, art. 67; auditoria de 15/12/2026).
+  // O 13º é tributado só na fonte, fora do ajuste anual, e não entra nessa regra
+  const irDoSaldo = calcularIrrf({ rendimentos: saldo, previdencia: inssSaldo, dependentes }).imposto;
+  const irSaldo = irDoSaldo <= RETENCAO_DISPENSADA_ATE ? 0 : irDoSaldo;
   const ir13 = decimo > 0 ? calcularIrrf({ rendimentos: decimo, previdencia: inss13, dependentes }).imposto : 0;
 
   const descontos: Desconto[] = [];

@@ -34,6 +34,11 @@ Pedido de demissão: 13º e férias proporcionais (Súmula 261), sem aviso
 indenizado, multa, saque nem seguro. Exemplos: cálculo próprio com
 o motor `src/lib/trabalhista/rescisao.ts`.
 
+IR de até R$ 10,00 sobre o saldo de salário não é retido: Lei 9.430/1996, art. 67
+(planalto.gov.br, lido na auditoria de 15/12/2026), a mesma regra da calculadora de IR do
+salário (`RETENCAO_DISPENSADA_ATE`). Não vale para o 13º, tributado só na fonte, fora do
+ajuste anual.
+
 ## Pendente
 
 
@@ -84,6 +89,23 @@ o motor `src/lib/trabalhista/rescisao.ts`.
     desconto do aviso;
   - data apagada pela metade: o campo mostra o erro, mas a caixa do resultado diz "Preencha o
     salário e as datas" (o erro fica só dentro do campo).
+  - **auditoria de 15/12/2026:** saída depois de 20/12 com a 2ª parcela do 13º já paga: o
+    formulário só aceita a 1ª parcela, então o 13º sai inteiro na rescisão. Fica como pergunta
+    de produto (campo da 2ª parcela ou aviso), não como erro de conta;
+  - **auditoria de 15/12/2026:** prazo de pagamento (saída + 10 dias, art. 477, § 6º) que cai
+    em fim de semana ou feriado: a CLT não diz se antecipa ou prorroga. A tela mostra a data
+    corrida;
+  - **auditoria de 15/12/2026:** a Lei 810/1949 (contagem de ano) deu 404 no Planalto e na
+    Câmara; a contagem foi conferida pelo Código Civil, art. 132, § 3º, que diz o mesmo.
+  - **auditoria de 15/12/2026 (QA):** o que a pessoa digita antes de a página terminar de
+    carregar some quando o JavaScript chega (o formulário do servidor é sempre em branco;
+    `rescisao/formulario.ts`). Mudança de arquitetura do formulário, não de texto: fica para
+    uma tarefa própria;
+  - **auditoria de 15/12/2026 (QA):** com valores absurdos (salário de R$ 9.999.999,99) a 320
+    px, palavras quebram no meio ("Descont|os"), sem rolagem lateral. Só com valores fora do
+    real; fica anotado;
+  - **auditoria de 15/12/2026 (QA):** saída muito no futuro (2030) é aceita com as tabelas de
+    2026 sem aviso; data impossível (31/02) só mostra o erro ao sair do campo.
 
 ## Decisões
 

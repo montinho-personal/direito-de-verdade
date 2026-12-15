@@ -89,7 +89,9 @@ export function descreverVerba(v: Verba, r: ResultadoDaRescisao): LinhaDaMemoria
         quantidade: "1/3",
         formula: `${reais(v.base)} ÷ 3`,
         valor: v.valor,
-        explicacao: "O terço constitucional sobre todas as férias, inclusive as em dobro.",
+        explicacao: r.verbas.some((x) => x.periodos?.some((p) => p.emDobro))
+          ? "O terço constitucional sobre todas as férias, inclusive as em dobro."
+          : "O terço constitucional sobre todas as férias acima.",
       };
   }
 }
@@ -107,7 +109,7 @@ export function descreverDesconto(d: Desconto): { nome: string; explicacao: stri
     case "aviso-nao-cumprido":
       return {
         nome: "Desconto do aviso não cumprido",
-        explicacao: `${dias(d.base ?? 0)} que faltaram para os 30 dias do aviso (CLT, art. 487, § 2º), até um mês de remuneração.`,
+        explicacao: `${dias(d.base ?? 0)} de aviso não cumpridos, de um aviso de 30 dias (CLT, art. 487, § 2º), até um mês de remuneração.`,
       };
     case "adiantamento-13":
       return { nome: "1ª parcela do 13º já recebida", explicacao: "Informada por você." };
@@ -127,7 +129,7 @@ export function nomeDoMotivo(r: Pick<ResultadoDaRescisao, "motivo">) {
   return NOMES_DO_MOTIVO[r.motivo];
 }
 
-export function resumoEmTexto(r: ResultadoDaRescisao) {
+export function resumoEmTexto(r: ResultadoDaRescisao, caminho = "/calculadoras/rescisao") {
   return [
     `Simulação de rescisão (${nomeDoMotivo(r)}), estimativa com as regras de 2026`,
     ...r.verbas.map((v) => {
@@ -135,11 +137,13 @@ export function resumoEmTexto(r: ResultadoDaRescisao) {
       return `${d.nome} (${d.quantidade}): ${reais(v.valor)}`;
     }),
     `Total bruto: ${reais(r.bruto)}`,
-    `Descontos: ${reais(r.totalDeDescontos)}`,
+    ...(r.totalDeDescontos > 0 ? [`Descontos: ${reais(r.totalDeDescontos)}`] : []),
     `Líquido estimado a receber da empresa: ${reais(r.liquido)}`,
     `Prazo para a empresa pagar: até ${formatarData(r.datas.prazoDePagamento)}`,
-    ...(r.fgts.multa > 0 ? [`Multa do FGTS (depositada no FGTS): ${reais(r.fgts.multa)}`] : []),
+    ...(r.fgts.multa > 0
+      ? [`Multa estimada de ${r.fgts.percentualDaMultaPorMil / 10}% do FGTS (depositada no FGTS): ${reais(r.fgts.multa)}`]
+      : []),
     "Valores estimados; podem variar conforme documentos e convenção coletiva.",
-    "Calculado em https://direitodeverdade.com.br/calculadoras/rescisao",
+    `Calculado em https://direitodeverdade.com.br${caminho.startsWith("/") ? caminho.replace(/\/$/, "") : "/calculadoras/rescisao"}`,
   ].join("\n");
 }

@@ -150,7 +150,7 @@ def calcular(c):
     saldo, dec = v.get("saldo", 0), v.get("decimo-proporcional", 0) + v.get("decimo-aviso", 0)
     dep = c.get("dependentes", 0)
     i_s, i_13 = inss(saldo), inss(dec)
-    d = {"inss-saldo": i_s, "inss-13": i_13, "ir-saldo": irrf(saldo, i_s, dep),
+    d = {"inss-saldo": i_s, "inss-13": i_13, "ir-saldo": (lambda x: 0 if x <= 1000 else x)(irrf(saldo, i_s, dep)),  # Lei 9.430, art. 67
          "ir-13": irrf(dec, i_13, dep) if dec else 0}
     if motivo == "pedido" and aviso in ("nao-cumprido", "parcial"):
         faltaram = 30 - c.get("diasDeAvisoCumpridos", 0) if aviso == "parcial" else 30

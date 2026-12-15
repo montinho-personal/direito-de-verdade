@@ -71,9 +71,18 @@ export function CalculadoraRescisao({
   const rotuloDaSaida =
     f.motivo === "justa-causa"
       ? "Último dia trabalhado"
-      : empresaEncerrou && f.avisoEmpresa === "indenizado"
-        ? "Data da dispensa (último dia trabalhado)"
-        : "Último dia trabalhado (fim do aviso)";
+      : f.motivo === "acordo" && f.avisoEmpresa === "indenizado"
+        ? "Data da saída combinada (último dia trabalhado)"
+        : empresaEncerrou && f.avisoEmpresa === "indenizado"
+          ? "Data da dispensa (último dia trabalhado)"
+          : f.motivo === "pedido" && f.avisoPedido !== "trabalhado"
+            ? "Último dia trabalhado"
+            : "Último dia trabalhado (fim do aviso)";
+  // Erro só num campo do "cálculo mais detalhado" (fechado por padrão): a mensagem aponta para lá
+  const errosVisiveis = [...Object.keys(erros), ...errosDoMotor.map((e) => e.campo)];
+  const erroNoDetalhado = errosVisiveis.some((c) =>
+    ["mediaVariaveis", "adiantamento13", "outrosDescontos", "dependentes", "saldoAtualDoFgts"].includes(c),
+  );
 
   return (
     <section
@@ -121,9 +130,11 @@ export function CalculadoraRescisao({
           aoInvalidarData={(saidaInvalida) => mudarFormulario({ saidaInvalida })}
           erro={erro("saida")}
           dica={
-            empresaEncerrou && f.avisoEmpresa === "indenizado"
-              ? "O dia em que a empresa comunicou a dispensa e você parou de trabalhar."
-              : undefined
+            f.motivo === "acordo" && f.avisoEmpresa === "indenizado"
+              ? "O dia combinado com a empresa para o fim do contrato, quando você parou de trabalhar."
+              : empresaEncerrou && f.avisoEmpresa === "indenizado"
+                ? "O dia em que a empresa comunicou a dispensa e você parou de trabalhar."
+                : undefined
           }
         />
         {empresaEncerrou && (
@@ -265,7 +276,9 @@ export function CalculadoraRescisao({
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
             {Object.keys(erros).length || errosDoMotor.length
-              ? "Corrija o campo marcado em vermelho para ver a sua rescisão (confira também o cálculo mais detalhado)."
+              ? erroNoDetalhado
+                ? "Corrija o campo marcado em vermelho para ver a sua rescisão (confira também o cálculo mais detalhado)."
+                : "Corrija o campo marcado em vermelho para ver a sua rescisão."
               : f.motivo === "pedido" && f.avisoPedido === "parcial" && !f.diasCumpridos.trim()
                 ? "Digite os dias de aviso que você cumpriu para ver a sua rescisão."
                 : "Preencha o salário e as datas para ver a sua rescisão."}
@@ -300,6 +313,7 @@ function Etiqueta({ children }: { children: string }) {
 
 function Resultado({ r }: { r: ResultadoDaRescisao }) {
   const percentual = r.fgts.percentualDaMultaPorMil / 10;
+  const caminho = usePathname() ?? "";
   return (
     <div className="space-y-4">
       <div className="rounded-xl border border-border bg-white">
@@ -397,7 +411,7 @@ function Resultado({ r }: { r: ResultadoDaRescisao }) {
       </p>
 
       <Memoria r={r} />
-      <Compartilhar texto={resumoEmTexto(r)} />
+      <Compartilhar texto={resumoEmTexto(r, caminho)} />
     </div>
   );
 }
@@ -422,6 +436,7 @@ function Memoria({ r }: { r: ResultadoDaRescisao }) {
             {r.datas.diasDeAviso > 0 && (
               <li>
                 Aviso prévio: {r.datas.diasDeAviso} dias
+                {r.aviso === "trabalhado" && " (cumprido)"}
                 {r.aviso === "nao-cumprido" && " (não cumprido)"}
                 {r.aviso === "dispensado" && " (dispensado pela empresa)"}
                 {r.aviso === "parcial" && " (cumprido em parte)"}

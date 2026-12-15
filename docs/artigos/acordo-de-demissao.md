@@ -53,6 +53,10 @@ rescisão).
 
 ## Decisões
 
+- **15/12/2026 (auditoria):** o exemplo de cálculo passou a dizer que as férias dos anos
+  anteriores já foram tiradas (só entram as proporcionais), como o do pedido de demissão desde
+  03/12.
+
 - **Título** "Acordo de demissão: o que recebe, FGTS e seguro (cálculo)":
   "seguro desemprego" é o primeiro termo do autocompletar.
 - **Comparação com a demissão e o pedido** com os mesmos dados (PAA "é melhor

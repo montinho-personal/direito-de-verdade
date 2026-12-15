@@ -4,6 +4,7 @@ tituloSeo: "Acordo de demissão: o que recebe, FGTS e seguro (cálculo)"
 descricao: "Acordo de demissão: você recebe metade do aviso e multa de 20% do FGTS, saca até 80% e fica sem seguro-desemprego. Compare com a demissão e calcule a sua."
 categoria: trabalho
 publicadoEm: 2026-10-20
+atualizadoEm: 2026-12-15
 faq:
   - pergunta: "O acordo de demissão precisa ser homologado no sindicato?"
     resposta: "Não. Desde a reforma trabalhista de 2017, a homologação da rescisão no sindicato deixou de ser obrigatória (o § 1º do artigo 477 da CLT foi revogado). Basta o acordo entre as partes e o termo de rescisão com a saída registrada como acordo."
@@ -48,7 +49,7 @@ Escolha os dados da sua saída e veja o acordo calculado verba por verba:
 
 ### Cálculo do acordo de demissão: exemplo
 
-Salário de R$ 3.000, admissão em 1º de fevereiro de 2023, saída em 20 de outubro de 2026 e R$ 9.000 de FGTS do contrato:
+Salário de R$ 3.000, admissão em 1º de fevereiro de 2023, saída em 20 de outubro de 2026, R$ 9.000 de FGTS do contrato e férias dos anos anteriores já tiradas (por isso só entram as proporcionais):
 
 | Verba | Conta | Valor (R$) |
 | --- | --- | --- |
@@ -73,7 +74,7 @@ Por isso, não existe acordo de demissão "para receber o seguro-desemprego": qu
 
 Para o trabalhador, a **demissão sem justa causa** paga mais. Com os mesmos dados do exemplo:
 
-| | Demissão sem justa causa | Acordo | Pedido de demissão |
+| Item | Demissão sem justa causa | Acordo | Pedido de demissão |
 | --- | --- | --- | --- |
 | Líquido pago pela empresa | R$ 11.604,45 | R$ 9.093,62 | R$ 7.143,62 |
 | Multa do FGTS | R$ 3.876,80 (40%) | R$ 1.903,20 (20%) | — |

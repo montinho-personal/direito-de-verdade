@@ -137,9 +137,12 @@ export function lerFormulario(f: Formulario): {
   // Campo recém-aberto e vazio: sem erro antes de a pessoa digitar; o resultado espera
   const diasVazio = parcial && !f.diasCumpridos.trim();
   if (dias.tipo === "invalido" && !diasVazio) {
-    erros.diasCumpridos = /^\d+$/.test(f.diasCumpridos.trim())
-      ? 'Se cumpriu os 30 dias, escolha "Cumpri os 30 dias".'
-      : dias.mensagem;
+    const digitado = f.diasCumpridos.trim();
+    erros.diasCumpridos = /^-\d+$/.test(digitado) || /^0+$/.test(digitado)
+      ? "Digite os dias que você cumpriu, de 1 a 29."
+      : /^\d+$/.test(digitado)
+        ? 'Se cumpriu os 30 dias, escolha "Cumpri os 30 dias".'
+        : dias.mensagem;
   }
   const dataImpossivel = "Data incompleta ou impossível. Confira dia, mês e ano.";
   if (f.admissaoInvalida && !f.admissao) erros.admissao = dataImpossivel;
