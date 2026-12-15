@@ -4,7 +4,7 @@ tituloSeo: "Advogado do consumidor em Barueri: quanto cobra e gratuito"
 descricao: "Advogado do consumidor em Barueri: quanto cobra, como conseguir de graça, quanto demora o processo e quando o Procon ou o Juizado resolvem sem advogado."
 categoria: ajuda-juridica
 publicadoEm: 2026-11-05
-atualizadoEm: 2026-11-06
+atualizadoEm: 2026-12-15
 faq:
   - pergunta: "Onde fica o Procon de Barueri?"
     resposta: "No Ganha Tempo Municipal, na Avenida Henriqueta Mendes Guerra, 550, Centro. Telefone (11) 4199-1324, de segunda a sexta, das 8h às 17h. Leve notas fiscais, contratos, comprovantes e protocolos."
@@ -108,7 +108,7 @@ Não são 7: o Código de Defesa do Consumidor lista os direitos básicos no art
 
 ## Juizado Especial Cível de Barueri
 
-O Juizado funciona no **Fórum de Barueri**, na Vila Porto ([TJSP](https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=56448)): confira o endereço e o horário do atendimento no site do TJSP antes de ir. Quem mora do lado de Santana de Parnaíba usa o fórum de lá: veja [advogado em Santana de Parnaíba e Aldeia da Serra](/artigos/advogado-em-santana-de-parnaiba-e-aldeia-da-serra).
+O Juizado funciona no **Fórum de Barueri**, na Vila Porto ([TJSP](https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=56448)): confira o endereço e o horário do atendimento no site do TJSP antes de ir. As varas, o horário e o Balcão Virtual estão reunidos na página do [Fórum de Barueri](/artigos/forum-de-barueri). Quem mora do lado de Santana de Parnaíba usa o fórum de lá: veja [advogado em Santana de Parnaíba e Aldeia da Serra](/artigos/advogado-em-santana-de-parnaiba-e-aldeia-da-serra).
 
 Outros problemas comuns: [compra que não chegou](/artigos/compra-nao-chegou), [produto com defeito](/artigos/produto-com-defeito), [direito de arrependimento](/artigos/direito-de-arrependimento) e [estorno no cartão](/artigos/estorno-cartao-de-credito). Para conferir o registro de um advogado e outros cuidados ao contratar, veja [como escolher um advogado em Barueri](/artigos/advogado-em-barueri-e-alphaville).
 
