@@ -4,7 +4,7 @@ tituloSeo: "Advogado em Barueri e Alphaville: como escolher e onde achar"
 descricao: "Advogado em Barueri e Alphaville: veja qual especialista procurar, como conferir o registro na OAB, quanto custa e onde há atendimento gratuito na região."
 categoria: ajuda-juridica
 publicadoEm: 2026-11-04
-atualizadoEm: 2026-11-09
+atualizadoEm: 2026-12-16
 faq:
   - pergunta: "Tem advogado gratuito em Barueri?"
     resposta: "Tem. A OAB oferece assistência judiciária gratuita no Ganha Tempo de Barueri, com agendamento, para quem tem renda familiar de até 3 salários mínimos; telefones (11) 4199-1323, 4199-1320 ou 4199-1333. Também há a Defensoria Pública e, nas causas de até 20 salários mínimos no Juizado Especial Cível e nas ações trabalhistas, dá para entrar sem advogado."
@@ -80,7 +80,7 @@ Guias de cada serviço: [Procon Barueri](/artigos/procon-barueri), [Fórum Traba
 | --- | --- |
 | **Fórum Trabalhista de Barueri** (1ª a 5ª Varas do Trabalho) | Alameda Araguaia, 2096, Alphaville Industrial, Barueri. Telefones: (11) 3468-7205, 3468-7207, 3468-7209, 3468-7211 e 3468-7213; CEJUSC-JT (conciliação), (11) 3468-7217, 4º andar ([TRT-2](https://ww2.trt2.jus.br/contato/telefones-e-enderecos/varas-do-trabalho-da-grande-sao-paulo-e-baixada-santista)) |
 | **Justiça Federal e Juizado Especial Federal** (44ª Subseção) | Avenida Piracema, 1362, Tamboré, Barueri. PABX: (11) 4568-9000 ([Justiça Federal](https://www.jfsp.jus.br/documentos/subsecoes/barueri/SEI-TRF3_-_11557900_-_Portaria.pdf)) |
-| **Fórum de Barueri** (Justiça Estadual e Juizado Especial Cível) | Vila Porto, Barueri ([TJSP](https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=56448)); confira o endereço de cada vara no site do TJSP |
+| **Fórum de Barueri** (Justiça Estadual e Juizado Especial Cível) | Vila Porto, Barueri ([TJSP](https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=56448)); as varas, o CEJUSC e o horário estão reunidos no [guia do Fórum de Barueri](/artigos/forum-de-barueri) |
 
 Quem mora em **Santana de Parnaíba** ou em **Aldeia da Serra** deve conferir o fórum do seu endereço: Santana de Parnaíba tem fórum próprio, inclusive Vara do Trabalho.
 

@@ -256,7 +256,7 @@ próprio, com pesquisa no SerpApi em Barueri; um de cada vez.
    "conselho tutelar fotos"; nomes de conselheiros e de juízes (mudam e não ajudam quem procura).
 4. **Link para a página do fórum** nos artigos de advogado em Barueri (família, consumidor e o
    geral), anotado nos docs com "Aplicar na próxima revisão": família **aplicado em 10/12/2026**;
-   consumidor **aplicado em 15/12/2026**; o geral continua na fila.
+   consumidor **aplicado em 15/12/2026**; o geral **aplicado em 16/12/2026**.
 
 ## Próximos dois (pedido em 10/12/2026)
 
