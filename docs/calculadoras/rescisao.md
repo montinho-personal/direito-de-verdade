@@ -39,6 +39,13 @@ IR de até R$ 10,00 sobre o saldo de salário não é retido: Lei 9.430/1996, ar
 salário (`RETENCAO_DISPENSADA_ATE`). Não vale para o 13º, tributado só na fonte, fora do
 ajuste anual.
 
+13º no pedido de demissão: Súmula 157 do TST ("A gratificação instituída pela Lei nº 4.090, de
+13.07.1962 é devida na resilição contratual de iniciativa do empregado"), lida no PDF da
+Resolução 121/2003 (juslaboris.tst.jus.br) na auditoria de 16/12/2026; a Lei 4.090, art. 3º, só
+fala da dispensa sem justa causa. Seguro-desemprego: depende da carência da Lei 7.998, art. 3º, I
+(12 meses nos últimos 18 no 1º pedido, 9 nos últimos 12 no 2º, 6 nos demais), por isso a tabela
+diz "pode ter".
+
 ## Pendente
 
 

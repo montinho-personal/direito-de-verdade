@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { lerFormulario, useFormulario } from "@/components/rescisao/formulario";
 import { reais } from "@/lib/dinheiro";
 import { calcularRescisao, type Motivo, type ResultadoDaRescisao } from "@/lib/trabalhista/rescisao.ts";
@@ -39,8 +39,20 @@ export function ComparadorDeRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
   const validos = cenarios?.every((c) => c.r)
     ? (cenarios as { nome: string; escolhido: boolean; r: ResultadoDaRescisao }[])
     : null;
-  const preenchido = Boolean(formulario.salario && formulario.admissao && formulario.saida);
+  // Pedido com aviso cumprido em parte e os dias ainda vazios: a calculadora pede os dias, não
+  // aponta erro (auditoria de 16/12/2026)
+  const faltamDias =
+    formulario.motivo === "pedido" && formulario.avisoPedido === "parcial" && !formulario.diasCumpridos.trim();
+  const preenchido = Boolean(formulario.salario && formulario.admissao && formulario.saida) && !faltamDias;
   const sobrou = validos?.some((c) => c.r.descontoQueSobrou > 0);
+  const escolhida = validos ? validos.findIndex((c) => c.escolhido) : -1;
+  // Demissão ou acordo com aviso trabalhado na calculadora: a coluna escolhida sai sem aviso
+  // indenizado e pode parecer menor que o acordo (auditoria de 16/12/2026)
+  const avisoTrabalhado =
+    entrada !== null &&
+    entrada !== undefined &&
+    (entrada.motivo === "sem-justa-causa" || entrada.motivo === "acordo") &&
+    entrada.aviso === "trabalhado";
 
   return (
     <section
@@ -68,8 +80,11 @@ export function ComparadorDeRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
           <p className="mt-2 text-sm leading-6 text-muted">
             Simulação hipotética com o salário e as datas da calculadora acima. A coluna
             marcada com &ldquo;sua escolha&rdquo; repete o resultado da calculadora; nas outras, o
-            aviso é indenizado na demissão e no acordo e cumprido no pedido (o salário dos dias
-            de aviso trabalhados é pago à parte, fora da rescisão). O tipo de saída
+            aviso é indenizado na demissão e no acordo e cumprido no pedido (os dias de aviso
+            trabalhados nos meses anteriores saem no salário normal; os do mês da saída entram no
+            saldo de salário).{avisoTrabalhado &&
+              " Na sua escolha, o aviso foi trabalhado e pago como salário durante o aviso, por isso essa coluna não tem aviso indenizado e pode ficar abaixo de outra."}{" "}
+            O tipo de saída
             não é uma escolha só sua: a demissão depende da empresa, o acordo depende das
             duas partes e a justa causa depende de uma falta grave.
           </p>
@@ -85,7 +100,7 @@ export function ComparadorDeRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
                     <span className="sr-only">Item</span>
                   </th>
                   {validos.map((c) => (
-                    <th key={c.nome} scope="col" className="px-3 py-3 text-right font-medium">
+                    <th key={c.nome} scope="col" className={`px-3 py-3 text-right font-medium ${c.escolhido ? "bg-accent/5" : ""}`}>
                       {c.nome}
                       {c.escolhido && <span className="block text-xs font-normal text-accent">sua escolha</span>}
                     </th>
@@ -93,31 +108,48 @@ export function ComparadorDeRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
                 </tr>
               </thead>
               <tbody className="divide-y divide-border tabular-nums">
-                <Linha nome="Líquido pago pela empresa" valores={validos.map((c) => reais(c.r.liquido))} destaque />
+                <Linha
+                  nome="Líquido pago pela empresa"
+                  valores={validos.map((c) => reais(c.r.liquido))}
+                  escolhida={escolhida}
+                  destaque
+                />
                 <Linha
                   nome="Aviso prévio indenizado"
                   valores={validos.map((c) => {
                     const aviso = c.r.verbas.find((v) => v.id === "aviso");
                     return aviso ? reais(aviso.valor) : "—";
                   })}
+                  escolhida={escolhida}
                 />
                 <Linha
                   nome="Multa do FGTS"
                   valores={validos.map((c) =>
-                    c.r.fgts.percentualDaMultaPorMil
-                      ? `${reais(c.r.fgts.multa)} (${c.r.fgts.percentualDaMultaPorMil / 10}%${c.r.fgts.origemDaBase === "estimado" ? ", estimada" : ""})`
-                      : "—",
+                    c.r.fgts.percentualDaMultaPorMil ? (
+                      // Percentual numa segunda linha, para a tabela caber no computador (auditoria de 16/12/2026)
+                      <>
+                        {reais(c.r.fgts.multa)}
+                        <span className="block text-xs text-muted">
+                          {c.r.fgts.percentualDaMultaPorMil / 10}%{c.r.fgts.origemDaBase === "estimado" ? ", estimada" : ""}
+                        </span>
+                      </>
+                    ) : (
+                      "—"
+                    ),
                   )}
+                  escolhida={escolhida}
                 />
                 <Linha
                   nome="Saque do FGTS"
                   valores={validos.map((c) =>
                     c.r.motivo === "acordo" && c.r.fgts.saque === "nao" ? "Não saca o saldo" : SAQUE[c.r.fgts.saque],
                   )}
+                  escolhida={escolhida}
                 />
                 <Linha
                   nome="Seguro-desemprego"
                   valores={validos.map((c) => (c.r.podeTerSeguroDesemprego ? "Pode ter direito" : "Não"))}
+                  escolhida={escolhida}
                 />
               </tbody>
             </table>
@@ -135,14 +167,27 @@ export function ComparadorDeRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
   );
 }
 
-function Linha({ nome, valores, destaque = false }: { nome: string; valores: string[]; destaque?: boolean }) {
+function Linha({
+  nome,
+  valores,
+  escolhida,
+  destaque = false,
+}: {
+  nome: string;
+  valores: ReactNode[];
+  escolhida: number;
+  destaque?: boolean;
+}) {
   return (
     <tr>
       <th scope="row" className={`sticky left-0 bg-white px-3 py-3 text-left ${destaque ? "font-semibold" : "font-normal text-muted"}`}>
         {nome}
       </th>
       {valores.map((valor, i) => (
-        <td key={i} className={`whitespace-nowrap px-3 py-3 text-right ${destaque ? "font-semibold" : ""}`}>
+        <td
+          key={i}
+          className={`whitespace-nowrap px-3 py-3 text-right ${destaque ? "font-semibold" : ""} ${i === escolhida ? "bg-accent/5" : ""}`}
+        >
           {valor}
         </td>
       ))}

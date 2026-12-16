@@ -67,6 +67,9 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
   const { entrada } = lerFormulario(formulario);
   const calculo = entrada ? calcularRescisao(entrada) : null;
   const r = calculo?.ok ? calculo : null;
+  // Calculadora preenchida, mas com erro: pedir para corrigir, não para preencher (auditoria de 16/12/2026,
+  // como o comparador desde 04/12)
+  const preenchido = Boolean(formulario.salario && formulario.admissao && formulario.saida);
   const [valores, setValores] = useState<Record<string, string>>({});
 
   const linhas = r
@@ -84,6 +87,16 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
   // Campo com erro: não dá para dizer que os valores conferem (auditoria de 26/11/2026)
   const comErro = linhas.filter((l) => l.leitura.tipo === "invalido").length;
   const divergentes = comparadas.filter((l) => Math.abs((l.empresa ?? 0) - l.estimado) > TOLERANCIA);
+  // Verba da estimativa deixada em branco: pode ser a verba que a empresa não pagou, e não
+  // pode passar como "confere" (auditoria de 16/12/2026)
+  const emBranco = linhas.filter(
+    (l) =>
+      l.empresa === null &&
+      l.leitura.tipo !== "invalido" &&
+      l.estimado > TOLERANCIA &&
+      l.chave !== "descontos" &&
+      l.chave !== "liquido",
+  );
 
   return (
     <section
@@ -98,12 +111,13 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
 
       {!r ? (
         <p className="mt-4 rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
-          Preencha primeiro a{" "}
+          {preenchido ? "Corrija o que a " : "Preencha primeiro a "}
           <a href="#calculadora-de-rescisao" className="text-accent underline underline-offset-2">
             calculadora do começo da página
           </a>
-          , com os mesmos dados do termo. Depois copie aqui os valores que a empresa
-          informou.
+          {preenchido
+            ? " indica para conferir o termo."
+            : ", com os mesmos dados do termo. Depois copie aqui os valores que a empresa informou."}
         </p>
       ) : (
         <>
@@ -131,6 +145,9 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
             {comparadas.length ? (
               <div className="space-y-4">
                 {/* Rola para o lado no celular em vez de cortar a diferença (auditoria de 04/12/2026) */}
+                <p className="text-xs text-muted sm:hidden" aria-hidden="true">
+                  Arraste a tabela para o lado para ver a diferença →
+                </p>
                 <div
                   className="overflow-x-auto rounded-xl border border-border bg-white"
                   tabIndex={0}
@@ -175,12 +192,41 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                     </tbody>
                   </table>
                 </div>
+                <p className="text-xs leading-5 text-muted">
+                  Na diferença, &ldquo;+&rdquo; quer dizer que o termo traz mais do que a
+                  estimativa e &ldquo;−&rdquo;, menos. Nos descontos, &ldquo;+&rdquo; é desconto a mais.
+                </p>
+                {emBranco.length > 0 && (
+                  <p className="rounded-xl border border-border bg-white px-4 py-4 text-sm leading-6">
+                    A estimativa tem{" "}
+                    {emBranco
+                      .map((l) => `${l.nome.toLowerCase()} de ${reais(l.estimado)}`)
+                      .join(", ")
+                      .replace(/, ([^,]*)$/, " e $1")}
+                    , que você deixou em branco. Se {emBranco.length === 1 ? "essa verba não aparece" : "essas verbas não aparecem"} no
+                    termo, digite 0 para comparar.
+                  </p>
+                )}
                 {divergentes.length ? (
                   <div className="rounded-xl border border-border bg-white px-4 py-4 text-sm leading-6">
                     <p className="font-medium">
                       {divergentes.length === 1 ? "Uma linha ficou diferente" : `${divergentes.length} linhas ficaram diferentes`}{" "}
-                      da estimativa. Isso não quer dizer que a empresa errou: é uma
-                      conferência preliminar. Diferenças costumam vir de:
+                      da estimativa:
+                    </p>
+                    {/* As diferenças por extenso, para o celular, onde a tabela rola (auditoria de 16/12/2026) */}
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                      {divergentes.map((l) => {
+                        const diferenca = (l.empresa ?? 0) - l.estimado;
+                        return (
+                          <li key={l.chave}>
+                            {l.nome}: o termo traz {reais(Math.abs(diferenca))} a {diferenca > 0 ? "mais" : "menos"}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <p className="mt-2 font-medium">
+                      Isso não quer dizer que a empresa errou: é uma conferência preliminar.
+                      Diferenças costumam vir de:
                     </p>
                     <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
                       <li>convenção ou acordo coletivo da categoria, que pode dar valores a mais;</li>
@@ -199,7 +245,7 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                       </p>
                     )}
                     <p className="mt-2">
-                      Peça ao RH a explicação da linha que ficou diferente. Se a dúvida
+                      Peça ao RH a explicação {divergentes.length === 1 ? "da linha que ficou diferente" : "das linhas que ficaram diferentes"}. Se a dúvida
                       continuar, o sindicato da categoria, um advogado trabalhista ou a
                       Defensoria Pública podem conferir o termo com você.
                     </p>
@@ -211,8 +257,9 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                   </p>
                 ) : (
                   <p className="rounded-xl border border-border bg-white px-4 py-4 text-sm leading-6">
-                    Os valores que você copiou batem com a estimativa (diferença de até R$ 1
-                    é arredondamento).
+                    {emBranco.length
+                      ? "Os valores que você copiou batem com a estimativa, mas confira as verbas deixadas em branco acima (diferença de até R$ 1 é arredondamento)."
+                      : "Os valores que você copiou batem com a estimativa (diferença de até R$ 1 é arredondamento)."}
                   </p>
                 )}
               </div>
@@ -226,10 +273,12 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
             <p aria-live="polite" className="sr-only">
               {comparadas.length
                 ? divergentes.length
-                  ? `${divergentes.length} diferença(s) em relação à estimativa.${comErro ? " Há campos com erro." : ""}`
+                  ? `${divergentes.length === 1 ? "1 diferença" : `${divergentes.length} diferenças`} em relação à estimativa.${comErro ? " Há campos com erro." : ""}`
                   : comErro
                     ? "Há campos com erro na conferência."
-                    : "Os valores conferem com a estimativa."
+                    : emBranco.length
+                      ? "Os valores digitados conferem; há verbas da estimativa em branco."
+                      : "Os valores conferem com a estimativa."
                 : comErro
                   ? "Há campos com erro na conferência."
                   : ""}

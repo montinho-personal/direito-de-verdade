@@ -4,7 +4,7 @@ tituloSeo: "Calculadora rescisão CLT 2026: com FGTS e multa de 40%"
 descricao: "Calculadora de rescisão trabalhista 2026: veja quanto recebe na demissão, no pedido, no acordo ou na justa causa, com FGTS e multa, e confira o seu TRCT."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-12-04
+atualizadoEm: 2026-12-16
 faq:
   - pergunta: "Qual o prazo para receber a rescisão?"
     resposta: "A empresa tem **10 dias** depois do fim do contrato para pagar e entregar os documentos, em qualquer tipo de rescisão. Se atrasar, paga ao trabalhador uma multa no valor de um salário (CLT, artigo 477)."
@@ -21,7 +21,7 @@ fontes:
     url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html"
   - nome: "Lei nº 12.506/2011: aviso prévio proporcional (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/2011/lei-12506-11-outubro-2011-611572-publicacaooriginal-133781-pl.html"
-  - nome: "TST: Súmulas 171, 261 e 305 (Resolução 121/2003)"
+  - nome: "TST: Súmulas 157, 171, 261 e 305 (Resolução 121/2003)"
     url: "https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf"
   - nome: "TST: Súmula 328, terço sobre todas as férias (Resolução 121/2003)"
     url: "https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf"
@@ -65,9 +65,9 @@ No **cálculo mais detalhado**, entram a média de horas extras, comissões e ad
 | Férias proporcionais + 1/3 | sim | sim | sim | não |
 | Multa do FGTS | 40% | não | 20% | não |
 | Saque do FGTS | tudo | não | até 80% | não |
-| Seguro-desemprego | sim | não | não | não |
+| Seguro-desemprego | pode ter (depende do tempo trabalhado) | não | não | não |
 
-Base legal: [CLT](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html) (artigos 146, 147 e 484-A), [Lei do 13º](https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-4090-13-julho-1962-353863-normaatualizada-pl.html), [Lei do FGTS](https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html) e Súmulas [171 e 261](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf) do TST.
+Base legal: [CLT](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html) (artigos 146, 147 e 484-A), [Lei do 13º](https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-4090-13-julho-1962-353863-normaatualizada-pl.html), [Lei do FGTS](https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html) e Súmulas [157, 171 e 261](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf) do TST.
 
 Exemplo com salário de R$ 3.000, admissão em 1º de fevereiro de 2023, saída em 20 de outubro de 2026, aviso indenizado (no pedido, cumprido) e R$ 9.000 de FGTS para fins rescisórios:
 
@@ -124,7 +124,7 @@ O contrato temporário tem lei própria (Lei nº 6.019/1974) e não segue a cont
 
 ## Como esta calculadora funciona
 
-- **Regras:** CLT (aviso, férias, 13º, prazo e acordo), Lei nº 12.506/2011 (aviso proporcional), Lei nº 4.090/1962 (13º), Lei nº 8.036/1990 (FGTS) e súmulas do TST (171, 261, 305, 328, 371 e 380), com as tabelas de INSS e imposto de renda de 2026. Cada regra e a fonte estão na lista de fontes abaixo.
+- **Regras:** CLT (aviso, férias, 13º, prazo e acordo), Lei nº 12.506/2011 (aviso proporcional), Lei nº 4.090/1962 (13º), Lei nº 8.036/1990 (FGTS) e súmulas do TST (157, 171, 261, 305, 328, 371 e 380), com as tabelas de INSS e imposto de renda de 2026. Cada regra e a fonte estão na lista de fontes abaixo.
 - **Última revisão:** 19 de outubro de 2026, com a lei conferida no texto atualizado e a conta testada contra uma conta de referência feita à parte, em 18 situações (os quatro tipos de saída, aviso trabalhado e indenizado, férias em dobro, ano bissexto, virada de ano e outras).
 - **Como a conta é feita:** 13º de 1/12 por mês com 15 dias ou mais de trabalho; férias de 1/12 por mês do período em curso, contando a fração acima de 14 dias; aviso de 30 dias + 3 por ano completo, até 90, contado a partir do dia seguinte à comunicação; projeção do aviso indenizado só na demissão sem justa causa; saldo de salário pelo mês de 30 dias. Cada verba é arredondada ao centavo.
 - **Pontos com interpretações diferentes:** a projeção do aviso no acordo (a conta não projeta); o aviso proporcional no pedido de demissão (a conta usa 30 dias); se os dias de aviso acima de 30 podem ser exigidos em trabalho (a conta trata o aviso trabalhado como cumprido); e o início do prazo de pagamento no aviso indenizado (a conta usa a data da comunicação). Nesses casos, vale conferir com um profissional.
