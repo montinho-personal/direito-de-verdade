@@ -91,6 +91,8 @@ em 27/10/2026; valores baixados de api.bcb.gov.br; dados até ago/2026. **Atuali
 
 ## Pendente (revisão humana)
 
+- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** as duas primeiras fontes da visão de IA de "calculadora de juros abusivos" são a Calculadora do Cidadão do BCB e a calculadora da Defensoria RS. Citar e linkar a do BCB perto do lead, como conferência oficial.
+
 - **Res. CMN 5.004/2022 (liquidação antecipada):** revogou os arts. 2º e 3º da 3.516 e a
   4.320 a partir de 02/05/2022. O texto final não abriu no portal do BC; li a minuta do Voto
   33/2022 (taxa pactuada para o valor presente em prefixados). A calculadora usa a taxa do

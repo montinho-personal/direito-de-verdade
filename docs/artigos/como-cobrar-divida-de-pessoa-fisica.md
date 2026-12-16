@@ -41,6 +41,8 @@ JSON em `prints/como-cobrar-divida-de-pessoa-fisica/`. Celular, São Paulo.
 
 ## Pendente
 
+- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** responder em FAQ "Quais são as dívidas que não prescrevem?" e "Pode cobrar dívida depois de 10 anos?" (Código Civil, arts. 205 e 206, lidos no Planalto). A visão de IA de "prazo para cobrar dívida" é a mais curta das buscas acompanhadas (~370 caracteres): o lead deve dizer o prazo em uma frase.
+
 - **Aplicado em 18/11/2026.** Da pesquisa de 16/11/2026 (aluguel atrasado, SerpApi): "como cobrar aluguel atrasado educadamente / pelo WhatsApp". Aplicar na próxima revisão (exemplo de mensagem de cobrança por escrito).
 
 - Possível recurso repetitivo do STJ sobre a cobrança extrajudicial de dívida prescrita (citado em busca, número não conferido): acompanhar; o texto diz que as decisões são da Terceira Turma.

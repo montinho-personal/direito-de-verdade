@@ -42,3 +42,25 @@ Trocar uma busca por outra quando a página deixar de ser prioridade; no máximo
 citadas são, na maioria, páginas com resposta direta no topo, lista de passos e exemplo
 com número. Em 3 buscas aparece fonte oficial (TJDFT, MPPR, Anatel, Procon SC): órgão
 público entra; escritório e portal dominam o resto.
+
+### 16/12/2026 (1ª medição mensal; JSON em `buscas/2026-12-16-visao-de-ia.json`)
+
+| busca | visão de IA | cita o site? | quem cita | formato da resposta | site nos orgânicos |
+|---|---|---|---|---|---|
+| `despejo por falta de pagamento` | sim | não | ADVBOX, Jusbrasil, Gabriel Baptista, Rocha Advogados, Arbitralis, QuintoAndar, EPD (+ YouTube, Instagram) | ~710 caracteres, títulos e listas; cita a Lei 8.245 com link do Planalto | não (1ª página) |
+| `multa proporcional aluguel` | sim | não | Crédito Real, Pilota Imóveis, CRECI-SC, QuintoAndar | ~670, títulos e listas | não |
+| `juros de aluguel atrasado` | sim | não | Imobiliária Pirâmide, Locapay, BRCondos, 99Contratos, QuintoAndar | ~650, títulos e listas | não |
+| `proprietário pediu o imóvel quanto tempo tenho para sair` | sim | não | Jusbrasil, Unio, Mellro, Serasa, Porta8, QuintoAndar (+ YouTube, TikTok) | ~710, títulos e listas | não |
+| `cobrança indevida` | sim (pedido extra) | não | TJDFT, Jusbrasil, Sicredi, VLV, EPD, Procon SC, gov.br, SPC (+ YouTube, Instagram) | ~680, títulos e listas | não |
+| `devolução em dobro cobrança indevida` | sim | não | TJDFT, Conjur, JOTA, Procon SC, TJSP (+ Instagram) | ~570, títulos e listas | não |
+| `venda casada` | sim | não | TJDFT (2), Idec, Procon SC, Projuris, Anatel, Jusbrasil (+ Instagram, YouTube) | ~630, títulos e listas | não |
+| `prazo para cobrar dívida` | sim | não | VLV, Arbitralis, HS Advocacia, Jusbrasil (2), Cerizze, Serasa, TJDFT, Idec (+ Instagram) | ~370, títulos e listas curtas | não |
+| `auxílio doença valor 2026` | sim | não | Maria Teixeira, IEPREV, Ingrácio, Barbieri, Nakahashi, Taveira | ~860, títulos e listas | não |
+| `calculadora de juros abusivos` | sim (1ª vez medida pelo SerpApi) | não | BCB (calculadora do cidadão), Defensoria RS (calculadora), Reis Revisional, Serasa, Martins Félix, Cálculo Revisional (+ Instagram, YouTube) | ~580, títulos e listas | não |
+
+**Comparação com 16/11:** continua 0 de 10 citando o site, e o site não aparece na 1ª página
+de nenhuma das 10 buscas no celular. Nenhuma visão de IA usou tabela: todas são resposta curta
+com títulos e listas. Órgão público entra mais que no mês passado (TJDFT em 4 buscas, Procon SC em
+3, TJSP, gov.br, Anatel, CRECI-SC, BCB, Defensoria RS), e rede social (Instagram, YouTube,
+TikTok) passou a aparecer como fonte em 7 de 10. Na de juros abusivos, as duas primeiras fontes
+são calculadoras oficiais (BCB e Defensoria RS): o formato ferramenta é o certo para essa busca.

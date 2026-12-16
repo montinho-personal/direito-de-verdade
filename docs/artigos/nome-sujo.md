@@ -40,6 +40,8 @@ Decreto 11.150/2022, CNJ, Procon-GO, Agência Brasil e Senado Notícias
 
 ## Pendente
 
+- **Aplicar na próxima revisão (16/12/2026, alerta de regra):** o Tema 1264 do STJ continua "Em Julgamento" no site do STJ (16/12/2026); trocar "em outubro de 2026" pela data da nova conferência.
+
 - **Tema 1264:** acompanhar o julgamento (pedido de vista em jun/2026,
   segundo Conjur e Migalhas, não conferido). Revisar o H2 quando sair a tese.
 - **MP 1.393/2026 (Desenrola 3.0):** vence em 23/11/2026; conferir se virou

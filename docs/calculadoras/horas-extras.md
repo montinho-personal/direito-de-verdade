@@ -85,6 +85,8 @@ Pesquisa de 21/10/2026 (22/10 UTC), downloads em `scratchpad/he/` e
 
 ## Pendente
 
+- **Aplicar na próxima revisão (16/12/2026, alerta de regra, prioridade):** a EC 141 foi regulamentada (Decreto nº 13.173/2026; Portarias MTE nº 2.041 e 2.141/2026, segundo a página oficial do MTE "Fim da escala 6x1"). O MTE diz: divisor 210 (42 h) e 200 (40 h); reflexo das extras habituais no descanso de 1/6 das extras da semana. Ler o decreto e as portarias no texto oficial e então trocar o aviso "a lei do DSR ainda não diz como fica" pela regra, ajustar a conta do DSR de dez/2026 em diante e a FAQ do sábado (teste novo antes).
+
 - **Auditoria de 14/12/2026 (não mexidos):**
   - **DSR com 2 dias de repouso (EC 141/2026, art. 7º, XV, em vigor em 16/12/2026, lido no
     Planalto):** a Lei 605 e o Decreto 10.854 não foram ajustados; nenhuma norma lida diz se o

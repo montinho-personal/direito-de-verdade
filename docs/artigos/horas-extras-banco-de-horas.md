@@ -45,6 +45,8 @@ Em `docs/artigos/prints/horas-extras/`, recebidos em 21/10/2026.
 
 ## Pendente
 
+- **Aplicar na próxima revisão (16/12/2026, alerta de regra):** limite semanal de 42 horas desde 16/12/2026 para contar a hora extra; banco de horas acumulado até 15/12 continua válido (página oficial do MTE "Fim da escala 6x1"; conferir na Portaria MTE nº 2.041/2026).
+
 - **Divisor da etapa de 42 horas:** nenhuma norma oficial; o texto diz que
   não há. Revisar em dezembro de 2026.
 - **Data exata da etapa de 42 horas** (15 ou 16/12/2026): o texto diz "dois

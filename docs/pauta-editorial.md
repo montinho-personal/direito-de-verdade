@@ -843,3 +843,59 @@ Só pauta, na ordem em que faria.
 5. **Não recomendo:** CNH digital no Enem, para passaporte ou nos EUA (fora do tema do site; regras do
    Inep, da PF e de outro país); valor e prazo da CNH física e "CNH não chegou" (mudam por Detran, sem
    fonte nacional); valor de indenização por calúnia (o site não promete valor).
+
+## Rotina mensal de SEO de 16/12/2026 (visão de IA, ideias e alerta de regra)
+
+Detalhe em [docs/seo/visao-de-ia.md](seo/visao-de-ia.md) (0 de 10 buscas citam o site).
+
+**Alerta de regra: mudou (prioridade na revisão diária).** A EC 141 entrou na 1ª etapa hoje
+(42 horas e 2 repousos semanais remunerados; STF manteve o cronograma em 15/12, Agência Brasil
+16/12/2026). O MTE publicou a página oficial "Fim da escala 6x1"
+(gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1), que cita a regulamentação:
+**Decreto nº 13.173/2026** e **Portarias MTE nº 2.041/2026 e nº 2.141/2026**. Diz que o divisor
+é 210 na fase de 42 horas e 200 na de 40 horas, que o reflexo das horas extras habituais no
+descanso é de 1/6 das extras da semana, e que quem recebe por hora tem o valor da hora ajustado
+pela média dos 12 meses anteriores a 16/12/2026. Antes de mexer: ler o decreto e as portarias no
+texto oficial (Planalto e DOU).
+- **Revisar `/calculadoras/horas-extras`:** a conta do DSR com 2 repousos (hoje a tela avisa que
+  "a lei do DSR ainda não diz como fica" — deixou de ser verdade), o divisor 210 como padrão para
+  dez/2026 em diante e a FAQ do sábado. Doc: Pendente da auditoria de 14/12.
+- **Revisar `/artigos/fim-da-escala-6x1`** (já marcado para 16/12/2026): regulamentação, etapa em
+  vigor, 8h24 por dia (o MTE exige acordo ou convenção; liminar do STF admite sem adicional),
+  quem recebe por hora, rodízio de domingos.
+- **Revisar `/artigos/horas-extras-banco-de-horas`:** limite semanal de 42 horas e banco de horas
+  anterior a 16/12 (o MTE diz que continua válido).
+
+**Alerta de regra: sem mudança.**
+- Salário mínimo de 2027: só projeção nas notícias (R$ 1.741 a R$ 1.743, com o INPC de
+  novembro); nenhum decreto. Revisar as páginas do mínimo em janeiro, com o decreto.
+- Teto do INSS de 2027: só projeção (cerca de R$ 8.930); esperar a portaria de janeiro.
+- STJ Tema 1264 (dívida prescrita): no site do STJ, "Em Julgamento" em 16/12/2026. O texto de
+  `/artigos/nome-sujo` continua certo; na próxima revisão dele, trocar "em outubro de 2026" por
+  "em dezembro de 2026".
+- "Nova lei do aluguel" (Crusoé, O Antagonista e VEJA, sites bloqueados na rede da sessão): a Lei
+  8.245 compilada no Planalto não tem alteração depois de 2012. Nada a revisar sem a lei
+  identificada no Planalto.
+
+**Ideias das visões de IA e de "As pessoas também perguntam" (ordem em que faria):**
+1. **Cabe em página existente** (anotado nos docs, "Aplicar na próxima revisão"):
+   - `/artigos/como-cobrar-divida-de-pessoa-fisica`: "Quais são as dívidas que não prescrevem?" e
+     "Pode cobrar dívida depois de 10 anos?" (Código Civil, arts. 205 e 206);
+   - `/artigos/cobranca-indevida`: "O que a Súmula 162 do STJ determina?" (correção monetária
+     desde o pagamento indevido), só com o texto da súmula lido no STJ;
+   - `/artigos/despejo-por-falta-de-pagamento`: "Quanto custa um processo de despejo?" (custas do
+     TJSP e honorários; sem prometer valor);
+   - `/artigos/auxilio-doenca`: "Qual o valor do auxílio-doença para quem ganha R$ 3.000?" (exemplo
+     com número, conta da calculadora).
+2. **Não recomendo:** "Quanto se ganha em um processo por cobrança indevida?" (promessa de valor,
+   contra a regra do site); "Quanto fica R$ 50.000 financiado em 48 vezes?" (simulação de
+   financiamento: tema do Crédito por Perto, não deste site); "O que diz o art. 17 do CDC?"
+   (consumidor por equiparação: busca pequena e técnica, cabe numa linha se algum texto precisar).
+3. **Vale um artigo:** nenhum novo nesta rodada; o que apareceu o site já cobre.
+
+**Páginas a ajustar no formato da resposta citada** (resposta curta no topo, títulos e listas,
+fonte oficial com link): `/calculadoras/juros-abusivos` (as citadas são calculadoras do BCB e
+da Defensoria RS: citar e linkar a calculadora do cidadão do BCB perto do lead, se ainda não
+estiver) e `/artigos/como-cobrar-divida-de-pessoa-fisica`
+(a visão de IA é a mais curta das 10, ~370 caracteres: o lead precisa dizer o prazo em uma frase).
+

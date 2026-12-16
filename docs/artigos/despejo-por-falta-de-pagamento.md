@@ -47,6 +47,8 @@ JSON de cada busca em `prints/despejo-por-falta-de-pagamento/`.
 
 ## Pendente
 
+- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** "Quanto custa um processo de despejo por falta de pagamento?" (As pessoas também perguntam): custas iniciais do TJSP e honorários em linhas gerais, com a tabela de custas do TJSP, sem prometer valor.
+
 - Prazo da contestação (CPC, arts. 335 e 219): não conferido nesta pesquisa; o texto diz só "a defesa é feita por advogado".
 - Valor da causa (art. 58, III, e CPC): não conferido; fora.
 - Juizado e despejo por falta de pagamento: a lei só lista o despejo para uso próprio; aceitação em outros casos depende do entendimento local (não afirmado).

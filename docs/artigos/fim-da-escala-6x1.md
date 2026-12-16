@@ -44,6 +44,8 @@ Em `docs/artigos/prints/fim-da-escala-6x1/`, recebidos em 21/10/2026.
 
 ## Pendente
 
+- **Aplicar na próxima revisão (16/12/2026, alerta de regra, prioridade):** 1ª etapa em vigor hoje (STF manteve o cronograma em 15/12); regulamentação: Decreto nº 13.173/2026 e Portarias MTE nº 2.041 e 2.141/2026 (página oficial do MTE "Fim da escala 6x1"). Entram: divisor 210/200, 8h24 por dia só com acordo ou convenção (o MTE) e a liminar do STF, quem recebe por hora (média dos 12 meses anteriores a 16/12/2026), rodízio de domingos. Ler os atos no texto oficial antes.
+
 - **15 ou 16/12/2026:** o texto usa 16/12 (EBC e LC 95) e explica que há
   notícias com 15/12.
 - **MTE "em 12 meses" para as 40 horas:** diverge da EC (um ano depois da
