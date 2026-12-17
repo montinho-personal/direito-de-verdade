@@ -857,7 +857,7 @@ Detalhe em [docs/seo/visao-de-ia.md](seo/visao-de-ia.md) (0 de 10 buscas citam o
 descanso é de 1/6 das extras da semana, e que quem recebe por hora tem o valor da hora ajustado
 pela média dos 12 meses anteriores a 16/12/2026. Antes de mexer: ler o decreto e as portarias no
 texto oficial (Planalto e DOU).
-- **Revisar `/calculadoras/horas-extras`:** a conta do DSR com 2 repousos (hoje a tela avisa que
+- **Aplicado em 17/12/2026** (divisor 210, DSR 1/6 de jan/2027 em diante, FAQ do sábado; feriado sem regra ficou como pendente no doc). **Revisar `/calculadoras/horas-extras`:** a conta do DSR com 2 repousos (hoje a tela avisa que
   "a lei do DSR ainda não diz como fica" — deixou de ser verdade), o divisor 210 como padrão para
   dez/2026 em diante e a FAQ do sábado. Doc: Pendente da auditoria de 14/12.
 - **Revisar `/artigos/fim-da-escala-6x1`** (já marcado para 16/12/2026): regulamentação, etapa em

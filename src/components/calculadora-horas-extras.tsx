@@ -262,8 +262,7 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
     avisos.push(
       <>
         O divisor {divisor} sai da conta do TST (horas por semana ÷ 6 × 30), mas não está escrito em
-        nenhuma súmula. {horasSemanais === 42 && "Para a etapa de 42 horas da Emenda 141, ainda não há divisor oficial. "}
-        Se a convenção ou o holerite usam outro, escolha &quot;Outro divisor&quot;.
+        nenhuma súmula nem no decreto que regulamentou a Emenda 141. Se a convenção ou o holerite usam outro, escolha &quot;Outro divisor&quot;.
       </>,
     );
   }
@@ -279,17 +278,24 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   if (r?.reflexos.regra === "transicao") {
     avisos.push("Em março de 2023 a regra dos reflexos mudou no dia 20: a conta abaixo usa a regra antiga para o mês inteiro.");
   }
-  // Auditoria de 14/12/2026: a EC 141 (art. 7º, XV, em vigor em 16/12/2026) garante 2 dias de
-  // repouso semanal remunerado, e a Lei 605 ainda não diz como fica a conta do DSR
-  if (f.habitual && ano * 12 + mes >= 2026 * 12 + 12) {
+  // Revisão de 17/12/2026: com a EC 141 (2 repousos), o reflexo das horas extras habituais no DSR é
+  // 1/6 do valor da semana (Portaria MTE 2.041/2026, art. 11, § 7º). Dezembro de 2026 mistura as duas regras.
+  if (f.habitual && ano * 12 + mes === 2026 * 12 + 12) {
     avisos.push(
-      "A partir de 16/12/2026, a Constituição garante 2 dias de repouso semanal remunerado (Emenda Constitucional 141). A lei do DSR ainda não diz como fica a conta com dois dias: a calculadora segue a conta de um repouso por semana, com o sábado como dia útil. Confira com o RH ou o sindicato.",
+      "Dezembro de 2026 mistura duas regras: até 15/12, um repouso por semana; a partir de 16/12, dois (Emenda Constitucional 141), com o DSR das horas extras em 1/6 do valor da semana (Portaria MTE 2.041/2026). A calculadora usa a regra antiga no mês inteiro: se o holerite separar as semanas, a diferença pode vir daí.",
+    );
+  }
+  if (f.habitual && ano * 12 + mes > 2026 * 12 + 12) {
+    avisos.push(
+      "Com dois dias de repouso por semana (Emenda Constitucional 141), o DSR das horas extras habituais é 1/6 do valor delas (Portaria MTE 2.041/2026, art. 11, § 7º). A portaria não diz como fica o reflexo nos feriados, por isso eles não entram nesta conta: confira com o RH ou o sindicato.",
     );
   }
   if (horasSemanais === 44 && ano * 12 + mes >= 2026 * 12 + 12) {
     avisos.push(
       <>
-        A partir de 16/12/2026, o limite da jornada é de 42 horas semanais (Emenda Constitucional 141): veja{" "}
+        A partir de 16/12/2026, o limite da jornada é de 42 horas semanais (Emenda Constitucional 141), com
+        divisor 210 (Decreto 13.173/2026, artigo 5º), salvo divisor menor na convenção: se a sua jornada mudou,
+        escolha 42 horas. Veja{" "}
         <Link href="/artigos/fim-da-escala-6x1" className={link}>
           o que muda com o fim da escala 6x1
         </Link>
@@ -509,9 +515,18 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
           />
         </div>
         <p className="mt-2 text-xs leading-5 text-muted">
-          {MESES[mes - 1]} de {ano}: {dias.diasUteis} dias úteis (o sábado conta) e {dias.repousos} de descanso
-          ({dias.domingos} domingos{dias.repousos > dias.domingos ? ` e ${dias.repousos - dias.domingos} ${dias.repousos - dias.domingos === 1 ? "feriado" : "feriados"}` : ""}).
-          Conte os feriados nacionais, estaduais e da sua cidade.
+          {ano * 12 + mes > 2026 * 12 + 12 ? (
+            <>
+              {MESES[mes - 1]} de {ano}: com dois repousos por semana, o DSR é 1/6 das horas extras, e os dias do mês
+              não mudam a conta.
+            </>
+          ) : (
+            <>
+              {MESES[mes - 1]} de {ano}: {dias.diasUteis} dias úteis (o sábado conta) e {dias.repousos} de descanso
+              ({dias.domingos} domingos{dias.repousos > dias.domingos ? ` e ${dias.repousos - dias.domingos} ${dias.repousos - dias.domingos === 1 ? "feriado" : "feriados"}` : ""}).
+              Conte os feriados nacionais, estaduais e da sua cidade.
+            </>
+          )}
         </p>
       </fieldset>
 
@@ -646,6 +661,9 @@ function Resultado({
           {r.diasUteis !== null && (
             <Linha nome={`DSR: ${reais(r.horasExtras)} ÷ ${r.diasUteis} dias úteis × ${r.repousos} de descanso`} valor={reais(r.dsr)} />
           )}
+          {r.comDsr && r.regraDoDsr === "ec141" && (
+            <Linha nome={`DSR (2 repousos): ${reais(r.horasExtras)} ÷ 6`} valor={reais(r.dsr)} />
+          )}
           <Linha nome="Total bruto" valor={reais(r.total)} destaque />
         </dl>
       </div>
@@ -690,6 +708,12 @@ function Resultado({
             <li>
               <strong>DSR:</strong> {reais(r.horasExtras)} ÷ {r.diasUteis} dias úteis × {r.repousos} domingos e feriados ={" "}
               {reais(r.dsr)}.
+            </li>
+          )}
+          {r.comDsr && r.regraDoDsr === "ec141" && (
+            <li>
+              <strong>DSR:</strong> com dois dias de repouso por semana, {reais(r.horasExtras)} ÷ 6 = {reais(r.dsr)}{" "}
+              (Portaria MTE 2.041/2026, art. 11, § 7º).
             </li>
           )}
           <li>
@@ -865,7 +889,9 @@ function resumo(r: ResultadoDasHorasExtras, f: Formulario, c: ResultadoDaConfere
     ...r.linhas.map((l) => `${l.rotulo}: ${formatarHoras(l.minutos)} × ${reais(l.valorDaHora)} = ${reais(l.valor)}`),
     r.diasUteis !== null
       ? `DSR: ${reais(r.horasExtras)} ÷ ${r.diasUteis} dias úteis × ${r.repousos} domingos e feriados = ${reais(r.dsr)}`
-      : "DSR: não incluído (horas extras não habituais)",
+      : r.comDsr
+        ? `DSR (2 repousos por semana): ${reais(r.horasExtras)} ÷ 6 = ${reais(r.dsr)}`
+        : "DSR: não incluído (horas extras não habituais)",
     `Total bruto: ${reais(r.total)}`,
     f.habitual
       ? `Reflexos por mês (não somados): 13º ${reais(r.reflexos.decimoTerceiro)}; férias + 1/3 ${reais(r.reflexos.feriasComUmTerco)}; FGTS ${reais(r.reflexos.fgts)}`

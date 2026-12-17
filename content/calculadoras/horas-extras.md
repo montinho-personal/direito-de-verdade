@@ -4,10 +4,10 @@ tituloSeo: "Calculadora de Horas Extras 2026: 50%, 100% e DSR"
 descricao: "Calculadora de horas extras 2026: calcule 50%, 100%, adicional noturno e DSR, com minutos. Confira o valor do holerite e quanto sobra no líquido."
 categoria: trabalho
 publicadoEm: 2026-10-21
-atualizadoEm: 2026-12-14
+atualizadoEm: 2026-12-17
 faq:
   - pergunta: "Hora extra no sábado é 50% ou 100%?"
-    resposta: "Em regra, 50%. O sábado é dia útil, mesmo para quem não trabalha nele: o dobro (100%) vale para o dia de descanso, em geral o domingo, e para os feriados, quando a empresa não dá outra folga. A convenção coletiva pode prever um adicional maior para o sábado. Desde 16/12/2026, a Constituição garante 2 dias de repouso semanal remunerado (Emenda Constitucional 141); como pagar o trabalho no segundo dia de descanso ainda não foi regulamentado: confira a convenção e o RH."
+    resposta: "Em regra, 50%. O sábado é dia útil, mesmo para quem não trabalha nele: o dobro (100%) vale para o dia de descanso, em geral o domingo, e para os feriados, quando a empresa não dá outra folga. A convenção coletiva pode prever um adicional maior para o sábado. Desde 16/12/2026, a Constituição garante 2 dias de repouso semanal remunerado (Emenda Constitucional 141). Se o sábado passou a ser um dos seus dias de descanso, o trabalho nele é pago em dobro, salvo folga compensatória na mesma semana (Portaria MTE 2.041/2026, artigo 5º, § 6º). Confira na escala qual é o seu segundo dia de repouso."
   - pergunta: "Como calcular o DSR sem hora extra?"
     resposta: "Quem recebe salário por mês já tem o descanso semanal pago dentro do salário (Lei 605/1949, artigo 7º, § 2º): não há conta a fazer. O DSR em linha separada aparece para quem ganha por dia ou por hora e sobre as verbas que variam, como horas extras e comissões."
   - pergunta: "O DSR sobre horas extras tem desconto de INSS?"
@@ -19,6 +19,10 @@ faq:
 fontes:
   - nome: "Emenda Constitucional nº 141/2026 (jornada de 40 horas e 2 dias de repouso semanal remunerado), artigos 1º, 6º e 10 (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm"
+  - nome: "Decreto nº 13.173/2026 (regulamenta a Emenda 141), artigo 5º: divisores 210 e 200 (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm"
+  - nome: "Portaria MTE nº 2.041/2026, compilada em 11/12/2026, artigos 5º, 10 e 11: trabalho no repouso, divisores e DSR com 2 dias (Ministério do Trabalho e Emprego)"
+    url: "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf"
   - nome: "Constituição Federal, artigo 7º, incisos XVI (adicional de 50%) e XXIX (prazo de 5 anos) (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   - nome: "CLT, artigos 58, 59, 59-A, 61, 64, 67, 73, 142 e 487, texto atualizado (Câmara dos Deputados)"
@@ -51,7 +55,7 @@ fontes:
     url: "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
 ---
 
-Para calcular a hora extra, divida o salário pelo **divisor** (220 na jornada de 44 horas semanais) e multiplique por **1,5** no adicional de 50% ou por **2** no de 100%. Depois, multiplique pelas horas do mês. Se as horas extras são **habituais**, some o **DSR**, o reflexo delas no descanso semanal. Exemplo: com salário de R$ 2.200, 10 horas extras de 50% valem **R$ 150,00**, e com o DSR de novembro de 2026, **R$ 195,65**. A calculadora faz a conta com minutos, adicional noturno, domingos e feriados, e compara com o holerite. A conta é feita no seu navegador: nada do que você digita é enviado ou guardado.
+Para calcular a hora extra, divida o salário pelo **divisor** (220 na jornada de 44 horas semanais; 210 na de 42 horas, limite desde 16/12/2026) e multiplique por **1,5** no adicional de 50% ou por **2** no de 100%. Depois, multiplique pelas horas do mês. Se as horas extras são **habituais**, some o **DSR**, o reflexo delas no descanso semanal. Exemplo: com salário de R$ 2.200, 10 horas extras de 50% valem **R$ 150,00**, e com o DSR de novembro de 2026, **R$ 195,65**. A calculadora faz a conta com minutos, adicional noturno, domingos e feriados, e compara com o holerite. A conta é feita no seu navegador: nada do que você digita é enviado ou guardado.
 
 <!-- ferramenta: calculadora-horas-extras -->
 
@@ -70,9 +74,9 @@ O divisor depende da jornada semanal. O TST chegou a ele pela conta horas por se
 | 44 horas | **220** | teses do TST |
 | 40 horas | **200** | [Súmula 431 do TST](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/26556/2012_res0185.pdf) |
 | 36 horas (6 por dia) | **180** | teses do TST |
-| 42 horas | 210 | mesma conta, sem texto oficial |
+| 42 horas | **210** | [Decreto 13.173/2026, artigo 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm) |
 
-A convenção coletiva pode fixar outro divisor. Para a etapa de 42 horas da [Emenda Constitucional 141](/artigos/fim-da-escala-6x1), que começa em 16 de dezembro de 2026, ainda não há divisor oficial.
+A convenção coletiva pode fixar outro divisor, e o menor (mais favorável) prevalece. Na etapa de 42 horas da [Emenda Constitucional 141](/artigos/fim-da-escala-6x1), em vigor desde 16 de dezembro de 2026, o divisor é 210; quando o limite cair para 40 horas, 200 ([Decreto 13.173/2026, artigo 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm)).
 
 ### Qual o valor de 1 hora de hora extra?
 
@@ -142,9 +146,17 @@ A conta usada pelas empresas e pela Justiça do Trabalho ([acórdão do TST de 2
 
 **DSR = valor das horas extras do mês ÷ dias úteis × domingos e feriados**
 
-O sábado conta como dia útil. A partir de 16/12/2026, a Constituição garante **2 dias de repouso semanal remunerado** ([Emenda Constitucional 141/2026](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm)), mas a Lei 605 ainda não diz como fica a conta do DSR com dois dias; até sair essa regra, a calculadora segue a conta de um repouso por semana e avisa isso na tela. Exemplo: novembro de 2026 tem 30 dias, 5 domingos e 2 feriados nacionais em dia de semana (2/11 e 20/11; o 15/11 cai no domingo). São 23 dias úteis e 7 de descanso. Com R$ 150,00 de horas extras: R$ 150,00 ÷ 23 × 7 = **R$ 45,65**. A calculadora conta os domingos do mês; os feriados você informa, porque os estaduais e municipais mudam de cidade para cidade.
+O sábado conta como dia útil. Exemplo: novembro de 2026 tem 30 dias, 5 domingos e 2 feriados nacionais em dia de semana (2/11 e 20/11; o 15/11 cai no domingo). São 23 dias úteis e 7 de descanso. Com R$ 150,00 de horas extras: R$ 150,00 ÷ 23 × 7 = **R$ 45,65**. A calculadora conta os domingos do mês; os feriados você informa, porque os estaduais e municipais mudam de cidade para cidade.
 
 A conta não está escrita em lei: é a prática da folha de pagamento. A convenção coletiva pode trazer outra, e alguns regimes especiais têm regra própria.
+
+### Como fica o DSR com dois dias de repouso?
+
+Desde 16/12/2026, a Constituição garante **2 dias de repouso semanal remunerado** ([Emenda Constitucional 141/2026](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm)). A conta mudou: o reflexo das horas extras habituais no repouso é **um sexto do valor delas na semana** ([Portaria MTE 2.041/2026, artigo 11, § 7º](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf)). Os dois dias, juntos, valem um dia de trabalho; o segundo dia não dobra o DSR.
+
+Exemplo: R$ 150,00 de horas extras habituais em janeiro de 2027 dão R$ 150,00 ÷ 6 = **R$ 25,00** de DSR. A calculadora usa essa conta de janeiro de 2027 em diante. Dezembro de 2026 mistura as duas regras (um repouso até o dia 15, dois a partir do dia 16), e a calculadora usa a antiga no mês inteiro, com um aviso.
+
+A portaria não diz como fica o reflexo das horas extras nos feriados com a regra nova, e por isso a calculadora não soma nada por eles. Confira a conta da empresa com o RH ou o sindicato.
 
 ### Falta sem justificativa desconta o DSR?
 
@@ -204,7 +216,7 @@ Guarde o que comprova as horas: espelho do ponto, mensagens, escalas e holerites
 
 - **Para quem:** quem tem carteira assinada e salário mensal. Domésticos e rurais podem usar o cálculo completo, com as regras noturnas próprias.
 - **Conta:** em centavos, sem arredondar a hora no meio da conta. Ela é conferida por testes contra uma conta de referência feita à parte.
-- **Regras:** as fontes citadas nesta página, revisadas em 21/10/2026; INSS e imposto de renda pelas tabelas de 2026.
+- **Regras:** as fontes citadas nesta página, revisadas em 21/10/2026 e, na regra da Emenda 141 (divisor 210 e DSR com dois repousos), em 17/12/2026; INSS e imposto de renda pelas tabelas de 2026.
 - **Fica de fora:** comissionistas (a hora extra é calculada sobre as comissões, Súmula 340 do TST), bancários (divisores próprios), tempo parcial, escalas com regra especial e cláusulas da convenção que a calculadora não conhece.
 
 O resultado é uma estimativa. O valor exato está no holerite, que segue o ponto do período e a convenção da sua categoria.

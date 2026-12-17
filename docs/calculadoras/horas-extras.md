@@ -85,7 +85,7 @@ Pesquisa de 21/10/2026 (22/10 UTC), downloads em `scratchpad/he/` e
 
 ## Pendente
 
-- **Aplicar na próxima revisão (16/12/2026, alerta de regra, prioridade):** a EC 141 foi regulamentada (Decreto nº 13.173/2026; Portarias MTE nº 2.041 e 2.141/2026, segundo a página oficial do MTE "Fim da escala 6x1"). O MTE diz: divisor 210 (42 h) e 200 (40 h); reflexo das extras habituais no descanso de 1/6 das extras da semana. Ler o decreto e as portarias no texto oficial e então trocar o aviso "a lei do DSR ainda não diz como fica" pela regra, ajustar a conta do DSR de dez/2026 em diante e a FAQ do sábado (teste novo antes).
+- **Aplicado em 17/12/2026** (Decreto 13.173/2026 no Planalto e Portaria MTE 2.041/2026 compilada em 11/12/2026, PDF do MTE, lidos no texto oficial): divisor 210 oficial (art. 5º do decreto; art. 10, § 1º, da portaria); DSR das extras habituais = 1/6 de jan/2027 em diante (art. 11, § 7º), com dezembro de 2026 na regra antiga e aviso de transição; FAQ do sábado com o trabalho no dia de repouso em dobro salvo folga na mesma semana (art. 5º, § 6º); seção nova "Como fica o DSR com dois dias de repouso?"; 4 testes novos no motor antes da mudança. Nota original: **Aplicar na próxima revisão (16/12/2026, alerta de regra, prioridade):** a EC 141 foi regulamentada (Decreto nº 13.173/2026; Portarias MTE nº 2.041 e 2.141/2026, segundo a página oficial do MTE "Fim da escala 6x1"). O MTE diz: divisor 210 (42 h) e 200 (40 h); reflexo das extras habituais no descanso de 1/6 das extras da semana. Ler o decreto e as portarias no texto oficial e então trocar o aviso "a lei do DSR ainda não diz como fica" pela regra, ajustar a conta do DSR de dez/2026 em diante e a FAQ do sábado (teste novo antes).
 
 - **Auditoria de 14/12/2026 (não mexidos):**
   - **DSR com 2 dias de repouso (EC 141/2026, art. 7º, XV, em vigor em 16/12/2026, lido no
@@ -166,3 +166,15 @@ extras 2026", "calculadora de horas extras com minutos", "calculadora de
 horas extras com dsr", "como calcular hora extra com minutos", "quanto vale 30
 minutos de hora extra", "dsr sobre horas extras", "dsr sobre horas extras como
 calcular". Revisar em 16/12/2026 (42 horas) e na tabela de INSS e IR de 2027.
+
+## Pendente (17/12/2026)
+
+- **Reflexo das horas extras nos feriados com a regra nova:** a Portaria MTE 2.041/2026 fala só do
+  repouso semanal (art. 11, § 7º: 1/6 da semana) e diz que repouso e feriado no mesmo dia não pagam
+  em dobro (art. 12, § 3º), mas não diz quanto vale o reflexo no feriado em dia de semana. A
+  calculadora não soma nada por feriado de jan/2027 em diante e avisa. Opções para o Renato: (a)
+  manter assim até sair nota técnica ou decisão; (b) somar 1/6 por feriado em dia de semana (analogia,
+  sem fonte); (c) deixar o usuário digitar o valor. Recomendo (a). Pista: notas técnicas e perguntas
+  frequentes do MTE na página "Fim da escala 6x1".
+- **Dezembro de 2026:** a calculadora usa a regra antiga no mês inteiro (aviso na tela). Separar por
+  semana exigiria o ponto semanal; reavaliar se aparecer dúvida no Search Console.

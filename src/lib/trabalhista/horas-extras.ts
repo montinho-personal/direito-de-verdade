@@ -14,7 +14,13 @@
 //   25%, sem hora reduzida na lei (Lei 5.889/1973, art. 7º).
 // - DSR: as horas extras habituais entram no descanso (Lei 605/1949, art. 7º; Decreto
 //   10.854/2021, art. 157; Súmula 172). A conta (horas extras ÷ dias úteis × domingos e
-//   feriados) é a da prática, descrita pelo TST, sem fórmula em norma.
+//   feriados) é a da prática, descrita pelo TST, sem fórmula em norma. A partir de 16/12/2026
+//   (EC 141: 2 dias de repouso), a Portaria MTE 2.041/2026, art. 11, § 7º, fixa o reflexo em
+//   1/6 do valor das horas extras habituais da semana: de janeiro de 2027 em diante, a conta é
+//   horas extras ÷ 6. A portaria não diz como as horas extras refletem no feriado, então o
+//   feriado não entra nessa conta (a tela avisa). Dezembro de 2026 tem as duas regras no mesmo
+//   mês: segue a antiga, com aviso.
+// - Divisor 210 (42 h) e 200 (40 h): Decreto 13.173/2026, art. 5º.
 // - Reflexos (13º, férias + 1/3, FGTS): Súmulas 45 e 63; CLT, art. 142, § 5º. Pela OJ 394
 //   (redação de 20/03/2023), o DSR das horas extras também reflete nessas verbas, mas só
 //   para horas trabalhadas a partir de 20/03/2023; antes disso, só as horas extras.
@@ -37,7 +43,8 @@ export const HORAS_EXTRAS_2026 = {
     rural: { adicionalPorMil: 250, horaReduzida: false },
   },
   // Divisores que aparecem em súmula ou tese do TST
-  divisoresOficiais: { 44: 220, 40: 200, 36: 180 } as Record<number, number>,
+  // 42 → 210 e 40 → 200: Decreto 13.173/2026, art. 5º (revisão de 17/12/2026)
+  divisoresOficiais: { 44: 220, 42: 210, 40: 200, 36: 180 } as Record<number, number>,
 } as const;
 
 export type Regime = keyof typeof HORAS_EXTRAS_2026.noturno;
@@ -125,6 +132,11 @@ export type ResultadoDasHorasExtras = {
   minutosTotais: number;
   horasExtras: number;
   dsr: number;
+  // Regra do DSR: "antiga" (÷ dias úteis × repousos), "ec141" (1/6, Portaria MTE 2.041/2026)
+  // ou "transicao" (dezembro de 2026, que segue a antiga)
+  regraDoDsr: "antiga" | "ec141" | "transicao";
+  // Horas extras habituais: o DSR entra na conta (em qualquer regra)
+  comDsr: boolean;
   diasUteis: number | null;
   repousos: number | null;
   total: number;
@@ -197,7 +209,12 @@ export function calcularHorasExtras(entrada: EntradaDasHorasExtras): ResultadoDa
   });
 
   const horasExtras = linhas.reduce((s, l) => s + l.valor, 0);
-  const valorDoDsr = dsr ? dividirArredondando(horasExtras * dsr.repousos, dsr.diasUteis) : 0;
+  const regraDoDsr = regraDoDsrDoMes(entrada.referencia);
+  const valorDoDsr = !dsr
+    ? 0
+    : regraDoDsr === "ec141"
+      ? dividirArredondando(horasExtras, 6)
+      : dividirArredondando(horasExtras * dsr.repousos, dsr.diasUteis);
   const total = horasExtras + valorDoDsr;
 
   const regra = regraDaOj394(entrada.referencia);
@@ -213,8 +230,10 @@ export function calcularHorasExtras(entrada: EntradaDasHorasExtras): ResultadoDa
     minutosTotais: linhas.reduce((s, l) => s + l.minutos, 0),
     horasExtras,
     dsr: valorDoDsr,
-    diasUteis: dsr?.diasUteis ?? null,
-    repousos: dsr?.repousos ?? null,
+    regraDoDsr,
+    comDsr: Boolean(dsr),
+    diasUteis: dsr && regraDoDsr !== "ec141" ? dsr.diasUteis : null,
+    repousos: dsr && regraDoDsr !== "ec141" ? dsr.repousos : null,
     total,
     reflexos: {
       regra,
@@ -225,6 +244,15 @@ export function calcularHorasExtras(entrada: EntradaDasHorasExtras): ResultadoDa
       fgts: dividirArredondando(baseMensal * P.fgtsPorMil, 1000),
     },
   };
+}
+
+// EC 141 em vigor em 16/12/2026. Sem mês informado, a conta antiga (a tela sempre informa o mês)
+function regraDoDsrDoMes(referencia?: { ano: number; mes: number }): ResultadoDasHorasExtras["regraDoDsr"] {
+  if (!referencia) return "antiga";
+  const n = referencia.ano * 12 + referencia.mes;
+  if (n < 2026 * 12 + 12) return "antiga";
+  if (n === 2026 * 12 + 12) return "transicao";
+  return "ec141";
 }
 
 // Sem mês informado, vale a regra atual
@@ -280,7 +308,7 @@ export type ResultadoDaConferencia = {
 const TOLERANCIA = 100;
 
 export function conferirHolerite(r: ResultadoDasHorasExtras, pago: EntradaDaConferencia): ResultadoDaConferencia {
-  const dsrConferido = pago.pagoDsr != null && r.diasUteis != null;
+  const dsrConferido = pago.pagoDsr != null && r.comDsr;
   // Sem DSR separado no holerite, compara as horas extras com as horas extras; com DSR,
   // o total com o total
   const calculado = dsrConferido ? r.total : r.horasExtras;

@@ -59,10 +59,11 @@ test("ler horas com minutos", () => {
   assert.deepEqual([formatarHoras(90), formatarHoras(45), formatarHoras(120)], ["1h30", "45 min", "2h"]);
 });
 
-test("divisor pela jornada: 44 → 220, 40 → 200, 36 → 180, 42 → 210 (sem texto oficial)", () => {
+// 42 → 210 passou a ser oficial com o Decreto 13.173/2026, art. 5º (revisão de 17/12/2026)
+test("divisor pela jornada: 44 → 220, 40 → 200, 36 → 180, 42 → 210", () => {
   assert.deepEqual([44, 40, 36, 42, 30].map(divisorSugerido), [220, 200, 180, 210, 150]);
   assert.equal(divisorEhOficial(44, 220), true);
-  assert.equal(divisorEhOficial(42, 210), false);
+  assert.equal(divisorEhOficial(30, 150), false);
 });
 
 test("dias úteis e repousos: novembro de 2026 com 2 feriados em dia útil", () => {
@@ -123,4 +124,50 @@ test("adicional acima de 300% tem mensagem própria (não fala do mínimo)", () 
   assert.equal(r.ok, false);
   const m = r.erros.find((e) => e.campo === "adicional").mensagem;
   assert.doesNotMatch(m, /mínimo/);
+});
+
+// Revisão de 17/12/2026: EC 141 regulamentada. Decreto 13.173/2026, art. 5º: divisor 210 (42 h)
+// e 200 (40 h). Portaria MTE 2.041/2026, art. 11, § 7º: a partir de 16/12/2026, o reflexo das
+// horas extras habituais no repouso de 2 dias é 1/6 do valor das horas extras da semana.
+test("divisor 210 da etapa de 42 horas é oficial (Decreto 13.173/2026, art. 5º, I)", () => {
+  assert.equal(divisorEhOficial(42, 210), true);
+  assert.equal(divisorEhOficial(40, 200), true);
+});
+
+test("DSR de 2027 em diante: 1/6 das horas extras (Portaria MTE 2.041/2026, art. 11, § 7º)", () => {
+  // R$ 2.100,00 ÷ 210 = R$ 10,00; 10 h a 50% = R$ 150,00; DSR = 150 ÷ 6 = R$ 25,00
+  const r = calcularHorasExtras({
+    salario: 210000,
+    divisor: 210,
+    lancamentos: [{ minutos: 600, adicionalPorMil: 500 }],
+    dsr: { diasUteis: 25, repousos: 6 },
+    referencia: { ano: 2027, mes: 1 },
+  });
+  assert.equal(r.ok, true);
+  assert.equal(r.horasExtras, 15000);
+  assert.equal(r.dsr, 2500);
+  assert.equal(r.regraDoDsr, "ec141");
+});
+
+test("DSR de novembro de 2026 continua pela conta antiga (÷ dias úteis × repousos)", () => {
+  const r = calcularHorasExtras({
+    salario: 220000,
+    divisor: 220,
+    lancamentos: [{ minutos: 600, adicionalPorMil: 500 }],
+    dsr: { diasUteis: 24, repousos: 6 },
+    referencia: { ano: 2026, mes: 11 },
+  });
+  assert.equal(r.dsr, 3750);
+  assert.equal(r.regraDoDsr, "antiga");
+});
+
+test("dezembro de 2026 é mês de transição do DSR", () => {
+  const r = calcularHorasExtras({
+    salario: 220000,
+    divisor: 220,
+    lancamentos: [{ minutos: 600, adicionalPorMil: 500 }],
+    dsr: { diasUteis: 26, repousos: 5 },
+    referencia: { ano: 2026, mes: 12 },
+  });
+  assert.equal(r.regraDoDsr, "transicao");
 });
