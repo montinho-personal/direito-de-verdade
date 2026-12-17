@@ -4,7 +4,7 @@ tituloSeo: "Calculadora 13º salário 2026: líquido da 1ª e da 2ª parcela"
 descricao: "Calculadora do 13º salário 2026: veja o líquido da 1ª e da 2ª parcela, com INSS e imposto de renda, proporcional e horas extras, e confira o que a empresa pagou."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-12-05
+atualizadoEm: 2026-12-17
 faq:
   - pergunta: "Como saber quanto vou receber de 13º salário?"
     resposta: "Use a calculadora no topo desta página com o seu salário bruto, os meses trabalhados em 2026 e, se tiver, a média de horas extras e comissões. O valor exato de cada parcela aparece no holerite (contracheque) que a empresa entrega no pagamento. Para aposentados e pensionistas do INSS a conta e as datas são outras: veja [o 13º dos aposentados em 2026](/artigos/13-salario#13o-dos-aposentados-e-pensionistas-do-inss-em-2026)."
@@ -117,7 +117,7 @@ Exemplo: salário de R$ 3.000 e média de R$ 500 em horas extras dão R$ 3.500 d
 
 ## Quanto muda meu 13º se meu salário aumentar?
 
-O 13º é calculado sobre o **salário de dezembro** ([Decreto nº 10.854/2021, artigo 76](https://www.in.gov.br/web/dou/-/decreto-n-10.854-de-10-de-novembro-de-2021-359085615)). Um aumento que começa até dezembro muda o 13º inteiro, e não só os meses depois dele. Já a 1ª parcela usa o salário do mês anterior ao pagamento: se o aumento veio depois dela, a diferença entra na 2ª. Quem ganhava R$ 3.000 e passou a R$ 3.300 em novembro, por exemplo, recebe R$ 1.500 na 1ª parcela e R$ 1.515,40 na 2ª.
+O 13º é calculado sobre o **salário de dezembro** ([Decreto nº 10.854/2021, artigo 76](https://www.in.gov.br/web/dou/-/decreto-n-10.854-de-10-de-novembro-de-2021-359085615)). Um aumento que começa até dezembro muda o 13º inteiro, e não só os meses depois dele. Já a 1ª parcela usa o salário do mês anterior ao pagamento: se o aumento começou no mês do pagamento ou depois, a diferença entra na 2ª. Quem ganhava R$ 3.000 e passou a R$ 3.300 em novembro, por exemplo, recebe R$ 1.500 na 1ª parcela e R$ 1.515,40 na 2ª.
 
 <!-- ferramenta: comparador-13 -->
 

@@ -12,7 +12,12 @@ const TOLERANCIA = 100;
 // Dicas de onde achar cada valor no holerite (auditoria de 05/12/2026)
 const LINHAS: { chave: string; nome: string; dica: string; estimar: (r: ResultadoDo13) => number }[] = [
   { chave: "bruto", nome: "13º bruto", dica: "O valor cheio do 13º, antes dos descontos.", estimar: (r) => r.bruto },
-  { chave: "primeira", nome: "1ª parcela", dica: "O valor recebido na 1ª parcela, que não tem descontos.", estimar: (r) => r.primeira.valor },
+  {
+    chave: "primeira",
+    nome: "1ª parcela",
+    dica: "O valor recebido na 1ª parcela, que não tem descontos. Recebeu o 13º de uma vez só? Digite 0 aqui e o líquido no campo da 2ª parcela.",
+    estimar: (r) => r.primeira.valor,
+  },
   {
     chave: "segunda",
     nome: "2ª parcela (líquida)",
@@ -42,14 +47,31 @@ export function Conferir13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
     r && entrada && primeiraLida.tipo === "valido" ? calcular13({ ...entrada, adiantamentoRecebido: primeiraLida.centavos }) : null;
   const r2 = comPrimeira?.ok ? comPrimeira : r;
 
+  // A estimativa da 1ª é a da conta, não a "1ª parcela já recebida" digitada na
+  // calculadora: senão ela compara dois números digitados (auditoria de 17/12/2026)
+  const semInformada = r && entrada && entrada.adiantamentoRecebido != null ? calcular13({ ...entrada, adiantamentoRecebido: undefined }) : null;
+  const rPrimeira = semInformada?.ok ? semInformada : r;
+  // Na saída no ano, a "2ª parcela" é o 13º da rescisão (Decreto 10.854, art. 82)
+  const saiu = Boolean(r?.saiuNoAno);
   const linhas = r
     ? LINHAS.map((l) => {
         const leitura = lerReais(valores[l.chave] ?? "");
-        const estimado = l.chave === "segunda" && r2 ? l.estimar(r2) : l.estimar(r);
-        return { ...l, estimado, leitura, empresa: leitura.tipo === "valido" ? leitura.centavos : null };
+        const estimado =
+          l.chave === "segunda" && r2 ? l.estimar(r2) : l.chave === "primeira" && rPrimeira ? l.estimar(rPrimeira) : l.estimar(r);
+        const nome = saiu && l.chave === "segunda" ? "13º da rescisão (líquido)" : l.nome;
+        const dica = !saiu
+          ? l.dica
+          : l.chave === "segunda"
+            ? "O líquido do 13º no termo de rescisão (TRCT), já sem a 1ª parcela adiantada."
+            : l.chave === "inss" || l.chave === "irrf"
+              ? "Vem descontado no 13º do termo de rescisão."
+              : l.dica;
+        return { ...l, nome, dica, estimado, leitura, empresa: leitura.tipo === "valido" ? leitura.centavos : null };
       })
     : [];
-  const comparadas = linhas.filter((l) => l.empresa !== null);
+  // 1ª parcela 0 é pagamento em parcela única: a conferência fica toda na 2ª (auditoria de 17/12/2026)
+  const parcelaUnica = linhas.some((l) => l.chave === "primeira" && l.empresa === 0);
+  const comparadas = linhas.filter((l) => l.empresa !== null && !(l.chave === "primeira" && l.empresa === 0));
   const diferentes = comparadas.filter((l) => Math.abs((l.empresa ?? 0) - l.estimado) > TOLERANCIA);
   // Campo com erro: não dá para dizer que os valores conferem (auditoria de 05/12/2026)
   const comErro = linhas.filter((l) => l.leitura.tipo === "invalido").length;
@@ -100,6 +122,9 @@ export function Conferir13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
             {comparadas.length ? (
               <div className="space-y-4">
                 {/* Rola para o lado no celular em vez de cortar a diferença (auditoria de 05/12/2026) */}
+                <p className="text-xs text-muted sm:hidden" aria-hidden="true">
+                  Arraste a tabela para o lado para ver a diferença →
+                </p>
                 <div
                   className="overflow-x-auto rounded-xl border border-border bg-white"
                   tabIndex={0}
@@ -134,6 +159,10 @@ export function Conferir13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                     </tbody>
                   </table>
                 </div>
+                <p className="text-xs leading-5 text-muted">
+                  Diferença = valor da empresa − estimativa: &quot;+&quot; quer dizer que a empresa pagou ou descontou mais.
+                  {parcelaUnica && " 1ª parcela 0: a conferência considera o 13º pago de uma vez só e compara tudo na 2ª parcela."}
+                </p>
                 {diferentes.length ? (
                   <div className="rounded-xl border border-border bg-white px-4 py-4 text-sm leading-6">
                     <p className="font-medium">
@@ -145,6 +174,7 @@ export function Conferir13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                       <li>média de horas extras, comissões e adicionais calculada com outros meses;</li>
                       <li>meses que a empresa contou de outro jeito (admissão, faltas, afastamentos);</li>
                       <li>1ª parcela paga em outro mês, nas férias ou com outro salário;</li>
+                      <li>13º pago de uma vez só (digite 0 na 1ª parcela e o líquido na 2ª);</li>
                       <li>dependentes, pensão ou previdência complementar informados de outro jeito;</li>
                       <li>regras da convenção coletiva da categoria.</li>
                     </ul>

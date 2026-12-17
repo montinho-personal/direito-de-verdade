@@ -56,6 +56,21 @@ R$ 5.358,49, imposto pela tabela R$ 564,85, redução 978,62 − 0,133145 ×
 
 ## Pendente
 
+- **1ª parcela de quem sai do emprego depois de recebê-la (auditoria de 17/12/2026, para o Renato):**
+  o motor usa o proporcional do Decreto 10.854, art. 78, § 4º (ex.: saída em 10/12, 1ª em
+  novembro, salário R$ 3.000: 1ª = 3.000 × 11/24 = R$ 1.375). O perito lê que, na data do
+  pagamento, a pessoa estava à disposição em todos os meses até ali, e então vale o caput
+  (metade do salário do mês anterior: R$ 1.500). O texto do § 4º ("durante este, não permanecer à
+  disposição durante todos os meses") admite as duas leituras; o líquido total não muda, só a
+  divisão entre a 1ª e o 13º da rescisão. O campo "1ª parcela já recebida" resolve caso a caso.
+  Opções: (a) manter; (b) usar o caput quando a saída é depois do mês do pagamento. Sem fonte que
+  decida, não mexi.
+- **1ª parcela com faltas (auditoria de 17/12/2026):** a estimativa supõe que os meses perdidos
+  vieram depois do pagamento; se vieram antes, a 1ª certa é menor (art. 78, § 4º). Só a linha da
+  1ª pode acusar diferença; a 2ª se ajusta com a 1ª digitada. Mantido como estimativa.
+- **Art. 78, § 1º ("soma dos valores variáveis"):** o motor usa a média dos meses até o anterior
+  ao pagamento; é a leitura que fecha com "metade", mas é interpretação.
+
 
 - **Auditoria de 11/12/2026 (sem fonte que decida, avisar o Renato):**
   - 1ª parcela de quem foi admitido entre 02/01 e 17/01: a calculadora conta 12/12 ("ano todo") e
