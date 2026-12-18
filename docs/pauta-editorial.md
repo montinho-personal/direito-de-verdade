@@ -860,7 +860,7 @@ texto oficial (Planalto e DOU).
 - **Aplicado em 17/12/2026** (divisor 210, DSR 1/6 de jan/2027 em diante, FAQ do sábado; feriado sem regra ficou como pendente no doc). **Revisar `/calculadoras/horas-extras`:** a conta do DSR com 2 repousos (hoje a tela avisa que
   "a lei do DSR ainda não diz como fica" — deixou de ser verdade), o divisor 210 como padrão para
   dez/2026 em diante e a FAQ do sábado. Doc: Pendente da auditoria de 14/12.
-- **Revisar `/artigos/fim-da-escala-6x1`** (já marcado para 16/12/2026): regulamentação, etapa em
+- **Aplicado em 18/12/2026** (regulamentação pelo decreto e pela portaria; STF fora por falta de segunda fonte). **Revisar `/artigos/fim-da-escala-6x1`** (já marcado para 16/12/2026): regulamentação, etapa em
   vigor, 8h24 por dia (o MTE exige acordo ou convenção; liminar do STF admite sem adicional),
   quem recebe por hora, rodízio de domingos.
 - **Revisar `/artigos/horas-extras-banco-de-horas`:** limite semanal de 42 horas e banco de horas
