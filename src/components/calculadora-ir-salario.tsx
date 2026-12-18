@@ -267,7 +267,7 @@ function MemoriaDeCalculo({
         <li>
           <strong>INSS por faixa</strong> (cada alíquota vale só para a parte do salário dentro da faixa):
           <ul className="mt-1 space-y-0.5">
-            {faixasQueFecham(r).map((faixa) => (
+            {r.inss.faixas.map((faixa) => (
               <li key={faixa.de} className="tabular-nums">
                 {percentualPorMil(faixa.aliquotaPorMil)} sobre {reais(faixa.ate - faixa.de)} (de{" "}
                 {reais(faixa.de === 0 ? 0 : faixa.de + 1)} a {reais(faixa.ate)}) = {reais(faixa.valor)}
@@ -277,6 +277,8 @@ function MemoriaDeCalculo({
         </li>
         <li>
           <strong>INSS total:</strong> {reais(r.inss.total)}
+          {r.inss.faixas.reduce((t, f) => t + f.valor, 0) !== r.inss.total &&
+            " (a soma exata das faixas, arredondada uma vez no fim; por isso fica 1 centavo diferente da soma das linhas acima)"}
           {r.inss.acimaDoTeto && " (o salário passa do teto do INSS, então a contribuição para no valor máximo)"}
         </li>
         <li>
@@ -313,11 +315,13 @@ function MemoriaDeCalculo({
         <li>
           <strong>Redução de 2026 (Lei 15.270/2025):</strong>{" "}
           {ir.tipoDeReducao === "isencao" &&
-            `salário de até R$ 5.000, então a redução zera o imposto: − ${reais(ir.reducao)}.`}
+            (ir.reducao === 0
+              ? "salário de até R$ 5.000, mas o imposto da tabela já é zero: não há o que reduzir."
+              : `salário de até R$ 5.000, então a redução zera o imposto: − ${reais(ir.reducao)}.`)}
           {ir.tipoDeReducao === "parcial" &&
             (ir.reducao === ir.impostoPelaTabela
               ? `salário entre R$ 5.000,01 e R$ 7.350: a fórmula R$ 978,62 − 0,133145 × ${reais(r.bruto)} passa do imposto da tabela, então a redução fica limitada a ele (Lei 9.250/1995, art. 3º-A, § 1º): − ${reais(ir.reducao)}.`
-              : `salário entre R$ 5.000,01 e R$ 7.350: R$ 978,62 − 0,133145 × ${reais(r.bruto)} = − ${reais(ir.reducao)}.`)}
+              : `salário entre R$ 5.000,01 e R$ 7.350: R$ 978,62 − 0,133145 × ${reais(r.bruto)} = ${reais(ir.reducao)}, que sai do imposto.`)}
           {ir.tipoDeReducao === "nenhuma" && "salário acima de R$ 7.350, sem redução."} A
           redução olha o salário bruto, não a base.
         </li>
@@ -361,12 +365,5 @@ function resumoEmTexto(r: ResultadoDoSalario) {
   ].join("\n");
 }
 
-// O INSS total é a soma exata das faixas, arredondada uma vez; cada faixa arredondada à
-// parte pode somar 1 centavo a mais ou a menos. Para a memória de cálculo fechar com o
-// total, a diferença vai para a última faixa (auditoria de 27/11/2026).
-function faixasQueFecham(r: ResultadoDoSalario) {
-  const faixas = r.inss.faixas.map((f) => ({ ...f }));
-  const soma = faixas.reduce((total, f) => total + f.valor, 0);
-  if (faixas.length) faixas[faixas.length - 1].valor += r.inss.total - soma;
-  return faixas;
-}
+// Cada faixa aparece com a própria conta; o total é a soma exata arredondada uma vez. Antes a
+// diferença ia para a última faixa e mostrava contas erradas, como "-R$ 0,01" (auditoria de 18/12/2026).

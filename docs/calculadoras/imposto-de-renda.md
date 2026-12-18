@@ -35,6 +35,14 @@ da Receita (R$ 179,75), mas o exemplo usa o INSS de 2025.
 
 ## Pendente
 
+- **Fronteira do art. 67 da Lei 9.430/1996 (auditoria de 18/12/2026):** em R$ 5.027,94 a conta dá
+  IR de R$ 10,01 (exato 10,0016), retido; uma folha que arredonde a redução 1 centavo diferente
+  chega a R$ 10,00 e não retém, e a conferência mostra "holerite menor em R$ 10,01". A lista de
+  causas já cita o art. 67. Não mexi: tratar como "confere" seria regra sem fonte.
+- **Comparador sem pensão alimentícia (auditoria de 18/12/2026, para o Renato):** a pensão reduz o
+  IR (Lei 9.250/1995, art. 4º, II) e o comparador não tem o campo; hoje há uma nota mandando usar a
+  calculadora principal. Opções: (a) manter a nota; (b) campo de pensão no comparador.
+
 - **Auditoria de 12/12/2026 (baixo, sem conta errada):**
   - "Não deu para copiar... selecione o resumo": o resumo não aparece na página (componente compartilhado `Compartilhar`; vale para todas as calculadoras);
   - valores da lei escritos no texto do componente (R$ 2.428,80, R$ 5.000, R$ 978,62, 0,133145): trocar por `parametros-2026.ts` antes das tabelas de 2027;

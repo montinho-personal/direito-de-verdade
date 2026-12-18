@@ -241,6 +241,7 @@ export function compararSalarios(
     diferencaInss: n.inss.total - a.inss.total,
     diferencaIrrf: n.irrfRetido - a.irrfRetido,
     percentualQueFicaPorMil:
-      aumentoBruto > 0 ? dividirArredondando(Math.max(0, aumentoLiquido) * 1000, aumentoBruto) : null,
+      // Com o líquido caindo (IR que volta a ser retido, Lei 9.430, art. 67), não há "quanto fica"
+      aumentoBruto > 0 && aumentoLiquido >= 0 ? dividirArredondando(aumentoLiquido * 1000, aumentoBruto) : null,
   };
 }

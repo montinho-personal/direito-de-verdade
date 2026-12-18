@@ -153,3 +153,13 @@ test("salário: imposto de até R$ 10,00 não é retido (Lei 9.430/1996, art. 67
   const s = calcularSalario({ salario: c(7000) });
   assert.equal(s.irrfRetido, s.irrf.imposto);
 });
+
+// Auditoria de 18/12/2026: 1 centavo de aumento faz o IR passar de R$ 10,00 e voltar a ser
+// retido (Lei 9.430/1996, art. 67); o líquido cai e o "quanto fica" não pode virar 0%
+test("aumento que faz o líquido cair: sem percentual que fica", () => {
+  const r = compararSalarios({ salario: 502793 }, { salario: 502794 });
+  assert.equal(r.aumentoBruto, 1);
+  assert.equal(r.atual.irrfRetido, 0);
+  assert.ok(r.aumentoLiquido < 0);
+  assert.equal(r.percentualQueFicaPorMil, null);
+});

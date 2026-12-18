@@ -38,8 +38,19 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
         : leituras.bruto.tipo === "valido" && leituras.bruto.centavos === 0
           ? "O total de vencimentos precisa ser maior que zero."
           : undefined,
-    inss: leituras.inss.tipo === "invalido" ? leituras.inss.mensagem : undefined,
-    ir: leituras.ir.tipo === "invalido" ? leituras.ir.mensagem : undefined,
+    // Desconto maior que o salário não é de um holerite comum (auditoria de 18/12/2026)
+    inss:
+      leituras.inss.tipo === "invalido"
+        ? leituras.inss.mensagem
+        : centavosDe("bruto") > 0 && centavosDe("inss") > centavosDe("bruto")
+          ? "O INSS não pode ser maior que o total de vencimentos. Confira o valor."
+          : undefined,
+    ir:
+      leituras.ir.tipo === "invalido"
+        ? leituras.ir.mensagem
+        : centavosDe("bruto") > 0 && centavosDe("ir") > centavosDe("bruto")
+          ? "O imposto de renda não pode ser maior que o total de vencimentos. Confira o valor."
+          : undefined,
     pensao:
       leituras.pensao.tipo === "invalido"
         ? leituras.pensao.mensagem
@@ -204,6 +215,9 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
             </div>
             <p className="text-xs text-muted sm:hidden" aria-hidden="true">
               Arraste a tabela para o lado para ver a coluna Diferença.
+            </p>
+            <p className="text-xs leading-5 text-muted">
+              Diferença = holerite − estimativa: &quot;+&quot; quer dizer que o holerite desconta mais que a conta.
             </p>
             {temDiferenca ? (
               <div className="rounded-xl border border-border bg-white px-4 py-4 text-sm leading-6">

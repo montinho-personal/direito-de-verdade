@@ -45,8 +45,12 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
   const erroDoValor =
     leituraDoValor.tipo === "invalido"
       ? modo === "percentual"
-        ? "Digite só o número do percentual, com vírgula para as casas decimais (ex.: 10 ou 10,5)."
-        : leituraDoValor.mensagem
+        ? valor.trim().startsWith("-")
+          ? "Digite o aumento sem sinal. Para simular uma redução, use a opção Novo salário."
+          : "Digite só o número do percentual, com até 2 casas depois da vírgula (ex.: 10 ou 10,5)."
+        : valor.trim().startsWith("-")
+          ? "Digite o aumento sem sinal. Para simular uma redução, use a opção Novo salário."
+          : leituraDoValor.mensagem
       : modo === "novo" && leituraDoValor.tipo === "valido" && leituraDoValor.centavos === 0
         ? "O novo salário precisa ser maior que zero."
         : novoEmCentavos !== null && novoEmCentavos > MAXIMO_EM_CENTAVOS
@@ -68,13 +72,27 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
       ? comErro === 1
         ? "Corrija o campo marcado com erro para comparar."
         : `Corrija os ${comErro} campos marcados com erro para comparar.`
-      : "Digite o salário atual e o aumento para ver quanto sobra de verdade.";
+      : modo === "novo"
+        ? "Digite o salário atual e o novo salário para ver quanto sobra de verdade."
+        : "Digite o salário atual e o aumento para ver quanto sobra de verdade.";
   const mudanca = (diferenca: number, nome: string) =>
     diferenca === 0
       ? `${nome} não muda`
       : `${nome} ${diferenca > 0 ? "sobe" : "cai"} ${reais(Math.abs(diferenca))}`;
+  // Aumento que faz o líquido cair: o IR passa de R$ 10,00 e volta a ser retido (Lei 9.430/1996,
+  // art. 67; auditoria de 18/12/2026)
+  const liquidoCai = Boolean(comparacao && comparacao.aumentoBruto > 0 && comparacao.aumentoLiquido < 0);
+  // IR de até R$ 10,00 no mês: devido, mas não retido (acerto na declaração anual)
+  const irNaoRetido = Boolean(
+    comparacao &&
+      [comparacao.atual, comparacao.novo].some((r) => r.irrf.imposto > 0 && r.irrfRetido === 0),
+  );
   const resumo = comparacao
-    ? comparacao.aumentoBruto > 0
+    ? liquidoCai
+      ? `Com esse aumento bruto de ${reais(comparacao.aumentoBruto)}, o líquido cai ${reais(Math.abs(comparacao.aumentoLiquido))} por mês.`
+      : comparacao.aumentoBruto > 0 && comparacao.aumentoLiquido === 0
+        ? `O aumento bruto de ${reais(comparacao.aumentoBruto)} não muda o salário líquido.`
+        : comparacao.aumentoBruto > 0
       ? `Ganho líquido de ${reais(comparacao.aumentoLiquido)} por mês, de um aumento bruto de ${reais(comparacao.aumentoBruto)}.`
       : comparacao.aumentoBruto === 0
         ? `Sem aumento: o salário líquido continua ${reais(comparacao.atual.liquido)} por mês.`
@@ -152,7 +170,16 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
         {comparacao ? (
           <div className="space-y-4">
             <p className="rounded-xl border border-border bg-white px-4 py-4 text-base">
-              {comparacao.aumentoBruto > 0 ? (
+              {liquidoCai ? (
+                <>
+                  Com esse aumento bruto de <span className="tabular-nums">{reais(comparacao.aumentoBruto)}</span>, o
+                  líquido <strong>cai</strong>{" "}
+                  <strong className="tabular-nums">{reais(Math.abs(comparacao.aumentoLiquido))} por mês</strong>: o
+                  imposto de renda do mês passa de R$ 10,00 e volta a ser descontado (Lei 9.430/1996, art. 67).
+                </>
+              ) : comparacao.aumentoBruto > 0 && comparacao.aumentoLiquido === 0 ? (
+                <>{resumo}</>
+              ) : comparacao.aumentoBruto > 0 ? (
                 <>
                   Seu ganho líquido real seria de{" "}
                   <strong className="tabular-nums">{reais(comparacao.aumentoLiquido)} por mês</strong>,
@@ -176,6 +203,9 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
                     " Redução de salário só é permitida por convenção ou acordo coletivo (Constituição, art. 7º, VI)."}
                 </>
               )}
+            </p>
+            <p className="text-xs text-muted sm:hidden" aria-hidden="true">
+              Arraste a tabela para o lado para ver a coluna Novo →
             </p>
             <div
               tabIndex={0}
@@ -222,6 +252,12 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
                   {mudanca(comparacao.diferencaInss, "O INSS")} e{" "}
                   {mudanca(comparacao.diferencaIrrf, "o imposto de renda")}.
                 </li>
+                {irNaoRetido && (
+                  <li>
+                    Imposto de renda de até R$ 10,00 no mês não é descontado (Lei 9.430/1996, art. 67), mas
+                    continua devido e entra no acerto da declaração anual.
+                  </li>
+                )}
               </ul>
             )}
           </div>
@@ -235,6 +271,10 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
         </p>
       </div>
 
+      <p className="mt-4 text-xs leading-5 text-muted">
+        O comparador não considera pensão alimentícia, que reduz o imposto de renda: com pensão, use a
+        calculadora do começo da página para cada salário.
+      </p>
       <NotaDaEstimativa />
     </section>
   );

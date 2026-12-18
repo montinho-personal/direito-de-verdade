@@ -4,7 +4,7 @@ tituloSeo: "Calculadora imposto de renda 2026: salário mensal e CLT"
 descricao: "Calculadora de imposto de renda 2026: digite o salário e veja o IR do mês com a isenção até R$ 5 mil, o INSS e o salário líquido. Grátis e sem cadastro."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-12-06
+atualizadoEm: 2026-12-18
 faq:
   - pergunta: "Quem ganha até R$ 5 mil paga imposto de renda em 2026?"
     resposta: "Não. Desde janeiro de 2026, a redução da Lei nº 15.270/2025 zera o imposto de quem tem até R$ 5.000 de salário bruto por mês. Veja como funciona [a isenção do imposto de renda até R$ 5 mil](/artigos/isencao-imposto-de-renda-5-mil)."
@@ -106,10 +106,10 @@ Esta calculadora é para **salário de quem tem carteira assinada (CLT)**: ela d
 ## Como calculamos
 
 - **Regras de 2026:** tabela do INSS da [Portaria Interministerial MPS/MF nº 13/2026](https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal), tabela mensal do imposto de renda, dedução por dependente e desconto simplificado da [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026) e redução da Lei nº 15.270/2025 ([Lei nº 9.250/1995, artigos 3º-A e 4º](https://www2.camara.leg.br/legin/fed/lei/1995/lei-9250-26-dezembro-1995-362566-normaatualizada-pl.pdf)).
-- **Última revisão:** 19 de outubro de 2026, com os valores conferidos nas fontes oficiais e testados com os cinco [exemplos da Receita](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/exemplos-de-aplicacao-da-lei-15-270-2025).
-- **O que a conta cobre:** salário mensal de quem tem carteira assinada, com horas extras, adicionais e comissões do mês, dependentes e pensão alimentícia judicial. O resultado é o imposto **retido no mês**; o imposto do ano é acertado na declaração.
+- **Última revisão:** 18 de dezembro de 2026 (revisão inicial em 19 de outubro de 2026), com os valores conferidos nas fontes oficiais e testados com os cinco [exemplos da Receita](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/exemplos-de-aplicacao-da-lei-15-270-2025).
+- **O que a conta cobre:** salário mensal de quem tem carteira assinada, com horas extras, adicionais e comissões do mês, dependentes e pensão alimentícia judicial. O resultado é o imposto **retido no mês**: imposto de até R$ 10,00 no mês não é descontado ([Lei 9.430/1996, artigo 67](https://www.planalto.gov.br/ccivil_03/leis/l9430compilada.htm)), mas continua devido, e o imposto do ano é acertado na declaração.
 - **O que fica de fora:** férias e 13º (que têm cálculo próprio; veja a [calculadora do 13º](/calculadoras/13-salario)), previdência complementar, aposentadoria de quem tem 65 anos ou mais, pró-labore, autônomos e quem recebe de mais de uma empresa.
-- **Arredondamento:** cada etapa (INSS, imposto pela tabela, redução e imposto final) é arredondada ao centavo mais próximo. O holerite pode ter 1 centavo de diferença.
+- **Arredondamento:** cada etapa (INSS, imposto pela tabela, redução e imposto final) é arredondada ao centavo mais próximo; o INSS é a soma exata das faixas, arredondada uma vez. O holerite pode ter 1 centavo de diferença.
 - **Privacidade:** a conta é feita no seu navegador. Nada do que você digita é enviado ou guardado; só sai da página se você copiar o resumo ou enviar pelo WhatsApp.
 
 Esta ferramenta apresenta uma estimativa baseada nas informações fornecidas e nas regras tributárias aplicáveis. O resultado pode variar conforme outras verbas, deduções e situações específicas. A simulação não substitui a análise individualizada de um profissional habilitado.
