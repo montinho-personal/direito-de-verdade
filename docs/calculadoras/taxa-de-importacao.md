@@ -49,6 +49,15 @@ Revalidação de 21/10/2026 (22/10 UTC), downloads em
 
 ## Pendente
 
+- **Auditoria de 19/12/2026, sem fonte que decida:** valores entre US$ 50,00 e US$ 50,01
+  (ex.: R$ 271,61 a 5,4321 = US$ 50,0009) pagam R$ 0,01 de II na calculadora; se o sistema
+  da Receita arredonda o valor em dólar antes, seria zero. Nenhuma página oficial diz. A
+  Portaria MF 1.342 (DOU só abre com JavaScript), o Comsefaz e o Confaz não abriram: alíquota
+  por estado segue sem lista. A Receita (Regras novas, baixada em 19/12/2026) mantém a mesma
+  tabela. Sugestão para a próxima revisão do artigo: citar a pergunta 5.6 do Perguntas e
+  Respostas (compra dividida pelo vendedor e declarada pelo total é tributada pelo total),
+  depois de conferir o texto dela.
+
 - **Tabela de ICMS por estado:** o Comsefaz não abre neste ambiente. A
   Agência Brasil (31/03/2025) lista 10 estados com 20%, incluindo MG, mas MG
   manteve 17% (Decreto 49.012/2025). Sem tabela oficial de 2026, a página

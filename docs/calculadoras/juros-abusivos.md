@@ -91,6 +91,14 @@ em 27/10/2026; valores baixados de api.bcb.gov.br; dados até ago/2026. **Atuali
 
 ## Pendente (revisão humana)
 
+- **Auditoria de 19/12/2026, sem fonte que decida:** Res. CMN 4.765 (teto de 8% do cheque
+  especial) e 4.881 (CET) não abriram no site de normativos do BC nesta sessão (veio HTML,
+  não o PDF); os textos ficaram como estavam. Citar, se o Renato quiser, que o REsp 1.061.530
+  menciona precedentes com 1,5, 2 e 3 vezes a média sem fixar múltiplo (a frase atual, "o STJ
+  não fixou um múltiplo", está correta). O consignado do INSS do exemplo segue a regra
+  "parcela × n" (R$ 4.693,36 de juros); a tabela da calculadora dá R$ 4.693,37, porque a
+  última parcela fecha com os juros exatos (1 centavo).
+
 - **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** as duas primeiras fontes da visão de IA de "calculadora de juros abusivos" são a Calculadora do Cidadão do BCB e a calculadora da Defensoria RS. Citar e linkar a do BCB perto do lead, como conferência oficial.
 
 - **Res. CMN 5.004/2022 (liquidação antecipada):** revogou os arts. 2º e 3º da 3.516 e a
@@ -142,6 +150,17 @@ em 27/10/2026; valores baixados de api.bcb.gov.br; dados até ago/2026. **Atuali
 `juros_compartilhamento` (canal), `juros_artigo_clicado` (destino). Nunca valores ou taxas.
 
 ## Testes
+
+Auditoria de 19/12/2026: as tabelas de parcela fixa (Price e a do contrato) deixaram de
+arredondar os juros mês a mês sobre o saldo arredondado. O saldo de cada linha passou a ser o
+valor presente exato das parcelas que faltam, arredondado; a amortização é a diferença entre
+dois saldos e os juros, o resto da parcela. Antes, em prazo longo e taxa alta, o saldo se
+afastava do real: 600 × R$ 600 sobre R$ 10.000 mostrava 599 meses sem amortizar e a última
+parcela de R$ 10.000; à média de 6,54% o cenário B somava R$ 402.400,00 em vez de
+R$ 392.400,00; 120 × R$ 950 dava juros de R$ 162,30 na última parcela em vez de R$ 82,42.
+A referência em Python (`tests/referencia/juros.py`) mudou para a mesma regra, escrita à
+parte, e os dois batem linha a linha. Também novo: sinal `taxa-calculada-menor` quando a taxa
+digitada é maior que a das parcelas (os números não fecham). 3 testes novos.
 
 17 testes: Price e SAC contra referência em Decimal (inclusive 360 meses e taxa zero),
 exemplos de livro (R$ 10.000 a 2% em 12x = R$ 945,60; SAC R$ 12.000 a 1% = R$ 780 de

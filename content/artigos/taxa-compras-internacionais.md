@@ -4,7 +4,7 @@ tituloSeo: "Taxa das blusinhas acabou? Imposto da Shein 2026 e cálculo"
 descricao: "Taxa das blusinhas: desde 12/05/2026, compra de até US$ 50 na Shein não paga imposto federal, só ICMS. Acima disso, 60% menos US$ 30. Calcule a sua."
 categoria: consumidor
 publicadoEm: 2026-10-20
-atualizadoEm: 2026-12-07
+atualizadoEm: 2026-12-19
 faq:
   - pergunta: "A Shein avisa quando o produto é taxado?"
     resposta: "Sim. Sites do Remessa Conforme, como a Shein, mostram e cobram os impostos no fechamento da compra. Se um site do programa não cobrar nada de imposto, a Receita recomenda recusar a compra: o pacote pode ser cobrado na chegada, sem o benefício."
@@ -30,6 +30,10 @@ fontes:
     url: "https://www12.senado.leg.br/noticias/materias/2024/06/28/lula-sanciona-taxacao-de-compra-internacional-e-criacao-do-programa-mover"
   - nome: "Receita Federal: Perguntas e Respostas sobre remessas, pergunta 13.3 (imposto cobrado indevidamente no Remessa Conforme)"
     url: "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/topicos/Perguntas_e_Respostas"
+  - nome: "Lei nº 15.502/2026 (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15502.htm"
+  - nome: "Portaria MF nº 1.342/2026: 60% com desconto de US$ 30 (Diário Oficial da União, 12/05/2026)"
+    url: "https://www.in.gov.br/web/dou/-/portaria-mf-n-1.342-de-12-de-maio-de-2026-705052210"
   - nome: "Agência Senado: sancionada a Lei 15.502, que autoriza zerar a taxa das blusinhas (11/09/2026)"
     url: "https://www12.senado.leg.br/noticias/materias/2026/09/11/sancionada-lei-que-autoriza-zerar-taxa-das-blusinhas-ate-us-50"
   - nome: "Agência Câmara: Medida Provisória 1.357/2026 (13/05/2026)"
@@ -60,7 +64,7 @@ A taxa foi criada pela **Lei nº 14.902/2024**, a mesma lei que criou o Programa
 
 ### A taxa das blusinhas está em vigor? Vai voltar em 2027?
 
-Não está em vigor: vale a alíquota zero, para compras registradas desde 12 de maio de 2026 ([Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/regras-futuras)). A lei **autoriza** o Ministério da Fazenda a reduzir o imposto a zero até US$ 50 e a 30% até US$ 3 mil; o zero em si é fixado pelo ministério, que pode mudar a alíquota. A lei manda a Fazenda avaliar os efeitos da medida a cada seis meses, no máximo. Até 20 de outubro de 2026, não havia anúncio de volta da taxa.
+Não está em vigor: vale a alíquota zero, para compras registradas desde 12 de maio de 2026 ([Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/regras-futuras)). A lei **autoriza** o Ministério da Fazenda a reduzir o imposto a zero até US$ 50 e a 30% até US$ 3 mil; o zero em si é fixado pelo ministério, que pode mudar a alíquota. A lei manda a Fazenda avaliar os efeitos da medida a cada seis meses, no máximo. Em 19 de dezembro de 2026, a tabela da Receita continuava com a alíquota zero até US$ 50.
 
 ## Quanto é a taxa da Shein em 2026?
 
@@ -111,7 +115,7 @@ A Receita Federal ensina a conta em três passos ([Quanto vou pagar de impostos?
 
 Exemplo da Receita: compra de R$ 330 em site do programa, dólar a R$ 5,00, ICMS de 17%. Imposto de importação: R$ 198 − R$ 150 = R$ 48. ICMS: (R$ 330 + R$ 48) ÷ 0,83 × 0,17 = R$ 77,42. Total de impostos: **R$ 125,42**. Fora do programa, a mesma compra pagaria R$ 306,14.
 
-A alíquota de ICMS de cada estado está na [tabela do Comsefaz](https://comsefaz.org.br/novo/informacoes-fiscais/), indicada pela Receita ("Alíquotas de ICMS sobre Importados"). A [calculadora de taxa de importação](/calculadoras/taxa-de-importacao) faz a conta com a alíquota do seu estado e mostra por que o ICMS de 17% soma 20,5% ao preço. A lei de 2026 também permite usar o câmbio do dia da compra nos sites do programa, para a variação do dólar até a chegada do pacote não mudar o imposto.
+A alíquota de ICMS de cada estado está na [tabela do Comsefaz](https://comsefaz.org.br/novo/informacoes-fiscais/), indicada pela Receita ("Alíquotas de ICMS sobre Importados"). A [calculadora de taxa de importação](/calculadoras/taxa-de-importacao) faz a conta com a alíquota do seu estado e mostra por que o ICMS de 17% soma 20,5% ao preço. A [Lei 15.502/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15502.htm) diz que as compras em sites do programa **poderão** usar o câmbio do dia da compra; a Receita, por enquanto, informa que vale o câmbio da data de registro da declaração.
 
 ## O que é o Remessa Conforme e quais empresas fazem parte
 

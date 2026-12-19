@@ -71,7 +71,7 @@ export function calcularImportacao(entrada: EntradaDaImportacao): ResultadoDaImp
   if (passaDe(P.limiteEmDolares)) {
     return {
       ok: false,
-      erros: [{ campo: "valor", mensagem: "Acima de US$ 3 mil, a compra sai do regime simplificado e tem outras regras." }],
+      erros: [{ campo: "valor", mensagem: "Acima de US$ 3 mil (confira também a cotação do dólar), a compra sai do regime simplificado e tem outras regras." }],
     };
   }
 

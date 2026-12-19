@@ -131,6 +131,14 @@ export function textoDoSinal(s: Sinal): ReactNode {
           tarifas, seguros e IOF incluídos nas parcelas: confira o CET e o demonstrativo do contrato.
         </>
       );
+    case "taxa-calculada-menor":
+      return (
+        <>
+          Pelas parcelas informadas, a taxa fica em {percentual(s.calculada)} ao mês, abaixo da taxa informada. Os números não
+          fecham entre si: confira no contrato a taxa, o valor e o número de parcelas. A comparação com a média usa a taxa
+          informada.
+        </>
+      );
     case "encargos-financiados":
       return (
         <>

@@ -12,6 +12,7 @@ import {
   liquidacaoAntecipada,
   mensalParaAnual,
   prestacaoPrice,
+  tabelaComParcela,
   tabelaPrice,
   tabelaSac,
   taxaDoSac,
@@ -292,4 +293,41 @@ test("diferença em pontos percentuais: duas casas e nunca '-0'", () => {
   assert.equal(pontosPercentuais(-0.001), "0,00");
   assert.equal(pontosPercentuais(-1.8), "-1,80");
   assert.equal(pontosPercentuais(0.5311), "0,53");
+});
+
+// Auditoria de 19/12/2026: os juros arredondados ao centavo a cada mês, com a parcela fixa,
+// faziam o saldo da tabela se afastar do saldo real em prazos longos e taxas altas.
+test("tabela com a parcela do contrato: 600 parcelas iguais, sem parcela final inflada", () => {
+  const parcelas = Array(600).fill(60_000);
+  const i = taxaImplicita(1_000_000, parcelas);
+  const t = tabelaComParcela(1_000_000, i.taxa, 60_000, 600);
+  assert.equal(t.at(-1).saldo, 0);
+  assert.equal(t.reduce((s, l) => s + l.amortizacao, 0), 1_000_000);
+  for (const l of t) assert.ok(l.parcela === 60_000 && l.juros >= 0 && l.amortizacao >= 0, JSON.stringify(l));
+  const t2 = tabelaComParcela(1_000_000, taxaImplicita(1_000_000, Array(120).fill(95_000)).taxa, 95_000, 120);
+  // saldo exato antes da última parcela: 867,58; juros dela: 82,42
+  assert.ok(Math.abs(t2[118].saldo - 86_758) <= 1, `${t2[118].saldo}`);
+  assert.ok(Math.abs(t2.at(-1).juros - 8_242) <= 1, `${t2.at(-1).juros}`);
+});
+
+test("Price em prazo longo: total ≈ n × parcela exata (sem a deriva do arredondamento)", () => {
+  for (const [pv, i, n] of [[1_000_000, 0.0654, 600], [1_000_000, 0.0942, 120], [3_000_000, 0.0197, 48]]) {
+    const exata = (pv * i) / (1 - Math.pow(1 + i, -n));
+    const t = tabelaPrice(pv, i, n);
+    const total = t.reduce((s, l) => s + l.parcela, 0);
+    // cada parcela é arredondada ao centavo: no máximo meio centavo por parcela
+    assert.ok(Math.abs(total - n * exata) <= n / 2 + 1, `${pv} ${i} ${n}: ${total} x ${n * exata}`);
+    assert.ok(Math.abs(t.at(-1).parcela - exata) <= 1, `última ${t.at(-1).parcela} x ${exata}`);
+    assert.equal(t.at(-1).saldo, 0);
+    assert.equal(t.reduce((s, l) => s + l.amortizacao, 0), pv);
+  }
+});
+
+test("taxa informada maior que a das parcelas: os números não fecham e isso é apontado", () => {
+  const r = analisar({ valorRecebido: 1_000_000, parcelas: 12, parcela: 90_000, taxaMensal: 0.1 });
+  const s = r.sinais.find((x) => x.id === "taxa-calculada-menor");
+  assert.ok(s, JSON.stringify(r.sinais.map((x) => x.id)));
+  perto(s.calculada, 0.012, 0.0005);
+  const ok = analisar({ valorRecebido: 1_000_000, parcelas: 12, parcela: 94_560, taxaMensal: 0.02 });
+  assert.ok(!ok.sinais.some((x) => x.id === "taxa-calculada-menor"));
 });

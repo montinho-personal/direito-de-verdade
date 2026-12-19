@@ -16,7 +16,11 @@ const ICMS = [
 // "5,40", "5.4321", "R$ 5,40" ou "5," (ainda digitando) em décimos de milésimo de real
 // (5,40 = 54000); texto com o motivo quando não dá para ler
 function lerCotacao(texto: string): number | string {
-  const limpo = texto.replace(/US\$|R\$|\s/g, "").replace(",", ".").replace(/\.$/, "");
+  const limpo = texto
+    .replace(/US\$|R\$|\s/gi, "")
+    .replace(",", ".")
+    .replace(/\.$/, "")
+    .replace(/^\./, "0.");
   if (!/^\d+(\.\d+)?$/.test(limpo)) return "Use só números, com vírgula, como 5,40.";
   const [inteiros, decimais = ""] = limpo.split(".");
   if (decimais.length > 4) return "Use até 4 casas depois da vírgula, como 5,4321.";

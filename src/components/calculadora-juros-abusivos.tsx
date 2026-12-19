@@ -120,6 +120,7 @@ export function CalculadoraJurosAbusivos({ nivelDoTitulo = 3 }: { nivelDoTitulo?
   const ir = (nova: 1 | 2 | 3) => {
     mudou.current = true;
     setAviso("");
+    setErros([]);
     setEtapa(nova);
   };
   const mudar = (campo: keyof Dados, valor: string) => {
@@ -141,7 +142,7 @@ export function CalculadoraJurosAbusivos({ nivelDoTitulo = 3 }: { nivelDoTitulo?
       valorRecebido: rotativo ? 0 : centavos(d.recebido),
       valorFinanciado: rotativo || !avancado ? 0 : centavos(d.financiado),
       parcela: rotativo ? 0 : centavos(d.parcela),
-      parcelas: rotativo ? 0 : /^\d+$/.test(d.parcelas.trim()) ? Number(d.parcelas) : d.parcelas.trim() ? -1 : 0,
+      parcelas: rotativo ? 0 : /^\d+$/.test(d.parcelas.trim()) && Number(d.parcelas) > 0 ? Number(d.parcelas) : d.parcelas.trim() ? -1 : 0,
       sistema: d.sistema,
       taxaMensal: !rotativo && !avancado ? null : pct(d.taxaMensal),
       taxaAnual: avancado ? pct(d.taxaAnual) : null,
@@ -343,12 +344,16 @@ export function CalculadoraJurosAbusivos({ nivelDoTitulo = 3 }: { nivelDoTitulo?
               )}
               <Campo
                 id={`${id}-data`}
-                rotulo="Data da contratação"
+                rotulo={rotativo ? "Data da cobrança dos juros" : "Data da contratação"}
                 tipo="date"
                 valor={d.data}
                 aoMudar={(v) => mudar("data", v)}
                 erro={erroDe("data")}
-                dica="Para comparar com a média do mesmo mês."
+                dica={
+                  rotativo
+                    ? "A data da fatura ou do extrato com os juros, para comparar com a média daquele mês (não a da abertura da conta ou do cartão)."
+                    : "Para comparar com a média do mesmo mês."
+                }
               />
             </div>
 
@@ -711,7 +716,7 @@ function Resultado({
           <p className="mt-2 text-sm leading-6">
             Taxa do contrato: <strong>{percentual(r.taxa.mensal)} ao mês</strong> ({percentual(r.taxa.anual)} ao ano)
             {r.taxa.origem.startsWith("calculada") ? ", calculada a partir das parcelas" : ", informada por você"}.
-            {r.taxaSobreORecebido && r.taxa.origem !== "calculada-recebido" && Math.abs(r.taxaSobreORecebido.mensal - r.taxa.mensal) > 0.0005 && (
+            {r.taxaSobreORecebido && r.taxa.origem !== "calculada-recebido" && r.taxaSobreORecebido.mensal - r.taxa.mensal > 0.0005 && (
               <> Sobre o dinheiro que você recebeu, o custo efetivo fica em {percentual(r.taxaSobreORecebido.mensal)} ao mês.</>
             )}
           </p>

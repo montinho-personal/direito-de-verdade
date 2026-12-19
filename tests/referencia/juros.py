@@ -30,12 +30,27 @@ def pmt(pv, i, n):
 
 
 def price(pv, i, n):
+    # Desde 19/12/2026: o saldo de cada linha é o valor presente exato das parcelas que faltam
+    # (parcela sem arredondar), arredondado ao centavo; amortização = diferença dos saldos
+    # mostrados; juros = parcela arredondada − amortização; a última fecha o saldo com os
+    # juros exatos sobre o saldo anterior.
     i = D(i)
     p = pmt(pv, i, n)
+    exata = D(pv) / n if i == 0 else D(pv) * i / (1 - (1 + i) ** -n)
+
+    def resta(k):
+        return exata * (n - k) if i == 0 else exata * (1 - (1 + i) ** -(n - k)) / i
+
     saldo, linhas = pv, []
     for k in range(1, n + 1):
-        j = rd(saldo * i)
-        a = saldo if k == n else min(saldo, p - j)
+        if k == n:
+            j = rd(resta(n - 1) * i)
+            linhas.append([k, saldo + j, j, saldo, 0])
+            break
+        a = min(saldo, max(0, saldo - rd(max(0, resta(k)))))
+        j = p - a
+        if j < 0:
+            j, a = 0, min(saldo, p)
         saldo -= a
         linhas.append([k, a + j, j, a, saldo])
     return linhas

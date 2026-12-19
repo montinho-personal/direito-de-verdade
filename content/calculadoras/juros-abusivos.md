@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de juros abusivos grátis: compare com o BC"
 descricao: "Calculadora de juros abusivos grátis: compare a taxa do empréstimo, consignado ou financiamento com a média do Banco Central (outubro/2026) e veja a diferença."
 categoria: consumidor
 publicadoEm: 2026-10-27
-atualizadoEm: 2026-12-07
+atualizadoEm: 2026-12-19
 faq:
   - pergunta: "Juros acima da média do Banco Central são ilegais?"
     resposta: "Não automaticamente. Para o STJ, o simples fato de a taxa ser maior que a média de mercado não configura abusividade. A revisão é admitida em situações excepcionais, quando o abuso fica demonstrado no caso concreto. A média é um referencial importante, mas não um limite."
@@ -108,7 +108,7 @@ Os valores reais mudam com o IOF, as tarifas, os seguros e a data da primeira pa
 3. **A calculadora descobre a taxa**, se você não souber, a partir das parcelas: é a taxa que faz as parcelas, trazidas a valor presente, igualarem o valor do empréstimo.
 4. **Compara com a média** do Banco Central do mês da contratação e mostra dois cenários: o contrato (A) e o mesmo valor e prazo à taxa média (B).
 
-**Exemplo:** financiamento de veículo de R$ 50.000 em 48 parcelas de R$ 1.800,30, contratado em agosto de 2026. A taxa do contrato é de **2,50% ao mês** (34,49% ao ano). A média do Banco Central para aquisição de veículos naquele mês foi de **1,97% ao mês** (26,38% ao ano): diferença de 0,53 ponto percentual, ou 27% acima da média. À taxa média, a parcela seria de R$ 1.620,16 e o total, de R$ 77.767,44, contra R$ 86.414,40 do contrato. Essa diferença de R$ 8.646,96 é uma **comparação matemática**, não um valor que o banco deva devolver.
+**Exemplo:** financiamento de veículo de R$ 50.000 em 48 parcelas de R$ 1.800,30, contratado em agosto de 2026. A taxa do contrato é de **2,50% ao mês** (34,49% ao ano). A média do Banco Central para aquisição de veículos naquele mês foi de **1,97% ao mês** (26,38% ao ano): diferença de 0,53 ponto percentual, ou 27% acima da média. À taxa média, a parcela seria de R$ 1.620,16 e o total, de R$ 77.767,68, contra R$ 86.414,40 do contrato. Essa diferença de R$ 8.646,72 é uma **comparação matemática**, não um valor que o banco deva devolver.
 
 ### Como esta calculadora funciona (fórmulas)
 

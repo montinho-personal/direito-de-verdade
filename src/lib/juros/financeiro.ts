@@ -7,8 +7,8 @@
 //   cai sempre que a taxa sobe, então a raiz é única quando existe).
 // - Conversão: anual = (1+mensal)^12 − 1, mensal = (1+anual)^(1/12) − 1. Multiplicar a
 //   mensal por 12 dá a taxa nominal, não a efetiva.
-// - Arredondamento: cada valor em centavos, meio centavo para cima; a última parcela da
-//   tabela absorve a sobra para o saldo fechar em zero.
+// - Arredondamento: cada valor em centavos, meio centavo para cima; nas parcelas fixas, o saldo
+//   segue a conta exata e cada linha mostra o saldo arredondado; a última parcela fecha em zero.
 
 export const MAXIMO_DE_PARCELAS = 600;
 
@@ -31,34 +31,53 @@ export function prestacaoPrice(principal: number, taxa: number, n: number) {
 
 export type LinhaDaTabela = { numero: number; parcela: number; juros: number; amortizacao: number; saldo: number };
 
-export function tabelaPrice(principal: number, taxa: number, n: number): LinhaDaTabela[] {
-  const pmt = prestacaoPrice(principal, taxa, n);
+// Tabela de parcelas fixas: o saldo segue a conta exata (sem arredondar mês a mês) e cada linha
+// mostra o saldo exato arredondado; a amortização é a diferença entre dois saldos mostrados e os
+// juros, o resto da parcela. Assim a tabela soma o principal, as parcelas ficam iguais e os
+// centavos não se acumulam em prazos longos (antes, juros arredondados todo mês com a parcela
+// fixa faziam o saldo se afastar do real e inflavam a última parcela).
+function tabelaDeParcelaFixa(
+  principal: number,
+  taxa: number,
+  parcelaExata: number,
+  parcela: number,
+  n: number,
+  ultima: (saldo: number, jurosExatos: number) => number,
+): LinhaDaTabela[] {
   const linhas: LinhaDaTabela[] = [];
+  // Saldo exato depois de k parcelas = valor presente das n − k que faltam (conta estável: a
+  // recorrência saldo × (1 + i) − parcela perde precisão em prazos longos)
+  const restante = (k: number) =>
+    taxa === 0 ? parcelaExata * (n - k) : (parcelaExata * (1 - Math.pow(1 + taxa, -(n - k)))) / taxa;
   let saldo = principal;
   for (let k = 1; k <= n; k++) {
-    const juros = arredondar(saldo * taxa);
-    const ultima = k === n;
-    const amortizacao = ultima ? saldo : Math.min(saldo, pmt - juros);
+    if (k === n) {
+      const total = Math.max(saldo, ultima(saldo, restante(n - 1) * taxa));
+      linhas.push({ numero: k, parcela: total, juros: total - saldo, amortizacao: saldo, saldo: 0 });
+      break;
+    }
+    const exato = restante(k);
+    let amortizacao = Math.min(saldo, Math.max(0, saldo - arredondar(Math.max(0, exato))));
+    let juros = parcela - amortizacao;
+    if (juros < 0) {
+      juros = 0;
+      amortizacao = Math.min(saldo, parcela);
+    }
     saldo -= amortizacao;
     linhas.push({ numero: k, parcela: amortizacao + juros, juros, amortizacao, saldo });
   }
   return linhas;
 }
 
+export function tabelaPrice(principal: number, taxa: number, n: number): LinhaDaTabela[] {
+  const exata = taxa === 0 ? principal / n : (principal * taxa) / (1 - Math.pow(1 + taxa, -n));
+  return tabelaDeParcelaFixa(principal, taxa, exata, prestacaoPrice(principal, taxa, n), n, (saldo, juros) => saldo + arredondar(juros));
+}
+
 // Tabela com a parcela fixa do contrato (Price com a parcela informada), à taxa que essa parcela
-// implica sobre o principal: a última parcela continua igual e os centavos que sobram do
-// arredondamento ficam nos juros dela, para a tabela fechar no total do contrato
+// implica sobre o principal: a última parcela continua igual à do contrato
 export function tabelaComParcela(principal: number, taxa: number, parcela: number, n: number): LinhaDaTabela[] {
-  const linhas: LinhaDaTabela[] = [];
-  let saldo = principal;
-  for (let k = 1; k <= n; k++) {
-    const ultima = k === n;
-    const juros = ultima ? Math.max(0, parcela - saldo) : Math.min(parcela, arredondar(saldo * taxa));
-    const amortizacao = ultima ? saldo : Math.min(saldo, parcela - juros);
-    saldo -= amortizacao;
-    linhas.push({ numero: k, parcela: ultima ? amortizacao + juros : parcela, juros, amortizacao, saldo });
-  }
-  return linhas;
+  return tabelaDeParcelaFixa(principal, taxa, parcela, parcela, n, () => parcela);
 }
 
 export function tabelaSac(principal: number, taxa: number, n: number): LinhaDaTabela[] {

@@ -93,6 +93,7 @@ export type Sinal =
   | { id: "indexador-imobiliario" }
   | { id: "taxas-informadas-nao-batem"; anualDaMensal: number; nominal: boolean }
   | { id: "taxa-calculada-maior"; calculada: number }
+  | { id: "taxa-calculada-menor"; calculada: number }
   | { id: "encargos-financiados"; valor: number }
   | { id: "cet-maior-que-a-taxa"; cetMensal: number }
   | { id: "referencia-defasada" };
@@ -284,6 +285,8 @@ export function analisarJuros(e: EntradaDeJuros): AnaliseDeJuros {
   if (taxa && (taxa.origem === "mensal-informada" || taxa.origem === "anual-informada")) {
     const calculada = doFinanciado?.ok ? doFinanciado.taxa : doRecebido?.ok ? doRecebido.taxa : null;
     if (calculada !== null && calculada - taxa.mensal > 0.0005) sinais.push({ id: "taxa-calculada-maior", calculada });
+    // Taxa das parcelas abaixo da informada: os números não fecham (taxa, valor ou prazo digitado errado)
+    if (calculada !== null && taxa.mensal - calculada > 0.0005) sinais.push({ id: "taxa-calculada-menor", calculada });
   }
   const encargosFinanciados = e.valorFinanciado && e.valorRecebido ? e.valorFinanciado - e.valorRecebido : 0;
   if (encargosFinanciados > 0) sinais.push({ id: "encargos-financiados", valor: encargosFinanciados });
