@@ -45,12 +45,11 @@ Em `docs/artigos/prints/horas-extras/`, recebidos em 21/10/2026.
 
 ## Pendente
 
-- **Aplicar na próxima revisão (16/12/2026, alerta de regra):** limite semanal de 42 horas desde 16/12/2026 para contar a hora extra; banco de horas acumulado até 15/12 continua válido (página oficial do MTE "Fim da escala 6x1"; conferir na Portaria MTE nº 2.041/2026).
+- **Aplicar na próxima revisão (16/12/2026, alerta de regra):** limite semanal de 42 horas desde 16/12/2026 para contar a hora extra; banco de horas acumulado até 15/12 continua válido (página oficial do MTE "Fim da escala 6x1"; conferir na Portaria MTE nº 2.041/2026). **Aplicado em 19/12/2026:** conferido na Portaria MTE 2.041/2026 (compilada em 11/12/2026, arts. 10, 13 §§ 4º-5º e 16) e no Decreto 13.173/2026 (art. 5º). Lead e exemplos com 42 horas (divisor 210: R$ 7,72, R$ 11,58, R$ 15,44; R$ 2.200: R$ 10,48, R$ 15,71, R$ 157,14), passo 1 com divisores 220/210/200, seção da EC 141 no passado, parágrafo "E o banco de horas?" e FAQ nova sobre o banco anterior a 16/12; fontes: Decreto e Portaria.
 
-- **Divisor da etapa de 42 horas:** nenhuma norma oficial; o texto diz que
-  não há. Revisar em dezembro de 2026.
-- **Data exata da etapa de 42 horas** (15 ou 16/12/2026): o texto diz "dois
-  meses depois da publicação (meados de dezembro)".
+- ~~Divisor da etapa de 42 horas~~ e ~~data exata da etapa~~: resolvidos em 19/12/2026
+  (divisor 210 pelo Decreto 13.173/2026, art. 5º; 42 horas de 16/12/2026 a 15/12/2027 pela
+  Portaria 2.041/2026, art. 16).
 - **OJ 394 nova redação** (reflexo do DSR majorado desde 20/03/2023): sem
   texto oficial lido; fora.
 - **Notícia do TST sobre banco negativo em norma coletiva** (RR-116-23.2015):

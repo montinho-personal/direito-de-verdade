@@ -4,7 +4,7 @@ tituloSeo: "Hora extra quanto paga: 50%, 100% e banco de horas"
 descricao: "Hora extra paga no mínimo 50% a mais, e domingo ou feriado sem folga, o dobro. Veja o cálculo com o salário de 2026, o banco de horas e a demissão."
 categoria: trabalho
 publicadoEm: 2026-10-21
-atualizadoEm: 2026-10-21
+atualizadoEm: 2026-12-19
 faq:
   - pergunta: "Hora extra paga imposto de renda?"
     resposta: "Paga. Para a Receita Federal, hora extra é rendimento do trabalho, com desconto na fonte e entrada na declaração anual, mesmo quando vem de acordo coletivo (Perguntas e Respostas IRPF 2026, pergunta 186). Também tem INSS e FGTS."
@@ -12,6 +12,8 @@ faq:
     resposta: "Não deveria. Todo pagamento pelo trabalho é salário: deve sair no holerite, com recibo, e contar para o 13º, as férias, o FGTS e o INSS (CLT, artigos 457 e 464). Guarde comprovantes das horas e dos pagamentos."
   - pergunta: "Quantas horas extras posso fazer por dia?"
     resposta: "Até 2 por dia (CLT, artigo 59), e no banco de horas a jornada não pode passar de 10 horas no dia. Se a empresa exigir mais que isso, as horas a mais continuam devidas (Súmula 376 do TST)."
+  - pergunta: "O banco de horas feito antes de 16/12/2026 continua valendo?"
+    resposta: "Continua. O saldo acumulado até 15/12/2026 é compensado ou pago nas condições do acordo ou da convenção que criou o banco; as horas trabalhadas a partir de 16/12/2026 seguem o novo limite de 42 horas semanais (Portaria MTE 2.041/2026, artigo 13, § 5º)."
   - pergunta: "Gerente tem direito a hora extra?"
     resposta: "Quem tem cargo de gestão e recebe pelo menos 40% a mais que o salário do cargo fica fora do controle de jornada e não recebe hora extra (CLT, artigo 62). Também ficam fora o trabalho externo sem horário controlável e o teletrabalho por produção."
   - pergunta: "Alguns minutos a mais no ponto contam como hora extra?"
@@ -21,6 +23,10 @@ fontes:
     url: "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   - nome: "Emenda Constitucional nº 141, de 16/10/2026: 42 e depois 40 horas semanais e 2 dias de descanso (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm"
+  - nome: "Decreto nº 13.173/2026, artigo 5º: divisores 210 (42 horas) e 200 (40 horas) (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm"
+  - nome: "Portaria MTE nº 2.041/2026, compilada em 11/12/2026, artigos 10, 13 e 16: divisor, banco de horas e etapas da Emenda 141 (Ministério do Trabalho e Emprego)"
+    url: "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf"
   - nome: "CLT, artigos 58, 59, 59-A, 59-B, 62, 64, 66, 71, 73, 142, 457, 464, 477 e 487, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html"
   - nome: "Lei nº 605/1949: descanso semanal e feriados, artigos 7º e 9º (Planalto)"
@@ -43,7 +49,7 @@ fontes:
     url: "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf"
 ---
 
-A **hora extra paga no mínimo 50% a mais** que a hora normal ([Constituição, artigo 7º, XVI](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)). Trabalho em **domingo ou feriado sem folga compensatória** é pago **em dobro**, o chamado 100% ([Súmula 146 do TST](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf)). Com o salário mínimo de 2026 e jornada de 44 horas, a hora normal vale **R$ 7,37**, e a hora extra de 50%, **R$ 11,05**. No **banco de horas**, as horas a mais viram folga em vez de dinheiro; o que não for compensado é pago como extra, inclusive na demissão. E atenção: a **Emenda Constitucional 141**, de 16/10/2026, reduz o limite semanal para 42 horas em 16 de dezembro de 2026 e para 40 horas em dezembro de 2027 (veja [o que muda com o fim da escala 6x1](/artigos/fim-da-escala-6x1)).
+A **hora extra paga no mínimo 50% a mais** que a hora normal ([Constituição, artigo 7º, XVI](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)). Trabalho em **domingo ou feriado sem folga compensatória** é pago **em dobro**, o chamado 100% ([Súmula 146 do TST](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf)). Com o salário mínimo de 2026 e jornada de 44 horas, a hora normal vale **R$ 7,37**, e a hora extra de 50%, **R$ 11,05**; com o limite de 42 horas, em vigor desde 16/12/2026, a hora normal passa a **R$ 7,72** e a extra de 50% a **R$ 11,58**. No **banco de horas**, as horas a mais viram folga em vez de dinheiro; o que não for compensado é pago como extra, inclusive na demissão. E atenção: com a **Emenda Constitucional 141**, o limite semanal caiu para **42 horas em 16 de dezembro de 2026** e cai para 40 horas em 16 de dezembro de 2027 (veja [o que muda com o fim da escala 6x1](/artigos/fim-da-escala-6x1)).
 
 ## Quanto paga a hora extra?
 
@@ -62,7 +68,7 @@ Entre **22h e 5h**, além da hora extra, entra o **adicional noturno de pelo men
 
 ## Como calcular a hora extra
 
-1. **Ache o valor da hora normal:** divida o salário pelo número de horas do mês. Na jornada de 44 horas semanais, o divisor usado é **220**; na de 40 horas, **200** ([Súmula 431 do TST](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/26556/2012_res0185.pdf)). Adicionais de natureza salarial, como o noturno e o de insalubridade, entram na hora normal (Súmula 264).
+1. **Ache o valor da hora normal:** divida o salário pelo número de horas do mês. Na jornada de 44 horas semanais, o divisor usado é **220**; na de 42 horas, **210**, e na de 40 horas, **200** ([Decreto 13.173/2026, artigo 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm); [Súmula 431 do TST](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/26556/2012_res0185.pdf)). Se a convenção ou o contrato tiverem divisor menor, vale o menor. Adicionais de natureza salarial, como o noturno e o de insalubridade, entram na hora normal (Súmula 264).
 2. **Aplique o adicional:** × 1,5 para 50% ou × 2 para 100%.
 3. **Multiplique pelas horas extras do mês.**
 
@@ -75,6 +81,8 @@ O salário mínimo de 2026 é **R$ 1.621**, e o próprio decreto fixa o valor ho
 - hora extra de **50%**: R$ 1.621 ÷ 220 × 1,5 = **R$ 11,05**;
 - hora extra de **100%**: R$ 1.621 ÷ 220 × 2 = **R$ 14,74**.
 
+Com jornada de 42 horas, o limite desde 16/12/2026, o divisor é 210: a hora normal vale **R$ 7,72**, a extra de 50%, **R$ 11,58**, e a de 100%, **R$ 15,44**.
+
 ### Qual o valor da hora extra para quem ganha R$ 2.200?
 
 Com jornada de 44 horas: R$ 2.200 ÷ 220 = **R$ 10,00** a hora normal.
@@ -82,6 +90,8 @@ Com jornada de 44 horas: R$ 2.200 ÷ 220 = **R$ 10,00** a hora normal.
 - hora extra de **50%**: **R$ 15,00**;
 - hora extra de **100%**: **R$ 20,00**;
 - **10 horas extras** de 50% no mês: **R$ 150,00**, mais o reflexo no descanso semanal (veja abaixo).
+
+Com jornada de 42 horas: R$ 2.200 ÷ 210 = **R$ 10,48** a hora normal, **R$ 15,71** a extra de 50% e **R$ 157,14** por 10 horas extras de 50%.
 
 ### Hora extra paga imposto de renda e INSS?
 
@@ -114,11 +124,13 @@ Se a empresa **corta** horas extras feitas com habitualidade por pelo menos 1 an
 
 A [Emenda Constitucional 141](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm), publicada em **16 de outubro de 2026**, mudou o artigo 7º da Constituição:
 
-- a jornada normal passa a ter limite de **42 horas semanais dois meses depois da publicação** (16 de dezembro de 2026) e de **40 horas um ano depois disso** (dezembro de 2027); o limite de 8 horas por dia continua;
-- o descanso semanal passa a ser de **2 dias**, um deles de preferência no domingo, também dois meses depois da publicação;
+- a jornada normal tem limite de **42 horas semanais de 16/12/2026 a 15/12/2027** e de **40 horas a partir de 16/12/2027** ([Portaria MTE 2.041/2026, artigo 16](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf)); o limite de 8 horas por dia continua;
+- o descanso semanal passou a ser de **2 dias**, um deles de preferência no domingo, desde 16/12/2026;
 - a redução vale para os contratos em vigor e **sem nenhuma redução de salário**, inclusive dos pisos.
 
-Na prática, o que passar do novo limite semanal passa a contar como hora extra, e, como o salário é o mesmo para menos horas, a hora normal fica mais cara. Com 40 horas, o divisor é 200 (Súmula 431); para a etapa de 42 horas, ainda não há divisor fixado em norma oficial. A emenda também tira das regras de jornada quem tem diploma de nível superior e ganha pelo menos duas vezes e meia o teto do INSS, salvo acordo ou convenção em contrário (artigo 8º). A CLT ainda não foi atualizada com os novos limites; acompanhe também a convenção da sua categoria, porque as cláusulas sobre jornada e descanso que contrariarem a emenda perdem o efeito dois meses depois da publicação (artigo 3º).
+Na prática, o que passar do novo limite semanal passa a contar como hora extra, e, como o salário é o mesmo para menos horas, a hora normal fica mais cara. O divisor é **210** na etapa de 42 horas e **200** na de 40 horas ([Decreto 13.173/2026, artigo 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm)). A emenda também tira das regras de jornada quem tem diploma de nível superior e ganha pelo menos duas vezes e meia o teto do INSS, salvo acordo ou convenção em contrário (artigo 8º). A CLT ainda não foi atualizada com os novos limites; as regras do dia a dia estão no Decreto 13.173/2026 e na Portaria MTE 2.041/2026. As cláusulas de convenção sobre jornada e descanso que contrariam a emenda perderam o efeito em 16/12/2026, e o mesmo vale, no que couber, para acordos individuais de compensação e de banco de horas (portaria, artigo 13, § 4º).
+
+**E o banco de horas?** O saldo acumulado **até 15/12/2026** é compensado ou pago nas condições do acordo ou da convenção que criou o banco; as horas trabalhadas **a partir de 16/12/2026** seguem o novo limite semanal ([portaria, artigo 13, § 5º](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf)). Veja tudo o que mudou em [o fim da escala 6x1](/artigos/fim-da-escala-6x1).
 
 ## Banco de horas: como funciona
 

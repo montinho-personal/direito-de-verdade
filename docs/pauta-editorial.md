@@ -864,7 +864,7 @@ texto oficial (Planalto e DOU).
   vigor, 8h24 por dia (o MTE exige acordo ou convenção; liminar do STF admite sem adicional),
   quem recebe por hora, rodízio de domingos.
 - **Revisar `/artigos/horas-extras-banco-de-horas`:** limite semanal de 42 horas e banco de horas
-  anterior a 16/12 (o MTE diz que continua válido).
+  anterior a 16/12 (o MTE diz que continua válido). **Aplicado em 19/12/2026.**
 
 **Alerta de regra: sem mudança.**
 - Salário mínimo de 2027: só projeção nas notícias (R$ 1.741 a R$ 1.743, com o INPC de
