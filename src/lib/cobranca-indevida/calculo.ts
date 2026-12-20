@@ -67,6 +67,7 @@ export type Aviso =
   | "mais-de-5-anos"
   | "mais-de-10-anos"
   | "devolvido-maior-que-excesso"
+  | "devolvido-maior-so-sem-correcao"
   | "pagamento-incerto"
   | "sem-ipca-ainda";
 
@@ -246,7 +247,9 @@ export function calcularCobrancaIndevida(entrada: EntradaDaCobranca): ResultadoD
     const limite = (anos: number) => somarMeses(hoje, -12 * anos);
     if (comExcesso.some((p) => compararDatas(p.data, limite(R.prazoGeral)) < 0)) avisos.push("mais-de-10-anos");
     else if (comExcesso.some((p) => compararDatas(p.data, limite(R.prazoDeAtencao)) < 0)) avisos.push("mais-de-5-anos");
-    if (devolvido > excesso) avisos.push("devolvido-maior-que-excesso");
+    // Com a correção, o pago a mais (corrigido desde o pagamento) pode passar a devolução
+    // (corrigida só desde a data dela): aí ainda sobra saldo no simples
+    if (devolvido > excesso) avisos.push(simples.total === 0 ? "devolvido-maior-que-excesso" : "devolvido-maior-so-sem-correcao");
     if (comExcesso.some((p) => p.semIpca)) avisos.push("sem-ipca-ainda");
   }
   if (entrada.pagamento === "incerto") avisos.push("pagamento-incerto");

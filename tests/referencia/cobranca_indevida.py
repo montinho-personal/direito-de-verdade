@@ -23,7 +23,7 @@ IPCA = json.loads((PASTA / "ipca_x100.json").read_text())
 INICIO = (int(IPCA["primeiro"][:4]), int(IPCA["primeiro"][4:]))
 VALORES = IPCA["valores"]
 ULTIMO = (INICIO[0] * 12 + INICIO[1] - 1 + len(VALORES) - 1)
-HOJE = date(2026, 10, 26)
+HOJE = date(2026, 12, 20)
 PUBLICACAO = date(2021, 3, 30)
 LEI_14905 = date(2024, 8, 30)
 
@@ -77,6 +77,7 @@ def calcular(e):
     else:
         situacao = "com-excesso"
 
+    simples_total = cenario(1)[2]
     avisos = []
     com = [p for p in parcelas if p[5] > 0]
     if situacao == "com-excesso":
@@ -92,7 +93,7 @@ def calcular(e):
         elif any(p[0] < mais_meses(HOJE, -60) for p in com):
             avisos.append("mais-de-5-anos")
         if dev > excesso:
-            avisos.append("devolvido-maior-que-excesso")
+            avisos.append("devolvido-maior-que-excesso" if simples_total == 0 else "devolvido-maior-so-sem-correcao")
         if any(ordem(p[0]) >= ULTIMO for p in com):
             avisos.append("sem-ipca-ainda")
     if e["pagamento"] == "incerto":
@@ -152,7 +153,7 @@ CASOS = [
     ("modulação: luz paga antes de 2021 não tem corte", entrada("energia-agua", "integral", [linha("2020-05-10", 25000, 18000)])),
     ("modulação: telefone pago no dia da publicação", entrada("telecom", "integral", [linha("2021-03-30", 9990, 4990)])),
     ("modulação: pago um dia depois da publicação", entrada("nao-contratado", "integral", [linha("2021-03-31", 9990, 0)])),
-    ("sem IPCA ainda: pagamentos de setembro e outubro de 2026", entrada("outro", "integral", [linha("2026-09-15", 10000, 0), linha("2026-10-01", 10000, 0)])),
+    ("sem IPCA ainda: pagamentos de novembro e dezembro de 2026", entrada("outro", "integral", [linha("2026-11-15", 10000, 0), linha("2026-12-01", 10000, 0)])),
     ("mais de 10 anos", entrada("energia-agua", "integral", [linha("2015-01-10", 12000, 0)])),
     ("mais de 5 anos", entrada("energia-agua", "integral", [linha("2020-01-10", 12000, 0)])),
     ("pagamento incerto", entrada("outro", "incerto", [linha("2026-03-03", 5000, 0, 5000)])),

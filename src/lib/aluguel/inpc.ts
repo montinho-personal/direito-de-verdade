@@ -1,11 +1,11 @@
 // INPC, número-índice (base: dezembro de 1993 = 100), multiplicado por 100 para a conta
 // ficar em inteiros: 7891,45 vira 789145. Fonte: IBGE, Sidra, tabela 1736, variável 2289
-// (https://sidra.ibge.gov.br/tabela/1736), baixada em 06/12/2026; o acumulado em 12 meses
+// (https://sidra.ibge.gov.br/tabela/1736), baixada em 06/12/2026 e atualizada em 20/12/2026 (novembro de 2026: 7923,80, variação de 0,41%, igual à série 188 do Banco Central); o acumulado em 12 meses
 // calculado com estes números bate com o divulgado pelo IBGE (variável 2292) em todos os
 // meses. Atualizar a cada divulgação do IBGE, sem mexer nos meses já publicados.
 
 export const PRIMEIRO_MES_DO_INPC = { ano: 2014, mes: 12 };
-export const ULTIMO_MES_DO_INPC = { ano: 2026, mes: 10 };
+export const ULTIMO_MES_DO_INPC = { ano: 2026, mes: 11 };
 
 // Um valor por mês, em ordem, de PRIMEIRO_MES_DO_INPC a ULTIMO_MES_DO_INPC
 export const INPC_NUMERO_INDICE_X100: readonly number[] = [
@@ -21,5 +21,5 @@ export const INPC_NUMERO_INDICE_X100: readonly number[] = [
   673700, 678887, 683232, 686853, 689326, 688637, 688017, 689393, 690151, 690979, 691670, 695474, // 2023
   699438, 705103, 706443, 709057, 712319, 714100, 715957, 714955, 718387, 722769, 725154, 728635, // 2024
   728635, 739419, 743190, 746757, 749371, 751095, 752672, 751091, 754997, 755223, 755450, 757036, // 2025
-  759988, 764244, 771199, 777446, 782499, 783594, 783516, 781009, 787413, 789145, // 2026
+  759988, 764244, 771199, 777446, 782499, 783594, 783516, 781009, 787413, 789145, 792380, // 2026
 ];

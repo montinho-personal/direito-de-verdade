@@ -52,7 +52,14 @@ JSON em `prints/aluguel-atrasado/`. Celular, São Paulo.
 
 ## Pendente
 
-- Lei de Usura (Decreto 22.626/1933), arts. 1º e 9º: não lida (Planalto e Câmara fora do ar). Se confirmada e aplicável a aluguel entre pessoas físicas, pode limitar juros e multa: rever o texto e os avisos.
+- Lei de Usura (Decreto 22.626/1933), arts. 1º e 9º: **lida no Planalto em 20/12/2026.** Art. 9º:
+  "Não é valida a clausula penal superior á importância de 10% do valor da divida"; art. 1º:
+  juros até o dobro da taxa legal. A Lei 14.905/2024 (art. 3º) só a afasta entre pessoas
+  jurídicas, em títulos de crédito e no mercado financeiro. Se ela vale para a multa do aluguel
+  entre pessoas físicas é questão de jurisprudência do STJ, não conferida em fonte oficial: o
+  texto continua dizendo que a Lei do Inquilinato não fixa limite e a calculadora já avisa acima
+  de 10% (CC, art. 413). **Decisão do Renato:** citar a Lei de Usura no texto e no aviso, ou
+  esperar a jurisprudência conferida.
 - Aplicação do CDC (multa de 2%) ao aluguel: entendimento do STJ não conferido; o texto manda avaliar com advogado ou Defensoria.
 - ~~IPCA de out/2026 já saiu no BC (série 433), mas o número-índice da tabela compartilhada vai até set/2026~~: **atualizado em 06/12/2026** (IPCA até out/2026, IGP-M até nov/2026), com a calculadora de reajuste de aluguel; referência da cobrança indevida regenerada.
 - **Auditoria de 08/12/2026, sem fonte que decida (para o Renato):**

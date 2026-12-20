@@ -4,7 +4,7 @@ tituloSeo: "Advogado Santana de Parnaíba: trabalhista, criminal e grátis"
 descricao: "Advogado em Santana de Parnaíba e Aldeia da Serra: Fórum Trabalhista, prisão e Maria da Penha, atendimento gratuito, endereços dos fóruns e golpes."
 categoria: ajuda-juridica
 publicadoEm: 2026-11-04
-atualizadoEm: 2026-11-11
+atualizadoEm: 2026-12-20
 faq:
   - pergunta: "Tem advogado gratuito em Santana de Parnaíba?"
     resposta: "Quem não pode pagar pode procurar a Defensoria Pública do Estado de São Paulo, que tem convênio com a OAB-SP para atendimento por advogados em parte das áreas. Nas causas de até 20 salários mínimos no Juizado Especial Cível, e nas ações trabalhistas, dá para entrar sem advogado."
@@ -127,7 +127,7 @@ Escritórios de advocacia também fazem **cobrança de dívidas** para bancos, l
 
 1. **Confira a dívida com a empresa credora**, pelos canais oficiais dela (aplicativo, site ou SAC), e não pelo telefone que veio na cobrança.
 2. **Confira o beneficiário do boleto** antes de pagar: o nome tem de ser o do credor ou o do escritório que ele contratou.
-3. **A cobrança tem limites:** o consumidor não pode ser exposto ao ridículo nem sofrer constrangimento ou ameaça, e quem paga o que não devia pode ter direito à **devolução em dobro** ([Código de Defesa do Consumidor, artigo 42](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm)).
+3. **A cobrança tem limites:** o consumidor não pode ser exposto ao ridículo nem sofrer constrangimento ou ameaça, e o consumidor cobrado em quantia indevida que paga pode ter direito à **devolução em dobro** do que pagou a mais ([Código de Defesa do Consumidor, artigo 42](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm)).
 
 Se você já pagou uma cobrança indevida, calcule quanto pode pedir de volta:
 

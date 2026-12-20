@@ -66,7 +66,9 @@ function lerData(texto: string): Data | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texto);
   if (!m) return null;
   const [ano, mes, dia] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const data = new Date(Date.UTC(ano, mes - 1, dia));
+  // setUTCFullYear: Date.UTC trata os anos 0 a 99 como 1900 a 1999
+  const data = new Date(Date.UTC(2000, mes - 1, dia));
+  data.setUTCFullYear(ano, mes - 1, dia);
   if (data.getUTCFullYear() !== ano || data.getUTCMonth() !== mes - 1 || data.getUTCDate() !== dia) {
     return null;
   }
@@ -108,7 +110,7 @@ export function erroDoVencimento(texto: string, indice: Indice): string | undefi
 
 // "10" → 10.000; "2,55%" → 2.550. Vazio = 0. Até 3 casas decimais e no máximo 100%.
 export function lerPercentual(texto: string): { porCemMil: number; erro?: undefined } | { porCemMil?: undefined; erro: string } {
-  const limpo = texto.replace("%", "").trim().replace(",", ".");
+  const limpo = texto.replace("%", "").trim().replace(",", ".").replace(/^\./, "0.").replace(/\.$/, "");
   if (!limpo) return { porCemMil: 0 };
   if (!/^\d+(\.\d+)?$/.test(limpo)) return { erro: "Digite só o número, como 10 ou 2,5." };
   if (/\.\d{4,}$/.test(limpo)) return { erro: "Use até 3 casas depois da vírgula." };

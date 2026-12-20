@@ -124,6 +124,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
   const irPara = (nova: Etapa) => {
     mudouDeEtapa.current = true;
     setFaltando("");
+    setErros([]);
     setEtapa(nova);
   };
 

@@ -69,6 +69,10 @@ aluguel atrasado. Entra na revisão de índices da pauta.
 
 ## Pendente
 
+- **Aplicar na próxima revisão (20/12/2026, auditoria):** o IPCA e o INPC de novembro de 2026
+  entraram nas tabelas (IBGE, Sidra 1737 e 1736); a tabela do texto com os acumulados em 12
+  meses vai até outubro de 2026: acrescentar novembro com os três índices.
+
 - IVAR e IGP-DI: só pelo campo "Outro índice" (o site da FGV não abriu daqui; o IGP-DI tem
   a série 190 no BC, que poderia virar tabela se a busca pedir).
 - Novembro de 2026 do IPCA e do INPC: sai por volta de 10/12/2026.

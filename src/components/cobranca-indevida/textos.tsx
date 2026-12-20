@@ -82,6 +82,13 @@ export const TEXTO_DO_AVISO: Record<Aviso, ReactNode> = {
       devolvido é abatido.
     </>
   ),
+  "devolvido-maior-so-sem-correcao": (
+    <>
+      A empresa devolveu mais do que você pagou a mais, sem contar a correção. Com o IPCA, o que você pagou a mais é
+      corrigido desde o pagamento e a devolução só desde a data em que foi feita: por isso ainda sobra um valor no cenário
+      simples. No dobro, o devolvido é abatido.
+    </>
+  ),
   "pagamento-incerto": (
     <>
       Você não tem certeza do pagamento: confira no extrato do banco ou na fatura do cartão. Só existe restituição do

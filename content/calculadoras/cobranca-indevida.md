@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de Cobrança Indevida 2026 | Devolução em Dobro"
 descricao: "Calculadora de cobrança indevida: quanto você recebe de volta em dobro, com IPCA, por tarifa bancária, seguro ou conta. Já com a tese do Tema 929 do STJ."
 categoria: consumidor
 publicadoEm: 2026-10-26
-atualizadoEm: 2026-12-08
+atualizadoEm: 2026-12-20
 faq:
   - pergunta: "Fui cobrado, mas não paguei. Tenho direito à devolução em dobro?"
     resposta: "Não. A devolução, simples ou em dobro, é sobre o que você **pagou** a mais (CDC, artigo 42). Sem pagamento, o direito é contestar e ter a cobrança cancelada. Em bancos, telefonia, internet e energia elétrica, o SAC deve suspender a cobrança indevida na hora (Decreto 11.034/2022)."
@@ -66,7 +66,7 @@ Os dois cenários são **alternativos**: ou a devolução é simples, ou é em d
 
 ### Exemplo: tarifa bancária, seguro ou pacote que você não contratou
 
-Tarifas, seguros e pacotes de serviços cobrados todo mês sem contratação são o caso mais comum: some cada mês em que a cobrança apareceu. Por exemplo: você pagou **R$ 150** em 15/03/2025 por uma tarifa que não contratou. O pago a mais é de R$ 150. Na restituição simples, são **R$ 150**, ou R$ 159,55 com a correção pelo IPCA até outubro de 2026. Na restituição em dobro, são **R$ 300**, ou R$ 319,10 com a correção. Os juros não estão incluídos.
+Tarifas, seguros e pacotes de serviços cobrados todo mês sem contratação são o caso mais comum: some cada mês em que a cobrança apareceu. Por exemplo: você pagou **R$ 150** em 15/03/2025 por uma tarifa que não contratou. O pago a mais é de R$ 150. Na restituição simples, são **R$ 150**, ou R$ 160,12 com a correção pelo IPCA até novembro de 2026. Na restituição em dobro, são **R$ 300**, ou R$ 320,25 com a correção. Os juros não estão incluídos.
 
 ### Por que os juros não entram na conta
 

@@ -33,13 +33,14 @@ test("IPCA com mês ainda não divulgado: corrige o que existe e avisa", () => {
     ...base,
     valorEmCentavos: 150_000,
     indice: "ipca",
-    vencimento: "2026-09-05",
-    pagamento: "2026-12-20",
+    vencimento: "2026-10-05",
+    pagamento: "2027-01-20",
   });
   assert.equal(r.mesesCompletos, 3);
-  // Set e out/2026 já divulgados (tabela de 06/12/2026); nov/2026 ainda não
+  // Out e nov/2026 divulgados (tabela de 20/12/2026); dez/2026 ainda não
+  // 1.500 × (7.734,33 ÷ 7.695,82 − 1) = 7,51
   assert.equal(r.mesesCorrigidos, 2);
-  assert.equal(r.correcaoEmCentavos, 1_442);
+  assert.equal(r.correcaoEmCentavos, 751);
   assert.ok(r.avisos.includes("indice-incompleto"));
 });
 
@@ -140,4 +141,23 @@ test("vencimento antes de 30/08/2024 com regra da lei (sem índice ou juros no c
   // Índice e juros do contrato: a lei nova não entra, sem aviso
   const r4 = calcularAtraso({ ...base, indice: "igpm", vencimento: "2024-05-10", pagamento: "2024-10-10" });
   assert.ok(!r4.avisos.includes("antes-da-lei-14905"));
+});
+
+// Auditoria de 20/12/2026: o IPCA de novembro de 2026 (0,36%; número-índice 7.734,33, IBGE,
+// Sidra 1737) já tinha saído e a tabela parava em outubro
+test("IPCA de novembro de 2026 entra na correção", () => {
+  const r = calcularAtraso({ ...base, indice: "ipca", vencimento: "2026-11-05", pagamento: "2026-12-10" });
+  assert.equal(r.diasDeAtraso, 35);
+  assert.equal(r.mesesCorrigidos, 1);
+  assert.equal(r.correcaoEmCentavos, 720); // 2.000 × (7.734,33 ÷ 7.706,59 − 1) = 7,1995
+  assert.equal(r.jurosEmCentavos, 2_342); // 2.007,20 × 1% × 35/30 = 23,417
+  assert.equal(r.totalEmCentavos, 223_062);
+  assert.ok(!r.avisos.includes("indice-incompleto"));
+});
+
+test("ano com 2 dígitos (0020) pede para conferir o ano, e percentual ',5' ou '5,' é aceito", async () => {
+  const { erroDaData } = await import("../src/lib/aluguel/atraso.ts");
+  assert.equal(erroDaData("0020-01-10"), "Confira o ano: use de 2000 a 2100.");
+  assert.deepEqual(lerPercentual(",5"), { porCemMil: 500 });
+  assert.deepEqual(lerPercentual("5,"), { porCemMil: 5000 });
 });

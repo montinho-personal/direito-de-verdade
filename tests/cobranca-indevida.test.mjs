@@ -30,7 +30,7 @@ test("tabela do IPCA igual à do IBGE usada na referência, mês a mês", () => 
   assert.equal(IPCA_NUMERO_INDICE_X100.length, meses);
   // Pontos conferidos à mão no Sidra (tabela 1737): dez/2009 = 3017,59; out/2026 = 7706,59 (atualizado em 06/12/2026)
   assert.equal(IPCA_NUMERO_INDICE_X100[0], 301759);
-  assert.equal(IPCA_NUMERO_INDICE_X100.at(-1), 770659);
+  assert.equal(IPCA_NUMERO_INDICE_X100.at(-1), 773433); // nov/2026, IBGE, divulgado em dezembro
 });
 
 for (const { nome, entrada: e, esperado } of ref) {
@@ -59,15 +59,17 @@ test("não paga: nada a restituir, só o valor a contestar", () => {
 
 test("simples e dobro: o dobro é o dobro do pago a mais, e os dois nunca se somam", () => {
   const r = calcularCobrancaIndevida(entrada([linha("2026-10-01", 15000, 0)]));
-  assert.deepEqual([r.simples.principal, r.simples.total], [15000, 15000]);
-  assert.deepEqual([r.dobro.principal, r.dobro.total], [30000, 30000]);
+  // correção de novembro/2026: × 7.734,33 ÷ 7.706,59
+  assert.deepEqual([r.simples.principal, r.simples.total], [15000, 15054]);
+  assert.deepEqual([r.dobro.principal, r.dobro.total], [30000, 30108]);
   assert.ok(r.memoria.includes("Os dois cenários são alternativos: não se somam."));
 });
 
-test("correção: IPCA de um ano bate com o número-índice (out/2025 → out/2026)", () => {
+test("correção: IPCA bate com o número-índice (out/2025 → nov/2026)", () => {
   // 10.000,00 × 7706,59 ÷ 7365,68 = 10.462,84
-  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2025, mes: 10, dia: 15 }), 1_046_284);
-  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2026, mes: 10, dia: 15 }), 1_000_000);
+  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2025, mes: 10, dia: 15 }), 1_050_050); // 7.734,33 ÷ 7.365,68
+  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2026, mes: 10, dia: 15 }), 1_003_600); // 7.734,33 ÷ 7.706,59
+  assert.equal(corrigirPeloIpca(1_000_000, { ano: 2026, mes: 11, dia: 15 }), 1_000_000);
   assert.equal(corrigirPeloIpca(0, { ano: 2015, mes: 1, dia: 1 }), 0);
 });
 
@@ -170,4 +172,17 @@ test("memória: valor devolvido sem pagamento a mais é mencionado, não ignorad
   );
   assert.equal(parcialSemPagar.situacao, "sem-pagamento");
   assert.ok(parcialSemPagar.memoria.some((l) => /devolveu R\$\s50,00/.test(l)), parcialSemPagar.memoria.join("\n"));
+});
+
+// Auditoria de 20/12/2026: devolução maior que o pago a mais, mas o pago a mais corrigido desde
+// 2015 passa a devolução corrigida desde 2026; o aviso dizia "não sobra nada" com saldo na tela
+test("devolução maior só sem correção: aviso próprio, sem dizer que não sobra nada", () => {
+  const r = calcularCobrancaIndevida(entrada([linha("2015-05-10", 10000, 0, 10000)], { devolvido: 15000, dataDaDevolucao: "2026-10-01" }));
+  assert.ok(r.simples.total > 0, `${r.simples.total}`);
+  assert.equal(r.simples.principal, 0);
+  assert.ok(!r.avisos.includes("devolvido-maior-que-excesso"));
+  assert.ok(r.avisos.includes("devolvido-maior-so-sem-correcao"));
+  const zero = calcularCobrancaIndevida(entrada([linha("2026-05-10", 10000, 0, 10000)], { devolvido: 15000, dataDaDevolucao: "2026-06-01" }));
+  assert.equal(zero.simples.total, 0);
+  assert.ok(zero.avisos.includes("devolvido-maior-que-excesso"));
 });

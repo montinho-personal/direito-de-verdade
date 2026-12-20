@@ -85,6 +85,13 @@ datas, nomes ou respostas da etapa 4.
 
 ## Pendente (revisão humana especializada)
 
+- **Auditoria de 20/12/2026:** o Tema 929 do STJ foi julgado em 15/09/2026 e o acórdão saiu
+  em 03/11/2026 (página do tema, conferida pelo especialista); a tese bate com o aviso do site
+  e não fala em modulação. Revisar o item abaixo na próxima revisão da página. Continua aberto:
+  os artigos do INSS (inss-em-barueri, advogado-previdenciario, juizado-especial-federal)
+  chamam a calculadora para descontos do INSS, mas contra o INSS não vale o dobro do CDC e a
+  correção da Fazenda segue regra própria (EC 113/2021, não lida).
+
 - **Tema 929 do STJ:** tese a publicar. Quando sair, rever os avisos, a modulação e o
   texto "quando a devolução é em dobro". Pode mudar tudo o que é dobro.
 - **Devolvido abatido do dobro:** a calculadora tira o valor estornado do dobro
