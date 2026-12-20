@@ -41,7 +41,7 @@ JSON em `prints/como-cobrar-divida-de-pessoa-fisica/`. Celular, São Paulo.
 
 ## Pendente
 
-- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** responder em FAQ "Quais são as dívidas que não prescrevem?" e "Pode cobrar dívida depois de 10 anos?" (Código Civil, arts. 205 e 206, lidos no Planalto). A visão de IA de "prazo para cobrar dívida" é a mais curta das buscas acompanhadas (~370 caracteres): o lead deve dizer o prazo em uma frase.
+- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** responder em FAQ "Quais são as dívidas que não prescrevem?" e "Pode cobrar dívida depois de 10 anos?" (Código Civil, arts. 205 e 206, lidos no Planalto). A visão de IA de "prazo para cobrar dívida" é a mais curta das buscas acompanhadas (~370 caracteres): o lead deve dizer o prazo em uma frase. **Aplicado em 20/12/2026:** FAQ nova "Quais são as dívidas que não prescrevem?" (Código Civil, arts. 3º, 197, 198, 205 e 1.635, III, lidos no Planalto, compilado, em 20/12/2026): toda dívida tem prazo; o que existe são causas em que ele não corre (cônjuges, pais e filhos no poder familiar, menores de 16), com o exemplo da pensão do filho menor. "Depois de 10 anos" já tinha FAQ ("Uma dívida de mais de 10 anos ainda pode ser cobrada?"); o lead já dá o prazo em uma frase ("prescreve em 3, 5 ou 10 anos").
 
 - **Aplicado em 18/11/2026.** Da pesquisa de 16/11/2026 (aluguel atrasado, SerpApi): "como cobrar aluguel atrasado educadamente / pelo WhatsApp". Aplicar na próxima revisão (exemplo de mensagem de cobrança por escrito).
 

@@ -4,10 +4,12 @@ tituloSeo: "Como cobrar uma dívida de pessoa física: prazos e passos"
 descricao: "Como cobrar uma dívida de pessoa física: comece por escrito e, sem pagamento, vá ao Juizado. Prescreve em 3, 5 ou 10 anos. Veja os passos e o que evitar."
 categoria: consumidor
 publicadoEm: 2026-11-16
-atualizadoEm: 2026-11-18
+atualizadoEm: 2026-12-20
 faq:
   - pergunta: "Uma dívida de mais de 10 anos ainda pode ser cobrada?"
     resposta: "Em regra, não. O prazo geral do Código Civil é de 10 anos, e os prazos específicos são menores, como 5 anos para dívida com documento e 3 anos para aluguel. Passado o prazo, o STJ decidiu que a dívida não pode ser cobrada nem na Justiça nem fora dela."
+  - pergunta: "Quais são as dívidas que não prescrevem?"
+    resposta: "No Código Civil, toda dívida tem prazo: quando a lei não fixa um menor, são 10 anos (artigo 205). O que existe são situações em que o prazo não corre, como entre marido e mulher durante o casamento, entre pais e filhos durante o poder familiar e contra menores de 16 anos (artigos 197 e 198). Por isso a pensão atrasada de um filho menor só começa a prescrever quando acaba o poder familiar, em regra aos 18 anos."
   - pergunta: "Se eu pagar uma dívida prescrita, posso pedir o dinheiro de volta?"
     resposta: "Não. Quem paga dívida prescrita não pode pedir a devolução (Código Civil, artigo 882). A prescrição impede a cobrança, mas não transforma o pagamento em indevido."
   - pergunta: "O que acontece se o devedor não pagar em 15 dias depois da sentença?"

@@ -880,7 +880,7 @@ texto oficial (Planalto e DOU).
 **Ideias das visões de IA e de "As pessoas também perguntam" (ordem em que faria):**
 1. **Cabe em página existente** (anotado nos docs, "Aplicar na próxima revisão"):
    - `/artigos/como-cobrar-divida-de-pessoa-fisica`: "Quais são as dívidas que não prescrevem?" e
-     "Pode cobrar dívida depois de 10 anos?" (Código Civil, arts. 205 e 206);
+     "Pode cobrar dívida depois de 10 anos?" (Código Civil, arts. 205 e 206) — **Aplicado em 20/12/2026**;
    - `/artigos/cobranca-indevida`: "O que a Súmula 162 do STJ determina?" (correção monetária
      desde o pagamento indevido), só com o texto da súmula lido no STJ;
    - `/artigos/despejo-por-falta-de-pagamento`: "Quanto custa um processo de despejo?" (custas do
