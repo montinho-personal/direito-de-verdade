@@ -126,6 +126,14 @@ pergunta; eventos sem dados pessoais.
 - **Dias corridos nos 30/90 dias:** escolha conservadora, o CDC não diz. O 7º dia do arrependimento já passa para o dia útil seguinte (Procon-SP, perguntas frequentes, item 27, desde 09/12/2026); para os 30/90 dias do art. 26 que acabam em feriado, nenhuma fonte lida diz o mesmo.
 - **Da auditoria de 09/12/2026, sem fonte que decida:** loja que recusou o conserto tratada como "não consertou em 30 dias" (art. 18, § 1º); arrependimento de serviço contado só da contratação (o art. 49 fala em "assinatura ou ato de recebimento"); site estrangeiro e marketplace sem regra específica lida; feriado estadual ou municipal fora da conta do dia útil (só os nacionais das Leis 662/1949, 6.802/1980 e 14.759/2023).
 - **Da auditoria de 09/12/2026, uso, para a próxima:** a ordem das datas (defeito antes do recebimento) só é conferida no fim, não na própria pergunta; rádios sem `aria-invalid` (o erro já fica ligado ao grupo pelo `aria-describedby`); avisos de "copiado" se acumulam; o total de perguntas muda no caminho ("1 de 5" vira "de 7").
+- **Da auditoria de 09/12/2026 (ordem das datas):** **aplicado em 21/12/2026**, a data do defeito é conferida na própria pergunta.
+- **Da auditoria de 21/12/2026, sem fonte que decida:**
+  - sábado e domingo tratados como dia sem expediente no 7º dia (CC 132, § 1º, só fala em feriado; o Procon-SP, item 27, fala em "quando não há expediente do fornecedor", e loja online pode atender no fim de semana): manter, ou dizer "se possível, peça até o 7º dia";
+  - 30/90 dias do art. 26 terminando em domingo dão "já passou", enquanto o 7º dia passa para o dia útil: a diferença não é explicada no resultado;
+  - produto diferente do anunciado: se a reclamação pela oferta (art. 35) também fica presa aos 30/90 dias do art. 26 é discutido; o simulador usa o prazo menor;
+  - loja que oferece crédito ou vale em vez do dinheiro: sem pergunta nem texto (arrependimento e art. 35, III / 18, § 1º, II dão direito ao dinheiro);
+  - produto comprado no exterior: o Procon-SP (item 26) diz que o representante da marca no Brasil conserta em 30 dias; o simulador não trata;
+  - ano "0020" dá "Data inválida" em vez de "Confira o ano"; o total de perguntas muda com as respostas; em "a loja não quer trocar" com defeito, o plano manda reclamar por escrito sem perguntar se a pessoa já reclamou.
 - **Marketplace:** citado o Procon-SP; não há tese repetitiva do STJ lida.
 - **AdSense:** só anúncios automáticos; sem espaço manual reservado (mesma limitação das
   outras calculadoras).

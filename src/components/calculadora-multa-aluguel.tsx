@@ -27,7 +27,7 @@ import {
 } from "@/lib/aluguel/multa.ts";
 import { registrarEvento } from "@/lib/analitico";
 import { lerReais, reais } from "@/lib/dinheiro";
-import { compararDatas, formatarData, lerData, numeroDoDia, paraTexto, somarMeses } from "@/lib/trabalhista/datas.ts";
+import { aniversario, compararDatas, formatarData, lerData, numeroDoDia, paraTexto } from "@/lib/trabalhista/datas.ts";
 
 const nadaParaOuvir = () => () => {};
 const botaoPrincipal =
@@ -207,8 +207,11 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
   const devolucao = lerData(d.devolucao);
   // Devolução no fim do prazo ou depois: as perguntas de prazo indeterminado
   const inicioLido = lerData(d.inicio);
-  const fim = termino ?? (d.usarMeses && inicioLido && /^\d+$/.test(d.prazoMeses) ? somarMeses(inicioLido, Number(d.prazoMeses)) : null);
+  const fim = termino ?? (d.usarMeses && inicioLido && /^\d+$/.test(d.prazoMeses) ? aniversario(inicioLido, Number(d.prazoMeses)) : null);
   const depoisDoPrazo = devolucao && fim ? compararDatas(devolucao, fim) >= 0 : situacao === "contrato-terminou";
+  // Na falta de pagamento e no pedido do proprietário, o motor não usa o aviso nem os
+  // encargos do art. 6º: a pergunta aparecia e era ignorada (auditoria de 21/12/2026)
+  const usaAvisoDoFimDoPrazo = (depoisDoPrazo || situacao === "contrato-terminou") && situacao !== "descumprimento" && !retomada;
 
   const entrada = (): EntradaDaMulta => ({
     perfil: perfil || "inquilino",
@@ -259,7 +262,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
     } else {
       const valores: [CampoComErro, string][] = [];
       if (d.acordo === "sim" && !retomada) valores.push(["valorDoAcordo", d.valorAcordo]);
-      if ((depoisDoPrazo || situacao === "contrato-terminou") && d.aviso === "nao") valores.push(["encargosMensais", d.encargosMensais]);
+      if (usaAvisoDoFimDoPrazo && d.aviso === "nao") valores.push(["encargosMensais", d.encargosMensais]);
       if (d.somarEncargos) (["alugueisPendentes", "condominio", "iptu", "contas", "outros", "jaPagos"] as const).forEach((c) => valores.push([c, d[c]]));
       valores.forEach(([c, t]) => {
         const l = lerReais(t);
@@ -546,7 +549,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                   {simNao("outraLocalidade", "É para trabalhar em outra cidade ou localidade?", undefined, true)}
                 </>
               )}
-              {(situacao === "transferencia" || depoisDoPrazo || situacao === "contrato-terminou") && (
+              {(situacao === "transferencia" || usaAvisoDoFimDoPrazo) && (
                 simNao(
                   "aviso",
                   "O aviso de saída foi (ou será) feito por escrito, com pelo menos 30 dias de antecedência?",
@@ -554,7 +557,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                   true,
                 )
               )}
-              {(depoisDoPrazo || situacao === "contrato-terminou") && d.aviso === "nao" && (
+              {usaAvisoDoFimDoPrazo && d.aviso === "nao" && (
                 <Campo
                   id={`${id}-encargos-mensais`}
                   rotulo="Encargos mensais (condomínio, IPTU) pagos com o aluguel (R$)"
@@ -652,6 +655,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
           <Resultado
             r={resultado}
             perfil={perfil}
+            outraForma={d.forma === "outra"}
             Sub={Sub}
             refDoTitulo={titulo}
             endereco={endereco}
@@ -744,6 +748,7 @@ function LinhaDoTempo({ r }: { r: Extract<ResultadoDaMulta, { ok: true }> }) {
 function Resultado({
   r,
   perfil,
+  outraForma,
   Sub,
   refDoTitulo,
   endereco,
@@ -753,6 +758,7 @@ function Resultado({
 }: {
   r: Extract<ResultadoDaMulta, { ok: true }>;
   perfil: Perfil;
+  outraForma: boolean;
   Sub: "h3" | "h4";
   refDoTitulo: Ref<HTMLHeadingElement>;
   endereco: string;
@@ -762,6 +768,7 @@ function Resultado({
 }) {
   const Menor = Sub === "h3" ? "h4" : "h5";
   const [aviso, setAviso] = useState("");
+  const [textoDosAvisos, setTextoDosAvisos] = useState<string[]>([]);
   const caixa = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const abertos: HTMLDetailsElement[] = [];
@@ -826,7 +833,9 @@ function Resultado({
     : r.desfecho === "descumprimento"
       ? terminou
         ? "A devolução foi depois do fim do prazo: não há multa por devolução antecipada. Na falta de pagamento ou infração, os demais valores dependem do contrato e da decisão judicial."
-        : "Quando a locação termina por falta de pagamento ou infração, a multa e os demais valores dependem do contrato e da decisão judicial. Sem multa definida no contrato, a calculadora não estima esse valor."
+        : r.multaIntegral === null && outraForma
+          ? "Quando a locação termina por falta de pagamento ou infração, a multa e os demais valores dependem do contrato e da decisão judicial. A calculadora não converte cláusulas com outras fórmulas: leia a cláusula com atenção."
+          : "Quando a locação termina por falta de pagamento ou infração, a multa e os demais valores dependem do contrato e da decisão judicial. Sem multa definida no contrato, a calculadora não estima esse valor."
       : r.desfecho === "sem-valor-no-contrato"
         ? "Sem multa no contrato, a lei diz que vale a multa que o juiz fixar (artigo 4º). Não há um número a calcular: negocie e registre o acordo por escrito."
         : r.desfecho === "clausula-a-analisar"
@@ -834,11 +843,19 @@ function Resultado({
           : "O valor depende das informações fornecidas e das cláusulas do contrato; não é uma decisão jurídica.";
   const multaDaRescisao = r.multaEstimada === null && r.valorSemAviso === null ? null : (r.multaEstimada ?? 0) + (r.valorSemAviso ?? 0);
 
+  // O resumo copiado levava só a conta, sem as exceções (transferência incompleta, aviso,
+  // caução); o texto sai da própria lista da tela (auditoria de 21/12/2026)
+  const lerAvisos = (el: HTMLUListElement | null) => {
+    if (!el) return;
+    const textos = Array.from(el.children, (li) => (li.textContent ?? "").replace(/\s+/g, " ").trim());
+    if (textos.join("\n") !== textoDosAvisos.join("\n")) setTextoDosAvisos(textos);
+  };
   const resumo = [
     `${TITULO_DO_DESFECHO[r.desfecho]}.`,
     ...linhas.map(([n, v]) => `${n}: ${v}.`),
     ...r.memoria,
     ...(r.desfecho === "retomada-pelo-proprietario" ? [] : [explicacao]),
+    ...(textoDosAvisos.length ? ["Exceções e pontos de atenção:", ...textoDosAvisos.map((t) => `- ${t}`)] : []),
     `Calculado em ${endereco}`,
   ].join("\n");
 
@@ -848,7 +865,9 @@ function Resultado({
       if (navigator.share) return void (await navigator.share({ title: "Calculadora de multa de aluguel", url: endereco }));
       await navigator.clipboard.writeText(endereco);
       setAviso("Link da calculadora copiado.");
-    } catch {
+    } catch (erro) {
+      // Fechar a janela de compartilhamento não é falha
+      if (erro instanceof DOMException && erro.name === "AbortError") return;
       setAviso("Não deu para compartilhar automaticamente. Copie o endereço da página.");
     }
   }
@@ -902,7 +921,7 @@ function Resultado({
 
       <div className="rounded-xl border border-gold/50 bg-gold/10 px-4 py-3">
         <Menor className="font-semibold">Exceções e pontos de atenção</Menor>
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
+        <ul ref={lerAvisos} className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
           {r.avisos.map((a) => (
             <li key={a}>{TEXTO_DO_AVISO[a]}</li>
           ))}

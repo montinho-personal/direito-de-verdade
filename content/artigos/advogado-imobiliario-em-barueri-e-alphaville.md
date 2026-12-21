@@ -4,7 +4,7 @@ tituloSeo: "Advogado imobiliário em Barueri: valor, gratuito e o que faz"
 descricao: "Advogado imobiliário em Barueri e Alphaville: o que faz na compra, no aluguel e na usucapião, quanto custa, como conseguir de graça e a multa do aluguel."
 categoria: ajuda-juridica
 publicadoEm: 2026-11-06
-atualizadoEm: 2026-11-06
+atualizadoEm: 2026-12-21
 faq:
   - pergunta: "Preciso de escritura para comprar um imóvel?"
     resposta: "Para imóveis de valor acima de 30 salários mínimos, a escritura pública é essencial para a compra valer (Código Civil, artigo 108). E só o registro no Cartório de Registro de Imóveis transfere a propriedade (artigo 1.245)."
@@ -52,7 +52,7 @@ Não há preço fixo por lei. A **OAB-SP publica uma tabela de honorários** que
 
 ## Multa do aluguel: quanto você deve pagar?
 
-Um dos casos mais comuns é o inquilino que quer **sair antes do fim do contrato**. A multa combinada é reduzida **proporcionalmente** ao tempo que falta, conforme a Lei do Inquilinato. Faça a conta antes de negociar ou de procurar um advogado:
+Um dos casos mais comuns é o inquilino que quer **sair antes do fim do contrato**. A multa combinada é cobrada **na proporção** do tempo que falta, porque a Lei do Inquilinato manda reduzi-la pelo período já cumprido. Faça a conta antes de negociar ou de procurar um advogado:
 
 <!-- ferramenta: calculadora-multa-aluguel -->
 

@@ -156,12 +156,12 @@ test("cancelei e não recebi: fundamento conforme o motivo; cartão e cobrança 
 
 test("loja não troca: sem defeito na loja física não há obrigação, salvo se anunciou; com defeito, conserto primeiro", () => {
   assert.deepEqual(ids("loja-nao-troca", { motivo: "gosto" }), ["motivo", "onde", "anunciou", "recebimento"]);
-  assert.deepEqual(ids("loja-nao-troca", { motivo: "defeito" }), ["motivo", "durabilidade", "recebimento"]);
+  assert.deepEqual(ids("loja-nao-troca", { motivo: "defeito" }), ["motivo", "onde", "durabilidade", "recebimento"]);
   const fisica = { motivo: "gosto", onde: "loja", anunciou: "nao", recebimento: "2026-10-25" };
   assert.equal(d("loja-nao-troca", fisica).situacao, "sem-obrigacao");
   assert.equal(d("loja-nao-troca", { ...fisica, anunciou: "sim" }).situacao, "troca-anunciada");
   assert.equal(d("loja-nao-troca", { ...fisica, onde: "internet" }).situacao, "dentro-dos-7-dias");
-  const comDefeito = d("loja-nao-troca", { motivo: "defeito", durabilidade: "duravel", recebimento: "2026-09-01" });
+  const comDefeito = d("loja-nao-troca", { motivo: "defeito", onde: "internet", durabilidade: "duravel", recebimento: "2026-09-01" });
   assert.equal(comDefeito.situacao, "defeito-conserto");
   assert.equal(comDefeito.problema, "loja-nao-troca");
 });
@@ -254,7 +254,7 @@ test("desistir: 7º dia no sábado ou no feriado vai para o 1º dia útil", () =
 // do art. 26 fica obstado até a resposta negativa (§ 2º, I) e, no defeito oculto, conta de
 // quando ele apareceu (§ 3º). Não dá para dizer "já passou" contando só da entrega.
 test("loja não troca com defeito: não declara o prazo vencido contando da entrega", () => {
-  const diag = d("loja-nao-troca", { motivo: "defeito", durabilidade: "duravel", recebimento: "2026-06-01" });
+  const diag = d("loja-nao-troca", { motivo: "defeito", onde: "internet", durabilidade: "duravel", recebimento: "2026-06-01" });
   const p = prazo(diag, "reclamacao");
   assert.ok(!p.passou, p.texto);
   assert.match(p.texto, /§ 2º/);
@@ -300,4 +300,48 @@ test("cancelei hoje: diz 'hoje', não 'há 0 dias'", () => {
   const hoje = d("cancelei-sem-reembolso", { motivo: "defeito", dataCancelamento: HOJE, meio: "pix", contato: "nao" });
   assert.doesNotMatch(hoje.resumo, /há 0 dias/);
   assert.match(hoje.resumo, /hoje/);
+});
+
+// Auditoria de 21/12/2026
+test("golpe por Pix depois dos 80 dias: não recomenda o MED", () => {
+  const g = d("golpe", { meio: "pix", pagamento: "2026-08-01", avisouBanco: "nao" });
+  assert.equal(temId(g.alternativas, "med"), false);
+  assert.equal(temId(d("golpe", { meio: "pix", pagamento: "2026-10-20", avisouBanco: "nao" }).alternativas, "med"), true);
+});
+
+test("loja não quer trocar: pergunta onde comprou e, na loja física, não oferece os 7 dias", () => {
+  for (const motivo of ["defeito", "diferente"]) {
+    const r = { motivo, recebimento: "2026-10-24", durabilidade: "duravel", oQue: "outro" };
+    assert.ok(ids("loja-nao-troca", r).includes("onde"), motivo);
+    const loja = d("loja-nao-troca", { ...r, onde: "loja" });
+    assert.equal(temId(loja.alternativas, "arrependimento"), false, motivo);
+    assert.equal(prazo(loja, "arrependimento"), undefined, motivo);
+    assert.notEqual(loja.situacao.endsWith("dentro-dos-7-dias"), true, motivo);
+    assert.ok(temId(d("loja-nao-troca", { ...r, onde: "internet" }).alternativas, "arrependimento"), motivo);
+  }
+});
+
+test("defeito antes da chegada: erro já na pergunta da data", () => {
+  const q = perguntasDoFluxo("defeito").find((p) => p.id === "dataDefeito");
+  assert.match(validarResposta(q, "2026-10-01", HOJE, { recebimento: "2026-10-10" }), /antes de o produto chegar/);
+  assert.equal(validarResposta(q, "2026-10-12", HOJE, { recebimento: "2026-10-10" }), null);
+});
+
+test("estorno no cartão: o Decreto 7.962 (art. 5º, § 3º) só na desistência", () => {
+  const base = { meio: "cartao", dataCancelamento: "2026-10-10", naFatura: "nao", contato: "nao" };
+  for (const motivo of ["loja-cancelou", "defeito", "outro"]) {
+    const e = d("cancelei-sem-reembolso", { ...base, motivo }).alternativas.find((a) => a.id === "estorno-cartao");
+    assert.ok(e, motivo);
+    assert.doesNotMatch(e.texto, /desistência/, motivo);
+    assert.ok(!e.fontes.includes("decreto7962"), motivo);
+  }
+  const arr = d("cancelei-sem-reembolso", { ...base, motivo: "arrependimento" });
+  assert.match(arr.alternativas.find((a) => a.id === "estorno-cartao").texto, /desistência/);
+});
+
+test("produto essencial: a alternativa não manda esperar 30 dias", () => {
+  const e = d("defeito", { recebimento: "2026-09-01", quando: "logo", durabilidade: "duravel", essencial: "sim", tentativa: "aguardando", marketplace: "nao" });
+  const alt = e.alternativas.find((a) => a.id === "troca-reembolso-abatimento");
+  assert.doesNotMatch(alt.texto, /Sem conserto em 30 dias/);
+  assert.match(alt.texto, /18, § 3º/);
 });

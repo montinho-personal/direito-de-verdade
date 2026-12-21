@@ -30,7 +30,7 @@
 //   até 7 dias (Guia do MED, Banco Central).
 
 export const REGRAS_DAS_COMPRAS = {
-  revisadoEm: "2026-12-09",
+  revisadoEm: "2026-12-21",
   arrependimentoDias: 7,
   // Feriados nacionais fixos (mês, dia): Lei 662/1949, art. 1º (redação da Lei 10.607/2002),
   // Lei 6.802/1980 (12/10) e Lei 14.759/2023 (20/11), textos conferidos na Câmara em 09/12/2026

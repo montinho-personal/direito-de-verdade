@@ -110,11 +110,14 @@ multa zerada e alta, encargos e crédito, datas inválidas, meses incompletos. P
 - Dispensa da multa por defeito grave do imóvel não consertado (visão de IA): sem fonte lida; seria descumprimento do locador (art. 22), a confirmar com jurisprudência.
 - "O juiz pode reduzir" (anotado em 08/12/2026): **aplicado em 09/12/2026** no aviso "multa-alta", na FAQ desta página e no artigo da multa de aluguel ("deve ser reduzida", CC art. 413).
 - **Da auditoria de 09/12/2026, sem fonte que decida:**
-  - contagem de meses que terminam no fim do mês (31/01 a 28/02): a página usa dias do mês; o CC art. 132, § 3º, fala em vencimento "no dia de igual número", sem regra para a fração;
+  - contagem de meses que terminam no fim do mês (31/01 a 28/02): a página usa dias do mês; o CC art. 132, § 3º, fala em vencimento "no dia de igual número", sem regra para a fração. **Parte aplicada em 21/12/2026:** o fim do contrato e os aniversários mensais agora seguem o § 3º (sem dia igual, vence no dia seguinte: 31/01 + 1 mês = 01/03; 29/02/2028 + 12 meses = 01/03/2029); a fração do mês incompleto continua por dias, sem fonte que decida;
   - término escrito como inclusivo (15/01/2026 a 14/07/2028): a fração dá 29,97 meses e a multa difere em centavos (3 × R$ 2.000 com 18 meses restantes: R$ 3.597,33 em vez de R$ 3.600,00); a regra dos 30 meses já tolera 1 dia, a conta não;
   - contrato de menos de 30 meses devolvido poucos dias depois do fim sem aviso: a prorrogação é automática (art. 47) e a calculadora mostra o mês do art. 6º; nenhuma fonte lida diz se o mês vale nos primeiros dias;
   - locação sob medida (art. 54-A) com transferência pelo empregador: a lei não diz se a dispensa do art. 4º, parágrafo único, se aplica;
   - teto do CC art. 412 (multa não pode passar a obrigação principal) não é conferido; só o aviso de multa alta.
+
+- **Da auditoria de 21/12/2026 (QA), aplicado:** o tempo que falta passou a ser contado nas datas mensais do próprio contrato (prazo menos cumprido). Antes, contado da devolução, o início em 29, 30 ou 31 com saída no fim de um mês curto somava mais que o prazo (31/01/2026 a 31/01/2027, saída 28/02/2026, 3 × R$ 2.000: R$ 5.548,39; agora R$ 5.517,24). Também: aviso e encargos não são mais perguntados na falta de pagamento e no pedido do proprietário (o motor não os usa); o resumo copiado leva as exceções. Ficam para depois: a locação sob medida sem multa no contrato mostra o título sem valor; a transferência com "Não sei" e sem multa perde o aviso de transferência incompleta.
+- **Da auditoria de 21/12/2026 (especialista em locação):** os quatro itens acima (término inclusivo, mês do art. 6º nos primeiros dias, sob medida com transferência, teto do CC 412) continuam sem fonte que decida; a calculadora mantém a escolha atual. Texto corrigido: a FAQ da fórmula agora diz que a conta por meses é a leitura usual do art. 4º e que o juiz pode reduzir de outro jeito (CC 413); o artigo do advogado imobiliário em Barueri dizia "reduzida proporcionalmente ao tempo que falta" (invertido) e passou a "cobrada na proporção do tempo que falta".
 
 ## Decisões
 

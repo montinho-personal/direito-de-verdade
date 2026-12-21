@@ -70,10 +70,10 @@
   ],
   "restante": [
    17,
-   3,
-   31
+   1,
+   29
   ],
-  "proporcional": 427419
+  "proporcional": 425862
  },
  {
   "nome": "saída no primeiro dia: multa integral",
@@ -128,9 +128,9 @@
   "restante": [
    5,
    14,
-   28
+   31
   ],
-  "proporcional": 229167
+  "proporcional": 227151
  },
  {
   "nome": "prazo de 1 mês",
@@ -150,6 +150,25 @@
    31
   ],
   "proporcional": 203226
+ },
+ {
+  "nome": "início em 31/01, saída em 28/02: restante nas datas do contrato",
+  "aluguel": 200000,
+  "multa": 600000,
+  "inicio": "2026-01-31",
+  "termino": "2027-01-31",
+  "devolucao": "2026-02-28",
+  "prazo": [
+   12,
+   0,
+   29
+  ],
+  "restante": [
+   11,
+   1,
+   29
+  ],
+  "proporcional": 551724
  },
  {
   "nome": "valores extremos: 10 anos, aluguel de R$ 1 milhão",

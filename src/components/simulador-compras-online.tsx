@@ -101,7 +101,7 @@ export function SimuladorComprasOnline({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
     }
     if (!atual || !problema) return;
     if (atual.tipo === "data" && dataImpossivel && !respostas[atual.id]) return setErro(MENSAGEM_DATA_IMPOSSIVEL);
-    const mensagem = validarResposta(atual, respostas[atual.id], hoje);
+    const mensagem = validarResposta(atual, respostas[atual.id], hoje, respostas);
     if (mensagem) return setErro(mensagem);
     registrar("simulador_compras_etapa_concluida", { problema, etapa: indice + 1, pergunta: atual.id });
     if (indice + 1 >= perguntas.length) return concluir();

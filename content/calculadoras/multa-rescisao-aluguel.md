@@ -4,12 +4,12 @@ tituloSeo: "Calculadora de multa de rescisão de aluguel proporcional"
 descricao: "Calculadora de multa de rescisão de aluguel: multa × meses que faltam ÷ prazo. Conta com as datas e os meses incompletos, e mostra quando não há multa."
 categoria: moradia
 publicadoEm: 2026-10-27
-atualizadoEm: 2026-12-09
+atualizadoEm: 2026-12-21
 faq:
   - pergunta: "Como calcular a multa de 3 aluguéis proporcional?"
     resposta: "Multiplique o aluguel por 3 para ter a multa integral e depois multiplique pelo tempo que falta, dividido pelo prazo do contrato. Com aluguel de R$ 2.000, 30 meses de contrato e 10 meses faltando: R$ 6.000 × 10 ÷ 30 = **R$ 2.000**."
   - pergunta: "Qual a fórmula da multa rescisória do aluguel?"
-    resposta: "Multa devida = multa do contrato × meses que faltam ÷ prazo total do contrato (Lei 8.245, artigo 4º). Com multa de 3 aluguéis: 3 × aluguel × meses que faltam ÷ prazo. Os meses que faltam contam da entrega das chaves até o fim do contrato."
+    resposta: "Multa devida = multa do contrato × meses que faltam ÷ prazo total do contrato (Lei 8.245, artigo 4º). Com multa de 3 aluguéis: 3 × aluguel × meses que faltam ÷ prazo. Os meses que faltam contam da entrega das chaves até o fim do contrato. A lei manda a multa ser proporcional ao período cumprido; a conta por meses é a forma mais usada, e o juiz pode reduzir de outro jeito se a multa ficar excessiva (Código Civil, artigo 413)."
   - pergunta: "Pode cobrar multa de 20% ou 30% por quebra de contrato de aluguel?"
     resposta: "A Lei do Inquilinato não fixa um percentual para a multa de quem devolve o imóvel antes do prazo: vale o que o contrato prevê, sempre proporcional ao tempo que falta (artigo 4º). Se a multa for manifestamente excessiva, ela deve ser reduzida pelo juiz (Código Civil, artigo 413). A multa por atraso no pagamento do aluguel é outra cláusula, com outra regra."
   - pergunta: "Saí depois que o contrato venceu. Pago multa?"

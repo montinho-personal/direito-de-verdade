@@ -1,14 +1,16 @@
 """Conta de referência da multa proporcional do aluguel (Lei 8.245/1991, art. 4º), escrita
 à parte do motor (TypeScript): multa × tempo que falta ÷ prazo total, com o tempo em meses
-e fração de mês (dias que sobram ÷ dias daquele mês do contrato). Mesmo dia do mês com
-fim de mês curto: 31/01 + 1 mês = 28/02 (ou 29), como no calendário de contrato.
+e fração de mês (dias que sobram ÷ dias daquele mês do contrato). Mês sem o mesmo dia:
+o prazo vence no dia seguinte, 31/01 + 1 mês = 01/03 (Código Civil, art. 132, § 3º: "no dia
+de igual número do de início, ou no imediato, se faltar exata correspondência"; desde a
+auditoria de 21/12/2026; antes, 28/02).
 
 Gera tests/referencia/multa_aluguel.json:
     python3 tests/referencia/multa_aluguel.py
 """
 import calendar
 import json
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal as D, ROUND_HALF_UP
 from fractions import Fraction
 from pathlib import Path
@@ -17,7 +19,10 @@ from pathlib import Path
 def mais_meses(d, n):
     t = d.year * 12 + d.month - 1 + n
     a, m = divmod(t, 12)
-    return date(a, m + 1, min(d.day, calendar.monthrange(a, m + 1)[1]))
+    ultimo = calendar.monthrange(a, m + 1)[1]
+    if d.day <= ultimo:
+        return date(a, m + 1, d.day)
+    return date(a, m + 1, ultimo) + timedelta(days=1)
 
 
 def periodo(a, b):
@@ -29,6 +34,21 @@ def periodo(a, b):
     base, prox = mais_meses(a, k), mais_meses(a, k + 1)
     dias, dm = (b - base).days, (prox - base).days
     return k, dias, dm, k + Fraction(dias, dm)
+
+
+def restante(i, t, dv):
+    """Tempo que falta nas datas mensais do contrato: prazo - cumprido (auditoria de 21/12/2026)."""
+    if dv >= t:
+        return 0, 0, 30, Fraction(0)
+    pm, pd, pdm, pf = periodo(i, t)
+    fm, fd, fdm, ff = periodo(i, dv)
+    fr = pf - ff
+    if fm == pm:
+        return 0, pd - fd, pdm, fr
+    if fd == 0:
+        return pm - fm, pd, pdm, fr
+    resto = (mais_meses(i, fm + 1) - dv).days
+    return pm - fm - 1, resto + pd, fdm, fr
 
 
 def rd(fr):
@@ -44,13 +64,14 @@ CASOS = [
     ("saída no último dia: sem multa", 180_000, 5_400_00, "2026-01-05", "2028-07-05", "2028-07-05"),
     ("12 meses, multa fixa de R$ 5.000,01, arredondamento", 100_000, 500_001, "2026-02-14", "2027-02-14", "2026-08-31"),
     ("prazo de 1 mês", 100_000, 300_000, "2026-01-01", "2026-02-01", "2026-01-11"),
+    ("início em 31/01, saída em 28/02: restante nas datas do contrato", 200_000, 6_000_00, "2026-01-31", "2027-01-31", "2026-02-28"),
     ("valores extremos: 10 anos, aluguel de R$ 1 milhão", 100_000_000, 300_000_000, "2020-06-15", "2030-06-15", "2026-10-27"),
 ]
 
 saida = []
 for nome, aluguel, multa, i, t, dv in CASOS:
     i, t, dv = date.fromisoformat(i), date.fromisoformat(t), date.fromisoformat(dv)
-    pt, rs = periodo(i, t), periodo(dv, t)
+    pt, rs = periodo(i, t), restante(i, t, dv)
     valor = rd(Fraction(multa) * rs[3] / pt[3])
     saida.append({"nome": nome, "aluguel": aluguel, "multa": multa, "inicio": i.isoformat(), "termino": t.isoformat(),
                   "devolucao": dv.isoformat(), "prazo": list(pt[:3]), "restante": list(rs[:3]), "proporcional": valor})

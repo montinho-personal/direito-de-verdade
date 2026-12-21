@@ -288,7 +288,9 @@ const FLUXOS: Record<Problema, Pergunta[]> = {
         { valor: "internet", nome: "Pela internet, telefone ou rede social" },
         { valor: "loja", nome: "Dentro da loja física" },
       ],
-      visivel: (r) => r.motivo === "gosto",
+      // Também no defeito e na diferença: o direito de desistir em 7 dias só vale fora da
+      // loja (CDC, art. 49), e o diagnóstico o oferecia sem saber (auditoria de 21/12/2026)
+      visivel: (r) => !!r.motivo,
     },
     {
       id: "anunciou",
@@ -337,7 +339,7 @@ function atrasou(r: Respostas, hoje: Data) {
 }
 
 // Erro da resposta, ou null se vale
-export function validarResposta(pergunta: Pergunta, valor: string | undefined, hoje: string): string | null {
+export function validarResposta(pergunta: Pergunta, valor: string | undefined, hoje: string, respostas: Respostas = {}): string | null {
   if (!valor) return pergunta.tipo === "data" ? "Informe a data." : "Escolha uma opção.";
   if (pergunta.tipo === "opcoes") return pergunta.opcoes?.some((o) => o.valor === valor) ? null : "Escolha uma opção.";
   if (valor === "nao-sei") return pergunta.naoSei ? null : "Informe a data.";
@@ -348,6 +350,9 @@ export function validarResposta(pergunta: Pergunta, valor: string | undefined, h
   // A data prometida pode estar no futuro; as outras, não
   if (pergunta.id !== "prometida" && compararDatas(data, dataDeHoje) > 0) return "A data não pode ser depois de hoje.";
   if (pergunta.id === "prometida" && data.ano > dataDeHoje.ano + 2) return "Confira o ano.";
+  // O erro só aparecia no fim, três perguntas depois (auditoria de 21/12/2026)
+  const recebido = pergunta.id === "dataDefeito" && respostas.recebimento ? lerData(respostas.recebimento) : null;
+  if (recebido && compararDatas(data, recebido) < 0) return "O defeito não pode ter aparecido antes de o produto chegar.";
   return null;
 }
 
@@ -539,7 +544,7 @@ function prazoDeReclamacao(durabilidade: string | undefined, inicio: Data, hoje:
   return prazoAte(
     "reclamacao",
     (ate) =>
-      `Reclamar do defeito: até ${ate} (${dias} dias, ${tipo}, contados ${oculto ? "de quando o defeito apareceu" : "da entrega"}). A reclamação comprovada à loja suspende esse prazo até a resposta negativa.`,
+      `Reclamar do defeito: até ${ate} (${dias} dias, ${tipo}, contados ${oculto ? "de quando o defeito apareceu" : "da entrega"}). A reclamação comprovada à loja impede que esse prazo corra até a resposta negativa (CDC, artigo 26, § 2º, I).`,
     inicio,
     dias,
     hoje,
@@ -672,7 +677,13 @@ function diagnosticoDefeito(r: Respostas, hoje: Data): Diagnostico {
   if (!arrependimento.passou) alternativas.push(ALT.arrependimento);
   const imediato = r.essencial === "sim";
   const venceu30 = r.tentativa === "passou-30" || r.tentativa === "recusou";
-  if (venceu30 || imediato) alternativas.push(ALT.escolhaDoArt18);
+  if (imediato)
+    alternativas.push({
+      ...ALT.escolhaDoArt18,
+      texto:
+        "Em produto essencial, você escolhe sem esperar o conserto: troca por outro igual em perfeito estado, devolução do dinheiro com correção ou abatimento proporcional do preço (CDC, artigo 18, § 3º).",
+    });
+  else if (venceu30) alternativas.push(ALT.escolhaDoArt18);
   else alternativas.push(ALT.conserto, ALT.escolhaDoArt18);
   if (imediato)
     avisos.push({
@@ -701,7 +712,7 @@ function diagnosticoDefeito(r: Respostas, hoje: Data): Diagnostico {
           : "Produto com defeito: a empresa tem 30 dias para consertar";
   const resumo =
     situacao === "dentro-dos-7-dias"
-      ? `Como a compra foi pela internet e o produto chegou há menos de 7 dias, você pode simplesmente desistir e receber tudo de volta. Se preferir ficar com o produto, vale a garantia contra defeitos: ${
+      ? `Se a compra foi pela internet, por telefone ou fora da loja e o produto chegou há menos de 7 dias, você pode simplesmente desistir e receber tudo de volta. Se preferir ficar com o produto, vale a garantia contra defeitos: ${
           venceu30 || imediato
             ? "pelas suas respostas, você pode escolher entre a troca, o dinheiro de volta ou o abatimento no preço, sem esperar o conserto (CDC, artigo 18)."
             : "a loja e o fabricante têm 30 dias para consertar."
@@ -922,8 +933,16 @@ function diagnosticoCancelei(r: Respostas, hoje: Data): Diagnostico {
     alternativas.push({
       id: "estorno-cartao",
       titulo: "Estorno no cartão",
-      texto: "Na desistência, a loja deve pedir à administradora que a compra não seja lançada ou seja estornada (Decreto 7.962/2013, artigo 5º, § 3º). Se a compra continua na fatura, conteste no banco com o protocolo do cancelamento.",
-      fontes: ["decreto7962"],
+      // O art. 5º, § 3º, do decreto trata só do arrependimento (auditoria de 21/12/2026)
+      ...(r.motivo === "arrependimento"
+        ? {
+            texto: "Na desistência, a loja deve pedir à administradora que a compra não seja lançada ou seja estornada (Decreto 7.962/2013, artigo 5º, § 3º). Se a compra continua na fatura, conteste no banco com o protocolo do cancelamento.",
+            fontes: ["decreto7962"] as IdDaFonte[],
+          }
+        : {
+            texto: "Com a compra cancelada, ela não deve ficar na sua fatura. Se continua lá, conteste no banco ou na administradora do cartão com o protocolo do cancelamento.",
+            fontes: [] as IdDaFonte[],
+          }),
     });
     extra.push(CANAL_CARTAO);
   }
@@ -970,9 +989,21 @@ function diagnosticoCancelei(r: Respostas, hoje: Data): Diagnostico {
   };
 }
 
+// Compra na loja física: sem o direito de desistir em 7 dias (CDC, art. 49)
+function semArrependimento(d: Diagnostico, r: Respostas, situacaoFora: string): Diagnostico {
+  if (r.onde !== "loja") return d;
+  return {
+    ...d,
+    situacao: d.situacao === "dentro-dos-7-dias" ? situacaoFora : d.situacao,
+    alternativas: d.alternativas.filter((a) => a.id !== ALT.arrependimento.id),
+    prazos: d.prazos.filter((p) => p.id !== "arrependimento"),
+    links: d.links.filter((l) => l.id !== "artigo-arrependimento"),
+  };
+}
+
 function diagnosticoNaoTroca(r: Respostas, hoje: Data): Diagnostico {
   if (r.motivo === "defeito") {
-    const d = diagnosticoDefeito({ ...r, quando: "logo", tentativa: "aguardando" }, hoje);
+    const d = semArrependimento(diagnosticoDefeito({ ...r, quando: "logo", tentativa: "aguardando" }, hoje), r, r.essencial === "sim" ? "pode-escolher" : "conserto");
     // A pessoa já pediu a troca: o prazo contado só da entrega não diz se ela perdeu o direito
     // (art. 26, § 2º, I, e § 3º). Auditoria de 09/12/2026.
     const dias = r.durabilidade === "duravel" ? R.reclamacaoDuravelDias : R.reclamacaoNaoDuravelDias;
@@ -981,7 +1012,7 @@ function diagnosticoNaoTroca(r: Respostas, hoje: Data): Diagnostico {
         ? {
             id: p.id,
             fontes: p.fontes,
-            texto: `Prazo para reclamar do defeito: ${dias} dias, contados da entrega ou, no defeito que só aparece com o uso, de quando ele apareceu (CDC, artigo 26, § 3º). O pedido de troca comprovado suspende esse prazo até a resposta negativa da loja (artigo 26, § 2º, I): guarde a prova do pedido e da recusa.`,
+            texto: `Prazo para reclamar do defeito: ${dias} dias, contados da entrega ou, no defeito que só aparece com o uso, de quando ele apareceu (CDC, artigo 26, § 3º). O pedido de troca comprovado impede que esse prazo corra até a resposta negativa da loja (a lei diz que a reclamação "obsta" o prazo, artigo 26, § 2º, I): guarde a prova do pedido e da recusa.`,
           }
         : p,
     );
@@ -995,7 +1026,7 @@ function diagnosticoNaoTroca(r: Respostas, hoje: Data): Diagnostico {
         "Com defeito, a loja e o fabricante respondem juntos, mas a lei permite que eles consertem primeiro, em até 30 dias. A troca na hora só é obrigatória em produto essencial ou quando trocar a peça puder comprometer o produto. Sem conserto em 30 dias, ou se a empresa se recusar a resolver, você escolhe a troca, o dinheiro de volta ou o abatimento (CDC, artigo 18).",
     };
   }
-  if (r.motivo === "diferente") return { ...diagnosticoDiferente(r, hoje), problema: "loja-nao-troca" };
+  if (r.motivo === "diferente") return { ...semArrependimento(diagnosticoDiferente(r, hoje), r, "oferta"), problema: "loja-nao-troca" };
 
   const chegou = dataDa(r, "recebimento")!;
   const online = r.onde === "internet";
@@ -1122,8 +1153,10 @@ function diagnosticoGolpe(r: Respostas, hoje: Data): Diagnostico {
   const prazos: Prazo[] = [];
   const alternativas: Item[] = [];
   if (r.meio === "pix") {
-    prazos.push(prazoDoMed(pagamento, hoje));
-    alternativas.push({
+    const med = prazoDoMed(pagamento, hoje);
+    prazos.push(med);
+    // Passados os 80 dias, o MED não é mais caminho (como em "a loja sumiu"); auditoria de 21/12/2026
+    if (!med.passou) alternativas.push({
       id: "med",
       titulo: "Contestar o Pix e pedir o MED",
       texto:

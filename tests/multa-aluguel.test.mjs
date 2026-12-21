@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { calcularMultaDoAluguel, periodoEntre } from "../src/lib/aluguel/multa.ts";
+import { calcularMultaDoAluguel, periodoEmTexto, periodoEntre, periodoRestante } from "../src/lib/aluguel/multa.ts";
 import { lerData } from "../src/lib/trabalhista/datas.ts";
 
 const ref = JSON.parse(fs.readFileSync(new URL("./referencia/multa_aluguel.json", import.meta.url), "utf8"));
@@ -37,7 +37,7 @@ const calc = (e) => calcularMultaDoAluguel({ ...base, ...e });
 test("referência: meses e fração de mês, e a multa proporcional", () => {
   for (const c of ref) {
     const pt = periodoEntre(lerData(c.inicio), lerData(c.termino));
-    const rs = periodoEntre(lerData(c.devolucao), lerData(c.termino));
+    const rs = periodoRestante(lerData(c.inicio), lerData(c.termino), lerData(c.devolucao));
     assert.deepEqual([pt.meses, pt.dias, pt.diasDoMes], c.prazo, c.nome);
     assert.deepEqual([rs.meses, rs.dias, rs.diasDoMes], c.restante, c.nome);
     const r = calc({ aluguel: c.aluguel, forma: "fixa", multaFixa: c.multa, inicio: c.inicio, termino: c.termino, devolucao: c.devolucao });
@@ -199,4 +199,41 @@ test("descumprimento depois do fim do prazo: memória sem proporção", () => {
   const r = calc({ situacao: "descumprimento", devolucao: "2029-01-10" });
   assert.ok(r.ok);
   assert.ok(!r.memoria.some((m) => /proporção acima/.test(m)), r.memoria.join(" | "));
+});
+
+// Auditoria de 21/12/2026: prazo em meses a partir de 31/01 termina no dia seguinte quando o mês
+// final não tem o mesmo dia (Código Civil, art. 132, § 3º: "ou no imediato, se faltar exata
+// correspondência"); antes, 31/01 + 1 mês terminava em 28/02
+test("prazo em meses sem dia correspondente: término no dia seguinte (CC, art. 132, § 3º)", () => {
+  const r = calc({ inicio: "2026-01-31", termino: "", prazoMeses: 1, devolucao: "2026-02-14" });
+  assert.deepEqual([r.termino.ano, r.termino.mes, r.termino.dia], [2026, 3, 1]);
+  const b = calc({ inicio: "2028-02-29", termino: "", prazoMeses: 12, devolucao: "2028-06-10" });
+  assert.deepEqual([b.termino.ano, b.termino.mes, b.termino.dia], [2029, 3, 1]);
+  const c = calc({ inicio: "2024-01-10", termino: "", prazoMeses: 30 });
+  assert.deepEqual([c.termino.ano, c.termino.mes, c.termino.dia], [2026, 7, 10]);
+});
+
+test("tempo que falta contado nas datas do contrato: cumprido + restante = prazo (início no dia 29, 30 ou 31)", () => {
+  // 31/01/2026 a 31/01/2027, devolução em 28/02/2026: o mês do contrato vai de 31/01 a 01/03
+  // (CC, art. 132, § 3º), então faltam 1 dia desse mês e 11 meses: 3 × 2.000 × (11 + 1/29) ÷ 12
+  const r = calc({ inicio: "2026-01-31", termino: "2027-01-31", devolucao: "2026-02-28" });
+  assert.equal(r.ok, true);
+  assert.ok(Math.abs(r.cumprido.fracao + r.restante.fracao - r.prazoTotal.fracao) < 1e-9);
+  assert.deepEqual([r.restante.meses, r.restante.dias], [11, 1]);
+  assert.equal(r.multaEstimada, 551_724);
+  const b = calc({ inicio: "2026-01-30", termino: "2027-01-30", devolucao: "2026-02-28" });
+  assert.ok(Math.abs(b.cumprido.fracao + b.restante.fracao - b.prazoTotal.fracao) < 1e-9);
+  // Devolução num aniversário do contrato: meses inteiros
+  const c = calc({ inicio: "2026-01-31", termino: "2027-01-31", devolucao: "2026-03-31" });
+  assert.deepEqual([c.restante.meses, c.restante.dias], [10, 0]);
+  assert.equal(c.multaEstimada, 500_000);
+});
+
+test("mensagens claras: prazo acima do máximo, aluguéis com duas casas e menos de um mês", () => {
+  const a = calc({ termino: "", prazoMeses: 999 });
+  assert.match(a.erros.find((e) => e.campo === "prazoMeses").mensagem, /600 meses/);
+  const b = calc({ alugueisDeMultaDecimos: -1 });
+  assert.match(b.erros.find((e) => e.campo === "alugueisDeMulta").mensagem, /uma casa decimal/);
+  assert.equal(periodoEmTexto({ meses: 0, dias: 15, diasDoMes: 30, fracao: 0.5 }), "15 dias");
+  assert.equal(periodoEmTexto({ meses: 2, dias: 1, diasDoMes: 30, fracao: 2 }), "2 meses e 1 dia");
 });

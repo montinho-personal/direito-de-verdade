@@ -20,7 +20,7 @@
 // Proporção: multa integral × tempo que falta ÷ prazo total. O tempo é contado em meses e
 // fração de mês: meses completos, mais os dias que sobram divididos pelos dias daquele mês
 // do contrato. Assim, datas no mesmo dia do mês dão meses exatos (20 de 30 → 1/3).
-import { compararDatas, type Data, deNumero, formatarData, lerData, numeroDoDia, somarDias, somarMeses } from "../trabalhista/datas.ts";
+import { aniversario, compararDatas, type Data, deNumero, formatarData, lerData, numeroDoDia, somarDias } from "../trabalhista/datas.ts";
 import { dividirArredondando } from "../tributos/calculo.ts";
 import { reais } from "../dinheiro.ts";
 
@@ -146,16 +146,36 @@ export type ResultadoDaMulta =
 export function periodoEntre(a: Data, b: Data): Periodo {
   if (compararDatas(b, a) <= 0) return { meses: 0, dias: 0, diasDoMes: 30, fracao: 0 };
   let meses = Math.max(0, (b.ano - a.ano) * 12 + (b.mes - a.mes) - 1);
-  while (compararDatas(somarMeses(a, meses + 1), b) <= 0) meses += 1;
-  const base = somarMeses(a, meses);
-  const proximo = somarMeses(a, meses + 1);
+  // Mês sem o mesmo dia: vence no dia seguinte (CC, art. 132, § 3º)
+  while (compararDatas(aniversario(a, meses + 1), b) <= 0) meses += 1;
+  const base = aniversario(a, meses);
+  const proximo = aniversario(a, meses + 1);
   const dias = numeroDoDia(b) - numeroDoDia(base);
   const diasDoMes = numeroDoDia(proximo) - numeroDoDia(base);
   return { meses, dias, diasDoMes, fracao: meses + dias / diasDoMes };
 }
 
+// Tempo que falta da devolução ao término, contado nas datas mensais do próprio contrato
+// (aniversários do início), para que cumprido + restante = prazo total. Contar a partir da
+// devolução mudava a âncora: início em 31/01 e saída em 28/02 davam 1 mês cumprido e
+// 11 meses e 3 dias restantes num contrato de 12 meses (auditoria de 21/12/2026).
+export function periodoRestante(inicio: Data, termino: Data, devolucao: Data): Periodo {
+  if (compararDatas(devolucao, termino) >= 0) return { meses: 0, dias: 0, diasDoMes: 30, fracao: 0 };
+  const total = periodoEntre(inicio, termino);
+  const feito = periodoEntre(inicio, devolucao);
+  const fracao = total.fracao - feito.fracao;
+  if (feito.meses === total.meses)
+    return { meses: 0, dias: total.dias - feito.dias, diasDoMes: total.diasDoMes, fracao };
+  if (!feito.dias) return { meses: total.meses - feito.meses, dias: total.dias, diasDoMes: total.diasDoMes, fracao };
+  const resto = numeroDoDia(aniversario(inicio, feito.meses + 1)) - numeroDoDia(devolucao);
+  return { meses: total.meses - feito.meses - 1, dias: resto + total.dias, diasDoMes: feito.diasDoMes, fracao };
+}
+
+const diasEmTexto = (n: number) => `${n} ${n === 1 ? "dia" : "dias"}`;
 export const periodoEmTexto = (p: Periodo) =>
-  `${p.meses} ${p.meses === 1 ? "mês" : "meses"}${p.dias ? ` e ${p.dias} ${p.dias === 1 ? "dia" : "dias"}` : ""}`;
+  !p.meses && p.dias
+    ? diasEmTexto(p.dias)
+    : `${p.meses} ${p.meses === 1 ? "mês" : "meses"}${p.dias ? ` e ${diasEmTexto(p.dias)}` : ""}`;
 
 const fracaoEmTexto = (x: number) => x.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 
@@ -178,9 +198,12 @@ function validar(e: EntradaDaMulta) {
   let termino = ler(e.termino, "termino", false);
   const devolucao = ler(e.devolucao, "devolucao", true);
   if (!e.termino) {
-    if (!Number.isInteger(e.prazoMeses) || e.prazoMeses < 1 || e.prazoMeses > REGRAS_DA_MULTA.maximoDeMeses)
+    if (!Number.isInteger(e.prazoMeses) || e.prazoMeses < 1)
       erros.push({ campo: "prazoMeses", mensagem: "Informe a data de término ou o prazo em meses." });
-    else if (inicio) termino = somarMeses(inicio, e.prazoMeses);
+    else if (e.prazoMeses > REGRAS_DA_MULTA.maximoDeMeses)
+      erros.push({ campo: "prazoMeses", mensagem: `Use um prazo de 1 a ${REGRAS_DA_MULTA.maximoDeMeses} meses.` });
+    // CC, art. 132, § 3º: sem o mesmo dia no mês final, o prazo termina no dia seguinte
+    else if (inicio) termino = aniversario(inicio, e.prazoMeses);
   }
   if (inicio && termino && compararDatas(termino, inicio) <= 0)
     erros.push({ campo: "termino", mensagem: "O término tem de ser depois do início." });
@@ -190,7 +213,7 @@ function validar(e: EntradaDaMulta) {
   if (e.forma === "alugueis") {
     const d = e.alugueisDeMultaDecimos;
     if (!Number.isInteger(d) || d < 0 || d > REGRAS_DA_MULTA.maximoDeAlugueisNaMulta * 10)
-      erros.push({ campo: "alugueisDeMulta", mensagem: `Use de 0 a ${REGRAS_DA_MULTA.maximoDeAlugueisNaMulta} aluguéis.` });
+      erros.push({ campo: "alugueisDeMulta", mensagem: `Use de 0 a ${REGRAS_DA_MULTA.maximoDeAlugueisNaMulta} aluguéis, com até uma casa decimal (ex.: 2,5).` });
   }
   if (e.forma === "fixa" && (!Number.isInteger(e.multaFixa) || e.multaFixa < 0))
     erros.push({ campo: "multaFixa", mensagem: "Informe o valor da multa." });
@@ -207,7 +230,7 @@ export function calcularMultaDoAluguel(e: EntradaDaMulta): ResultadoDaMulta {
 
   const prazoTotal = periodoEntre(inicio, termino);
   const cumprido = periodoEntre(inicio, compararDatas(devolucao, termino) < 0 ? devolucao : termino);
-  const restante = periodoEntre(devolucao, termino);
+  const restante = periodoRestante(inicio, termino, devolucao);
   const memoria: string[] = [];
   const avisos: Aviso[] = [];
 
