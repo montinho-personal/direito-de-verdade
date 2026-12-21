@@ -71,7 +71,7 @@ aluguel atrasado. Entra na revisão de índices da pauta.
 
 - **Aplicar na próxima revisão (20/12/2026, auditoria):** o IPCA e o INPC de novembro de 2026
   entraram nas tabelas (IBGE, Sidra 1737 e 1736); a tabela do texto com os acumulados em 12
-  meses vai até outubro de 2026: acrescentar novembro com os três índices.
+  meses vai até outubro de 2026: acrescentar novembro com os três índices. **Aplicado em 21/12/2026:** acumulado em 12 meses até novembro de 2026 conferido no IBGE (Sidra 1737, variável 2265: IPCA 4,82%; Sidra 1736, variável 2292: INPC 4,89%); linha de novembro da tabela, lead (R$ 2.000 → R$ 2.096,40 pelo IPCA, igual à calculadora), descrição e "Quanto o aluguel pode aumentar" atualizados. Fica para a próxima revisão do artigo `/artigos/reajuste-do-aluguel`: a tabela dele vai até outubro de 2026.
 
 - IVAR e IGP-DI: só pelo campo "Outro índice" (o site da FGV não abriu daqui; o IGP-DI tem
   a série 190 no BC, que poderia virar tabela se a busca pedir).

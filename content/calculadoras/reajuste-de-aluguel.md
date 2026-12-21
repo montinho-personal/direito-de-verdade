@@ -1,10 +1,10 @@
 ---
 titulo: "Calculadora de reajuste de aluguel pelo IGP-M, IPCA ou INPC"
 tituloSeo: "Calculadora de reajuste de aluguel 2026: IGP-M, IPCA e INPC"
-descricao: "Calculadora de reajuste de aluguel 2026: IGP-M de 6,26% e IPCA de 4,63% em 12 meses. Veja o novo valor e a variação de cada mês, com índices oficiais."
+descricao: "Calculadora de reajuste de aluguel 2026: IGP-M de 6,26% e IPCA de 4,82% em 12 meses. Veja o novo valor e a variação de cada mês, com índices oficiais."
 categoria: moradia
 publicadoEm: 2026-12-06
-atualizadoEm: 2026-12-10
+atualizadoEm: 2026-12-21
 faq:
   - pergunta: "Qual o IGP-M dos últimos 12 meses para o reajuste do aluguel?"
     resposta: "6,26%, de dezembro de 2025 a novembro de 2026, para os contratos que reajustam em dezembro de 2026 pelo mês anterior. Um aluguel de R$ 2.000 passa a R$ 2.125,20. Para outro mês, escolha o mês do reajuste na calculadora."
@@ -33,7 +33,7 @@ fontes:
     url: "https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPorIndice.do?method=corrigirPorIndice"
 ---
 
-Para calcular o **reajuste do aluguel**, multiplique o aluguel atual por 1 mais a variação do índice do contrato nos 12 meses anteriores. Em dezembro de 2026, o **IGP-M** acumulado em 12 meses é de **6,26%** (até novembro) e o **IPCA**, de **4,63%** (até outubro). Um aluguel de R$ 2.000 vai a **R$ 2.125,20** pelo IGP-M ou a **R$ 2.092,60** pelo IPCA. A calculadora abaixo faz a conta com o índice e o mês do seu contrato, usando os números do [Banco Central](https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados/ultimos/12?formato=json) e do [IBGE](https://sidra.ibge.gov.br/tabela/1737).
+Para calcular o **reajuste do aluguel**, multiplique o aluguel atual por 1 mais a variação do índice do contrato nos 12 meses anteriores. Em dezembro de 2026, o **IGP-M** acumulado em 12 meses é de **6,26%** (até novembro) e o **IPCA**, de **4,82%** (também até novembro). Um aluguel de R$ 2.000 vai a **R$ 2.125,20** pelo IGP-M ou a **R$ 2.096,40** pelo IPCA. A calculadora abaixo faz a conta com o índice e o mês do seu contrato, usando os números do [Banco Central](https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados/ultimos/12?formato=json) e do [IBGE](https://sidra.ibge.gov.br/tabela/1737).
 
 <!-- ferramenta: calculadora-reajuste-aluguel -->
 
@@ -61,13 +61,13 @@ Acumulado em 12 meses dos três índices mais usados, nos meses mais recentes:
 | --- | --- | --- | --- |
 | setembro de 2026 | 3,35% | 4,58% | 4,29% |
 | outubro de 2026 | 5,25% | 4,63% | 4,49% |
-| novembro de 2026 | 6,26% | ainda não divulgado | ainda não divulgado |
+| novembro de 2026 | 6,26% | 4,82% | 4,89% |
 
 IGP-M calculado a partir das variações mensais da série 189 do Banco Central; IPCA e INPC conforme o acumulado divulgado pelo IBGE. A tabela de todos os meses de 2026 está no artigo sobre [qual índice vale no reajuste do aluguel e quando ele pode ser aplicado](/artigos/reajuste-do-aluguel).
 
 ## Quanto o aluguel pode aumentar em 2026?
 
-A lei não fixa um teto: o aluguel sobe o que o índice do contrato subiu nos 12 meses. Para um reajuste em dezembro de 2026, isso dá 6,26% pelo IGP-M e 4,63% pelo IPCA. Um aumento maior que o índice, ou de valor fixo, só com acordo entre proprietário e inquilino (artigo 18). Sem acordo, depois de 3 anos de contrato, qualquer um dos dois pode pedir à Justiça a **revisão** do aluguel, para levá-lo ao preço de mercado (artigo 19).
+A lei não fixa um teto: o aluguel sobe o que o índice do contrato subiu nos 12 meses. Para um reajuste em dezembro de 2026, isso dá 6,26% pelo IGP-M, 4,82% pelo IPCA e 4,89% pelo INPC. Um aumento maior que o índice, ou de valor fixo, só com acordo entre proprietário e inquilino (artigo 18). Sem acordo, depois de 3 anos de contrato, qualquer um dos dois pode pedir à Justiça a **revisão** do aluguel, para levá-lo ao preço de mercado (artigo 19).
 
 ## E se o índice ficar negativo?
 
