@@ -759,6 +759,7 @@ Lembrar o Renato desta lista a cada entrega.
 - Calculadora de reajuste de aluguel (`/calculadoras/reajuste-de-aluguel`): **todo mês**, um mês novo em `src/lib/aluguel/igpm.ts` (BC, série 189, fim do mês), `src/lib/cobranca-indevida/ipca.ts` e `src/lib/aluguel/inpc.ts` (IBGE, Sidra 1737 e 1736, por volta do dia 10), mais a tabela "12 meses até" e os números do lead e da FAQ; regenerar `tests/referencia/reajuste_aluguel.py` e `cobranca_indevida.py`. Ver `docs/calculadoras/reajuste-de-aluguel.md`.
   - Novembro de 2026 (IPCA e INPC do IBGE; IGP-M já estava): tabelas do motor em 20/12/2026 e texto da página **aplicado em 21/12/2026**.
 - Reajuste do aluguel (`/artigos/reajuste-do-aluguel`): tabela de IGP-M e IPCA acumulados em 12 meses, **a cada revisão** (BCB, séries 189 e 433); em janeiro de 2027, trocar o ano no título e na tabela.
+  - Novembro de 2026 (IGP-M 6,26%, IPCA 4,82%): **aplicado em 22/12/2026**.
 - Calculadora de férias: tabela por salário e exemplos de `/calculadoras/ferias` (INSS, IR e salário mínimo do ano) e data de revisão no rodapé da ferramenta.
 
 - Nome sujo: Tema 1264 do STJ (dívida prescrita), MP 1.393/2026 do Desenrola 3.0 (vence em 23/11/2026) e mínimo existencial em `/artigos/nome-sujo`.

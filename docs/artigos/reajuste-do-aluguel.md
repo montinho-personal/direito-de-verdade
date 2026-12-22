@@ -39,7 +39,7 @@ Revisão da rotina diária, 2 buscas, celular, São Paulo. JSON em `prints/reaju
 
 ## Pendente
 
-- **Aplicar na próxima revisão (21/12/2026):** a tabela de acumulados em 12 meses vai até outubro de 2026; acrescentar novembro de 2026 (IGP-M 6,26% pela série 189; IPCA 4,82%, IBGE, Sidra 1737, variável 2265), como já está em `/calculadoras/reajuste-de-aluguel`.
+- **Aplicar na próxima revisão (21/12/2026):** a tabela de acumulados em 12 meses vai até outubro de 2026; acrescentar novembro de 2026 (IGP-M 6,26% pela série 189; IPCA 4,82%, IBGE, Sidra 1737, variável 2265), como já está em `/calculadoras/reajuste-de-aluguel`. **Aplicado em 22/12/2026:** linha de novembro na tabela (IGP-M 6,26%, conferido com as 12 variações da série 189; IPCA 4,82% no Sidra), frase "IGP-M ou IPCA" atualizada (até 6,26% em novembro; IPCA entre 3,81% e 4,82%) e data da consulta ao Banco Central (22/12/2026). Na próxima, a linha de dezembro, quando a FGV e o IBGE divulgarem.
 
 - **06/12/2026:** link para a nova [calculadora de reajuste de aluguel](../calculadoras/reajuste-de-aluguel.md) no H2 "Como calcular o reajuste do aluguel?" (`atualizadoEm` 2026-12-06). Na próxima revisão, a tabela mensal ganha nov/2026 (IGP-M 6,26%) e o IPCA e INPC de novembro.
 

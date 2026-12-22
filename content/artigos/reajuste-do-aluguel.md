@@ -4,7 +4,7 @@ tituloSeo: "Reajuste do aluguel 2026: IGP-M e IPCA de cada mês"
 descricao: "Reajuste do aluguel 2026: veja o IGP-M e o IPCA acumulados em 12 meses de cada mês, a conta do novo valor e o que fazer quando o índice fica negativo."
 categoria: moradia
 publicadoEm: 2026-10-29
-atualizadoEm: 2026-12-06
+atualizadoEm: 2026-12-22
 faq:
   - pergunta: "É possível reajustar o aluguel depois de 3 anos de contrato?"
     resposta: "O reajuste anual pelo índice do contrato continua valendo todo ano, inclusive depois de 3 anos. O que muda é que, depois de 3 anos de contrato ou do último acordo, o proprietário ou o inquilino pode pedir na Justiça a revisão do aluguel, para levá-lo ao preço de mercado, se não houver acordo (Lei do Inquilinato, artigo 19)."
@@ -23,7 +23,7 @@ fontes:
     url: "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8245-18-outubro-1991-322506-normaatualizada-pl.html"
   - nome: "Lei nº 10.192/2001, artigo 2º: reajuste anual, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/2001/lei-10192-14-fevereiro-2001-365669-normaatualizada-pl.pdf"
-  - nome: "Banco Central, Sistema Gerenciador de Séries Temporais: IGP-M mensal (série 189) e IPCA mensal (série 433), consultados em 24/11/2026"
+  - nome: "Banco Central, Sistema Gerenciador de Séries Temporais: IGP-M mensal (série 189) e IPCA mensal (série 433), consultados em 22/12/2026"
     url: "https://www3.bcb.gov.br/sgspub/"
   - nome: "Banco Central: Calculadora do Cidadão, correção de valores por índices de preços"
     url: "https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPorIndice.do?method=corrigirPorIndice"
@@ -43,7 +43,7 @@ O que a lei **proíbe** é vincular o aluguel à **variação do câmbio** ou ao
 
 ### IGP-M ou IPCA: qual aumenta mais?
 
-Depende do período. Em 2026, o **IGP-M acumulado em 12 meses ficou negativo de dezembro de 2025 a março de 2026** e depois subiu até **5,25% em outubro**, enquanto o **IPCA ficou entre 3,81% e 4,72%** o ano todo (tabela abaixo). Ou seja, o IGP-M varia muito mais. Para trocar um pelo outro, é preciso acordo entre as partes (artigo 18).
+Depende do período. Em 2026, o **IGP-M acumulado em 12 meses ficou negativo de dezembro de 2025 a março de 2026** e depois subiu até **6,26% em novembro**, enquanto o **IPCA ficou entre 3,81% e 4,82%** o ano todo (tabela abaixo). Ou seja, o IGP-M varia muito mais. Para trocar um pelo outro, é preciso acordo entre as partes (artigo 18).
 
 ## IGP-M e IPCA de 2026: quanto reajustar em cada mês
 
@@ -62,8 +62,9 @@ Variação acumulada em **12 meses**, terminando no mês indicado:
 | agosto de 2026 | 2,18% | 4,22% |
 | setembro de 2026 | 3,35% | 4,58% |
 | outubro de 2026 | 5,25% | 4,63% |
+| novembro de 2026 | 6,26% | 4,82% |
 
-Conta feita a partir das variações mensais publicadas pelo [Banco Central](https://www3.bcb.gov.br/sgspub/) (séries 189 e 433), consultadas em 24/11/2026; o acumulado divulgado pela FGV ou pelo IBGE pode diferir em 0,01 ponto por arredondamento. **Qual linha usar** depende do contrato: veja que mês de referência ele indica e, na dúvida, faça a conta com as datas exatas na Calculadora do Cidadão (abaixo).
+Conta feita a partir das variações mensais publicadas pelo [Banco Central](https://www3.bcb.gov.br/sgspub/) (séries 189 e 433), consultadas em 22/12/2026; o acumulado divulgado pela FGV ou pelo IBGE pode diferir em 0,01 ponto por arredondamento. **Qual linha usar** depende do contrato: veja que mês de referência ele indica e, na dúvida, faça a conta com as datas exatas na Calculadora do Cidadão (abaixo).
 
 ### E se o índice ficar negativo?
 
