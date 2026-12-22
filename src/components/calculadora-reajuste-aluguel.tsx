@@ -53,6 +53,8 @@ function percentual(x100: number) {
 }
 
 // Reajuste anual do aluguel pelo IGP-M, IPCA, INPC ou outro índice do contrato
+const ordemDoMes = (m: { ano: number; mes: number }) => m.ano * 12 + m.mes - 1;
+
 export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitulo?: 2 | 3 }) {
   const id = useId();
   const Titulo = nivelDoTitulo === 2 ? "h2" : "h3";
@@ -106,7 +108,9 @@ export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitul
         ? "Digite o aluguel atual e a variação do índice em 12 meses para ver o novo valor."
         : "Digite o aluguel atual para ver o novo valor.";
   } else if (!resultado.ok && resultado.motivo === "ainda-nao-divulgado") {
-    mensagem = `O ${nomeDoIndice} de ${mesAno(resultado.falta)} ainda não foi divulgado ou ainda não entrou na calculadora, que vai até ${mesAno(resultado.ultimo)}. ${defasagem === "2" ? 'Se você já tem o acumulado de outra fonte, digite-o em "Outro índice".' : 'Se o contrato usa o último índice divulgado, escolha "dois meses antes" em "Os 12 meses do índice vão até"; ou digite o acumulado em "Outro índice".'}`;
+    // Sugere "dois meses antes" só quando ele resolve (auditoria de 22/12/2026)
+    const doisMesesResolve = defasagem !== "2" && ordemDoMes(resultado.precisa) - 1 <= ordemDoMes(resultado.ultimo);
+    mensagem = `A conta precisa do ${nomeDoIndice} até ${mesAno(resultado.precisa)}, que ainda não foi divulgado ou ainda não entrou na calculadora (ela vai até ${mesAno(resultado.ultimo)}). ${doisMesesResolve ? 'Se o contrato usa o último índice divulgado, escolha "dois meses antes" em "Os 12 meses do índice vão até"; ou digite o acumulado em "Outro índice".' : 'Se você já tem o acumulado de outra fonte, digite-o em "Outro índice".'}`;
   } else if (!resultado.ok && resultado.motivo === "antes-da-tabela") {
     mensagem = `A calculadora tem o ${nomeDoIndice} para reajustes a partir de ${mesAno(resultado.primeiro)}. Para antes disso, use a Calculadora do Cidadão do Banco Central.`;
   } else if (!resultado.ok) {
@@ -114,8 +118,11 @@ export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitul
   }
 
   const ok = resultado && resultado.ok ? resultado : null;
+  // Variação que, arredondada, não muda o aluguel: sem "R$ 0,00 a mais" (auditoria de 22/12/2026)
   const resumo = ok
-    ? ok.percentualX100 < 0
+    ? ok.aumentoEmCentavos === 0
+      ? `Com o ${nomeDoIndice} de ${percentual(ok.percentualX100)} em 12 meses, o aluguel fica em ${reais(ok.novoEmCentavos)}.`
+      : ok.percentualX100 < 0
       ? `Com o ${nomeDoIndice} de ${percentual(ok.percentualX100)} em 12 meses, o aluguel cairia para ${reais(ok.novoEmCentavos)}, se o contrato permitir a redução.`
       : `Com o ${nomeDoIndice} de ${percentual(ok.percentualX100)} em 12 meses, o novo aluguel é ${reais(ok.novoEmCentavos)}, ${reais(ok.aumentoEmCentavos)} a mais.`
     : mensagem;
@@ -206,7 +213,7 @@ export function CalculadoraReajusteAluguel({ nivelDoTitulo = 2 }: { nivelDoTitul
               <Linha nome={`${indice === "outro" ? "Variação informada" : `${nomeDoIndice} acumulado`} em 12 meses`} valor={percentual(ok.percentualX100)} />
               <Linha nome="Aluguel atual" valor={reais(atual)} />
               <Linha
-                nome={ok.aumentoEmCentavos < 0 ? "Redução" : "Aumento"}
+                nome={ok.aumentoEmCentavos < 0 ? "Redução" : ok.aumentoEmCentavos === 0 ? "Diferença" : "Aumento"}
                 valor={reais(Math.abs(ok.aumentoEmCentavos))}
               />
               <Linha nome="Novo aluguel" valor={reais(ok.novoEmCentavos)} destaque />

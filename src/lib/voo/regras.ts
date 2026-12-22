@@ -2,7 +2,7 @@
 // depois de conferir de novo com as fontes. Trechos em
 // docs/calculadoras/simulador-direitos-voo-atrasado-cancelado.md.
 //
-// - Resolução ANAC 400/2016 (texto original, cópia oficial do Procon-GO): arts. 11, 12,
+// - Resolução ANAC 400/2016 (texto compilado da ANAC; antes, o original no Procon-GO): arts. 11, 12,
 //   17, 18, 20 a 34.
 // - Resolução ANAC 813/2026 (publicada em 25/09/2026), com a vigência dada pela Resolução
 //   819/2026 (publicada em 26/10/2026):
@@ -41,8 +41,10 @@ export const REGRAS_DO_VOO = {
 export const FONTES = {
   r400: {
     curto: "Resolução ANAC 400",
-    nome: "Resolução ANAC 400/2016, texto original (cópia oficial do Procon-GO)",
-    url: "https://goias.gov.br/procon/wp-content/uploads/sites/19/2017/03/resolucao-400-anac.pdf",
+    // Texto compilado da ANAC, com as Resoluções 813 e 819 e a redação anterior de cada artigo
+    // (antes, a cópia do texto de 2016 no Procon-GO; auditoria de 22/12/2026)
+    nome: "Resolução ANAC 400/2016, texto compilado (ANAC)",
+    url: "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016",
   },
   r813: {
     curto: "Resolução ANAC 813",

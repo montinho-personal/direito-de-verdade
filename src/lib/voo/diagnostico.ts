@@ -85,12 +85,19 @@ const RESIDE: Pergunta = {
   tipo: "opcoes",
   opcoes: SIM_NAO,
 };
+// Até 25/10/2026, o art. 27, § 2º, valia para todo PNAE da Resolução 280 (art. 3º: também
+// idoso, gestante, lactante e quem leva criança de colo); desde 26/10/2026, só para pessoa
+// com deficiência ou mobilidade reduzida (auditoria de 22/12/2026)
 const PNAE: Pergunta = {
   id: "pnae",
-  texto: "Alguém do grupo tem deficiência ou mobilidade reduzida?",
-  ajuda: "Para essas pessoas e acompanhantes, a hospedagem não depende de pernoite.",
+  texto: "Alguém do grupo precisa de assistência especial?",
+  ajuda: "Para essas pessoas e acompanhantes, a hospedagem pode não depender de pernoite.",
   tipo: "opcoes",
-  opcoes: SIM_NAO,
+  opcoes: [
+    { valor: "sim", nome: "Sim: deficiência ou mobilidade reduzida" },
+    { valor: "outro", nome: "Sim: 60 anos ou mais, gestante, lactante ou com criança de colo" },
+    { valor: "nao", nome: "Não" },
+  ],
 };
 const DESPESAS: Pergunta = {
   id: "despesas",
@@ -142,6 +149,15 @@ const FLUXOS: Record<Problema, Pergunta[]> = {
     { ...RESIDE, visivel: (r) => mais4h(r) && r.pernoite === "sim" },
     { ...PNAE, visivel: mais4h },
     { id: "conexao", texto: "Você perdeu uma conexão por causa do atraso?", tipo: "opcoes", opcoes: SIM_NAO },
+    // A regra da conexão perdida (art. 21, IV) vale para voos no mesmo contrato (auditoria de 22/12/2026)
+    {
+      id: "mesmaReserva",
+      texto: "Os dois voos estavam na mesma reserva?",
+      ajuda: "Comprados juntos, no mesmo bilhete.",
+      tipo: "opcoes",
+      opcoes: [...SIM_NAO, { valor: "nao-sei", nome: "Não sei" }],
+      visivel: (r) => r.conexao === "sim",
+    },
     DESPESAS,
   ],
   cancelamento: [
@@ -373,7 +389,14 @@ export const horasEmTexto = (min: number) => {
 
 export function validarResposta(q: Pergunta, valor: string | undefined, r: Respostas, hoje: string): string | null {
   if (!valor) return q.tipo === "opcoes" || q.tipo === "multipla" ? "Escolha uma opção." : "Informe a data.";
-  if (q.tipo === "opcoes") return q.opcoes?.some((o) => o.valor === valor) ? null : "Escolha uma opção.";
+  if (q.tipo === "opcoes") {
+    if (!q.opcoes?.some((o) => o.valor === valor)) return "Escolha uma opção.";
+    // Cancelado "no dia do voo" com o voo numa data futura: respostas que se contradizem
+    // (auditoria de 22/12/2026)
+    const dataVoo = q.id === "aviso" && valor === "no-dia" && r.dataVoo ? lerData(r.dataVoo) : null;
+    if (dataVoo && compararDatas(dataVoo, lerData(hoje)!) > 0) return "Confira: a data do voo ainda não chegou, então o aviso não foi no dia do voo.";
+    return null;
+  }
   if (q.tipo === "multipla") {
     const vs = valor.split(",");
     if (!vs.every((v) => q.opcoes?.some((o) => o.valor === v))) return "Escolha uma opção.";
@@ -393,6 +416,8 @@ export function validarResposta(q: Pergunta, valor: string | undefined, r: Respo
   if (!dh) return "Informe a data e a hora.";
   if (dh.ano < 2015 || compararDatas(dh, deNumero(numeroDoDia(dataDeHoje) + 2)) > 0) return "Confira a data.";
   if (q.id === "efetivo" || q.id === "agora") {
+    // A saída (ou "agora") não pode estar no futuro: virava atraso de 24 h (auditoria de 22/12/2026)
+    if (compararDatas(dh, dataDeHoje) > 0) return "Confira: esse dia ainda não chegou.";
     const previsto = lerDataHora(r.previsto);
     if (previsto && minutosDesde1970(dh) - minutosDesde1970(previsto) < -24 * 60) return "Confira: é bem antes do horário previsto.";
     if (previsto && minutosDesde1970(dh) - minutosDesde1970(previsto) > 7 * 24 * 60) return "Confira: mais de 7 dias depois do previsto.";
@@ -478,7 +503,7 @@ function assistencia(r: Respostas, minutos: number, regime: "original" | "r813")
       fontes,
     });
   if (minutos > R.minutosHospedagem) {
-    const pnae = r.pnae === "sim";
+    const pnae = r.pnae === "sim" || (r.pnae === "outro" && regime === "original");
     const pernoite = r.pernoite === "sim";
     const mora = r.reside === "sim";
     if (pnae || (pernoite && !mora))
@@ -487,7 +512,9 @@ function assistencia(r: Respostas, minutos: number, regime: "original" | "r813")
         categoria: "assistencia",
         titulo: "Hotel e transporte",
         texto: pnae
-          ? "Depois de 4 horas, a pessoa com deficiência ou mobilidade reduzida e seus acompanhantes têm direito a hospedagem mesmo sem pernoite, salvo acomodação adequada aceita por eles, além do transporte."
+          ? r.pnae === "outro"
+            ? "Para voos até 25/10/2026, depois de 4 horas, o passageiro com necessidade de assistência especial (Resolução 280: inclui pessoa com 60 anos ou mais, gestante, lactante e quem leva criança de colo) e seus acompanhantes tinham direito a hospedagem mesmo sem pernoite, salvo acomodação adequada, além do transporte."
+            : "Depois de 4 horas, a pessoa com deficiência ou mobilidade reduzida e seus acompanhantes têm direito a hospedagem mesmo sem pernoite, salvo acomodação adequada aceita por eles, além do transporte."
           : "Depois de 4 horas, com pernoite, a companhia deve dar hospedagem e o transporte de ida e volta entre o aeroporto e o hotel.",
         oferecido: ofereceu(r, "hospedagem"),
         fontes,
@@ -544,7 +571,8 @@ const REEMBOLSO_INTEGRAL: Direito = {
 };
 
 const INFORMACAO = (data: Data | null): Direito => {
-  const novo = data ? compararDatas(data, lerData(R.vigenciaDoNovoArt20)!) >= 0 : false;
+  // Sem data (fluxo "outro"), vale a regra em vigor hoje (auditoria de 22/12/2026)
+  const novo = data ? compararDatas(data, lerData(R.vigenciaDoNovoArt20)!) >= 0 : true;
   return {
     id: "informacao",
     categoria: "informacao",
@@ -639,7 +667,11 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
   const fora = r.rota === "exterior";
   const intl = internacional(r);
   const direitos: Direito[] = [];
-  const avisos = avisosGerais(r, regime);
+  // Avisos de espera no aeroporto e da regra de comunicação só onde há espera: bagagem,
+  // alteração e cancelamento avisado antes do dia não têm (auditoria de 22/12/2026)
+  const comEspera =
+    problema === "atraso" || problema === "conexao" || problema === "pretericao" || (problema === "cancelamento" && r.aviso === "no-dia");
+  const avisos = avisosGerais(r, regime).filter((a) => comEspera || (a.id === "territorio" && r.rota === "exterior"));
   let situacao = "geral";
   let resumo = "";
   const extraPlano: string[] = [];
@@ -671,6 +703,7 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
 
   if (problema === "atraso") {
     const m = minutos ?? 0;
+    const conexaoNoContrato = r.conexao === "sim" && r.mesmaReserva === "sim";
     situacao = r.saiu === "cancelado" ? "atraso-virou-cancelamento" : m > R.minutosHospedagem ? "mais-de-4h" : m > R.minutosAlimentacao ? "2-a-4h" : m > R.minutosComunicacao ? "1-a-2h" : "ate-1h";
     resumo =
       r.saiu === "cancelado"
@@ -679,9 +712,18 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
           ? "Pelos horários informados, o voo não atrasou."
           : `Seu voo teve atraso ${r.saiu === "esperando" ? "de " + horasEmTexto(m) + " até agora" : "de " + horasEmTexto(m)}${assistenciaTexto}.`;
     blocoDeEspera(
-      r.saiu === "cancelado" ? "No cancelamento," : r.conexao === "sim" ? "Com a conexão perdida por causa do atraso," : "Com atraso de mais de 4 horas,",
-      r.saiu === "cancelado" || m > R.minutosHospedagem || (r.conexao === "sim" && m > 0),
+      r.saiu === "cancelado" ? "No cancelamento," : conexaoNoContrato ? "Com a conexão perdida por causa do atraso," : "Com atraso de mais de 4 horas,",
+      r.saiu === "cancelado" || m > R.minutosHospedagem || (conexaoNoContrato && m > 0),
     );
+    if (r.conexao === "sim" && r.mesmaReserva !== "sim")
+      avisos.push({
+        id: "reservas-separadas",
+        texto:
+          r.mesmaReserva === "nao"
+            ? "Com voos em reservas separadas, a regra da conexão perdida não se aplica automaticamente: cada bilhete é um contrato. Valem os direitos do voo que atrasou; o segundo voo depende das regras dele."
+            : "Confira se os voos estavam na mesma reserva: a regra da conexão perdida vale para voos com conexão no mesmo contrato.",
+        fontes: ["r400"],
+      });
     if (m > 0 && m <= R.minutosHospedagem && r.saiu === "esperando" && r.conexao !== "sim")
       avisos.push({
         id: "previsao-mais-4h",
@@ -692,7 +734,7 @@ export function diagnosticar(problema: Problema, respostas: Respostas, hoje: str
       avisos.push({
         id: "forca-maior",
         texto:
-          "Mau tempo com restrição imposta pelo controle do espaço aéreo, problema de infraestrutura do aeroporto ou ordem de autoridade podem afastar a indenização, mas não a assistência nem a escolha entre outro voo e reembolso.",
+          "Mau tempo com restrição de pouso ou decolagem imposta pelo controle do espaço aéreo, restrição por falta de infraestrutura do aeroporto ou ordem de autoridade podem afastar a indenização, se forem imprevisíveis e inevitáveis e a companhia provar que não tinha como evitar o dano (Código Brasileiro de Aeronáutica, artigo 256, §§ 1º e 3º). Não afastam a assistência nem a escolha entre outro voo e reembolso.",
         fontes: ["cba", "r813"],
       });
     if (r.motivo === "tecnico" || r.motivo === "tripulacao")

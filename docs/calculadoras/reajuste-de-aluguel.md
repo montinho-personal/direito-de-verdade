@@ -75,7 +75,8 @@ aluguel atrasado. Entra na revisão de índices da pauta.
 
 - IVAR e IGP-DI: só pelo campo "Outro índice" (o site da FGV não abriu daqui; o IGP-DI tem
   a série 190 no BC, que poderia virar tabela se a busca pedir).
-- Novembro de 2026 do IPCA e do INPC: sai por volta de 10/12/2026.
+- Novembro de 2026 do IPCA e do INPC: **entrou em 20/12/2026**. Dezembro sai por volta de 10/01/2027 (IBGE) e no fim de dezembro (IGP-M).
+- **Da auditoria de 22/12/2026, sem fonte que decida:** (1) o IGP-M em 12 meses é o produto das variações mensais do Banco Central (série 189), arredondado a duas casas; a FGV calcula pelo número-índice e, segundo o especialista (de memória, sem conferir: o site da FGV não abre daqui), pode divergir em 0,01 ponto em alguns meses (abril e dezembro de 2021); o artigo avisa, a calculadora não; (2) aplicar o acumulado arredondado a duas casas é convenção, a lei não fala. Uso, para a próxima: a mensagem de estado é lida duas vezes pelo leitor de tela (texto visível e região `aria-live`); "Ver a variação de cada mês" tem 20 px de altura; o anel de foco é claro demais (`ring-gold/40`).
 - Reajuste atrasado de mais de um ano: fora da calculadora (o artigo do reajuste manda
   negociar e procurar orientação).
 

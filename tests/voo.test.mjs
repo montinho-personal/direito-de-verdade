@@ -87,7 +87,7 @@ test("conexão perdida: mesma reserva por culpa da companhia; reservas separadas
   assert.equal(meu.situacao, "conexao-por-motivo-do-passageiro");
   assert.ok(avisos(meu).includes("motivo-do-passageiro"));
   // Atraso com conexão perdida também abre as alternativas
-  assert.ok(ids(d("atraso", atraso(90, { conexao: "sim" }))).includes("alternativas"));
+  assert.ok(ids(d("atraso", atraso(90, { conexao: "sim", mesmaReserva: "sim" }))).includes("alternativas"));
 });
 
 test("cancelamento: com antecedência é alteração programada; no aeroporto, alternativas e assistência", () => {
@@ -163,7 +163,9 @@ test("força maior afasta a indenização, não a assistência; motivo técnico 
 
 test("informação: regra antiga até 24/11/2026, nova (Resolução 813) a partir de 25/11/2026", () => {
   assert.match(d("atraso", atraso(30)).direitos[0].texto, /a cada 30 minutos/);
-  const novo = d("cancelamento", { rota: "nacional", dataVoo: "2026-11-25", aviso: "no-dia", espera: "1-2h", assistencia: "nada", ofereceu: "nao", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao" });
+  const res = diagnosticar("cancelamento", { rota: "nacional", dataVoo: "2026-11-25", aviso: "no-dia", espera: "1-2h", assistencia: "nada", ofereceu: "nao", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao" }, "2026-11-25");
+  assert.equal(res.ok, true, JSON.stringify(res.erros));
+  const novo = res.diagnostico;
   assert.match(novo.direitos[0].texto, /data e a hora da última atualização/);
 });
 
@@ -202,7 +204,8 @@ test("toda fonte citada existe; nenhum texto promete indenização", () => {
 
 // ---------- Auditoria de 10/12/2026 (Res. 400 arts. 1º, 12, 25, 26, 27 e 30; Res. 813 arts. 27 e 27-B) ----------
 
-const cancel = (extra = {}) => ({ rota: "nacional", dataVoo: "2026-11-20", aviso: "no-dia", ofereceu: "nao", espera: "mais-4h", assistencia: "nada", pernoite: "nao", reside: "nao", pnae: "nao", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao", ...extra });
+// Cancelado no dia: a data do voo não pode estar depois de "hoje" (auditoria de 22/12/2026)
+const cancel = (extra = {}) => ({ rota: "nacional", dataVoo: "2026-10-27", aviso: "no-dia", ofereceu: "nao", espera: "mais-4h", assistencia: "nada", pernoite: "nao", reside: "nao", pnae: "nao", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao", ...extra });
 const conexao = (extra = {}) => ({ rota: "nacional", dataVoo: "2026-11-20", mesmaReserva: "sim", causa: "transportador", espera: "2-4h", assistencia: "nada", despesas: "nao", ...extra });
 
 test("pessoa com deficiência: hospedagem sem pernoite também no cancelamento, na conexão e na preterição (art. 27, § 2º)", () => {
@@ -294,7 +297,7 @@ test("voo entre outros países: o plano não manda ao Consumidor.gov.br nem ao J
 });
 
 test("voo que saiu no horário ou antes: sem 'atraso de 0 min' e sem alternativas pela conexão", () => {
-  const diag = d("atraso", atraso(0, { conexao: "sim" }));
+  const diag = d("atraso", atraso(0, { conexao: "sim", mesmaReserva: "sim" }));
   assert.doesNotMatch(diag.resumo, /0 min/);
   assert.ok(!ids(diag).includes("alternativas"));
 });
@@ -304,4 +307,55 @@ test("bagagem danificada: aviso quando o prazo de 7 dias para reclamar já passo
   assert.ok(avisos(diag).includes("prazo-de-reclamacao-passou"));
   const noPrazo = diagnosticar("avaria", { rota: "nacional", recebimento: "2026-12-08", tipoDano: "avaria", protesto: "nao", fragil: "nao" }, "2026-12-10").diagnostico;
   assert.ok(!avisos(noPrazo).includes("prazo-de-reclamacao-passou"));
+});
+
+// Auditoria de 22/12/2026 (QA)
+test("bagagem e alteração: sem avisos de espera no aeroporto nem da regra de comunicação", () => {
+  const base = { rota: "chegada-brasil", desembarque: "2026-10-01", entregue: "nao", registro: "sim", foraDeCasa: "sim", comprou: "sim", notas: "sim" };
+  const ext = d("extravio", base);
+  assert.ok(!avisos(ext).includes("territorio"), avisos(ext).join());
+  assert.ok(!avisos(ext).includes("regra-antiga"), avisos(ext).join());
+  const cedo = d("cancelamento", { rota: "chegada-brasil", dataVoo: "2026-11-20", aviso: "mais-72h", ofereceu: "sim", aceitou: "nenhuma", finalidade: "nao", conexao: "nao", compra: "direto", despesas: "nao" });
+  assert.ok(!avisos(cedo).includes("territorio"));
+  // Voo entre outros países: o aviso de que a simulação não cobre fica em qualquer problema
+  assert.ok(avisos(d("extravio", { ...base, rota: "exterior" })).includes("territorio"));
+  // Atraso esperando no exterior: o aviso continua
+  assert.ok(avisos(d("atraso", atraso(300, { rota: "chegada-brasil" }))).includes("territorio"));
+});
+
+test("outro problema: informação pela regra em vigor (Resolução 813), não a de antes de 25/11/2026", () => {
+  const diag = d("outro", { rota: "nacional" });
+  const info = diag.direitos.find((x) => x.id === "informacao");
+  assert.doesNotMatch(info.texto, /A partir de 25\/11\/2026/);
+});
+
+test("saída informada no futuro não vira atraso", () => {
+  const q = (p, id) => perguntasDoFluxo(p).find((x) => x.id === id);
+  assert.match(validarResposta(q("atraso", "efetivo"), "2026-10-28T10:00", { previsto: "2026-10-27T10:00" }, HOJE), /ainda não chegou|futuro/);
+  assert.match(validarResposta(q("atraso", "agora"), "2026-10-28T09:00", { previsto: "2026-10-27T10:00" }, HOJE), /ainda não chegou|futuro/);
+  assert.equal(validarResposta(q("atraso", "efetivo"), "2026-10-27T15:00", { previsto: "2026-10-27T10:00" }, HOJE), null);
+});
+
+test("cancelamento 'no dia do voo' com voo numa data futura: pede para conferir", () => {
+  const q = perguntasDoFluxo("cancelamento").find((x) => x.id === "aviso");
+  assert.match(validarResposta(q, "no-dia", { dataVoo: "2027-06-01" }, HOJE), /data do voo/);
+  assert.equal(validarResposta(q, "no-dia", { dataVoo: "2026-10-27" }, HOJE), null);
+  assert.equal(validarResposta(q, "mais-72h", { dataVoo: "2027-06-01" }, HOJE), null);
+});
+
+// Auditoria de 22/12/2026 (especialista)
+test("PNAE antes de 26/10/2026: idoso, gestante, lactante e criança de colo também têm hotel sem pernoite (Res. 280, art. 3º)", () => {
+  const velho = atraso(300, { previsto: "2026-10-20T10:00", efetivo: "2026-10-20T15:00", pernoite: "nao", pnae: "outro" });
+  assert.ok(ids(d("atraso", velho)).includes("hospedagem"));
+  // Desde 26/10/2026, o § 2º fala só em deficiência ou mobilidade reduzida
+  assert.ok(!ids(d("atraso", atraso(300, { pernoite: "nao", pnae: "outro" }))).includes("hospedagem"));
+  assert.ok(ids(d("atraso", atraso(300, { pernoite: "nao", pnae: "sim" }))).includes("hospedagem"));
+});
+
+test("atraso com conexão perdida: alternativas só com os voos na mesma reserva (art. 21, IV)", () => {
+  assert.ok(perguntasVisiveis("atraso", atraso(30, { conexao: "sim" })).some((q) => q.id === "mesmaReserva"));
+  assert.ok(ids(d("atraso", atraso(30, { conexao: "sim", mesmaReserva: "sim" }))).includes("alternativas"));
+  const separadas = d("atraso", atraso(30, { conexao: "sim", mesmaReserva: "nao" }));
+  assert.ok(!ids(separadas).includes("alternativas"));
+  assert.ok(avisos(separadas).includes("reservas-separadas"));
 });

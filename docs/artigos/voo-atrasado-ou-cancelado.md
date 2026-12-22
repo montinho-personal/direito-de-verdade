@@ -41,6 +41,8 @@ Recebidos em 21/10/2026 (celular, 05h12–05h14), em
 
 ## Pendente
 
+- **Aplicar na próxima revisão (22/12/2026, auditoria do simulador):** os links da Resolução 400 (campo `fontes` e corpo, artigos 20, 21, 27 e outros) apontam para o texto de 2016 no Procon-GO, que ainda traz o art. 27, I (comunicação) e o art. 20 antigos. Trocar pelo texto compilado da ANAC (https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016), como já está no simulador; conferir também a ressalva da força maior (CBA, art. 256, §§ 1º, II, e 3º: eventos "supervenientes, imprevisíveis e inevitáveis" e impossibilidade de evitar o dano).
+
 - Texto consolidado da Resolução 400 com a 813: não lido inteiro. Os arts.
   21, 28, 29 e 32 não aparecem como alterados; o § 2º do art. 20 (motivo por
   escrito) foi tratado como mantido.

@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de reajuste de aluguel 2026: IGP-M, IPCA e INPC"
 descricao: "Calculadora de reajuste de aluguel 2026: IGP-M de 6,26% e IPCA de 4,82% em 12 meses. Veja o novo valor e a variação de cada mês, com índices oficiais."
 categoria: moradia
 publicadoEm: 2026-12-06
-atualizadoEm: 2026-12-21
+atualizadoEm: 2026-12-22
 faq:
   - pergunta: "Qual o IGP-M dos últimos 12 meses para o reajuste do aluguel?"
     resposta: "6,26%, de dezembro de 2025 a novembro de 2026, para os contratos que reajustam em dezembro de 2026 pelo mês anterior. Um aluguel de R$ 2.000 passa a R$ 2.125,20. Para outro mês, escolha o mês do reajuste na calculadora."
@@ -75,7 +75,7 @@ O aluguel pode cair. A lei não trata do índice negativo: vale o que o contrato
 
 ## Reajuste por IVAR, IGP-DI ou outro índice
 
-Escolha "Outro índice" e digite o acumulado em 12 meses do período do seu contrato, que a instituição responsável pelo índice divulga. A calculadora aplica o percentual e arredonda ao centavo. Para uma conferência oficial com qualquer período, use também a [Calculadora do Cidadão do Banco Central](https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPorIndice.do?method=corrigirPorIndice), que corrige valores pelo IGP-M, IPCA, INPC e IGP-DI. Ela usa mais casas decimais e pode dar alguns centavos de diferença.
+Escolha "Outro índice" e digite o acumulado em 12 meses do período do seu contrato, que a instituição responsável pelo índice divulga. A calculadora aplica o percentual e arredonda ao centavo. Para uma conferência oficial com qualquer período, use também a [Calculadora do Cidadão do Banco Central](https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPorIndice.do?method=corrigirPorIndice), que corrige valores pelo IGP-M, IPCA, INPC e IGP-DI. Ela usa mais casas decimais, e a diferença cresce com o valor do aluguel: alguns centavos num aluguel comum, perto de R$ 1 num de R$ 150 mil.
 
 ## O que a calculadora não faz
 
@@ -83,4 +83,4 @@ Escolha "Outro índice" e digite o acumulado em 12 meses do período do seu cont
 - Não calcula reajustes atrasados de mais de um ano de uma vez nem a revisão judicial, que segue o preço de mercado.
 - Usa os índices divulgados até a última atualização da página (veja os meses no rodapé da calculadora).
 
-Se o reajuste pesou e você pensa em sair do imóvel antes do fim do contrato, faça a conta na [calculadora de multa por quebra de contrato de aluguel](/calculadoras/multa-rescisao-aluguel). Índices revisados em 06/12/2026. Esta simulação é informativa e não substitui a orientação de um advogado ou da Defensoria Pública.
+Se o reajuste pesou e você pensa em sair do imóvel antes do fim do contrato, faça a conta na [calculadora de multa por quebra de contrato de aluguel](/calculadoras/multa-rescisao-aluguel). Índices revisados em 20/12/2026 (até novembro de 2026). Esta simulação é informativa e não substitui a orientação de um advogado ou da Defensoria Pública.

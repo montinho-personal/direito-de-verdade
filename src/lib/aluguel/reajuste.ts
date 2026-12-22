@@ -45,7 +45,8 @@ export type ResultadoDoReajuste =
       novoEmCentavos: number;
       meses: MesDoIndice[];
     }
-  | { ok: false; motivo: "ainda-nao-divulgado"; falta: Mes; ultimo: Mes }
+  // falta: o primeiro mês sem índice; precisa: o último mês que a conta usa
+  | { ok: false; motivo: "ainda-nao-divulgado"; falta: Mes; precisa: Mes; ultimo: Mes }
   | { ok: false; motivo: "antes-da-tabela"; primeiro: Mes }
   | { ok: false; motivo: "valor-invalido" };
 
@@ -143,7 +144,7 @@ export function calcularReajuste(pedido: PedidoDeReajuste): ResultadoDoReajuste 
     return { ok: false, motivo: "antes-da-tabela", primeiro: deOrdem(ordem(tabela.primeiroComVariacao) + 11 + pedido.defasagem) };
   }
   if (ordem(fim) > ordem(tabela.ultimo)) {
-    return { ok: false, motivo: "ainda-nao-divulgado", falta: deOrdem(ordem(tabela.ultimo) + 1), ultimo: tabela.ultimo };
+    return { ok: false, motivo: "ainda-nao-divulgado", falta: deOrdem(ordem(tabela.ultimo) + 1), precisa: fim, ultimo: tabela.ultimo };
   }
 
   const meses: MesDoIndice[] = [];

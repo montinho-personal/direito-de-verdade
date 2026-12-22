@@ -59,7 +59,12 @@ test("variação mensal do IPCA tirada do número-índice: out/2026 = 0,14%", ()
 
 test("índice ainda não divulgado: diz qual mês falta e o último disponível", () => {
   const r = calcularReajuste({ valorEmCentavos: 200_000, indice: "ipca", mesDoReajuste: { ano: 2027, mes: 1 }, defasagem: 1 });
-  assert.deepEqual(r, { ok: false, motivo: "ainda-nao-divulgado", falta: { ano: 2026, mes: 12 }, ultimo: { ano: 2026, mes: 11 } });
+  assert.deepEqual(r, { ok: false, motivo: "ainda-nao-divulgado", falta: { ano: 2026, mes: 12 }, precisa: { ano: 2026, mes: 12 }, ultimo: { ano: 2026, mes: 11 } });
+});
+
+test("índice ainda não divulgado, dois meses à frente: diz o mês que a conta precisa (auditoria de 22/12/2026)", () => {
+  const r = calcularReajuste({ valorEmCentavos: 200_000, indice: "ipca", mesDoReajuste: { ano: 2027, mes: 2 }, defasagem: 1 });
+  assert.deepEqual(r.precisa, { ano: 2027, mes: 1 });
 });
 
 test("antes do começo da tabela: diz o primeiro mês aceito", () => {
