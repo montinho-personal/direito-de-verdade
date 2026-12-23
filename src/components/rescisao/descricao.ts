@@ -139,9 +139,10 @@ export function resumoEmTexto(r: ResultadoDaRescisao, caminho = "/calculadoras/r
     `Total bruto: ${reais(r.bruto)}`,
     ...(r.totalDeDescontos > 0 ? [`Descontos: ${reais(r.totalDeDescontos)}`] : []),
     `Líquido estimado a receber da empresa: ${reais(r.liquido)}`,
+    ...(r.descontoQueSobrou > 0 ? [`Os descontos passam do valor das verbas em ${reais(r.descontoQueSobrou)}.`] : []),
     `Prazo para a empresa pagar: até ${formatarData(r.datas.prazoDePagamento)}`,
     ...(r.fgts.multa > 0
-      ? [`Multa estimada de ${r.fgts.percentualDaMultaPorMil / 10}% do FGTS (depositada no FGTS): ${reais(r.fgts.multa)}`]
+      ? [`Multa ${r.fgts.origemDaBase === "estimado" ? "estimada " : ""}de ${r.fgts.percentualDaMultaPorMil / 10}% do FGTS (depositada no FGTS${r.fgts.origemDaBase === "estimado" ? "" : ", sobre o valor informado"}): ${reais(r.fgts.multa)}`]
       : []),
     "Valores estimados; podem variar conforme documentos e convenção coletiva.",
     `Calculado em https://direitodeverdade.com.br${caminho.startsWith("/") ? caminho.replace(/\/$/, "") : "/calculadoras/rescisao"}`,

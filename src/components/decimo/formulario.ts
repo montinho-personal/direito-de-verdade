@@ -89,7 +89,10 @@ export function lerFormulario13(f: Formulario13): { entrada: EntradaDo13 | null;
   const salario = reais("salario", f.salario);
   // A média só vale sem o "mês a mês"; o novo salário, só com um mês de reajuste
   // escolhido. Campo escondido não pode bloquear o cálculo (auditoria de 26/11/2026).
-  const media = f.usarMensais ? undefined : reais("mediaVariaveis", f.mediaVariaveis);
+  // "Mês a mês" marcado sem nenhum mês preenchido: continua valendo a média informada,
+  // em vez de calcular sem variáveis (auditoria de 23/12/2026)
+  const mesAMes = f.usarMensais && f.mensais.some((texto) => texto.trim() !== "");
+  const media = mesAMes ? undefined : reais("mediaVariaveis", f.mediaVariaveis);
   const adiantamento = reais("adiantamentoRecebido", f.adiantamentoRecebido);
   const novoSalario = f.mesDoReajuste ? reais("novoSalario", f.novoSalario) : undefined;
   // Mês do reajuste escolhido e novo salário em branco: avisa, em vez de calcular sem o
@@ -104,7 +107,7 @@ export function lerFormulario13(f: Formulario13): { entrada: EntradaDo13 | null;
   const dependentes = quantidade("dependentes", f.dependentes, 20);
   const faltas = quantidade("mesesComFaltas", f.mesesComFaltas, 11);
   const afastado = quantidade("mesesAfastadoPeloInss", f.mesesAfastadoPeloInss, 11);
-  const mensais = f.usarMensais
+  const mensais = mesAMes
     ? f.mensais.map((texto, i) => {
         const leitura = lerReais(texto);
         if (leitura.tipo === "invalido") erros[`mensal-${i}`] = leitura.mensagem;
@@ -119,7 +122,7 @@ export function lerFormulario13(f: Formulario13): { entrada: EntradaDo13 | null;
       meses: Number(f.meses),
       admissao: f.admissao || undefined,
       saida: f.saida || undefined,
-      mediaVariaveis: f.usarMensais ? undefined : media,
+      mediaVariaveis: mesAMes ? undefined : media,
       variaveisMensais: mensais,
       reajuste:
         novoSalario !== undefined && f.mesDoReajuste

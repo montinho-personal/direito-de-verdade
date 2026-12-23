@@ -48,6 +48,9 @@ diz "pode ter".
 
 ## Pendente
 
+- **Auditoria de 23/12/2026, aplicado:** multa estimada do FGTS sem contar duas vezes o mês da saída e o 13º do ano (contrato de 01 a 15/12/2026 com R$ 3.000: R$ 108,57 → R$ 56,00; teste novo); nota de que o IR do saldo pode sair pela soma com o salário pago no mesmo mês (Lei 7.713, art. 7º, § 1º); resumo copiado com "sobre o valor informado" e com o desconto que sobra; exemplo do artigo de rescisão indireta com as férias vencidas do 2º período (bruto R$ 7.513,88 → R$ 10.847,21; líquido R$ 7.206,26 → R$ 10.539,59; CLT, arts. 130 e 146).
+- **Auditoria de 23/12/2026, para a próxima (sem urgência):** IR do saldo somado ao salário pago no mesmo mês poderia virar campo (hoje é só a nota); depósito de 8% do pedido e da justa causa não aparece na tela; exemplo da página sem dizer "sem férias vencidas"; "fica de fora" sem a regra das faltas no 13º (Lei 4.090, art. 1º, § 2º); "Última revisão: 19 de outubro de 2026, em 18 situações" e `REGRAS_DA_RESCISAO.revisadoEm` desatualizados (a referência tem 20 casos e a conta mudou em 11/12 e 23/12); saída em ano distante (2012, 1900) calcula com as tabelas de 2026 sem aviso; "0" dias de aviso cumpridos mostra mensagem do motor diferente da do "-1"; componentes compartilhados: "Selecione o resumo e copie" sem resumo visível quando a área de transferência é negada, erros de campo não anunciados ao leitor de tela, "3,000.00" com mensagem de casas decimais, contraste do foco abaixo de 3:1.
+
 
 - **Auditoria de 11/12/2026 (sem fonte que decida, avisar o Renato):**
   - prazo de concessão das férias que vence durante a projeção do aviso (ex.: admissão 10/02/2024,

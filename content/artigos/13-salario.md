@@ -4,7 +4,7 @@ tituloSeo: "13º salário 2026: datas, antecipação e quanto você recebe"
 descricao: "13º salário 2026: a 1ª parcela cai até 30/11 e a 2ª foi antecipada para 18/12, porque o dia 20 é domingo. Veja quanto você recebe e o 13º dos aposentados."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-12-11
+atualizadoEm: 2026-12-23
 faq:
   - pergunta: "Quem ganha R$ 1.600 recebe quanto de décimo terceiro?"
     resposta: "Quem ganha R$ 1.600 por mês e trabalhou o ano todo tem R$ 1.600 de 13º bruto: **R$ 800 na 1ª parcela** e **R$ 680 na 2ª**, depois do desconto de R$ 120 de INSS. No total, caem R$ 1.480 na conta, sem imposto de renda."
@@ -22,7 +22,7 @@ fontes:
     url: "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm"
   - nome: "Lei nº 4.749/1965: divide o 13º em duas parcelas (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/leis/l4749.htm"
-  - nome: "Decreto nº 10.854/2021, artigos 76 a 85: regras da gratificação de Natal (Planalto)"
+  - nome: "Decreto nº 10.854/2021, artigos 76 a 82: regras da gratificação de Natal (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm"
   - nome: "CLT, artigo 487: aviso prévio (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
@@ -62,7 +62,7 @@ Para quem tem carteira assinada, a única "antecipação" de 2026 é essa da 2ª
 Duas situações fazem o dinheiro chegar mais cedo:
 
 - **A empresa decide pagar antes.** É permitido e acontece bastante, mas é decisão dela.
-- **Você pediu em janeiro.** Quem pede por escrito, no mês de janeiro, recebe a 1ª parcela junto com as férias daquele ano; veja [como calcular as férias](/artigos/como-calcular-ferias) com esse adiantamento.
+- **Você pediu em janeiro.** Quem pede no mês de janeiro recebe a 1ª parcela junto com as férias daquele ano; veja [como calcular as férias](/artigos/como-calcular-ferias) com esse adiantamento.
 
 A antecipação que virou notícia em 2026 foi a dos **aposentados e pensionistas do INSS**, que receberam o 13º em abril e maio. Veja os detalhes [mais abaixo](#13o-dos-aposentados-e-pensionistas-do-inss-em-2026).
 
@@ -176,7 +176,7 @@ O 13º é direito de quem é **empregado**, mesmo que só tenha trabalhado parte
 
 ### Quanto tempo precisa trabalhar para receber o 13º?
 
-Basta **15 dias de trabalho em um mês** para ganhar 1/12 do 13º. Não existe tempo mínimo de empresa: quem foi contratado até 16 de novembro já recebe os avos de novembro e dezembro, porque trabalhou ao menos 15 dias no mês ([Lei nº 4.090/1962, artigo 1º, § 2º](https://www.planalto.gov.br/ccivil_03/leis/l4090.htm)). Quem entra depois disso recebe só o avo de dezembro.
+Basta **15 dias de trabalho em um mês** para ganhar 1/12 do 13º. Não existe tempo mínimo de empresa: quem foi contratado até 16 de novembro já recebe os avos de novembro e dezembro, porque trabalhou ao menos 15 dias no mês ([Lei nº 4.090/1962, artigo 1º, § 2º](https://www.planalto.gov.br/ccivil_03/leis/l4090.htm)). Quem entra entre 17 de novembro e 17 de dezembro recebe só o avo de dezembro; a partir de 18 de dezembro, o mês tem menos de 15 dias de trabalho e não gera 13º naquele ano.
 
 ### Afastado pelo INSS ou de licença-maternidade
 

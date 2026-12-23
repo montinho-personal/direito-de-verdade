@@ -394,12 +394,19 @@ export function calcularRescisao(
   let baseInformada = entrada.fgtsParaFinsRescisorios;
   let origemDaBase: "informado" | "estimado" = "informado";
   if (baseInformada === undefined) {
-    // Estimativa: 8% da remuneração atual por mês de contrato, com o 13º e o terço das
-    // férias, sem correção nem juros (o valor real costuma ser maior)
+    // Estimativa dos depósitos feitos ANTES da rescisão: 8% da remuneração atual por mês
+    // até o mês anterior ao da saída, com o terço das férias gozadas, e o 13º só dos anos
+    // anteriores ao da saída; o saldo do mês e o 13º do ano já entram nos depósitos da
+    // rescisão (auditoria de 23/12/2026: antes, entravam duas vezes). Sem correção nem juros.
     origemDaBase = "estimado";
-    const dias = numeroDoDia(saida) - numeroDoDia(admissao) + 1;
-    // meses = dias ÷ 30,436875 (mês médio); fator (1 + 1/12 + 1/36) = 40/36
-    baseInformada = Math.round(((remuneracao * R.fgtsPorMil) / 1000) * (dias / 30.436875) * (40 / 36));
+    const inicioDoMesDaSaida = numeroDoDia({ ano: saida.ano, mes: saida.mes, dia: 1 });
+    const inicioDoAnoDaSaida = numeroDoDia({ ano: saida.ano, mes: 1, dia: 1 });
+    // meses = dias ÷ 30,436875 (mês médio)
+    const mesesAntes = Math.max(0, inicioDoMesDaSaida - numeroDoDia(admissao)) / 30.436875;
+    const mesesDeAnosAnteriores = Math.max(0, inicioDoAnoDaSaida - numeroDoDia(admissao)) / 30.436875;
+    baseInformada = Math.round(
+      ((remuneracao * R.fgtsPorMil) / 1000) * (mesesAntes * (37 / 36) + mesesDeAnosAnteriores / 12),
+    );
   }
   const base = baseInformada + depositosDaRescisao;
   const percentualDaMultaPorMil =

@@ -56,6 +56,9 @@ R$ 5.358,49, imposto pela tabela R$ 564,85, redução 978,62 − 0,133145 ×
 
 ## Pendente
 
+- **Auditoria de 23/12/2026, aplicado:** média de variáveis vale enquanto nenhum mês do "mês a mês" for preenchido (antes, sumia sem aviso: R$ 3.000 + média 500 dava R$ 3.000,00); resumo copiado com a pensão e o valor a compensar; caixa de avisos vazia com acerto de janeiro zero; memória "até a saída" e "antes do pagamento da 1ª parcela (no mês dela ou antes)"; artigo: avo de dezembro só até 17/12 (Lei 4.090, art. 1º, § 2º), Decreto 10.854 "artigos 76 a 82" e pedido em janeiro sem "por escrito" (Lei 4.749, art. 2º, § 2º).
+- **Auditoria de 23/12/2026, sem fonte que decida ou para a próxima:** IR de R$ 3,58 retido no 13º de R$ 5.010 (a dispensa de até R$ 10 da Lei 9.430, art. 67, parece não valer para tributação exclusiva, sem norma expressa); meio centavo na 1ª parcela e IR com etapas arredondadas (413,51 × 413,52); licença-maternidade sem fonte citada nas páginas (Lei 8.213, art. 72); admissão em dezembro mostra "1ª parcela… projeção R$ 0,00"; "Última revisão: 20 de outubro de 2026" desatualizada; memória da base do IR negativa ("R$ 250,00 − R$ 607,20 = R$ 0,00") sem dizer que para em zero; "1.234.5" aceito como R$ 1.234,50.
+
 - **1ª parcela de quem sai do emprego depois de recebê-la (auditoria de 17/12/2026, para o Renato):**
   o motor usa o proporcional do Decreto 10.854, art. 78, § 4º (ex.: saída em 10/12, 1ª em
   novembro, salário R$ 3.000: 1ª = 3.000 × 11/24 = R$ 1.375). O perito lê que, na data do

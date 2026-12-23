@@ -83,8 +83,10 @@ export function Calculadora13Salario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
           aoMudar={(mediaVariaveis) => mudarFormulario13({ mediaVariaveis })}
           erro={erro("mediaVariaveis")}
           dica={
-            f.usarMensais
+            f.usarMensais && f.mensais.some((texto) => texto.trim() !== "")
               ? "Usando os valores mês a mês do cálculo detalhado."
+              : f.usarMensais
+              ? "Enquanto nenhum mês for preenchido no cálculo detalhado, vale esta média."
               : "Some o que recebeu de variáveis habituais no ano e divida pelos meses trabalhados."
           }
         />
@@ -331,7 +333,7 @@ function Resultado({ r }: { r: ResultadoDo13 }) {
         </dl>
       </div>
 
-      {(r.ajusteDeJaneiro !== null || r.temVariavelSemAjuste || r.faltouDescontar > 0 || r.saiuNoAno || r.mesesDescontados.inss > 0) && (
+      {((r.ajusteDeJaneiro !== null && r.ajusteDeJaneiro !== 0) || r.temVariavelSemAjuste || r.faltouDescontar > 0 || r.saiuNoAno || r.mesesDescontados.inss > 0) && (
         <ul className="space-y-2 rounded-xl border border-border bg-white px-4 py-4 text-sm leading-6">
           {r.ajusteDeJaneiro !== null && r.ajusteDeJaneiro !== 0 && (
             <li>
@@ -401,7 +403,7 @@ function Memoria({ r }: { r: ResultadoDo13 }) {
       "Média variável",
       r.origemDaMedia === "nenhuma"
         ? "Nenhuma."
-        : `${reais(r.mediaVariavel)} por mês (${r.origemDaMedia === "mensal" ? "média dos meses trabalhados até novembro" : "informada"}).`,
+        : `${reais(r.mediaVariavel)} por mês (${r.origemDaMedia === "mensal" ? (r.saiuNoAno ? "média dos meses trabalhados até a saída" : "média dos meses trabalhados até novembro") : "informada"}).`,
     ],
     [
       "Meses computados",
@@ -418,7 +420,7 @@ function Memoria({ r }: { r: ResultadoDo13 }) {
       r.primeira.origem === "informado"
         ? `${reais(r.primeira.valor)}, informada por você.`
         : r.saiuNoAno && r.primeira.valor === 0
-          ? "Não houve: a saída foi antes do mês da 1ª parcela, e o 13º proporcional inteiro é pago na rescisão."
+          ? "Não houve: a saída foi antes do pagamento da 1ª parcela (no mês dela ou antes), e o 13º proporcional inteiro é pago na rescisão."
           : r.primeira.regra === "metade-do-salario"
           ? `Metade do salário do mês anterior ao pagamento (${NOMES_DOS_MESES[r.primeira.mes - 2]}): ${reais(r.primeira.base)} ÷ 2 = ${reais(r.primeira.valor)}. Sem descontos.`
           : `Metade de 1/12 por mês de serviço até ${NOMES_DOS_MESES[r.primeira.mes - 1]}: ${reais(r.primeira.base)} ÷ 12 × ${r.primeira.avos} ÷ 2 = ${reais(r.primeira.valor)}. Sem descontos.`,
@@ -485,7 +487,9 @@ function resumo(r: ResultadoDo13) {
     `13º bruto: ${reais(r.bruto)} (${r.avos}/12)`,
     `1ª parcela: ${reais(r.primeira.valor)}${r.primeira.origem === "projetado" ? " (projeção)" : ""}`,
     `INSS: ${reais(r.inss.total)} · Imposto de renda: ${reais(r.irrf.imposto)}`,
+    ...(r.pensao > 0 ? [`Pensão alimentícia: − ${reais(r.pensao)}`] : []),
     `${r.saiuNoAno ? "13º na rescisão" : "2ª parcela"}: ${reais(r.segunda)}`,
+    ...(r.faltouDescontar > 0 ? [`A compensar (a 1ª parcela e os descontos passam do 13º): ${reais(r.faltouDescontar)}`] : []),
     `Total líquido: ${reais(r.totalLiquido)}`,
     "Valores estimados; o holerite pode variar.",
     "Calculado em https://direitodeverdade.com.br/calculadoras/13-salario",

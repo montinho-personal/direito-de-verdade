@@ -4,7 +4,7 @@ tituloSeo: "Calculadora rescisão CLT 2026: com FGTS e multa de 40%"
 descricao: "Calculadora de rescisão trabalhista 2026: veja quanto recebe na demissão, no pedido, no acordo ou na justa causa, com FGTS e multa, e confira o seu TRCT."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-12-16
+atualizadoEm: 2026-12-23
 faq:
   - pergunta: "Qual o prazo para receber a rescisão?"
     resposta: "A empresa tem **10 dias** depois do fim do contrato para pagar e entregar os documentos, em qualquer tipo de rescisão. Se atrasar, paga ao trabalhador uma multa no valor de um salário (CLT, artigo 477)."
@@ -106,7 +106,7 @@ A multa não vem junto com a rescisão: a empresa deposita na sua conta do FGTS.
 
 ### Descontos da rescisão
 
-- **Saldo de salário e 13º:** têm INSS e imposto de renda, calculados com as [tabelas de 2026](/calculadoras/imposto-de-renda), o 13º à parte do salário.
+- **Saldo de salário e 13º:** têm INSS e imposto de renda, calculados com as [tabelas de 2026](/calculadoras/imposto-de-renda), o 13º à parte do salário. Se a empresa pagar no mesmo mês o salário do mês anterior e a rescisão, o imposto do saldo sai pela soma dos dois pagamentos ([Lei nº 7.713/1988, artigo 7º, § 1º](https://www.planalto.gov.br/ccivil_03/leis/l7713.htm)), e pode ficar maior do que o da calculadora, que conta o saldo sozinho.
 - **Aviso prévio indenizado:** sem INSS ([STJ, Tema 478](https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=478&cod_tema_final=478)) e sem imposto de renda.
 - **Férias indenizadas e 1/3:** sem INSS ([Lei nº 8.212/1991, artigo 28](https://www2.camara.leg.br/legin/fed/lei/1991/lei-8212-24-julho-1991-363647-normaatualizada-pl.pdf)) e sem imposto de renda ([Receita Federal](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf)).
 - **Aviso não cumprido no pedido de demissão:** a empresa pode descontar os dias que faltaram para os 30 do aviso ([CLT, artigo 487, § 2º](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html)), até o valor de um mês de remuneração (artigo 477, § 5º).

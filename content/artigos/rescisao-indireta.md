@@ -4,7 +4,7 @@ tituloSeo: "Rescisão indireta: o que recebe, requisitos e como funciona"
 descricao: "Rescisão indireta: quando a empresa comete falta grave, como não depositar o FGTS, você recebe como demitido sem justa causa. Veja quando pedir e como."
 categoria: trabalho
 publicadoEm: 2026-10-22
-atualizadoEm: 2026-10-22
+atualizadoEm: 2026-12-23
 faq:
   - pergunta: "Rescisão indireta suja a carteira de trabalho?"
     resposta: "Não. A empresa é proibida de fazer anotações que desabonem a conduta do empregado na carteira (CLT, artigo 29, § 4º)."
@@ -92,13 +92,14 @@ O TST também tem aplicado a multa por atraso nas verbas rescisórias (CLT, arti
 
 ### Quanto se ganha em uma rescisão indireta? Exemplo
 
-Salário de R$ 2.500, admissão em 1º de outubro de 2024 e saída reconhecida em 20 de outubro de 2026, com as férias do primeiro ano já tiradas e R$ 4.800 no FGTS do contrato:
+Salário de R$ 2.500, admissão em 1º de outubro de 2024 e saída reconhecida em 20 de outubro de 2026, com as férias do primeiro período já tiradas, as do segundo período (completado em 30 de setembro de 2026) ainda não, e R$ 4.800 no FGTS do contrato:
 
 - saldo de 20 dias: R$ 1.666,67;
 - aviso prévio de 36 dias (30 + 3 por ano): R$ 3.000,00;
 - 13º proporcional, com o mês do aviso: R$ 2.291,66;
+- férias vencidas do segundo período com 1/3: R$ 3.333,33;
 - férias proporcionais com 1/3, com o mês do aviso: R$ 555,55;
-- total bruto de **R$ 7.513,88**, ou cerca de **R$ 7.206,26 líquidos**, depois do INSS;
+- total bruto de **R$ 10.847,21**, ou cerca de **R$ 10.539,59 líquidos**, depois do INSS;
 - mais a **multa de 40% do FGTS**, de cerca de **R$ 2.142,67**, e o saque de todo o saldo da conta;
 - mais as parcelas do **seguro-desemprego**, se cumprir os requisitos.
 

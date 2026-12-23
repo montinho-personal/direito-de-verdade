@@ -50,8 +50,11 @@ test("FGTS: estimativa sem a base, saque-aniversário e saque por modalidade", (
   const base = { salario: 300000, admissao: "2023-02-01", saida: "2026-10-20" };
   const est = calcularRescisao({ ...base, motivo: "sem-justa-causa" });
   assert.equal(est.fgts.origemDaBase, "estimado");
-  // 8% de R$ 3.000 por mês de contrato (1.358 dias ÷ 30,436875), com 13º e terço (× 40/36)
-  const estimada = Math.round(24000 * (1358 / 30.436875) * (40 / 36));
+  // 8% de R$ 3.000 por mês antes do mês da saída (01/02/2023 a 30/09/2026: 1.338 dias
+  // ÷ 30,436875) com o terço das férias (× 37/36), mais o 13º dos anos anteriores ao da
+  // saída (01/02/2023 a 31/12/2025: 1.065 dias): o mês da saída e o 13º do ano já estão
+  // nos depósitos da rescisão (auditoria de 23/12/2026)
+  const estimada = Math.round(24000 * ((1338 / 30.436875) * (37 / 36) + 1065 / 30.436875 / 12));
   assert.equal(est.fgts.base, estimada + est.fgts.depositosDaRescisao);
   assert.equal(est.fgts.multa, Math.round(est.fgts.base * 0.4));
   const aniv = calcularRescisao({ ...base, motivo: "sem-justa-causa", saqueAniversario: true, fgtsParaFinsRescisorios: 900000 });
@@ -147,4 +150,14 @@ test("IR do saldo de até R$ 10 não é retido na rescisão", () => {
   assert.equal(r.ok, true);
   const ir = r.descontos.find((d) => d.id === "ir-saldo");
   assert.equal(ir ? ir.valor : 0, 0);
+});
+
+test("FGTS estimado: não conta duas vezes o mês da saída nem o 13º do ano (auditoria de 23/12/2026)", () => {
+  // Contrato dentro de um só mês: não houve depósito anterior; a multa é 40% de 8% de
+  // (saldo de 15 dias R$ 1.500 + 13º de 1/12 R$ 250) = R$ 56,00 (Lei 8.036, arts. 15 e 18)
+  const curto = calcularRescisao({ motivo: "sem-justa-causa", aviso: "trabalhado", salario: 300000, admissao: "2026-12-01", saida: "2026-12-15" });
+  assert.equal(curto.fgts.multa, 5600);
+  // Janeiro inteiro: 40% de 8% de (3.000 + 250) = R$ 104,00
+  const jan = calcularRescisao({ motivo: "sem-justa-causa", aviso: "trabalhado", salario: 300000, admissao: "2026-01-02", saida: "2026-01-31" });
+  assert.equal(jan.fgts.multa, 10400);
 });
