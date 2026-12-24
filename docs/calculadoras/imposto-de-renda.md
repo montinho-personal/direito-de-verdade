@@ -35,6 +35,9 @@ da Receita (R$ 179,75), mas o exemplo usa o INSS de 2025.
 
 ## Pendente
 
+- **Auditoria de 24/12/2026, aplicado:** memória com empate entre o INSS e o simplificado (R$ 5.754,89: dizia "as deduções legais, que são maiores"; agora "são iguais; o resultado é o mesmo"); dica dos dependentes ("pode diminuir a base em até R$ 189,59", só quando as deduções passam do simplificado); artigo da isenção: 10% dos dividendos sobre o total pago quando passa de R$ 50 mil no mês (Lei 15.270, art. 6º-A).
+- **Auditoria de 24/12/2026, para a próxima:** sem salário, o erro dos dependentes não é anunciado na região viva; região viva fala a cada tecla; "5,500.00" com a mensagem de casas decimais; anel de foco com contraste abaixo de 3:1 (estilo compartilhado); "PL 1.087/2025 aprovado no Senado em 5/11/2025" ainda sem conferência em fonte oficial.
+
 - **Fronteira do art. 67 da Lei 9.430/1996 (auditoria de 18/12/2026):** em R$ 5.027,94 a conta dá
   IR de R$ 10,01 (exato 10,0016), retido; uma folha que arredonde a redução 1 centavo diferente
   chega a R$ 10,00 e não retém, e a conferência mostra "holerite menor em R$ 10,01". A lista de

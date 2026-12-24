@@ -400,7 +400,16 @@ function Resultado({
           {r.adiantamento13 > 0 && <Linha nome="1ª parcela do 13º" valor={reais(r.adiantamento13)} />}
           <Linha nome="Total bruto" valor={reais(r.bruto)} destaque />
           <Linha nome="INSS" valor={`− ${reais(r.inss.total)}`} />
-          <Linha nome="Imposto de renda" valor={isento ? "Isento" : `− ${reais(r.irrf.imposto)}`} />
+          <Linha
+            nome="Imposto de renda"
+            valor={isento ? "Isento" : r.irrfRetido === 0 ? "Não retido" : `− ${reais(r.irrfRetido)}`}
+          />
+          {!isento && r.irrfRetido === 0 && (
+            <p className="px-4 py-2 text-xs leading-5 text-muted">
+              O imposto daria {reais(r.irrf.imposto)}. Valor de até R$ 10,00 não é descontado (Lei nº
+              9.430/1996, artigo 67); ele entra na declaração anual.
+            </p>
+          )}
           {r.pensao > 0 && <Linha nome="Pensão alimentícia" valor={`− ${reais(r.pensao)}`} />}
           <Linha nome="Total de descontos" valor={`− ${reais(r.descontos)}`} />
           <Linha nome="Líquido estimado" valor={reais(r.liquido)} destaque />
@@ -680,15 +689,22 @@ function Memoria({ r }: { r: ResultadoDasFerias }) {
     [
       "Redução de 2026",
       ir.tipoDeReducao === "isencao"
-        ? `Rendimento de até R$ 5 mil: a redução zera o imposto (− ${reais(ir.reducao)}).`
+        ? ir.reducao === 0
+          ? "Rendimento de até R$ 5 mil, mas o imposto da tabela já é zero: não há o que reduzir."
+          : `Rendimento de até R$ 5 mil: a redução zera o imposto (− ${reais(ir.reducao)}).`
         : ir.tipoDeReducao === "parcial"
-          ? `R$ 978,62 − 0,133145 × ${reais(r.rendimentosDoIr)} = − ${reais(ir.reducao)}.`
+          ? ir.reducao === ir.impostoPelaTabela
+            ? `A fórmula R$ 978,62 − 0,133145 × ${reais(r.rendimentosDoIr)} passa do imposto da tabela, então a redução fica limitada a ele (Lei 9.250/1995, art. 3º-A, § 1º): − ${reais(ir.reducao)}.`
+            : `R$ 978,62 − 0,133145 × ${reais(r.rendimentosDoIr)} = − ${reais(ir.reducao)}.`
           : "Rendimento acima de R$ 7.350: sem redução.",
     ],
-    ["Imposto", `${reais(ir.impostoPelaTabela)} − ${reais(ir.reducao)} = ${reais(ir.imposto)}.`],
+    [
+      "Imposto",
+      `${reais(ir.impostoPelaTabela)} − ${reais(ir.reducao)} = ${reais(ir.imposto)}${r.irrfRetido !== ir.imposto ? "; até R$ 10,00 não é retido (Lei 9.430/1996, artigo 67)" : ""}.`,
+    ],
     [
       "Líquido",
-      `${reais(r.bruto)} − ${reais(r.inss.total)} − ${reais(ir.imposto)}${r.pensao ? ` − ${reais(r.pensao)}` : ""} = ${reais(r.liquido)}.`,
+      `${reais(r.bruto)} − ${reais(r.inss.total)} − ${reais(r.irrfRetido)}${r.pensao ? ` − ${reais(r.pensao)}` : ""} = ${reais(r.liquido)}.`,
     ],
   ];
   return (
@@ -721,7 +737,7 @@ function resumo(r: ResultadoDasFerias, endereco: string) {
     `Férias (${dias(r.diasDeDescanso)}) + 1/3: ${reais(r.ferias + r.tercoDasFerias)}`,
     ...(r.diasVendidos ? [`Abono (${dias(r.diasVendidos)}) + 1/3: ${reais(r.ganhoDaVenda)}`] : []),
     ...(r.adiantamento13 ? [`1ª parcela do 13º: ${reais(r.adiantamento13)}`] : []),
-    `INSS: ${reais(r.inss.total)} · Imposto de renda: ${reais(r.irrf.imposto)}`,
+    `INSS: ${reais(r.inss.total)} · Imposto de renda: ${reais(r.irrfRetido)}`,
     ...(r.pensao ? [`Pensão alimentícia: − ${reais(r.pensao)}`] : []),
     ...(r.dobra ? [`Dias fora do prazo (pagos em dobro, à parte): ${reais(r.dobra)}`] : []),
     `Líquido: ${reais(r.liquido)}`,

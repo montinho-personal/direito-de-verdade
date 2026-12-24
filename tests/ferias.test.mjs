@@ -161,3 +161,27 @@ test("férias: início nos 2 dias antes de feriado nacional é avisado (CLT, art
   assert.deepEqual(feriado("2027-04-19"), { ano: 2027, mes: 4, dia: 21 });
   assert.equal(feriado("2027-04-18"), null);
 });
+
+test("IR de até R$ 10,00 não é retido nas férias (Lei 9.430, art. 67; auditoria de 24/12/2026)", () => {
+  // R$ 3.757,50 × 30 dias: férias + 1/3 = R$ 5.010,00; IR pela tabela 315,14 − redução 311,56 = 3,58
+  const r = calcularFerias({ salario: 375750 });
+  assert.equal(r.ok, true);
+  assert.equal(r.irrf.imposto, 358);
+  assert.equal(r.irrfRetido, 0);
+  assert.equal(r.liquido, 450709);
+  // Acima de R$ 10, retém normalmente
+  const s = calcularFerias({ salario: 400000 });
+  assert.equal(s.irrfRetido, s.irrf.imposto);
+});
+
+test("limite de 60 anos de contrato pelas datas, como na rescisão (auditoria de 24/12/2026)", () => {
+  // 02/01/1965 a 31/12/2025: 60 anos e quase 12 meses, passa do limite
+  const longo = calcularFerias({ salario: 300000, admissao: "1965-01-02", inicio: "2025-12-31" });
+  assert.equal(longo.ok, false);
+  // 31/12/1965 a 01/01/2026: 60 anos e 1 dia, também passa
+  const umDia = calcularFerias({ salario: 300000, admissao: "1965-12-31", inicio: "2026-01-01" });
+  assert.equal(umDia.ok, false);
+  // 02/01/1966 a 01/01/2026: menos de 60 anos, calcula
+  const dentro = calcularFerias({ salario: 300000, admissao: "1966-01-02", inicio: "2026-01-01" });
+  assert.equal(dentro.ok, true);
+});

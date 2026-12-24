@@ -4,7 +4,7 @@ tituloSeo: "Isenção do IR até R$ 5 mil: tabela 2026 e calculadora"
 descricao: "Isenção do imposto de renda até R$ 5 mil vale desde janeiro de 2026, sobre o salário bruto. Veja a tabela, a redução até R$ 7.350 e calcule o seu imposto."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-11-27
+atualizadoEm: 2026-12-24
 faq:
   - pergunta: "Preciso fazer alguma coisa para ter a isenção?"
     resposta: "Não. Quem tem carteira assinada recebe a isenção direto na folha de pagamento: a empresa já aplica a redução ao calcular o imposto retido no salário. Confira no holerite se o desconto de imposto de renda sumiu ou diminuiu desde janeiro de 2026."
@@ -35,7 +35,7 @@ Sim: desde **janeiro de 2026**, quem ganha **até R$ 5.000 por mês** não paga 
 
 Foi. O projeto (PL 1.087/2025) passou pelo Senado em 5 de novembro de 2025 e virou a **Lei nº 15.270, de 26 de novembro de 2025**, que mudou a lei do imposto de renda ([Lei nº 9.250/1995, texto atualizado](https://www2.camara.leg.br/legin/fed/lei/1995/lei-9250-26-dezembro-1995-362566-normaatualizada-pl.pdf)).
 
-Para compensar a perda de arrecadação, a mesma lei criou uma **tributação mínima para altas rendas**: a partir de 2026, quem recebe mais de R$ 600 mil por ano, somando todos os rendimentos, paga uma alíquota mínima que sobe até 10% para rendas a partir de R$ 1,2 milhão. Lucros e dividendos acima de R$ 50 mil por mês pagos pela mesma empresa à mesma pessoa passam a ter 10% de imposto retido na fonte.
+Para compensar a perda de arrecadação, a mesma lei criou uma **tributação mínima para altas rendas**: a partir de 2026, quem recebe mais de R$ 600 mil por ano, somando todos os rendimentos, paga uma alíquota mínima que sobe até 10% para rendas a partir de R$ 1,2 milhão. Quando os lucros e dividendos pagos pela mesma empresa à mesma pessoa passam de R$ 50 mil no mês, a empresa retém 10% de imposto na fonte sobre o total pago, e não só sobre o que passa de R$ 50 mil ([Lei nº 15.270/2025, artigo 6º-A](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm)).
 
 ## Quando começa a isenção do IR para quem ganha até 5 mil?
 

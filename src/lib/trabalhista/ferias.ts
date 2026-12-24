@@ -25,6 +25,7 @@
 import {
   calcularInss,
   calcularIrrf,
+  RETENCAO_DISPENSADA_ATE,
   type DetalheDoInss,
   type DetalheDoIrrf,
   dividirArredondando,
@@ -85,6 +86,7 @@ export type ResultadoDasFerias = {
   // Férias + 1/3 + 1/3 do abono
   rendimentosDoIr: number;
   irrf: DetalheDoIrrf;
+  irrfRetido: number; // 0 quando o imposto é de até R$ 10,00 (Lei 9.430, art. 67)
   pensao: number;
   bruto: number;
   descontos: number;
@@ -200,7 +202,8 @@ export function calcularFerias(entrada: EntradaDasFerias): ResultadoDasFerias | 
   let periodo: PeriodoDeFerias | null = null;
   if (admissao && inicio && numeroDoDia(admissao) > numeroDoDia(inicio)) {
     erros.push({ campo: "admissao", mensagem: "A admissão está depois do início das férias. Confira as datas." });
-  } else if (admissao && inicio && inicio.ano - admissao.ano > 60) {
+  } else if (admissao && inicio && compararDatas(inicio, aniversario(admissao, 12 * 60)) > 0) {
+    // Pelas datas, e não só pelos anos, como na rescisão (auditoria de 24/12/2026)
     erros.push({ campo: "admissao", mensagem: "Confira os anos da admissão e do início: o contrato passaria de 60 anos." });
   } else if (admissao && inicio) {
     const completos = periodosCompletos(admissao, inicio);
@@ -248,7 +251,10 @@ export function calcularFerias(entrada: EntradaDasFerias): ResultadoDasFerias | 
       : 0;
   const valorDosDiasFora = dividirArredondando(remuneracao * diasForaDoPrazo, 30);
   const dobra = valorDosDiasFora + dividirArredondando(valorDosDiasFora, 3);
-  const descontos = inss.total + irrf.imposto + pensao;
+  // Imposto de até R$ 10,00 não é retido (Lei 9.430/1996, art. 67): as férias entram na
+  // declaração anual (auditoria de 24/12/2026; o salário mensal já fazia isso)
+  const irrfRetido = irrf.imposto <= RETENCAO_DISPENSADA_ATE ? 0 : irrf.imposto;
+  const descontos = inss.total + irrfRetido + pensao;
   // Pensão maior que o que sobra depois do INSS e do IR daria líquido negativo
   // (auditoria de 27/11/2026)
   if (bruto - descontos < 0) {
@@ -283,6 +289,7 @@ export function calcularFerias(entrada: EntradaDasFerias): ResultadoDasFerias | 
     inss,
     rendimentosDoIr,
     irrf,
+    irrfRetido,
     pensao,
     bruto,
     descontos,

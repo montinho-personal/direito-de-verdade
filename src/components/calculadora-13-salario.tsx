@@ -443,9 +443,13 @@ function Memoria({ r }: { r: ResultadoDo13 }) {
     [
       "Redução de 2026",
       ir.tipoDeReducao === "isencao"
-        ? `13º de até R$ 5 mil: a redução zera o imposto (− ${reais(ir.reducao)}).`
+        ? ir.reducao === 0
+          ? "13º de até R$ 5 mil, mas o imposto da tabela já é zero: não há o que reduzir."
+          : `13º de até R$ 5 mil: a redução zera o imposto (− ${reais(ir.reducao)}).`
         : ir.tipoDeReducao === "parcial"
-          ? `R$ 978,62 − 0,133145 × ${reais(r.bruto)} = − ${reais(ir.reducao)} (calculada sobre o 13º bruto).`
+          ? ir.reducao === ir.impostoPelaTabela
+            ? `A fórmula R$ 978,62 − 0,133145 × ${reais(r.bruto)} passa do imposto da tabela, então a redução fica limitada a ele (Lei 9.250/1995, art. 3º-A, § 1º): − ${reais(ir.reducao)}.`
+            : `R$ 978,62 − 0,133145 × ${reais(r.bruto)} = − ${reais(ir.reducao)} (calculada sobre o 13º bruto).`
           : "13º acima de R$ 7.350: sem redução.",
     ],
     ["IRRF final", `${reais(ir.impostoPelaTabela)} − ${reais(ir.reducao)} = ${reais(ir.imposto)}.`],

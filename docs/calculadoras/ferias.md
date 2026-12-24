@@ -137,8 +137,12 @@ salário, salário mínimo, data da revisão no rodapé da ferramenta e no texto
 ### Auditoria de 12/12/2026: não corrigido (sem fonte lida ou baixo)
 
 - 12/10 (Lei 6.802/1980) e 20/11 (Lei 14.759/2023) ainda fora do aviso de feriado: as leis não foram lidas. O aviso manda conferir feriados estaduais e municipais.
-- Imposto de até R$ 10,00 nas férias: a Lei 9.430/1996, art. 67 dispensa a retenção (aplicado no salário mensal em 12/12/2026). As férias entram na declaração anual, então a regra deve valer; aplicar no motor de férias na próxima auditoria, com teste.
+- Imposto de até R$ 10,00 nas férias: a Lei 9.430/1996, art. 67 dispensa a retenção (aplicado no salário mensal em 12/12/2026). As férias entram na declaração anual, então a regra deve valer; aplicar no motor de férias na próxima auditoria, com teste. **Aplicado em 24/12/2026** (teste novo: R$ 3.757,50 dava IR de R$ 3,58 e líquido R$ 4.503,51; agora "não retido" e líquido R$ 4.507,09).
 - Lei 15.371/2026, em vigor em 01/01/2027: a licença-paternidade deixa de contar como falta (art. 131, II) e dá direito a férias logo depois (art. 134, §§ 4º e 5º). Revisar os artigos de faltas justificadas e de como calcular férias em janeiro. A calculadora não muda.
 - Desconto simplificado e redução da Lei 15.270 nas férias pagas em separado: nem as tabelas de 2026, nem os exemplos, nem o Mafon 2025 tratam disso; a calculadora continua mostrando os dois valores.
 - Faltas: média inválida com o salário vazio mostra "Digite o salário" (baixo).
 
+### Auditoria de 24/12/2026
+
+- **Aplicado:** IR de até R$ 10,00 não retido (Lei 9.430, art. 67; teste novo); limite de 60 anos pelas datas (teste novo); memória da redução limitada ao imposto da tabela (R$ 3.825 com 2 dependentes: "R$ 978,62 − 0,133145 × R$ 5.100,00 = − R$ 270,70", que dá R$ 299,58; agora diz que ficou limitada, art. 3º-A, § 1º) e "não há o que reduzir" quando o imposto já é zero; o mesmo na memória do 13º.
+- **Sem fonte que decida ou para a próxima:** venda de menos de 10 dias: o artigo diz que depende de a empresa aceitar e a ferramenta oferece 1 a 9 livremente (art. 143 fala em "converter 1/3"; decisão editorial); 1ª parcela do 13º junto com as férias usa salário + média (Lei 4.749, art. 2º, fala em "metade do salário recebido no mês anterior"); artigo de faltas: "até 6 consultas ou exames" (art. 473, X: o limite de 6 parece valer só para as consultas); comparador mostra ganho de R$ 1.266,66 contra R$ 1.266,67 (1 centavo); ano do início sem limite superior (9999); dois avisos repetidos quando a sexta ou o sábado também é véspera de feriado; mensagens diferentes para ano impossível; erros de campo não anunciados ao leitor de tela.

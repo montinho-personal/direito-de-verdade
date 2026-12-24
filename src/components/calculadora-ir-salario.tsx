@@ -96,7 +96,7 @@ export function CalculadoraIrSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
           valor={dependentes}
           aoMudar={setDependentes}
           erro={erroDosDependentes}
-          dica={`Os informados à empresa. Cada um diminui a base em ${reais(PARAMETROS_2026.deducaoPorDependente)}.`}
+          dica={`Os informados à empresa. Cada um pode diminuir a base em até ${reais(PARAMETROS_2026.deducaoPorDependente)}: só faz diferença quando as deduções passam do desconto simplificado de ${reais(PARAMETROS_2026.descontoSimplificado)}.`}
         />
       </div>
 
@@ -293,7 +293,11 @@ function MemoriaDeCalculo({
         </li>
         <li>
           <strong>Dedução usada:</strong> {reais(ir.deducaoUsada)} (
-          {ir.usaDescontoSimplificado ? "o desconto simplificado, que é maior" : "as deduções legais, que são maiores"}
+          {ir.deducoesLegais === ir.descontoSimplificado
+            ? "as deduções legais e o desconto simplificado são iguais; o resultado é o mesmo"
+            : ir.usaDescontoSimplificado
+              ? "o desconto simplificado, que é maior"
+              : "as deduções legais, que são maiores"}
           ). As duas nunca se somam.
         </li>
         <li>
