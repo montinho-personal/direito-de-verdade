@@ -4,7 +4,7 @@ tituloSeo: "Multa de fidelidade: é legal? Como calcular e cancelar"
 descricao: "Multa de fidelidade é legal, mas só até 12 meses e proporcional ao tempo que falta, limitada ao desconto. Veja a conta, quando não paga e o prazo do cancelamento."
 categoria: consumidor
 publicadoEm: 2026-10-29
-atualizadoEm: 2026-11-21
+atualizadoEm: 2026-12-24
 faq:
   - pergunta: "A operadora pode cobrar a multa inteira se eu cancelar no último mês?"
     resposta: "Não. A multa é proporcional ao tempo que falta para acabar a fidelização: se falta 1 mês de 12, ela é de 1/12 do valor do benefício. E nunca pode passar do valor do benefício que você recebeu."
@@ -39,7 +39,7 @@ A **multa de fidelidade** só existe se a operadora deu um **benefício** em tro
 
 ## A multa de fidelidade é legal?
 
-**É, desde que siga as regras da Anatel**, que valem para todas as operadoras de internet, celular, telefone fixo e TV por assinatura, como Vivo, Claro, TIM e Sky ([Resolução 765/2023, artigos 36 a 38](https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765)). A multa só é válida quando:
+**É, desde que siga as regras da Anatel**, que valem para todas as operadoras de internet, celular, telefone fixo e TV por assinatura, como Vivo, Claro, TIM e Sky ([Resolução 765/2023, artigos 36 a 38](https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765)). Esse regulamento é só de telecomunicações: a [multa para cancelar academia ou faculdade](/artigos/multa-cancelamento-academia-e-faculdade) segue o contrato e o Código de Defesa do Consumidor. A multa da operadora só é válida quando:
 
 - a operadora deu um **benefício** em troca da fidelidade e informou o valor dele, o prazo e o valor da multa;
 - o prazo é de **até 12 meses** para pessoa física;

@@ -51,7 +51,7 @@ Revisão da rotina diária, 2 buscas, celular, São Paulo. JSON em `prints/multa
 
 ## Pendente
 
-- **Aplicar na próxima revisão (08/12/2026):** link para `/artigos/multa-cancelamento-academia-e-faculdade` onde o texto disser que a regra da Anatel é só de telecom (academia e faculdade seguem o CDC e o Procon).
+- **Aplicar na próxima revisão (08/12/2026):** link para `/artigos/multa-cancelamento-academia-e-faculdade` onde o texto disser que a regra da Anatel é só de telecom (academia e faculdade seguem o CDC e o Procon). **Aplicado em 24/12/2026:** o texto não tinha frase dizendo que a regra é só de telecom; entrou uma no H2 "A multa de fidelidade é legal?", logo depois da citação da Resolução 765/2023 (Regulamento Geral de Direitos do Consumidor de Serviços de Telecomunicações, nome conferido na Anatel), com o link.
 
 - ~~Texto integral da Res. 765/2023~~: lido em 21/11/2026; numeração conferida (arts. 31, 36, 37, 38, 82 a 85) e prazo do cancelamento incluído.
 - Mudança de endereço para local sem cobertura: a Res. 765 não lista como caso sem multa (art. 37, § 2º); o artigo diz isso. Se houver decisão da Anatel ou do STJ, rever.
