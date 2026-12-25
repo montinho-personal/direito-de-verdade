@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de FGTS 2026: Saldo, Depósitos e Multa"
 descricao: "Calculadora de FGTS 2026: calcule o depósito de 8% do mês, estime o saldo, confira os depósitos da empresa e simule a multa de 40% ou 20%."
 categoria: trabalho
 publicadoEm: 2026-10-22
-atualizadoEm: 2026-12-13
+atualizadoEm: 2026-12-25
 faq:
   - pergunta: "Quem ganha R$ 2.000 paga quanto de FGTS?"
     resposta: "Nada: o FGTS não é descontado do salário. Quem paga é a empresa, que deposita R$ 160 por mês (8% de R$ 2.000) na conta do trabalhador, mais R$ 160 sobre o 13º no fim do ano."
@@ -102,7 +102,7 @@ No mês de entrada e no de saída, o FGTS é sobre o salário proporcional aos *
 
 ## Como funciona a correção do FGTS?
 
-O saldo rende **TR mais 3% ao ano**, creditados todo mês ([Lei 8.036, artigo 13](https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm)). Além disso, o Conselho Curador distribui parte do **lucro do FGTS** uma vez por ano, proporcional ao saldo de 31 de dezembro. Em 2026, foram R$ 13 bilhões do lucro de 2025, creditados em agosto; com eles, as contas renderam 6,90% no ano, acima da inflação ([Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/julho/conselho-curador-aprova-distribuicao-de-r-13-bilhoes-do-lucro-do-fgts-para-138-2-milhoes-de-trabalhadores)).
+O saldo rende **TR mais 3% ao ano**, creditados todo mês ([Lei 8.036, artigo 13](https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm)). Além disso, o Conselho Curador distribui parte do **lucro do FGTS** uma vez por ano, proporcional ao saldo de 31 de dezembro. Em 2026, foram R$ 13 bilhões do lucro de 2025, creditados em agosto; com eles, as contas renderam 6,90% em 2025, acima da inflação ([Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/julho/conselho-curador-aprova-distribuicao-de-r-13-bilhoes-do-lucro-do-fgts-para-138-2-milhoes-de-trabalhadores)).
 
 Em 2024, o STF decidiu que a remuneração das contas tem de chegar, no mínimo, à inflação medida pelo IPCA, sem efeito para o passado ([ADI 5.090](https://noticias.stf.jus.br/postsnoticias/saldos-do-fgts-devem-ser-corrigidas-no-minimo-pelo-indice-da-inflacao-decide-stf/)). Quando a soma não chega lá, o Conselho Curador define a compensação.
 
@@ -194,6 +194,6 @@ Além da demissão sem justa causa e do acordo, a lei permite o saque na **apose
 - **Multa:** usa o valor para fins rescisórios do extrato ou, sem ele, a estimativa do saldo; soma os depósitos da rescisão que ainda não estejam no extrato, também no valor que dá para sacar, que nunca passa do saldo da conta mais a multa.
 - **Saque:** as hipóteses do artigo 20 da Lei 8.036 e a tabela do saque-aniversário.
 - **Testes:** o motor é conferido por uma conta de referência feita à parte e por exemplos oficiais, como o vencimento da competência de março de 2024 (19/04/2024) e a tabela do saque-aniversário.
-- **Fica de fora:** feriados bancários de data móvel nos prazos (os estaduais e municipais não mudam o vencimento, segundo o FAQ do FGTS Digital), a TR, os encargos de depósitos atrasados, contratos anteriores na mesma conta e regras de convenção coletiva.
+- **Fica de fora:** Carnaval e Corpus Christi nos prazos (a Sexta-feira da Paixão entra; os feriados estaduais e municipais não mudam o vencimento, segundo o FAQ do FGTS Digital), a TR, os encargos de depósitos atrasados, contratos anteriores na mesma conta e regras de convenção coletiva.
 
 Regras conferidas em 22/10/2026.

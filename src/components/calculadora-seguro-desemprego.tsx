@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Campo, estiloDoCampo } from "@/components/partes-da-calculadora";
+import { Campo, estiloDoCampo, Linha } from "@/components/partes-da-calculadora";
 import { lerQuantidade, lerReais } from "@/lib/dinheiro";
 import { SALARIO_MINIMO_2026, calcularSeguro, type Pedido } from "@/lib/seguro-desemprego";
 
@@ -89,6 +89,7 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
             id={`${id}-salario-${indice}`}
             rotulo={`${nome} bruto (R$)`}
             exemplo="Ex.: 2.500,00"
+            dica={indice === 0 ? "Mês trabalhado só em parte (saída no meio do mês)? Digite o salário do mês cheio." : undefined}
             valor={salarios[indice]}
             erro={errosDosSalarios[indice]}
             aoMudar={(texto) =>
@@ -189,26 +190,5 @@ export function CalculadoraSeguroDesemprego({ nivelDoTitulo = 3 }: { nivelDoTitu
         O valor exato sai no pedido, pela Carteira de Trabalho Digital.
       </p>
     </section>
-  );
-}
-
-function Linha({
-  nome,
-  valor,
-  destaque = false,
-}: {
-  nome: string;
-  valor: string;
-  destaque?: boolean;
-}) {
-  return (
-    <div className="flex items-baseline justify-between gap-4 px-4 py-3">
-      <dt className={`min-w-0 ${destaque ? "font-semibold" : "text-muted"}`}>{nome}</dt>
-      <dd
-        className={`min-w-0 text-right tabular-nums [overflow-wrap:anywhere] ${destaque ? "font-semibold" : ""}`}
-      >
-        {valor}
-      </dd>
-    </div>
   );
 }

@@ -106,6 +106,10 @@ Pesquisa de 21–22/10/2026; downloads em `scratchpad/fgts/` da sessão (INDEX.t
 
 ## Pendente
 
+- **Auditoria de 25/12/2026, aplicado:** Sexta-feira da Paixão nos prazos (03/2025: 18/04 → 17/04/2025; teste novo); tabela "Evolução estimada" com "Saldo no fim" logo depois do ano e aviso de que a tabela desliza no celular (antes a coluna ficava escondida à direita, sem aviso); página: "renderam 6,90% em 2025" (antes "no ano", logo depois de "Em 2026"; nota do MTE de 28/07/2026).
+- **Auditoria de 25/12/2026 (QA), para a próxima:** quadro pede "Digite o salário" quando o salário ou a admissão estão preenchidos com erro (deveria dizer "Corrija o campo marcado"); a Multa usa a data final do Saldo, até futura, sem dizer qual; "Posso sacar?" já vem com o mês atual no aniversário e só mostra a janela com saldo; erro de afastamento sem ligação ao campo e reajuste 0 sem aria-invalid; limite de 50 anos contado por ano de calendário; resultado de R$ 0,00 com salário 0,01 ou base 0; "2.5" lido como R$ 2,50 sem aviso; mensagens de data diferentes entre campos.
+- **Auditoria de 25/12/2026, sem fonte que decida ou para a próxima:** último dia útil da janela do saque-aniversário com Carnaval (29/02/2028) ou no dia 31/12 (art. 20, § 24, só diz "último dia útil"); indenização do art. 479 mostrada também para o aprendiz no modo Multa (CLT, art. 433, § 2º, afasta só nas hipóteses do próprio 433); aviso "No mês da saída, o prazo é outro" aparece com qualquer valor no 13º, mesmo sem rescisão; conferência entre 18/12 e 20/01 marca novembro com a 1ª parcela do 13º como "Acima do esperado", porque a compensação com dezembro só acontece depois que dezembro vence (FAQ 02.08 diz que o depósito em novembro é o certo).
+
 - **Auditoria de 13/12/2026 (não mexidos: sem fonte que decida ou mudança maior):**
   - prazo da regra antiga (dia 7, até a competência de fevereiro de 2024) não antecipa em
     feriado ou fim de semana (07/09/2023, 07/01/2024): o art. 15 antigo e o Decreto 99.684,
@@ -152,9 +156,12 @@ Pesquisa de 21–22/10/2026; downloads em `scratchpad/fgts/` da sessão (INDEX.t
   multa de 20% é sacável no saque-aniversário nem o destino dos 3,2% no acordo do
   doméstico; a tela avisa.
 - ~~Feriados estaduais e municipais no vencimento~~: não mudam o prazo (FAQ do FGTS
-  Digital, 03.20); o texto da tela foi corrigido em 28/11/2026. Falta o calendário de
-  feriados bancários de data móvel (Carnaval, Sexta-feira Santa, Corpus Christi; FAQ
-  03.14): hoje não muda nenhuma data de 2024 a 2027, mas o motor só tem os fixos.
+  Digital, 03.20); o texto da tela foi corrigido em 28/11/2026. Feriados bancários de
+  data móvel (FAQ 03.14): **corrigido em 25/12/2026 para a Sexta-feira da Paixão**. A frase
+  antiga ("não muda nenhuma data de 2024 a 2027") estava errada: a competência 03/2025 vencia
+  em 18/04/2025, Sexta-feira Santa; o FAQ 06.02-PE dá 17/04/2025. Teste novo (03/2025, 03/2030,
+  03/2026). Carnaval e Corpus Christi continuam fora: nenhuma fonte oficial lida diz que
+  antecipam o prazo (o próximo caso seria 05/2030, Corpus Christi em 20/06/2030).
 
 ## Decisões
 

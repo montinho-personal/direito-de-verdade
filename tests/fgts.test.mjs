@@ -170,3 +170,12 @@ test("culpa recíproca do doméstico não fala em multa de 20%", () => {
   const clt = calcularMulta({ vinculo: "clt", motivo: "culpa-reciproca", base: 1000000 });
   assert.equal(clt.restricoes.some((t) => t.includes("20%")), true);
 });
+
+// Auditoria de 25/12/2026: a Sexta-feira da Paixão é feriado bancário e antecipa o prazo
+// (FAQ do FGTS Digital, 03.14 e 06.02-PE: a parcela do dia 20/04/2025 venceu em 17/04/2025).
+test("prazo antecipado pela Sexta-feira da Paixão", () => {
+  for (const [competencia, vencimento] of [["2025-03", "17/04/2025"], ["2030-03", "18/04/2030"], ["2026-03", "20/04/2026"]]) {
+    const v = vencimentoDoDeposito(lerCompetencia(competencia));
+    assert.equal(`${String(v.data.dia).padStart(2, "0")}/${String(v.data.mes).padStart(2, "0")}/${v.data.ano}`, vencimento, competencia);
+  }
+});

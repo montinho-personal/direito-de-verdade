@@ -32,6 +32,10 @@ próprio com `src/lib/seguro-desemprego.ts`.
 
 ## Pendente
 
+- **Auditoria de 25/12/2026, aplicado:** mês trabalhado só em parte: dica no campo do último salário e frase no passo 1 das duas páginas ("vale o salário do mês completo, não o saldo de dias"; página do MTE "seguro-desemprego formal", aberta em 25/12/2026). Valores do resultado quebravam no meio do número no celular ("R$ 7.736,0" / "0"): o componente passou a usar a `Linha` compartilhada, com o valor sem quebra.
+- **Auditoria de 25/12/2026, sem fonte que decida (decisão do Renato):** férias e hora extra na média. O FAQ e o artigo dizem "hora extra habitual entra; férias, 13º e salário-família ficam de fora", como a página do MTE ("horas extras, segundo sua habitualidade"; "as férias… não integram"). A Resolução Codefat 957/2022, art. 39, § 1º, manda usar o salário de contribuição (Lei 8.212, art. 28, I), pelo qual férias gozadas e hora extra eventual entrariam. As duas fontes são oficiais e divergem.
+- **Auditoria de 25/12/2026, para a próxima:** teto no alto da faixa 2 (média de R$ 3.702,70 a R$ 3.703,98: a letra do art. 4º, § 4º, daria R$ 2.519; a ferramenta fica em R$ 2.518,65, o "invariável" do MTE); a Resolução 957 abriu no in.gov.br em 25/12/2026 (arts. 12, 36, 39, 41 confirmam o que as páginas citam); trocar a Agência Brasil da tabela de 2025 pela notícia do MTE de 02/01/2025; dica de meses: aviso prévio indenizado "poderá integrar" os meses trabalhados (página do MTE); "2.500.5" aceito como R$ 2.500,50 e mensagem errada para "2500,,", ambos no leitor `lerReais`, compartilhado; foco com contraste de 2,5:1 (estilo compartilhado); região viva relê o resultado a cada tecla.
+
 - **Auditoria de 13/12/2026 (não mexidos):** "2.50" é lido como R$ 2,50 (leitura de valores
   compartilhada por todas as calculadoras; a tela avisa quando a média fica abaixo do mínimo);
   o `data-track` é o mesmo na página da calculadora e no artigo (padrão de todas as

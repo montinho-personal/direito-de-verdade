@@ -44,10 +44,27 @@ function diaDaSemana(d: Data) {
 
 // Feriados nacionais de data fixa (Lei 662/1949; 20/11 desde 2024, Lei 14.759/2023).
 // Carnaval, Sexta-feira Santa e feriados estaduais e municipais não entram.
+// Domingo de Páscoa (algoritmo gregoriano de Meeus/Jones/Butcher)
+function pascoa(ano: number): Data {
+  const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mes = Math.floor((h + l - 7 * m + 114) / 31);
+  return { ano, mes, dia: ((h + l - 7 * m + 114) % 31) + 1 };
+}
+
+// Feriados nacionais de data fixa e a Sexta-feira da Paixão, feriado bancário que antecipa o
+// prazo (FAQ do FGTS Digital, 03.14 e 06.02-PE: a parcela de 20/04/2025 venceu em 17/04/2025;
+// auditoria de 25/12/2026). Carnaval e Corpus Christi ficam de fora: sem fonte oficial lida.
 function feriadoNacional(d: Data) {
   const fixos = ["1-1", "4-21", "5-1", "9-7", "10-12", "11-2", "11-15", "12-25"];
   if (d.ano >= 2024) fixos.push("11-20");
-  return fixos.includes(`${d.mes}-${d.dia}`);
+  if (fixos.includes(`${d.mes}-${d.dia}`)) return true;
+  const p = pascoa(d.ano);
+  const sexta = new Date(Date.UTC(p.ano, p.mes - 1, p.dia - 2));
+  return d.mes === sexta.getUTCMonth() + 1 && d.dia === sexta.getUTCDate();
 }
 
 export function diaUtil(d: Data) {
@@ -69,7 +86,7 @@ export function vencimentoDoDeposito(c: Competencia): Vencimento {
   return { data, regra: "dia-20", antecipado: data.dia !== P.diaDoPrazoNovo };
 }
 
-// Último dia útil do mês (sem fins de semana nem feriados nacionais de data fixa)
+// Último dia útil do mês (sem fins de semana, feriados nacionais de data fixa e Sexta-feira da Paixão)
 export function ultimoDiaUtil(ano: number, mes: number): Data {
   const d = { ano, mes, dia: diasDoMes(ano, mes) };
   while (!diaUtil(d)) d.dia--;

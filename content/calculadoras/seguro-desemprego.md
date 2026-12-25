@@ -4,7 +4,7 @@ tituloSeo: "Calculadora seguro-desemprego 2026 online: valor e parcelas"
 descricao: "Calculadora do seguro-desemprego 2026: digite os 3 últimos salários e veja o valor da parcela (até R$ 2.518,65), quantas parcelas recebe e o total."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-11-28
+atualizadoEm: 2026-12-25
 faq:
   - pergunta: "A calculadora usa o salário bruto ou o líquido?"
     resposta: "O **bruto**, o valor da carteira antes dos descontos de INSS e imposto de renda. A lei manda usar a média dos salários dos 3 meses antes da demissão, e o governo pega esses valores dos registros oficiais (CNIS e eSocial)."
@@ -41,7 +41,7 @@ Digite os salários brutos dos 3 meses antes da demissão e os meses trabalhados
 
 ## Como a calculadora faz a conta do seguro-desemprego
 
-1. **Tira a média dos 3 últimos salários brutos** antes da demissão ([Lei nº 7.998/1990, artigo 5º](https://www2.camara.leg.br/legin/fed/lei/1990/lei-7998-11-janeiro-1990-366029-normaatualizada-pl.pdf)). Se você preencher só 1 ou 2 salários, ela usa a média dos que houver, como faz o governo quando falta informação de algum mês ([Resolução Codefat nº 957/2022, artigo 39](https://www.in.gov.br/web/dou/-/resolucao-codefat-n-957-de-21-de-setembro-de-2022-431328890)).
+1. **Tira a média dos 3 últimos salários brutos** antes da demissão ([Lei nº 7.998/1990, artigo 5º](https://www2.camara.leg.br/legin/fed/lei/1990/lei-7998-11-janeiro-1990-366029-normaatualizada-pl.pdf)). Se você preencher só 1 ou 2 salários, ela usa a média dos que houver, como faz o governo quando falta informação de algum mês ([Resolução Codefat nº 957/2022, artigo 39](https://www.in.gov.br/web/dou/-/resolucao-codefat-n-957-de-21-de-setembro-de-2022-431328890)). Se algum desses meses não foi trabalhado inteiro (por exemplo, saída no dia 10), vale o salário do mês completo, não o saldo de dias ([Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-formal)).
 2. **Aplica a tabela de 2026**, em vigor desde 11 de janeiro ([tabela do Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego)):
 
 | Salário médio | Valor da parcela |

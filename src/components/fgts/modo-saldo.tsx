@@ -328,6 +328,7 @@ function Resultado({
           Evolução estimada, ano a ano
         </Sub>
         <Grafico anos={r.anos} />
+        <p className="mt-3 text-xs text-muted sm:hidden">No celular, deslize a tabela para o lado para ver depósitos e juros.</p>
         {/* Rolagem com teclado quando a tabela não cabe na tela */}
         <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabela do saldo por ano">
           <table className="w-full min-w-[22rem] text-left text-sm tabular-nums">
@@ -335,20 +336,20 @@ function Resultado({
             <thead className="text-xs text-muted">
               <tr>
                 <th scope="col" className="py-2 pr-2 font-medium">Ano</th>
+                <th scope="col" className="py-2 pr-2 text-right font-medium">Saldo no fim</th>
                 <th scope="col" className="py-2 pr-2 text-right font-medium">Depósitos</th>
                 <th scope="col" className="py-2 pr-2 text-right font-medium">Juros</th>
                 {r.saques > 0 && <th scope="col" className="py-2 pr-2 text-right font-medium">Saques</th>}
-                <th scope="col" className="py-2 text-right font-medium">Saldo no fim</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {r.anos.map((a) => (
                 <tr key={a.ano}>
                   <th scope="row" className="py-2 pr-2 font-normal">{a.ano}</th>
+                  <td className="py-2 pr-2 text-right font-semibold">{reais(a.saldo)}</td>
                   <td className="py-2 pr-2 text-right">{reais(a.depositos)}</td>
                   <td className="py-2 pr-2 text-right">{reais(a.juros)}</td>
                   {r.saques > 0 && <td className="py-2 pr-2 text-right">{a.saques ? `− ${reais(a.saques)}` : "—"}</td>}
-                  <td className="py-2 text-right">{reais(a.saldo)}</td>
                 </tr>
               ))}
             </tbody>

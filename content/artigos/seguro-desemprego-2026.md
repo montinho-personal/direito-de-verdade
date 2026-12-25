@@ -4,7 +4,7 @@ tituloSeo: "Seguro-desemprego 2026: valor, tabela e quantas parcelas"
 descricao: "Seguro-desemprego 2026 paga de R$ 1.621 a R$ 2.518,65 por parcela, de 3 a 5 parcelas. Veja a tabela, quem tem direito e calcule o seu valor exato."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-11-28
+atualizadoEm: 2026-12-25
 faq:
   - pergunta: "Quem pede demissão recebe seguro-desemprego?"
     resposta: "Não. O seguro-desemprego é para quem é dispensado sem justa causa, inclusive na rescisão indireta (quando a empresa comete falta grave e o trabalhador vai à Justiça). Pedido de demissão, justa causa, acordo com a empresa e plano de demissão voluntária não dão direito."
@@ -29,6 +29,8 @@ fontes:
     url: "https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego"
   - nome: "gov.br: perguntas frequentes sobre o seguro-desemprego"
     url: "https://www.gov.br/pt-br/temas/perguntas-frequentes-seguro-desemprego"
+  - nome: "Ministério do Trabalho: seguro-desemprego do trabalhador formal (mês trabalhado só em parte)"
+    url: "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-formal"
   - nome: "Ministério do Trabalho: seguro-desemprego do empregado doméstico"
     url: "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-empregado-domestico"
   - nome: "Lei Complementar nº 150/2015 (empregado doméstico), artigos 26 a 29 (Planalto)"
@@ -61,7 +63,7 @@ Digite os seus salários para ver o valor e o número de parcelas:
 
 ### Como é feito o cálculo do seguro-desemprego?
 
-1. **Salário médio:** a média dos salários brutos dos **3 meses antes da demissão** ([Lei nº 7.998/1990, artigo 5º](https://www2.camara.leg.br/legin/fed/lei/1990/lei-7998-11-janeiro-1990-366029-normaatualizada-pl.pdf)). Entram horas extras habituais, comissões e adicionais (noturno, insalubridade, periculosidade). Férias, 13º e salário-família ficam de fora. Se faltar informação de algum mês, vale a média dos meses que houver.
+1. **Salário médio:** a média dos salários brutos dos **3 meses antes da demissão** ([Lei nº 7.998/1990, artigo 5º](https://www2.camara.leg.br/legin/fed/lei/1990/lei-7998-11-janeiro-1990-366029-normaatualizada-pl.pdf)). Entram horas extras habituais, comissões e adicionais (noturno, insalubridade, periculosidade). Férias, 13º e salário-família ficam de fora. Se faltar informação de algum mês, vale a média dos meses que houver. Se algum desses meses não foi trabalhado inteiro (por exemplo, saída no dia 10), vale o salário do mês completo, não o saldo de dias ([Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-formal)).
 2. **Faixa da tabela:** o salário médio é aplicado na tabela acima.
 3. **Arredondamento:** se a conta der centavos, a parcela é arredondada **para o real inteiro de cima** ([Lei nº 7.998/1990, artigo 4º, § 4º](https://www2.camara.leg.br/legin/fed/lei/1990/lei-7998-11-janeiro-1990-366029-normaatualizada-pl.pdf)).
 
