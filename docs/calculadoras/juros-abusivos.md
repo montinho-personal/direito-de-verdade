@@ -99,7 +99,7 @@ em 27/10/2026; valores baixados de api.bcb.gov.br; dados até ago/2026. **Atuali
   "parcela × n" (R$ 4.693,36 de juros); a tabela da calculadora dá R$ 4.693,37, porque a
   última parcela fecha com os juros exatos (1 centavo).
 
-- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** as duas primeiras fontes da visão de IA de "calculadora de juros abusivos" são a Calculadora do Cidadão do BCB e a calculadora da Defensoria RS. Citar e linkar a do BCB perto do lead, como conferência oficial.
+- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** as duas primeiras fontes da visão de IA de "calculadora de juros abusivos" são a Calculadora do Cidadão do BCB e a calculadora da Defensoria RS. Citar e linkar a do BCB perto do lead, como conferência oficial. **Aplicado em 25/12/2026:** frase no fim do lead com o link para a Calculadora do Cidadão, "financiamento com prestações fixas" (página aberta em 25/12/2026: calcula a taxa mensal, o número de meses, a prestação ou o valor financiado), e o link no campo `fontes`. A da Defensoria RS ficou de fora: a do Banco Central, órgão que publica as taxas médias usadas na conta, basta como conferência oficial.
 
 - **Res. CMN 5.004/2022 (liquidação antecipada):** revogou os arts. 2º e 3º da 3.516 e a
   4.320 a partir de 02/05/2022. O texto final não abriu no portal do BC; li a minuta do Voto

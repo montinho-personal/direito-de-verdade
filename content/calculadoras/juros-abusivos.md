@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de juros abusivos grátis: compare com o BC"
 descricao: "Calculadora de juros abusivos grátis: compare a taxa do empréstimo, consignado ou financiamento com a média do Banco Central (outubro/2026) e veja a diferença."
 categoria: consumidor
 publicadoEm: 2026-10-27
-atualizadoEm: 2026-12-19
+atualizadoEm: 2026-12-25
 faq:
   - pergunta: "Juros acima da média do Banco Central são ilegais?"
     resposta: "Não automaticamente. Para o STJ, o simples fato de a taxa ser maior que a média de mercado não configura abusividade. A revisão é admitida em situações excepcionais, quando o abuso fica demonstrado no caso concreto. A média é um referencial importante, mas não um limite."
@@ -19,6 +19,8 @@ faq:
   - pergunta: "A calculadora guarda os meus dados?"
     resposta: "Não. A conta é feita no seu navegador, não pede CPF, número do contrato nem dados do banco, e nada do que você digita é enviado ou guardado."
 fontes:
+  - nome: "Banco Central: Calculadora do Cidadão, financiamento com prestações fixas"
+    url: "https://www3.bcb.gov.br/CALCIDADAO/publico/exibirFormFinanciamentoPrestacoesFixas.do?method=exibirFormFinanciamentoPrestacoesFixas"
   - nome: "Banco Central: taxas médias mensais de juros por modalidade (SGS, portal de dados abertos)"
     url: "https://dadosabertos.bcb.gov.br/dataset/25471-taxa-media-mensal-de-juros-das-operacoes-de-credito-com-recursos-livres---pessoas-fisicas---a"
   - nome: "STJ: Jurisprudência em Teses nº 48, Bancário"
@@ -45,7 +47,7 @@ fontes:
     url: "https://www.gov.br/inss/pt-br/noticias/veja-como-conferir-a-taxa-de-juros-do-consignado-no-meu-inss"
 ---
 
-Para saber se os juros do seu empréstimo ou financiamento estão altos, compare a taxa do contrato com a **taxa média do Banco Central** para o mesmo tipo de crédito, no mês em que você contratou. A calculadora descobre a taxa a partir do valor, das parcelas e do prazo, faz essa comparação e mostra quanto o mesmo contrato custaria à taxa média. Atenção: **uma taxa acima da média não comprova, sozinha, que os juros são abusivos**; para o STJ, a média é um referencial, e a revisão só cabe em situações excepcionais. A conta é feita no seu navegador e não pedimos CPF nem número do contrato.
+Para saber se os juros do seu empréstimo ou financiamento estão altos, compare a taxa do contrato com a **taxa média do Banco Central** para o mesmo tipo de crédito, no mês em que você contratou. A calculadora descobre a taxa a partir do valor, das parcelas e do prazo, faz essa comparação e mostra quanto o mesmo contrato custaria à taxa média. Atenção: **uma taxa acima da média não comprova, sozinha, que os juros são abusivos**; para o STJ, a média é um referencial, e a revisão só cabe em situações excepcionais. A conta é feita no seu navegador e não pedimos CPF nem número do contrato. Para conferir a taxa numa ferramenta oficial, a [Calculadora do Cidadão do Banco Central](https://www3.bcb.gov.br/CALCIDADAO/publico/exibirFormFinanciamentoPrestacoesFixas.do?method=exibirFormFinanciamentoPrestacoesFixas), em "financiamento com prestações fixas", também calcula a taxa de juros mensal a partir do valor financiado, da parcela e do número de meses.
 
 <!-- ferramenta: calculadora-juros-abusivos -->
 

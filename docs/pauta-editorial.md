@@ -898,6 +898,6 @@ texto oficial (Planalto e DOU).
 **Páginas a ajustar no formato da resposta citada** (resposta curta no topo, títulos e listas,
 fonte oficial com link): `/calculadoras/juros-abusivos` (as citadas são calculadoras do BCB e
 da Defensoria RS: citar e linkar a calculadora do cidadão do BCB perto do lead, se ainda não
-estiver) e `/artigos/como-cobrar-divida-de-pessoa-fisica`
+estiver) (**aplicado em 25/12/2026** na calculadora de juros abusivos) e `/artigos/como-cobrar-divida-de-pessoa-fisica`
 (a visão de IA é a mais curta das 10, ~370 caracteres: o lead precisa dizer o prazo em uma frase).
 
