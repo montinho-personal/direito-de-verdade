@@ -4,7 +4,7 @@ tituloSeo: "Cobrança indevida: devolução em dobro pelo art. 42 do CDC"
 descricao: "Cobrança indevida: quem pagou a mais recebe o dobro, com correção e juros (CDC, art. 42, e Tema 929 do STJ, 2026). Veja quando vale, se é crime e como pedir."
 categoria: consumidor
 publicadoEm: 2026-10-22
-atualizadoEm: 2026-11-18
+atualizadoEm: 2026-12-26
 faq:
   - pergunta: "Fui cobrado, mas não paguei. Tenho direito ao dobro?"
     resposta: "Não pelo Código de Defesa do Consumidor: o dobro é sobre o que você pagou a mais. Sem pagamento, o direito é cancelar a cobrança. Se a empresa entrar na Justiça para cobrar uma dívida já paga, o Código Civil prevê o pagamento em dobro do que ela cobrou (artigo 940)."
@@ -17,6 +17,8 @@ faq:
   - pergunta: "Quanto posso pedir no Juizado sem advogado?"
     resposta: "Até 20 salários mínimos, ou R$ 32.420 em 2026, sem advogado. De 20 a 40 salários mínimos (até R$ 64.840), o Juizado também julga, mas com advogado (Lei 9.099/1995, artigos 3º e 9º)."
 fontes:
+  - nome: "STJ: Súmula 162 (correção monetária na restituição de tributo pago a mais)"
+    url: "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=%27162%27.num.&O=JT"
   - nome: "Código de Defesa do Consumidor, artigos 42, 42-A e 71 (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
   - nome: "Código Civil, artigos 205, 940 e 941 (Planalto)"
@@ -121,7 +123,7 @@ Para mensalidade ou reajuste errado, reclame na operadora e, sem solução, na *
 
 O dobro do artigo 42 do CDC é para a cobrança feita por **fornecedor ao consumidor**. IPTU e condomínio seguem outras regras:
 
-- **IPTU (imposto):** quem pagou a mais ou indevidamente tem direito à **restituição do que pagou a mais**, sem dobro, pedida à **prefeitura** ([Código Tributário Nacional, artigo 165](https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-5172-25-outubro-1966-358971-normaatualizada-pl.html)). O prazo é de **5 anos** a partir do pagamento (artigo 168). O pedido costuma ser feito no site ou no atendimento da prefeitura da cidade.
+- **IPTU (imposto):** quem pagou a mais ou indevidamente tem direito à **restituição do que pagou a mais**, sem dobro, pedida à **prefeitura** ([Código Tributário Nacional, artigo 165](https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-5172-25-outubro-1966-358971-normaatualizada-pl.html)). O prazo é de **5 anos** a partir do pagamento (artigo 168). O pedido costuma ser feito no site ou no atendimento da prefeitura da cidade. O valor devolvido tem **correção monetária desde a data do pagamento indevido** ([Súmula 162 do STJ](https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=%27162%27.num.&O=JT): "na repetição de indébito tributário, a correção monetária incide a partir do pagamento indevido").
 - **Condomínio:** quem recebeu o que não era devido tem de **devolver** o valor ([Código Civil, artigo 876](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html)). O **dobro** só cabe se o condomínio **entrou na Justiça** cobrando uma cota que já estava paga (Código Civil, artigo 940). Peça a correção ao síndico ou à administradora, por escrito; as regras da cobrança de condomínio estão em [condomínio atrasado: multa, juros e prazo](/artigos/condominio-atrasado).
 
 ## Qual o prazo para pedir a devolução?

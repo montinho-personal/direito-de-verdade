@@ -884,7 +884,7 @@ texto oficial (Planalto e DOU).
    - `/artigos/como-cobrar-divida-de-pessoa-fisica`: "Quais são as dívidas que não prescrevem?" e
      "Pode cobrar dívida depois de 10 anos?" (Código Civil, arts. 205 e 206) — **Aplicado em 20/12/2026**;
    - `/artigos/cobranca-indevida`: "O que a Súmula 162 do STJ determina?" (correção monetária
-     desde o pagamento indevido), só com o texto da súmula lido no STJ;
+     desde o pagamento indevido), só com o texto da súmula lido no STJ (**aplicado em 26/12/2026**, no item do IPTU: a súmula é de tributo);
    - `/artigos/despejo-por-falta-de-pagamento`: "Quanto custa um processo de despejo?" (custas do
      TJSP e honorários; sem prometer valor);
    - `/artigos/auxilio-doenca`: "Qual o valor do auxílio-doença para quem ganha R$ 3.000?" (exemplo
