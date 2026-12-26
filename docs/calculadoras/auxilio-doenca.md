@@ -49,6 +49,9 @@ calculadora faz a conta com os números da pessoa, e os dois se linkam.
 
 ## Pendente
 
+- **Auditoria de 26/12/2026, aplicado:** mês acima do teto entra só até o teto daquele mês (Lei 8.213, art. 135, lido no Planalto em 26/12/2026): nas duas dicas e no passo 1. Caso: 6 meses de R$ 10.000 e 6 de R$ 5.000,01, média bruta de 7.500 nos 12 últimos dava R$ 7.280,00; o certo (com o teto) é R$ 6.737,78. Mês abaixo do mínimo não entra desde 13/11/2019, salvo complementação (Decreto 3.048, art. 19-E): no passo 1. Nota do rodapé "Regras revisadas em 18/11/2026" → 26/12/2026. Leitura de valores: "3200 250" (ou dois valores colados) virava R$ 3.200.250,00 e levava ao teto; agora dá erro (`lerReais`, compartilhado; teste novo em tests/dinheiro.test.mjs).
+- **Auditoria de 26/12/2026, para a próxima:** os 12 últimos também são corrigidos pelo INPC (Decreto 3.048, art. 32, § 23, e art. 33), e a dica não diz; benefício que começa em janeiro de 2027 usa o mínimo e o teto de 2027 (art. 29, § 2º), na atualização de janeiro; "1.000.5" aceito como R$ 1.000,50; região viva relê o resultado a cada tecla; foco com contraste de 2,5:1 (estilo compartilhado).
+
 - **Auditoria de 14/12/2026 (não mexidos):** leitura de "3,200.00" e "1,2,3" com a mensagem de
   casas decimais, e "3.20" lido como R$ 3,20 (leitura de valores compartilhada por todas as
   calculadoras); IN PRES/INSS 128/2022 não lida nesta auditoria.

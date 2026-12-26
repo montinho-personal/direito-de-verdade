@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de Horas Extras 2026: 50%, 100% e DSR"
 descricao: "Calculadora de horas extras 2026: calcule 50%, 100%, adicional noturno e DSR, com minutos. Confira o valor do holerite e quanto sobra no líquido."
 categoria: trabalho
 publicadoEm: 2026-10-21
-atualizadoEm: 2026-12-17
+atualizadoEm: 2026-12-26
 faq:
   - pergunta: "Hora extra no sábado é 50% ou 100%?"
     resposta: "Em regra, 50%. O sábado é dia útil, mesmo para quem não trabalha nele: o dobro (100%) vale para o dia de descanso, em geral o domingo, e para os feriados, quando a empresa não dá outra folga. A convenção coletiva pode prever um adicional maior para o sábado. Desde 16/12/2026, a Constituição garante 2 dias de repouso semanal remunerado (Emenda Constitucional 141). Se o sábado passou a ser um dos seus dias de descanso, o trabalho nele é pago em dobro, salvo folga compensatória na mesma semana (Portaria MTE 2.041/2026, artigo 5º, § 6º). Confira na escala qual é o seu segundo dia de repouso."
@@ -55,13 +55,13 @@ fontes:
     url: "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
 ---
 
-Para calcular a hora extra, divida o salário pelo **divisor** (220 na jornada de 44 horas semanais; 210 na de 42 horas, limite desde 16/12/2026) e multiplique por **1,5** no adicional de 50% ou por **2** no de 100%. Depois, multiplique pelas horas do mês. Se as horas extras são **habituais**, some o **DSR**, o reflexo delas no descanso semanal. Exemplo: com salário de R$ 2.200, 10 horas extras de 50% valem **R$ 150,00**, e com o DSR de novembro de 2026, **R$ 195,65**. A calculadora faz a conta com minutos, adicional noturno, domingos e feriados, e compara com o holerite. A conta é feita no seu navegador: nada do que você digita é enviado ou guardado.
+Para calcular a hora extra, divida o salário pelo **divisor** (210 desde 16/12/2026, quando o limite passou a 42 horas semanais; 220 na jornada de 44 horas, até dezembro de 2026) e multiplique por **1,5** no adicional de 50% ou por **2** no de 100%. Depois, multiplique pelas horas do mês. Se as horas extras são **habituais**, some o **DSR**, o reflexo delas no descanso semanal. Exemplo: com salário de R$ 2.200, 10 horas extras de 50% valem **R$ 150,00**, e com o DSR de novembro de 2026, **R$ 195,65**. A calculadora faz a conta com minutos, adicional noturno, domingos e feriados, e compara com o holerite. A conta é feita no seu navegador: nada do que você digita é enviado ou guardado.
 
 <!-- ferramenta: calculadora-horas-extras -->
 
 ## Como calcular hora extra
 
-Hora extra é o tempo trabalhado além da jornada do contrato, que em regra é de até 8 horas por dia e 44 por semana ([CLT, artigo 58](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html)). A conta tem três passos:
+Hora extra é o tempo trabalhado além da jornada do contrato, que em regra é de até 8 horas por dia ([CLT, artigo 58](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html)) e 42 por semana desde 16/12/2026 ([Emenda Constitucional 141](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm); antes, 44). A conta tem três passos:
 
 1. **Hora normal:** salário ÷ divisor. Parcelas fixas de salário, como periculosidade, insalubridade e gratificação, entram junto ([Súmula 264 do TST](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/4220/2003_res0121_rep01.pdf)).
 2. **Hora extra:** hora normal × 1,5 (50%) ou × 2 (100%), ou com o adicional maior da convenção coletiva.
@@ -71,16 +71,16 @@ O divisor depende da jornada semanal. O TST chegou a ele pela conta horas por se
 
 | Jornada semanal | Divisor | De onde vem |
 | --- | --- | --- |
-| 44 horas | **220** | teses do TST |
+| 44 horas (até dezembro de 2026) | **220** | teses do TST |
 | 40 horas | **200** | [Súmula 431 do TST](https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/26556/2012_res0185.pdf) |
 | 36 horas (6 por dia) | **180** | teses do TST |
 | 42 horas | **210** | [Decreto 13.173/2026, artigo 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm) |
 
-A convenção coletiva pode fixar outro divisor, e o menor (mais favorável) prevalece. Na etapa de 42 horas da [Emenda Constitucional 141](/artigos/fim-da-escala-6x1), em vigor desde 16 de dezembro de 2026, o divisor é 210; quando o limite cair para 40 horas, 200 ([Decreto 13.173/2026, artigo 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm)).
+A convenção coletiva pode fixar outro divisor, e o menor (mais favorável) prevalece. Na etapa de 42 horas da [Emenda Constitucional 141](/artigos/fim-da-escala-6x1), em vigor desde 16 de dezembro de 2026, o divisor é 210 para todo empregado, doméstico inclusive, mesmo que a empresa não tenha mudado a jornada; a calculadora aplica 210 de janeiro de 2027 em diante também na opção de 44 horas; quando o limite cair para 40 horas, 200 ([Decreto 13.173/2026, artigo 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm)).
 
 ### Qual o valor de 1 hora de hora extra?
 
-Com jornada de 44 horas (divisor 220):
+Com jornada de 44 horas (divisor 220, válido até dezembro de 2026; desde então, divida pelo 210):
 
 | Salário | Hora normal | Hora extra de 50% | Hora extra de 100% |
 | --- | --- | --- | --- |
@@ -216,7 +216,7 @@ Guarde o que comprova as horas: espelho do ponto, mensagens, escalas e holerites
 
 - **Para quem:** quem tem carteira assinada e salário mensal. Domésticos e rurais podem usar o cálculo completo, com as regras noturnas próprias.
 - **Conta:** em centavos, sem arredondar a hora no meio da conta. Ela é conferida por testes contra uma conta de referência feita à parte.
-- **Regras:** as fontes citadas nesta página, revisadas em 21/10/2026 e, na regra da Emenda 141 (divisor 210 e DSR com dois repousos), em 17/12/2026; INSS e imposto de renda pelas tabelas de 2026.
+- **Regras:** as fontes citadas nesta página, revisadas em 21/10/2026 e, na regra da Emenda 141 (divisor 210 e DSR com dois repousos), em 17/12/2026 e 26/12/2026; INSS e imposto de renda pelas tabelas de 2026.
 - **Fica de fora:** comissionistas (a hora extra é calculada sobre as comissões, Súmula 340 do TST), bancários (divisores próprios), tempo parcial, escalas com regra especial e cláusulas da convenção que a calculadora não conhece.
 
 O resultado é uma estimativa. O valor exato está no holerite, que segue o ponto do período e a convenção da sua categoria.

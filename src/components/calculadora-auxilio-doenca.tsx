@@ -66,7 +66,7 @@ export function CalculadoraAuxilioDoenca({ nivelDoTitulo = 2 }: { nivelDoTitulo?
         <Campo
           id={`${id}-media`}
           rotulo="Média dos seus salários de contribuição (R$)"
-          dica="A média de todos os salários desde julho de 1994, corrigidos. Sem esse número, use o salário dos últimos anos como estimativa."
+          dica="A média de todos os salários desde julho de 1994, corrigidos; o mês acima do teto entra só até o teto daquele mês. Sem esse número, use o salário dos últimos anos como estimativa."
           exemplo="Ex.: 3.200,00"
           valor={media}
           aoMudar={setMedia}
@@ -75,7 +75,7 @@ export function CalculadoraAuxilioDoenca({ nivelDoTitulo = 2 }: { nivelDoTitulo?
         <Campo
           id={`${id}-media12`}
           rotulo="Média dos 12 últimos salários (R$, opcional)"
-          dica="Some os 12 últimos salários de contribuição e divida por 12. Se tiver menos de 12, divida pelo número de salários que tiver. Em branco, a calculadora não aplica esse limite."
+          dica="Some os 12 últimos salários de contribuição e divida por 12; o mês acima do teto (R$ 8.475,55 em 2026) entra só até o teto. Se tiver menos de 12, divida pelo número de salários que tiver. Em branco, a calculadora não aplica esse limite."
           exemplo="Ex.: 3.000,00"
           valor={media12}
           aoMudar={setMedia12}

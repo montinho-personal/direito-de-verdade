@@ -1,0 +1,18 @@
+// Leitura de valores em reais (src/lib/dinheiro.ts), usada por todas as calculadoras. `npm test`.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { lerReais } from "../src/lib/dinheiro.ts";
+
+// Auditoria de 26/12/2026: "3200 250" (ou dois valores colados em linhas) era lido como
+// R$ 3.200.250,00 e levava o resultado ao teto. Espaço só vale como separador de milhar.
+test("dois números separados por espaço não viram um só", () => {
+  for (const texto of ["3200 250", "1500 900", "3200\n250", "3.200,00 2.900,00", "2.500 1.300", "3200\t2900"]) {
+    assert.equal(lerReais(texto).tipo, "invalido", JSON.stringify(texto));
+  }
+});
+
+test("espaço como separador de milhar e depois de R$ continua valendo", () => {
+  for (const [texto, centavos] of [["2 500", 250000], [" 2 500 ", 250000], ["R$ 2.500,00", 250000], ["R$\u00a02.500,00", 250000], ["1 000 000,50", 100000050], ["2500", 250000]]) {
+    assert.deepEqual(lerReais(texto), { tipo: "valido", centavos }, JSON.stringify(texto));
+  }
+});

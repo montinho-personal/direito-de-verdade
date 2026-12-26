@@ -31,7 +31,7 @@
 import { compararSalarios, type Comparacao, dividirArredondando } from "../tributos/calculo.ts";
 
 export const HORAS_EXTRAS_2026 = {
-  revisadoEm: "2026-10-21",
+  revisadoEm: "2026-12-26",
   adicionalMinimoPorMil: 500,
   adicionalDomingoPorMil: 1000,
   // OJ 394, item II: a nova redação vale para horas trabalhadas a partir desta data
@@ -52,6 +52,15 @@ export type Regime = keyof typeof HORAS_EXTRAS_2026.noturno;
 // Divisor pela regra do TST: horas semanais ÷ 6 dias úteis × 30
 export function divisorSugerido(horasSemanais: number) {
   return dividirArredondando(horasSemanais * 30, 6);
+}
+
+// Divisor da jornada no mês da conta. Desde 16/12/2026 a duração normal máxima é de 42 horas
+// (EC 141, art. 6º, I), e o divisor 210 vale para todo empregado sujeito a ela, doméstico
+// inclusive, mesmo sem mudança de jornada no contrato (Decreto 13.173/2026, arts. 1º e 5º).
+// Dezembro de 2026 segue a regra antiga no mês inteiro, como o DSR (auditoria de 26/12/2026).
+export function divisorDaJornada(horasSemanais: number, ano: number, mes: number) {
+  if (horasSemanais === 44 && ano * 12 + mes > 2026 * 12 + 12) return HORAS_EXTRAS_2026.divisoresOficiais[42];
+  return divisorSugerido(horasSemanais);
 }
 
 export function divisorEhOficial(horasSemanais: number, divisor: number) {

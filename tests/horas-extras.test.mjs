@@ -171,3 +171,16 @@ test("dezembro de 2026 é mês de transição do DSR", () => {
   });
   assert.equal(r.regraDoDsr, "transicao");
 });
+
+// Auditoria de 26/12/2026: de janeiro de 2027 em diante, a jornada de 44 horas não existe mais
+// (EC 141, art. 6º, I) e o divisor 210 vale para todo empregado sujeito à duração normal,
+// inclusive o doméstico (Decreto 13.173/2026, art. 1º, parágrafo único, e art. 5º, I).
+test("44 horas: divisor 220 até dezembro de 2026 e 210 de janeiro de 2027 em diante", async () => {
+  const { divisorDaJornada } = await import("../src/lib/trabalhista/horas-extras.ts");
+  assert.equal(divisorDaJornada(44, 2026, 11), 220);
+  assert.equal(divisorDaJornada(44, 2026, 12), 220); // dezembro de 2026 segue a regra antiga no mês inteiro
+  assert.equal(divisorDaJornada(44, 2027, 1), 210);
+  assert.equal(divisorDaJornada(42, 2027, 1), 210);
+  assert.equal(divisorDaJornada(40, 2027, 1), 200);
+  assert.equal(divisorDaJornada(36, 2027, 1), 180);
+});

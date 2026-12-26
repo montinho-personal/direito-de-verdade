@@ -10,6 +10,7 @@ import {
   calcularHorasExtras,
   conferirHolerite,
   diasDoMesParaODsr,
+  divisorDaJornada,
   divisorEhOficial,
   divisorSugerido,
   type EntradaDasHorasExtras,
@@ -33,7 +34,7 @@ const MODOS = [
 ] as const;
 
 const JORNADAS = [
-  { valor: "44", nome: "44 horas por semana (divisor 220)" },
+  { valor: "44", nome: "44 horas por semana (divisor 220 até 12/2026)" },
   { valor: "42", nome: "42 horas por semana (divisor 210)" },
   { valor: "40", nome: "40 horas por semana (divisor 200)" },
   { valor: "36", nome: "36 horas por semana (divisor 180)" },
@@ -181,22 +182,24 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   const usaConvencao = completo && horasNoturnas > 0 && Boolean(f.noturnoConvencao);
   const noturnoConvencao = usaConvencao ? lerPercentual(f.noturnoConvencao) : null;
   if (usaConvencao && noturnoConvencao === null) errosDeLeitura.noturnoConvencao = "Digite o percentual, como 30.";
-  else if (usaConvencao && noturnoConvencao !== null && (noturnoConvencao < 200 || noturnoConvencao > 3000)) {
+  else if (usaConvencao && noturnoConvencao !== null && f.regime === "rural" && noturnoConvencao < 250) {
+    // Lei 5.889/1973, art. 7º, parágrafo único (auditoria de 26/12/2026)
+    errosDeLeitura.noturnoConvencao = "No trabalho rural, o adicional noturno é de pelo menos 25% (Lei 5.889/1973).";
+  } else if (usaConvencao && noturnoConvencao !== null && (noturnoConvencao < 200 || noturnoConvencao > 3000)) {
     errosDeLeitura.noturnoConvencao = "O adicional noturno fica entre 20% (o mínimo da CLT) e 300%.";
   }
 
   const horasSemanais = f.jornada === "outro" ? null : Number(f.jornada);
   const divisorDigitado = f.jornada === "outro" ? lerQuantidade(f.divisor, 300) : null;
   if (divisorDigitado?.tipo === "invalido") errosDeLeitura.divisor = divisorDigitado.mensagem;
+  const ano = Number(f.ano);
+  const mes = Number(f.mes);
   const divisor =
     horasSemanais !== null
-      ? divisorSugerido(horasSemanais)
+      ? divisorDaJornada(horasSemanais, ano, mes)
       : divisorDigitado?.tipo === "valido"
         ? divisorDigitado.quantidade
         : 0;
-
-  const ano = Number(f.ano);
-  const mes = Number(f.mes);
   const feriados = lerQuantidade(f.feriados, 10);
   if (feriados.tipo === "invalido") errosDeLeitura.feriados = feriados.mensagem;
   const dias = diasDoMesParaODsr(ano, mes, feriados.tipo === "valido" ? feriados.quantidade : 0);
@@ -258,7 +261,8 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
   }
 
   const avisos: ReactNode[] = [];
-  if (horasSemanais !== null && !divisorEhOficial(horasSemanais, divisor)) {
+  const divisorAntigo44 = horasSemanais === 44 && divisor !== divisorSugerido(44);
+  if (horasSemanais !== null && !divisorAntigo44 && !divisorEhOficial(horasSemanais, divisor)) {
     avisos.push(
       <>
         O divisor {divisor} sai da conta do TST (horas por semana ÷ 6 × 30), mas não está escrito em
@@ -290,12 +294,24 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
       "Com dois dias de repouso por semana (Emenda Constitucional 141), o DSR das horas extras habituais é 1/6 do valor delas (Portaria MTE 2.041/2026, art. 11, § 7º). A portaria não diz como fica o reflexo nos feriados, por isso eles não entram nesta conta: confira com o RH ou o sindicato.",
     );
   }
-  if (horasSemanais === 44 && ano * 12 + mes >= 2026 * 12 + 12) {
+  if (divisorAntigo44) {
+    avisos.push(
+      <>
+        Desde 16/12/2026, o limite da jornada é de 42 horas semanais (Emenda Constitucional 141), e o divisor 210
+        vale para todo empregado, doméstico inclusive, mesmo que a empresa não tenha mudado a jornada (Decreto
+        13.173/2026, artigo 5º): a conta usa 210. Se a convenção prevê divisor menor, escolha &quot;Outro divisor&quot;. Veja{" "}
+        <Link href="/artigos/fim-da-escala-6x1" className={link}>
+          o que muda com o fim da escala 6x1
+        </Link>
+        .
+      </>,
+    );
+  } else if (horasSemanais === 44 && ano * 12 + mes === 2026 * 12 + 12) {
     avisos.push(
       <>
         A partir de 16/12/2026, o limite da jornada é de 42 horas semanais (Emenda Constitucional 141), com
-        divisor 210 (Decreto 13.173/2026, artigo 5º), salvo divisor menor na convenção: se a sua jornada mudou,
-        escolha 42 horas. Veja{" "}
+        divisor 210 (Decreto 13.173/2026, artigo 5º). Em dezembro de 2026 a calculadora usa a regra antiga no mês
+        inteiro; de janeiro de 2027 em diante, usa 210. Veja{" "}
         <Link href="/artigos/fim-da-escala-6x1" className={link}>
           o que muda com o fim da escala 6x1
         </Link>
@@ -303,6 +319,7 @@ export function CalculadoraHorasExtras({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 
       </>,
     );
   }
+
 
   return (
     <section
@@ -654,7 +671,7 @@ function Resultado({
           {r.linhas.map((l) => (
             <Linha
               key={l.rotulo}
-              nome={`${l.rotulo}: ${formatarHoras(l.minutos)} × ${reais(l.valorDaHora)}`}
+              nome={l.minutosConsiderados !== l.minutos ? `${l.rotulo}: ${formatarHoras(l.minutos)} de relógio, que valem ${formatarHoras(l.minutosConsiderados)} de hora noturna, a ${reais(l.valorDaHora)}` : `${l.rotulo}: ${formatarHoras(l.minutos)} × ${reais(l.valorDaHora)}`}
               valor={reais(l.valor)}
             />
           ))}
@@ -886,7 +903,11 @@ function resumo(r: ResultadoDasHorasExtras, f: Formulario, c: ResultadoDaConfere
   const linhas = [
     `Demonstrativo de horas extras (estimativa), ${MESES[Number(f.mes) - 1]} de ${f.ano}`,
     `Base: ${reais(r.base)} ÷ divisor ${r.divisor} = hora normal de ${reais(r.horaNormal)}`,
-    ...r.linhas.map((l) => `${l.rotulo}: ${formatarHoras(l.minutos)} × ${reais(l.valorDaHora)} = ${reais(l.valor)}`),
+    ...r.linhas.map((l) =>
+      l.minutosConsiderados !== l.minutos
+        ? `${l.rotulo}: ${formatarHoras(l.minutos)} de relógio, que valem ${formatarHoras(l.minutosConsiderados)} de hora noturna (de 52min30s), a ${reais(l.valorDaHora)}: ${reais(l.valor)}`
+        : `${l.rotulo}: ${formatarHoras(l.minutos)} × ${reais(l.valorDaHora)} = ${reais(l.valor)}`,
+    ),
     r.diasUteis !== null
       ? `DSR: ${reais(r.horasExtras)} ÷ ${r.diasUteis} dias úteis × ${r.repousos} domingos e feriados = ${reais(r.dsr)}`
       : r.comDsr

@@ -4,7 +4,7 @@ tituloSeo: "Adicional noturno: 20%, das 22h às 5h, e como calcular"
 descricao: "Adicional noturno é de pelo menos 20% sobre a hora normal, das 22h às 5h, e a hora noturna tem 52 minutos e 30 segundos. Veja o cálculo, o rural e a 12x36."
 categoria: trabalho
 publicadoEm: 2026-11-09
-atualizadoEm: 2026-12-03
+atualizadoEm: 2026-12-26
 faq:
   - pergunta: "Qual o horário do adicional noturno?"
     resposta: "Para o trabalhador urbano e o doméstico, das 22h de um dia às 5h do dia seguinte. No campo, das 21h às 5h na lavoura e das 20h às 4h na pecuária (CLT, artigo 73; LC 150/2015, artigo 14; Lei 5.889/1973, artigo 7º)."
@@ -17,6 +17,8 @@ faq:
   - pergunta: "Menor de idade pode trabalhar à noite?"
     resposta: "Não. A Constituição proíbe o trabalho noturno de menores de 18 anos (artigo 7º, XXXIII), e a lei do trabalho rural repete a proibição (Lei 5.889/1973, artigo 8º)."
 fontes:
+  - nome: "Decreto nº 13.173/2026: divisor 210 na jornada de 42 horas (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm"
   - nome: "CLT, artigos 59-A e 73, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html"
   - nome: "Lei Complementar nº 150/2015 (trabalho doméstico), artigo 14, texto atualizado (Câmara dos Deputados)"
@@ -46,7 +48,7 @@ A **convenção coletiva** da sua categoria pode prever um adicional maior que o
 
 ## Como calcular o adicional noturno
 
-1. **Ache o valor da hora normal:** divida o salário pelas horas do mês. Na jornada de 44 horas semanais, o divisor é **220**.
+1. **Ache o valor da hora normal:** divida o salário pelas horas do mês. Na jornada de 44 horas semanais, o divisor era **220**; desde 16/12/2026, com o limite de 42 horas da [Emenda Constitucional 141](/artigos/fim-da-escala-6x1), é **210** ([Decreto 13.173/2026, artigo 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm)). O exemplo abaixo usa a regra antiga.
 2. **Calcule o adicional por hora:** hora normal × 20%.
 3. **Converta as horas de relógio em horas noturnas:** cada hora de relógio entre 22h e 5h vale **60 ÷ 52,5 ≈ 1,1429** hora noturna.
 4. **Multiplique** as horas noturnas pelo adicional por hora.

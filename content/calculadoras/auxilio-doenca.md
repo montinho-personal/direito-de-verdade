@@ -4,7 +4,7 @@ tituloSeo: "Calculadora do auxílio-doença 2026: valor e limite"
 descricao: "Calculadora do auxílio-doença 2026: 91% da sua média, limitado à média dos 12 últimos salários, de R$ 1.621 a R$ 7.712,75. Grátis, sem cadastro."
 categoria: previdencia
 publicadoEm: 2026-11-18
-atualizadoEm: 2026-12-14
+atualizadoEm: 2026-12-26
 faq:
   - pergunta: "Qual o valor do auxílio por incapacidade temporária em 2026?"
     resposta: "De R$ 1.621, o salário mínimo, a R$ 7.712,75, que é 91% do teto do INSS de R$ 8.475,55. Dentro dessa faixa, o valor é 91% da média dos seus salários de contribuição, desde que não passe da média dos 12 últimos."
@@ -33,7 +33,7 @@ O **auxílio-doença** de 2026 é de **91% da média dos seus salários de contr
 
 ## Como calcular o auxílio-doença?
 
-1. **Média geral:** some todos os seus salários de contribuição desde **julho de 1994**, corrigidos (ou desde a primeira contribuição, se ela veio depois), e divida pelo número de salários de contribuição. Essa média é o **salário de benefício** ([Emenda Constitucional 103/2019, artigo 26](https://www2.camara.leg.br/legin/fed/emecon/2019/emendaconstitucional-103-12-novembro-2019-789412-publicacaooriginal-159409-pl.html)). Ela fica entre o salário mínimo e o teto do INSS, de **R$ 8.475,55** em 2026 (artigo 29, § 2º).
+1. **Média geral:** some todos os seus salários de contribuição desde **julho de 1994**, corrigidos (ou desde a primeira contribuição, se ela veio depois), e divida pelo número de salários de contribuição. O mês em que você ganhou mais que o teto do INSS entra só até o teto daquele mês ([Lei 8.213/1991, artigo 135](https://www2.camara.leg.br/legin/fed/lei/1991/lei-8213-24-julho-1991-363650-normaatualizada-pl.html)), e o mês com contribuição abaixo do salário mínimo, desde 13/11/2019, não entra, a não ser que tenha sido complementado ([Decreto 3.048/1999, artigo 19-E](https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm)). Essa média é o **salário de benefício** ([Emenda Constitucional 103/2019, artigo 26](https://www2.camara.leg.br/legin/fed/emecon/2019/emendaconstitucional-103-12-novembro-2019-789412-publicacaooriginal-159409-pl.html)). Ela fica entre o salário mínimo e o teto do INSS, de **R$ 8.475,55** em 2026 (artigo 29, § 2º).
 2. **91%:** aplique 91% sobre o salário de benefício (artigo 61).
 3. **Limite dos 12 últimos:** calcule a média só dos **12 últimos salários de contribuição** (se tiver menos de 12, a média dos que tiver). Se ela for menor que o valor do passo 2, vale ela (artigo 29, § 10).
 4. **Piso:** se o resultado ficar abaixo de **R$ 1.621**, o auxílio sobe para o salário mínimo (artigo 33).
@@ -68,4 +68,4 @@ A calculadora só faz a conta do valor. Para receber, é preciso ter **qualidade
 - Não calcula atrasados nem pagamentos retroativos.
 - Usa o salário mínimo e o teto de 2026; os valores de 2027 entram quando forem publicados.
 
-Regras revisadas em 18/11/2026. Esta simulação é informativa e não substitui a carta de concessão do INSS nem a orientação de um advogado ou da Defensoria Pública.
+Regras revisadas em 26/12/2026. Esta simulação é informativa e não substitui a carta de concessão do INSS nem a orientação de um advogado ou da Defensoria Pública.
