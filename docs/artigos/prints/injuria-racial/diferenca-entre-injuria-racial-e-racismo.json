@@ -1,0 +1,73 @@
+{
+ "busca": "diferença entre injúria racial e racismo",
+ "data": "2026-12-27",
+ "aparelho": "mobile",
+ "local": "Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": {
+  "injúria racial é crime": [
+   "injuria racial é crime",
+   "injúria racial é crime inafiançável",
+   "injúria racial é crime de ação penal pública incondicionada",
+   "injuria racial é crime hediondo",
+   "injuria racial é crime na argentina",
+   "injuria racial é crime de ação penal privada",
+   "injúria racial é crime inafiançável e imprescritível",
+   "injuria racial é crime nos eua",
+   "injuria racial é crime de racismo",
+   "injuria racial é crime imprescritível",
+   "injuria racial é crime contra a honra",
+   "injuria racial é crime de menor potencial ofensivo",
+   "injuria racial é crime de acao penal publica",
+   "injuria racial é crime incondicionado",
+   "injuria racial é crime de ação penal publica ou privada"
+  ]
+ },
+ "perguntas": [
+  "O que é uma injúria racial?",
+  "A injúria racial foi equiparada ao racismo?",
+  "A injúria racial tem fiança?",
+  "Quais são os 3 tipos de racismo?"
+ ],
+ "outras_pesquisas": [
+  "Diferença entre racismo injúria racial e discriminação racial",
+  "Injúria racial e racismo",
+  "Injúria racial e crime",
+  "Injúria racial equiparada ao racismo",
+  "Injúria racial e racismo pena",
+  "Injúria racial artigo",
+  "Injúria racial pena",
+  "Exemplo de injúria racial",
+  "Injúria racial é inafiançável",
+  "Racismo e injúria racial exemplos",
+  "Injúria racial ação penal",
+  "Injúria racial da cadeia"
+ ],
+ "visao_de_ia": "apareceu só com token (segunda etapa não pedida, para poupar cota)",
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Conheça a diferença entre racismo e injúria racial",
+   "url": "https://www.cnj.jus.br/conheca-a-diferenca-entre-racismo-e-injuria-racial/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Qual a diferença entre racismo e injúria racial",
+   "url": "https://www.jusbrasil.com.br/noticias/qual-a-diferenca-entre-racismo-e-injuria-racial/195819339"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Entenda como diferenciar racismo e injúria racial. Passou por alguma dessas situações, não se cale! 🚨 #PraTodosVerem As imagens possuem recurso de texto alternativo",
+   "url": "https://www.instagram.com/p/DaVYh1HFm0B/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Injúria Racial = Racismo — Tribunal de Justiça do Distrito Federal e dos Territórios - TJDFT",
+   "url": "https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/injuria-racial-racismo"
+  },
+  {
+   "posicao": 5,
+   "titulo": "STF equipara injúria racial a crime de racismo, considerando-a imprescritível | CENTRO DE APOIO OPERACIONAL - ÁREA CRIMINAL",
+   "url": "https://www.mpgo.mp.br/boletimdompgo/2021/11-nov/cao/criminal/noticias/stf-equipara-injuria-racial-racismo-considerando-imprescritivel.html"
+  }
+ ]
+}

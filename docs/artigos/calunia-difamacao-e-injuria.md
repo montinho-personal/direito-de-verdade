@@ -53,6 +53,9 @@ autocompletares (visões de IA completas, sem pedido extra).
 - **Aplicar na próxima revisão:** na seção "Calúnia, difamação e injúria nas redes sociais e no
   WhatsApp", link para [como tirar post ofensivo da internet](/artigos/como-tirar-post-ofensivo-da-internet)
   (publicado em 27/12/2026), com âncora sobre remover o post.
+- **Aplicar na próxima revisão:** onde o texto diz que a ofensa racial "segue outra regra", link para
+  [injúria racial](/artigos/injuria-racial) (publicado em 27/12/2026; a Lei 7.716 abriu no Planalto,
+  o que resolve a pendência da injúria racial acima).
 
 ## Decisões
 

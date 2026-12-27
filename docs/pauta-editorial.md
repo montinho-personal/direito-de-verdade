@@ -286,7 +286,7 @@ Pedido do Renato ("Pode fazer", sobre os 2 sugeridos). Um de cada vez, publicado
 | ordem | artigo | buscas | status |
 |---|---|---|---|
 | 1 | Como tirar post ofensivo da internet | `como tirar post ofensivo da internet`, `remoção de conteúdo ofensivo na internet` | **publicado em 27/12/2026** — [doc](artigos/como-tirar-post-ofensivo-da-internet.md) |
-| 2 | Injúria racial (plano B: cobertura odontológica no rol da ANS) | `injúria racial` | a fazer: ler a Lei 7.716/1989 numa fonte oficial antes |
+| 2 | Injúria racial | `injúria racial`, `diferença entre injúria racial e racismo` | **publicado em 27/12/2026** — [doc](artigos/injuria-racial.md) (a Lei 7.716 abriu no Planalto) |
 
 ## Pautas do lançamento do GTA 6 (20/11/2026)
 
@@ -838,7 +838,8 @@ Só pauta, na ordem em que faria.
 
 Só pauta, na ordem em que faria.
 
-1. **Vale um artigo:** "Injúria racial: o que é, pena e como denunciar" — saiu de `calúnia difamação e
+1. **Publicado em 27/12/2026** — [doc](artigos/injuria-racial.md), `/artigos/injuria-racial`.
+   **Vale um artigo:** "Injúria racial: o que é, pena e como denunciar" — saiu de `calúnia difamação e
    injúria`; o artigo novo não trata do tema porque a Lei 7.716/1989 (com a Lei 14.532/2023) não foi
    lida (Câmara deu 404, Planalto não abre). Pesquisar `injúria racial` antes e ler a lei numa fonte
    oficial que abra.
