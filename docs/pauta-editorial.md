@@ -288,6 +288,22 @@ Pedido do Renato ("Pode fazer", sobre os 2 sugeridos). Um de cada vez, publicado
 | 1 | Como tirar post ofensivo da internet | `como tirar post ofensivo da internet`, `remoção de conteúdo ofensivo na internet` | **publicado em 27/12/2026** — [doc](artigos/como-tirar-post-ofensivo-da-internet.md) |
 | 2 | Injúria racial | `injúria racial`, `diferença entre injúria racial e racismo` | **publicado em 27/12/2026** — [doc](artigos/injuria-racial.md) (a Lei 7.716 abriu no Planalto) |
 
+## Candidatos vindos das buscas que ficaram de fora (27/12/2026, post ofensivo e injúria racial)
+
+Só pauta, na ordem em que faria.
+
+1. **Vale um artigo (conferir a busca antes):** "Como apagar seus dados da internet" — saiu do PAA
+   "Como apagar meu rastro da internet?" em `como tirar post ofensivo da internet`; o site não cobre
+   privacidade. Fonte: LGPD (Lei 13.709/2018, art. 18, eliminação de dados), a ler no Planalto.
+   Pesquisar `como apagar meus dados da internet` antes.
+2. **Cabe em página existente:** link para injúria racial e para post ofensivo no artigo de calúnia,
+   difamação e injúria (anotado no doc dele, "Aplicar na próxima revisão"); link para injúria racial
+   no artigo de post ofensivo, na linha de "outros crimes" da tabela do STF (anotado no doc dele).
+3. **Não recomendo:** "ferramenta para remover conteúdo desatualizado" (ferramenta do Google, nome de
+   marca); "como se afastar das redes sociais" (fora do tema); injúria racial na Argentina e nos EUA
+   (outro país); "3 tipos de racismo" (sociologia, sem fonte legal); "injúria racial da cadeia" (sem
+   intenção clara); valor de indenização (o site não promete valor).
+
 ## Pautas do lançamento do GTA 6 (20/11/2026)
 
 Pedido do Renato ("pode fazer os 3"): 1) jogo digital → seção nova em `/artigos/direito-de-arrependimento` (sem página separada, para não canibalizar); 2) `/artigos/classificacao-indicativa-jogos` (publicado em 20/11/2026); 3) jogos e consoles na calculadora de compra internacional.

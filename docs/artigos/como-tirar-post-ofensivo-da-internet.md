@@ -48,6 +48,8 @@ sem mapa.
   modulação dos efeitos). Pista: inteiro teor do acórdão dos embargos ou notícia do STF de 17/06/2026.
 - **Modulação:** a tese de 2025 dizia que a decisão só vale para frente (item 14); não confirmado na
   redação de 2026, então o texto não diz desde quando vale.
+- **Aplicar na próxima revisão:** link para [injúria racial](/artigos/injuria-racial) (publicado em
+  27/12/2026) na linha "Outros crimes" da tabela do STF ou no passo do boletim de ocorrência.
 
 ## Decisões
 
