@@ -279,6 +279,15 @@ visão de IA cita GCM (153), Ouvidoria (0800) e o art. 42 da Lei das Contravenç
 O plano B ("CNH suspensa") também ficou parado: a Resolução Contran 723/2018 abre no gov.br, mas não
 achei fonte oficial que diga se ela segue em vigor depois das consolidações de 2022.
 
+## Próximos dois (pedido em 27/12/2026)
+
+Pedido do Renato ("Pode fazer", sobre os 2 sugeridos). Um de cada vez, publicado e conferido no ar.
+
+| ordem | artigo | buscas | status |
+|---|---|---|---|
+| 1 | Como tirar post ofensivo da internet | `como tirar post ofensivo da internet`, `remoção de conteúdo ofensivo na internet` | **publicado em 27/12/2026** — [doc](artigos/como-tirar-post-ofensivo-da-internet.md) |
+| 2 | Injúria racial (plano B: cobertura odontológica no rol da ANS) | `injúria racial` | a fazer: ler a Lei 7.716/1989 numa fonte oficial antes |
+
 ## Pautas do lançamento do GTA 6 (20/11/2026)
 
 Pedido do Renato ("pode fazer os 3"): 1) jogo digital → seção nova em `/artigos/direito-de-arrependimento` (sem página separada, para não canibalizar); 2) `/artigos/classificacao-indicativa-jogos` (publicado em 20/11/2026); 3) jogos e consoles na calculadora de compra internacional.
@@ -833,7 +842,8 @@ Só pauta, na ordem em que faria.
    injúria`; o artigo novo não trata do tema porque a Lei 7.716/1989 (com a Lei 14.532/2023) não foi
    lida (Câmara deu 404, Planalto não abre). Pesquisar `injúria racial` antes e ler a lei numa fonte
    oficial que abra.
-2. **Vale um artigo (conferir a busca antes):** "Como remover post ofensivo da internet" — saiu do
+2. **Publicado em 27/12/2026** — [doc](artigos/como-tirar-post-ofensivo-da-internet.md), `/artigos/como-tirar-post-ofensivo-da-internet`.
+   **Vale um artigo (conferir a busca antes):** "Como remover post ofensivo da internet" — saiu do
    "na internet" de `processar por difamação`; o site não cobre remoção de conteúdo. Fonte: Marco
    Civil da Internet (Lei 12.965/2014, arts. 19 e 21), a ler na Câmara. Pesquisar `como tirar post
    ofensivo da internet` antes.

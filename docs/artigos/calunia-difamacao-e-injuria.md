@@ -50,6 +50,10 @@ autocompletares (visões de IA completas, sem pedido extra).
   7.716, art. 2º-A, ou notícia do STF.
 - TJPB (403) e Defensoria MG (bloqueada) não abriram; não foram usados.
 
+- **Aplicar na próxima revisão:** na seção "Calúnia, difamação e injúria nas redes sociais e no
+  WhatsApp", link para [como tirar post ofensivo da internet](/artigos/como-tirar-post-ofensivo-da-internet)
+  (publicado em 27/12/2026), com âncora sobre remover o post.
+
 ## Decisões
 
 - **Categoria "ajuda jurídica":** o site não tem categoria penal.

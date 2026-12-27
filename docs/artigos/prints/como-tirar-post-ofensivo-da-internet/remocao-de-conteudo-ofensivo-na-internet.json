@@ -1,0 +1,68 @@
+{
+ "busca": "remoção de conteúdo ofensivo na internet",
+ "data": "2026-12-27",
+ "aparelho": "mobile",
+ "local": "Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": {
+  "remover conteúdo ofensivo": [],
+  "conteúdo ofensivo": [
+   "conteudo ofensivo",
+   "conteúdo ofensivo nas redes sociais",
+   "retirada de conteúdo ofensivo da internet",
+   "conteudo off"
+  ]
+ },
+ "perguntas": [
+  "O que é crime de ofensa na internet?",
+  "Qual é a ferramenta para remover conteúdo desatualizado?",
+  "O que diz o artigo 21 do Marco Civil da Internet?",
+  "Qual o valor da indenização por difamação na internet?"
+ ],
+ "outras_pesquisas": [
+  "Marco Civil da Internet",
+  "CPC"
+ ],
+ "visao_de_ia": "apareceu só com token (segunda etapa não pedida, para poupar cota)",
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Remoção de conteúdo ofensivo na internet: por que a maioria dos pedidos falha, e o que os tribunais efetivamente concedem",
+   "url": "https://www.jusbrasil.com.br/artigos/remocao-de-conteudo-ofensivo-na-internet-por-que-a-maioria-dos-pedidos-falha-e-o-que-os-tribunais-efetivamente-concedem/6743951482"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Indicação de URL para remoção de conteúdo na internet deve ser restrita a conteúdo julgado",
+   "url": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias-antigas/2018/2018-02-19_08-02_Indicacao-de-URL-para-remocao-de-conteudo-na-internet-deve-ser-restrita-a-conteudo-julgado.aspx"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Remoção de conteúdo negativo da internet: quando é possível",
+   "url": "https://diegocastroadvogado.com.br/remocao-conteudo-negativo-internet-advogado/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Remoção de Conteúdo da Internet e Proteção à Imagem | Felipe Otávio Advocacia",
+   "url": "https://www.felipeotavioadv.com.br/remo%C3%A7%C3%A3o-de-conte%C3%BAdo-da-internet-e-prote%C3%A7%C3%A3o-%C3%A0-imagem"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Como funciona a remoção de conteúdo da Internet?",
+   "url": "https://academiadeforensedigital.com.br/como-funciona-a-remocao-de-conteudo-da-internet/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "RETIRADA DE CONTEÚDO OFENSIVO DA INTERNET – NECESSIDADE DE IDENTIFICAÇÃO CLARA E ESPECÍFICA DE SUA LOCALIZAÇÃO - TJDFT",
+   "url": "https://www.tjdft.jus.br/consultas/jurisprudencia/informativos/2016/informativo-de-jurisprudencia-n-330/retirada-de-conteudo-ofensivo-da-internet-2013-necessidade-de-identificacao-clara-e-especifica-de-sua-localizacao"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Precisão da URL: Limite à Censura na Remoção de Conteúdo",
+   "url": "https://legale.com.br/blog/precisao-da-url-limite-a-censura-na-remocao-de-conteudo/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Marco Civil: remoção de conteúdo ilícito exige URL e ordem judicial - Superior Tribunal de Justiça (STJ)",
+   "url": "https://www.cognijus.com/blog/marco-civil-remocao-de-conteudo-ilicito-exige-url-e-ordem-judicial-superior-tribunal-de-justica-stj"
+  }
+ ]
+}
