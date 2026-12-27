@@ -96,12 +96,15 @@ export function descreverVerba(v: Verba, r: ResultadoDaRescisao): LinhaDaMemoria
   }
 }
 
-export function descreverDesconto(d: Desconto): { nome: string; explicacao: string } {
+// Saída de 2027 em diante: a tabela do INSS de 2027 ainda não tinha sido publicada na auditoria
+// de 27/12/2026 (a página do INSS só trazia a de janeiro de 2026); a conta usa a de 2026 e avisa.
+export function descreverDesconto(d: Desconto, anoDaSaida = 2026): { nome: string; explicacao: string } {
+  const tabelaNova = anoDaSaida > 2026 ? ` A tabela de ${anoDaSaida} ainda não tinha sido publicada nesta revisão: o valor pode mudar.` : "";
   switch (d.id) {
     case "inss-saldo":
-      return { nome: "INSS sobre o saldo de salário", explicacao: `Tabela de 2026 sobre ${reais(d.base ?? 0)}.` };
+      return { nome: "INSS sobre o saldo de salário", explicacao: `Tabela de 2026 sobre ${reais(d.base ?? 0)}.${tabelaNova}` };
     case "inss-13":
-      return { nome: "INSS sobre o 13º", explicacao: `Calculado à parte, sobre ${reais(d.base ?? 0)}.` };
+      return { nome: "INSS sobre o 13º", explicacao: `Calculado à parte, sobre ${reais(d.base ?? 0)}.${tabelaNova}` };
     case "ir-saldo":
       return { nome: "Imposto de renda sobre o saldo", explicacao: "Tabela de 2026 com a redução da Lei 15.270: zera o imposto até R$ 5 mil, diminui até R$ 7.350 e não se aplica acima disso." };
     case "ir-13":
@@ -109,7 +112,7 @@ export function descreverDesconto(d: Desconto): { nome: string; explicacao: stri
     case "aviso-nao-cumprido":
       return {
         nome: "Desconto do aviso não cumprido",
-        explicacao: `${dias(d.base ?? 0)} de aviso não cumpridos, de um aviso de 30 dias (CLT, art. 487, § 2º), até um mês de remuneração.`,
+        explicacao: `${dias(d.base ?? 0)} de aviso não ${(d.base ?? 0) === 1 ? "cumprido" : "cumpridos"}, de um aviso de 30 dias (CLT, art. 487, § 2º), até um mês de remuneração.`,
       };
     case "adiantamento-13":
       return { nome: "1ª parcela do 13º já recebida", explicacao: "Informada por você." };
@@ -138,11 +141,14 @@ export function resumoEmTexto(r: ResultadoDaRescisao, caminho = "/calculadoras/r
     }),
     `Total bruto: ${reais(r.bruto)}`,
     ...(r.totalDeDescontos > 0 ? [`Descontos: ${reais(r.totalDeDescontos)}`] : []),
+    // Cada desconto na sua linha: sem isso, o desconto do aviso não cumprido sumia dentro do
+    // total no resumo copiado (auditoria de 27/12/2026)
+    ...r.descontos.map((d) => `  ${descreverDesconto(d, r.datas.saida.ano).nome}: ${reais(d.valor)}`),
     `Líquido estimado a receber da empresa: ${reais(r.liquido)}`,
     ...(r.descontoQueSobrou > 0 ? [`Os descontos passam do valor das verbas em ${reais(r.descontoQueSobrou)}.`] : []),
     `Prazo para a empresa pagar: até ${formatarData(r.datas.prazoDePagamento)}`,
     ...(r.fgts.multa > 0
-      ? [`Multa ${r.fgts.origemDaBase === "estimado" ? "estimada " : ""}de ${r.fgts.percentualDaMultaPorMil / 10}% do FGTS (depositada no FGTS${r.fgts.origemDaBase === "estimado" ? "" : ", sobre o valor informado"}): ${reais(r.fgts.multa)}`]
+      ? [`Multa ${r.fgts.origemDaBase === "estimado" ? "estimada " : ""}de ${r.fgts.percentualDaMultaPorMil / 10}% do FGTS (depositada no FGTS${r.fgts.origemDaBase === "estimado" ? "" : ", sobre o valor informado mais os depósitos da rescisão"}): ${reais(r.fgts.multa)}`]
       : []),
     "Valores estimados; podem variar conforme documentos e convenção coletiva.",
     `Calculado em https://direitodeverdade.com.br${caminho.startsWith("/") ? caminho.replace(/\/$/, "") : "/calculadoras/rescisao"}`,

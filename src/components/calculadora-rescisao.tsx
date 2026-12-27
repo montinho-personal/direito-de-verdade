@@ -351,7 +351,7 @@ function Resultado({ r }: { r: ResultadoDaRescisao }) {
               nome={
                 <>
                   Multa de {percentual}% do FGTS
-                  <Etiqueta>{r.fgts.origemDaBase === "estimado" ? "estimada" : "sobre o valor informado"}</Etiqueta>
+                  <Etiqueta>{r.fgts.origemDaBase === "estimado" ? "estimada" : "sobre o informado + depósitos da rescisão"}</Etiqueta>
                 </>
               }
               valor={reais(r.fgts.multa)}
@@ -485,7 +485,7 @@ function Memoria({ r }: { r: ResultadoDaRescisao }) {
           {r.descontos.length ? (
             <ul className="mt-1 divide-y divide-border">
               {r.descontos.map((desconto) => {
-                const d = descreverDesconto(desconto);
+                const d = descreverDesconto(desconto, r.datas.saida.ano);
                 return (
                   <li key={desconto.id} className="py-2">
                     <div className="flex items-baseline justify-between gap-3">
