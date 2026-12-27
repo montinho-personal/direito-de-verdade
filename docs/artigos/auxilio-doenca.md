@@ -56,7 +56,7 @@ Pesquisa de 22/10/2026; downloads em `scratchpad/aux/` da sessão (INDEX.txt).
 
 ## Pendente
 
-- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** "Qual o valor do auxílio-doença para quem ganha R$ 3.000?" (As pessoas também perguntam): exemplo com número feito na calculadora, deixando claro que a média é de todos os salários desde 07/1994.
+- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** "Qual o valor do auxílio-doença para quem ganha R$ 3.000?" (As pessoas também perguntam): exemplo com número feito na calculadora, deixando claro que a média é de todos os salários desde 07/1994. **Aplicado em 27/12/2026:** H3 "Qual o valor do auxílio-doença para quem ganha R$ 3.000?" na seção do valor, com dois exemplos feitos na calculadora (média 3.000 e 12 últimos 3.000 → R$ 2.730,00; média 2.400 e 12 últimos 3.000 → R$ 2.184,00); regras: Lei 8.213, arts. 29, § 10, e 61, já citadas na seção.
 
 - Visão de IA de 16/11/2026 fala em "duas negativas" no Atestmed para ir à perícia e em "reanálise em 10 dias"; o texto segue a Portaria Conjunta 13/2026 (três). Conferir no DOU se houve portaria nova.
 - MEI (contribuição sobre o mínimo) e perícia "resolutiva": buscar fonte oficial.

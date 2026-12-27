@@ -4,7 +4,7 @@ tituloSeo: "Auxílio-doença 2026: valor de R$ 1.621 a R$ 7.712 e regras"
 descricao: "Auxílio-doença 2026: o INSS paga a partir do 16º dia de afastamento, 91% do salário de benefício, com mínimo de R$ 1.621. Veja carência, Atestmed e perícia."
 categoria: previdencia
 publicadoEm: 2026-10-22
-atualizadoEm: 2026-12-14
+atualizadoEm: 2026-12-27
 faq:
   - pergunta: "Quem paga os primeiros 15 dias de afastamento?"
     resposta: "A empresa. Nos primeiros 15 dias seguidos de afastamento por doença, ela paga o salário integral; o INSS paga a partir do 16º dia (Lei 8.213/1991, artigo 60). O empregado doméstico fica de fora dessa regra: para ele, o INSS paga desde o início da incapacidade, se o afastamento passar de 15 dias (Decreto 3.048/1999, artigo 72)."
@@ -101,6 +101,10 @@ O benefício é de **91% do salário de benefício**, que o INSS calcula a parti
 Como o salário de benefício vai até o teto do INSS, de **R$ 8.475,55** em 2026, o auxílio-doença fica em no máximo **R$ 7.712,75** (91% do teto).
 
 Exemplo: se o salário de benefício calculado for de R$ 3.200, 91% dão R$ 2.912. Se a média dos 12 últimos salários de contribuição for de R$ 3.000, vale o menor: R$ 2.912, porque está abaixo do limite. Se a média dos 12 últimos fosse de R$ 2.500, o benefício cairia para R$ 2.500.
+
+### Qual o valor do auxílio-doença para quem ganha R$ 3.000?
+
+Depende da média de **todos** os seus salários de contribuição desde julho de 1994, e não só do salário de hoje. Se a média de toda a vida for de R$ 3.000 e os 12 últimos salários também forem de R$ 3.000, o auxílio fica em **R$ 2.730** (91% de R$ 3.000). Se a pessoa ganha R$ 3.000 hoje, mas ganhou menos no passado e a média de toda a vida for de R$ 2.400, o auxílio cai para **R$ 2.184** (91% de R$ 2.400). Nos dois casos, o limite da média dos 12 últimos (R$ 3.000) não muda nada, porque o resultado já está abaixo dele.
 
 Para fazer a conta com os seus números, use a [calculadora do auxílio-doença](/calculadoras/auxilio-doenca). O valor exato aparece no Meu INSS depois da concessão, na carta do benefício.
 

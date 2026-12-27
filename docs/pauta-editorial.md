@@ -888,7 +888,7 @@ texto oficial (Planalto e DOU).
    - `/artigos/despejo-por-falta-de-pagamento`: "Quanto custa um processo de despejo?" (custas do
      TJSP e honorários; sem prometer valor);
    - `/artigos/auxilio-doenca`: "Qual o valor do auxílio-doença para quem ganha R$ 3.000?" (exemplo
-     com número, conta da calculadora).
+     com número, conta da calculadora; **aplicado em 27/12/2026**).
 2. **Não recomendo:** "Quanto se ganha em um processo por cobrança indevida?" (promessa de valor,
    contra a regra do site); "Quanto fica R$ 50.000 financiado em 48 vezes?" (simulação de
    financiamento: tema do Crédito por Perto, não deste site); "O que diz o art. 17 do CDC?"
