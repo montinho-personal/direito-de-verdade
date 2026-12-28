@@ -4,7 +4,7 @@ tituloSeo: "Calúnia, difamação e injúria: diferença, pena e exemplos"
 descricao: "Calúnia, difamação e injúria são os 3 crimes contra a honra (arts. 138 a 140 do CP). Veja a diferença com exemplos, a pena, o prazo de 6 meses e como processar."
 categoria: ajuda-juridica
 publicadoEm: 2026-12-11
-atualizadoEm: 2026-12-11
+atualizadoEm: 2026-12-28
 faq:
   - pergunta: "Qual o valor da indenização por calúnia, difamação ou injúria?"
     resposta: "Não existe valor fixo. A indenização repara o dano que a ofensa causou; se a vítima não conseguir provar prejuízo material, o juiz fixa o valor de forma equitativa, conforme as circunstâncias do caso (Código Civil, artigo 953). Cada caso tem um resultado diferente."
@@ -27,6 +27,8 @@ fontes:
     url: "https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html"
   - nome: "Código de Processo Civil, artigo 384 (ata notarial), texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html"
+  - nome: "Lei nº 7.716/1989, artigo 2º-A (injúria racial) (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/leis/l7716.htm"
   - nome: "CNJ Serviço: diferença entre calúnia, injúria e difamação (08/06/2018)"
     url: "https://www.cnj.jus.br/cnj-servico-diferenca-entre-calunia-injuria-e-difamacao/"
 ---
@@ -58,7 +60,7 @@ São crimes, com estas penas ([Código Penal, artigos 138 a 141](https://www2.ca
 - **Calúnia:** detenção de 6 meses a 2 anos e multa. Comete o mesmo crime quem **repassa** a acusação sabendo que é falsa. A calúnia contra quem já morreu também é punida.
 - **Difamação:** detenção de 3 meses a 1 ano e multa.
 - **Injúria:** detenção de 1 a 6 meses ou multa. Se a injúria for feita com violência ou vias de fato humilhantes (um tapa no rosto para humilhar, por exemplo), a pena é de 3 meses a 1 ano e multa, além da pena da violência.
-- **Injúria por religião, idade ou deficiência:** se a ofensa usa elementos de religião ou da condição de pessoa idosa ou com deficiência, a pena é de **reclusão de 1 a 3 anos e multa** (artigo 140, § 3º). A ofensa por raça, cor, etnia ou procedência nacional saiu desse parágrafo em 2023 (nova redação da Lei 14.532) e segue outra regra; nesses casos, procure a delegacia ou a Defensoria Pública.
+- **Injúria por religião, idade ou deficiência:** se a ofensa usa elementos de religião ou da condição de pessoa idosa ou com deficiência, a pena é de **reclusão de 1 a 3 anos e multa** (artigo 140, § 3º). A ofensa por raça, cor, etnia ou procedência nacional saiu desse parágrafo em 2023 (Lei 14.532) e virou crime de racismo, a [injúria racial](/artigos/injuria-racial), na Lei 7.716/1989 (artigo 2º-A): pena de reclusão de 2 a 5 anos e multa, sem fiança e sem prescrição, e quem processa é o Ministério Público.
 
 As penas aumentam (artigo 141):
 

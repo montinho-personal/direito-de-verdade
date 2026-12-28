@@ -296,7 +296,7 @@ Só pauta, na ordem em que faria.
    "Como apagar meu rastro da internet?" em `como tirar post ofensivo da internet`; o site não cobre
    privacidade. Fonte: LGPD (Lei 13.709/2018, art. 18, eliminação de dados), a ler no Planalto.
    Pesquisar `como apagar meus dados da internet` antes.
-2. **Cabe em página existente:** link para injúria racial e para post ofensivo no artigo de calúnia,
+2. **Link para injúria racial no artigo de calúnia: aplicado em 28/12/2026.** **Cabe em página existente:** link para injúria racial e para post ofensivo no artigo de calúnia,
    difamação e injúria (anotado no doc dele, "Aplicar na próxima revisão"); link para injúria racial
    no artigo de post ofensivo, na linha de "outros crimes" da tabela do STF (anotado no doc dele).
 3. **Não recomendo:** "ferramenta para remover conteúdo desatualizado" (ferramenta do Google, nome de
