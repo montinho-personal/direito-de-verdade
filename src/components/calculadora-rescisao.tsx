@@ -218,7 +218,7 @@ export function CalculadoraRescisao({
             valor={f.adiantamento13}
             aoMudar={(adiantamento13) => mudarFormulario({ adiantamento13 })}
             erro={erro("adiantamento13")}
-            dica="A empresa desconta o que já pagou do 13º."
+            dica="A empresa desconta o que já pagou do 13º. A 1ª parcela do ano passado já foi descontada no 13º de dezembro: não conte aqui (Lei 4.749/1965, artigo 1º)."
           />
           <Campo
             id={`${id}-outros`}

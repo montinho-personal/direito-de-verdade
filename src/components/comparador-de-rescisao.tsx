@@ -26,7 +26,7 @@ export function ComparadorDeRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
   const id = useId();
   const Titulo = nivelDoTitulo === 2 ? "h2" : "h3";
   const formulario = useFormulario();
-  const { entrada } = lerFormulario(formulario);
+  const { entrada, erros } = lerFormulario(formulario);
   // A coluna do motivo escolhido acima usa os dados exatos da calculadora (inclusive o
   // aviso), para repetir o mesmo resultado; as outras são a simulação (auditoria de 04/12/2026)
   const cenarios = entrada
@@ -43,7 +43,11 @@ export function ComparadorDeRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
   // aponta erro (auditoria de 16/12/2026)
   const faltamDias =
     formulario.motivo === "pedido" && formulario.avisoPedido === "parcial" && !formulario.diasCumpridos.trim();
-  const preenchido = Boolean(formulario.salario && formulario.admissao && formulario.saida) && !faltamDias;
+  // Qualquer campo com erro na calculadora (data impossível, salário inválido, admissão futura): pedir
+  // para corrigir, não para preencher (auditoria de 28/12/2026)
+  const preenchido =
+    Object.keys(erros).length > 0 ||
+    (Boolean(formulario.salario && formulario.admissao && formulario.saida) && !faltamDias);
   const sobrou = validos?.some((c) => c.r.descontoQueSobrou > 0);
   const escolhida = validos ? validos.findIndex((c) => c.escolhido) : -1;
   // Demissão ou acordo com aviso trabalhado na calculadora: a coluna escolhida sai sem aviso
@@ -160,6 +164,9 @@ export function ComparadorDeRescisao({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
             demissão libera só a multa e o acordo não libera o saldo (a lei não diz
             expressamente se a multa do acordo pode ser sacada).
             {sobrou && " Em alguma coluna, os descontos passam das verbas: o líquido fica em R$ 0,00 e a diferença não entra na conta."}
+            {/* Saída de 2027 em diante: a mesma ressalva da calculadora (auditoria de 28/12/2026) */}
+            {validos && validos[0].r.datas.saida.ano > 2026 &&
+              ` O INSS de ${validos[0].r.datas.saida.ano} usa a tabela de 2026: a nova ainda não tinha sido publicada nesta revisão, e os valores podem mudar.`}
           </p>
         </>
       )}

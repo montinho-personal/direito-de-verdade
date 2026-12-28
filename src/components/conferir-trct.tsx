@@ -64,12 +64,18 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
   const id = useId();
   const Titulo = nivelDoTitulo === 2 ? "h2" : "h3";
   const formulario = useFormulario();
-  const { entrada } = lerFormulario(formulario);
+  const { entrada, erros } = lerFormulario(formulario);
   const calculo = entrada ? calcularRescisao(entrada) : null;
   const r = calculo?.ok ? calculo : null;
   // Calculadora preenchida, mas com erro: pedir para corrigir, não para preencher (auditoria de 16/12/2026,
   // como o comparador desde 04/12)
-  const preenchido = Boolean(formulario.salario && formulario.admissao && formulario.saida);
+  // Qualquer campo com erro na calculadora (data apagada pela metade, salário inválido) pede para corrigir, e pedido com aviso parcial sem os dias
+  // ainda não tem erro: falta preencher (auditoria de 28/12/2026, como o comparador)
+  const faltamDias =
+    formulario.motivo === "pedido" && formulario.avisoPedido === "parcial" && !formulario.diasCumpridos.trim();
+  const preenchido =
+    Object.keys(erros).length > 0 ||
+    (Boolean(formulario.salario && formulario.admissao && formulario.saida) && !faltamDias);
   const [valores, setValores] = useState<Record<string, string>>({});
 
   const linhas = r
@@ -235,6 +241,19 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                       <li>datas diferentes das que você digitou, como o último dia trabalhado;</li>
                       <li>no acordo, a contagem do aviso no tempo de serviço, que a calculadora não faz;</li>
                       <li>13º ou férias pagos antes, adiantamentos, pensão alimentícia e outros descontos;</li>
+                      {/* Auditoria de 28/12/2026: saída em 2027 e 13º na justa causa sem explicação nas causas */}
+                      {r.datas.saida.ano > 2026 && (
+                        <li>
+                          o INSS de {r.datas.saida.ano}: a estimativa usa a tabela de 2026, porque a nova ainda não
+                          tinha sido publicada nesta revisão, e o termo pode usar a tabela nova;
+                        </li>
+                      )}
+                      {r.motivo === "justa-causa" && (
+                        <li>
+                          na justa causa, o 13º proporcional não é devido (Lei 4.090/1962, artigo 3º): um 13º no
+                          termo aparece como valor a mais;
+                        </li>
+                      )}
                       <li>regras que a calculadora não cobre, como estabilidade ou contrato com prazo.</li>
                     </ul>
                     {comErro > 0 && (
@@ -273,7 +292,7 @@ export function ConferirTrct({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
             <p aria-live="polite" className="sr-only">
               {comparadas.length
                 ? divergentes.length
-                  ? `${divergentes.length === 1 ? "1 diferença" : `${divergentes.length} diferenças`} em relação à estimativa.${comErro ? " Há campos com erro." : ""}`
+                  ? `${divergentes.length === 1 ? "1 diferença" : `${divergentes.length} diferenças`} em relação à estimativa.${emBranco.length ? " Há verbas da estimativa em branco." : ""}${comErro ? " Há campos com erro." : ""}`
                   : comErro
                     ? "Há campos com erro na conferência."
                     : emBranco.length

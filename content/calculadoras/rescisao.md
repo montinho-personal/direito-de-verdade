@@ -4,7 +4,7 @@ tituloSeo: "Calculadora rescisão CLT 2026: com FGTS e multa de 40%"
 descricao: "Calculadora de rescisão trabalhista 2026: veja quanto recebe na demissão, no pedido, no acordo ou na justa causa, com FGTS e multa, e confira o seu TRCT."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-12-23
+atualizadoEm: 2026-12-28
 faq:
   - pergunta: "Qual o prazo para receber a rescisão?"
     resposta: "A empresa tem **10 dias** depois do fim do contrato para pagar e entregar os documentos, em qualquer tipo de rescisão. Se atrasar, paga ao trabalhador uma multa no valor de um salário (CLT, artigo 477)."
