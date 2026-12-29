@@ -53,9 +53,11 @@ autocompletares (visões de IA completas, sem pedido extra).
 - **Aplicar na próxima revisão:** na seção "Calúnia, difamação e injúria nas redes sociais e no
   WhatsApp", link para [como tirar post ofensivo da internet](/artigos/como-tirar-post-ofensivo-da-internet)
   (publicado em 27/12/2026), com âncora sobre remover o post.
+  **Aplicado em 29/12/2026** (fim do H2 das redes sociais: Juizado Especial Cível pelo Marco Civil, art. 19, § 3º, conferido no Planalto, e link com âncora "como tirar um post ofensivo da internet"; Marco Civil nas fontes).
 - **Aplicado em 28/12/2026** (a frase do § 3º agora diz que virou injúria racial, Lei 7.716, art. 2º-A, 2 a 5 anos, sem fiança e sem prescrição, ação do MP, com link; Lei 7.716 nas fontes). **Aplicar na próxima revisão:** onde o texto diz que a ofensa racial "segue outra regra", link para
   [injúria racial](/artigos/injuria-racial) (publicado em 27/12/2026; a Lei 7.716 abriu no Planalto,
   o que resolve a pendência da injúria racial acima).
+  **Aplicado em 28/12/2026**, na mesma revisão de cima (o link para injúria racial entrou na frase do § 3º).
 
 ## Decisões
 

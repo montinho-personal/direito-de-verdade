@@ -4,7 +4,7 @@ tituloSeo: "Calúnia, difamação e injúria: diferença, pena e exemplos"
 descricao: "Calúnia, difamação e injúria são os 3 crimes contra a honra (arts. 138 a 140 do CP). Veja a diferença com exemplos, a pena, o prazo de 6 meses e como processar."
 categoria: ajuda-juridica
 publicadoEm: 2026-12-11
-atualizadoEm: 2026-12-28
+atualizadoEm: 2026-12-29
 faq:
   - pergunta: "Qual o valor da indenização por calúnia, difamação ou injúria?"
     resposta: "Não existe valor fixo. A indenização repara o dano que a ofensa causou; se a vítima não conseguir provar prejuízo material, o juiz fixa o valor de forma equitativa, conforme as circunstâncias do caso (Código Civil, artigo 953). Cada caso tem um resultado diferente."
@@ -27,6 +27,8 @@ fontes:
     url: "https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html"
   - nome: "Código de Processo Civil, artigo 384 (ata notarial), texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html"
+  - nome: "Lei nº 12.965/2014 (Marco Civil da Internet), artigo 19, § 3º (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
   - nome: "Lei nº 7.716/1989, artigo 2º-A (injúria racial) (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/leis/l7716.htm"
   - nome: "CNJ Serviço: diferença entre calúnia, injúria e difamação (08/06/2018)"
@@ -89,7 +91,7 @@ Depende do crime:
 
 Valem os mesmos três crimes, e a internet pesa contra quem ofende: se o crime é **cometido ou divulgado em redes sociais**, a pena é aplicada **em triplo** (Código Penal, artigo 141, § 2º). Postar, comentar ou compartilhar uma acusação falsa de crime sabendo que é falsa também conta, porque a lei pune quem "propala ou divulga" a calúnia (artigo 138, § 1º).
 
-Na prática, guarde a prova antes que a publicação seja apagada: print com o nome do perfil, a data e o endereço da página, e o link. Para dar mais força à prova, dá para pedir a um cartório de notas uma **ata notarial**, em que o tabelião atesta o que viu na tela ([Código de Processo Civil, artigo 384](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html)).
+Na prática, guarde a prova antes que a publicação seja apagada: print com o nome do perfil, a data e o endereço da página, e o link. Para dar mais força à prova, dá para pedir a um cartório de notas uma **ata notarial**, em que o tabelião atesta o que viu na tela ([Código de Processo Civil, artigo 384](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html)). Com a prova guardada, o pedido para tirar a publicação do ar e o de indenização podem ir ao Juizado Especial Cível ([Marco Civil da Internet, artigo 19, § 3º](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm)); o caminho completo, da denúncia à rede social até a ordem do juiz, está no guia de [como tirar um post ofensivo da internet](/artigos/como-tirar-post-ofensivo-da-internet).
 
 ## O que não é calúnia, difamação ou injúria?
 
