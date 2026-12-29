@@ -19,7 +19,7 @@ export function Comparador13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
   const id = useId();
   const Titulo = nivelDoTitulo === 2 ? "h2" : "h3";
   const f = useFormulario13();
-  const { entrada } = lerFormulario13(f);
+  const { entrada, erros } = lerFormulario13(f);
   const [novo, setNovo] = useState("");
   const [quando, setQuando] = useState("12");
   const lida = lerReais(novo);
@@ -28,7 +28,9 @@ export function Comparador13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
     lida.tipo === "valido" && lida.centavos === 0
       ? ({ tipo: "invalido", mensagem: "Informe um salário maior que zero." } as const)
       : lida;
-  const preenchido = Boolean(f.salario.trim());
+  // Qualquer campo com erro na calculadora pede para corrigir, não para preencher (auditoria de 29/12/2026)
+  const preenchido =
+    Boolean(f.salario.trim()) || Object.keys(erros).length > 0 || Boolean(entrada && !calcular13({ ...entrada, reajuste: undefined }).ok);
 
   const semReajuste = entrada ? calcular13({ ...entrada, reajuste: undefined }) : null;
   const comReajuste =
@@ -62,7 +64,9 @@ export function Comparador13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
           ? igual
             ? "O 13º não muda."
             : `13º líquido: ${reais(a.totalLiquido)} com o salário atual e ${reais(b.totalLiquido)} com o novo salário.`
-          : ""}
+          : leitura.tipo === "invalido"
+            ? `Novo salário: ${leitura.mensagem}`
+            : ""}
       </p>
       {!a ? (
         <p className="mt-4 rounded-xl border border-dashed border-border bg-white px-4 py-5 text-sm text-muted">
@@ -87,7 +91,7 @@ export function Comparador13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
             />
             <Escolha id={`${id}-quando`} rotulo="Passa a valer em" valor={quando} opcoes={QUANDO} aoMudar={setQuando} />
           </div>
-          {!novo.trim() && quando !== "depois" && (
+          {lida.tipo === "vazio" && quando !== "depois" && (
             <p className="mt-4 text-sm leading-6 text-muted">Digite o novo salário para comparar.</p>
           )}
           {entrada?.reajuste && (
@@ -172,8 +176,15 @@ export function Comparador13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                 {saiu
                   ? "Com a saída no ano, o 13º da rescisão usa o salário do mês da saída: só conta o novo salário que começou até ela."
                   : "O 13º é calculado sobre o salário de dezembro: um aumento até dezembro muda o 13º inteiro, não só os meses depois dele. A 1ª parcela usa o salário do mês anterior ao pagamento; se o aumento começou no mês do pagamento ou depois, a diferença entra na 2ª."}
+                {/* O total já desconta o que não coube na 2ª parcela; dizer quanto e em qual coluna
+                    (auditoria de 29/12/2026) */}
                 {(a.faltouDescontar > 0 || b.faltouDescontar > 0) &&
-                  " Os descontos passam do 13º em alguma coluna: a parte que não coube fica de fora do total."}
+                  ` A 1ª parcela e os descontos passam do 13º em ${[
+                    a.faltouDescontar > 0 ? `${reais(a.faltouDescontar)} com o salário atual` : "",
+                    b.faltouDescontar > 0 ? `${reais(b.faltouDescontar)} com o novo salário` : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" e ")}: o total líquido já desconta essa diferença, que a empresa pode compensar.`}
                 {reducao &&
                   " Redução de salário só é permitida por convenção ou acordo coletivo (Constituição, art. 7º, VI)."}
               </p>

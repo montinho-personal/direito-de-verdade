@@ -24,8 +24,8 @@ const LINHAS: { chave: string; nome: string; dica: string; estimar: (r: Resultad
     dica: "O líquido a receber do holerite da 2ª parcela, não o provento cheio do 13º.",
     estimar: (r) => r.segunda,
   },
-  { chave: "inss", nome: "INSS", dica: "Vem descontado só no holerite da 2ª parcela.", estimar: (r) => r.inss.total },
-  { chave: "irrf", nome: "Imposto de renda", dica: "Vem descontado só no holerite da 2ª parcela.", estimar: (r) => r.irrf.imposto },
+  { chave: "inss", nome: "INSS", dica: "Vem descontado no holerite da 2ª parcela (ou no pagamento único, se o 13º veio de uma vez).", estimar: (r) => r.inss.total },
+  { chave: "irrf", nome: "Imposto de renda", dica: "Vem descontado no holerite da 2ª parcela (ou no pagamento único, se o 13º veio de uma vez).", estimar: (r) => r.irrf.imposto },
 ];
 
 // Compara o 13º pago pela empresa com a estimativa. Conferência preliminar: uma
@@ -34,11 +34,12 @@ export function Conferir13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
   const id = useId();
   const Titulo = nivelDoTitulo === 2 ? "h2" : "h3";
   const f = useFormulario13();
-  const { entrada } = lerFormulario13(f);
+  const { entrada, erros } = lerFormulario13(f);
   const calculo = entrada ? calcular13(entrada) : null;
   const r = calculo?.ok ? calculo : null;
   const [valores, setValores] = useState<Record<string, string>>({});
-  const preenchido = Boolean(f.salario.trim());
+  // Qualquer campo com erro na calculadora pede para corrigir, não para preencher (auditoria de 29/12/2026)
+  const preenchido = Boolean(f.salario.trim()) || Object.keys(erros).length > 0 || Boolean(calculo && !calculo.ok);
 
   // Com a 1ª parcela digitada, a 2ª estimada parte dela: uma 1ª diferente não aparece
   // como duas diferenças (auditoria de 05/12/2026)
@@ -65,7 +66,9 @@ export function Conferir13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
             ? "O líquido do 13º no termo de rescisão (TRCT), já sem a 1ª parcela adiantada."
             : l.chave === "inss" || l.chave === "irrf"
               ? "Vem descontado no 13º do termo de rescisão."
-              : l.dica;
+              : l.chave === "primeira"
+                ? "O adiantamento recebido antes da saída, sem descontos. Não recebeu? Digite 0."
+                : l.dica;
         return { ...l, nome, dica, estimado, leitura, empresa: leitura.tipo === "valido" ? leitura.centavos : null };
       })
     : [];
@@ -109,7 +112,7 @@ export function Conferir13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
               <Campo
                 key={l.chave}
                 id={`${id}-${l.chave}`}
-                rotulo={`${l.nome} no holerite (R$)`}
+                rotulo={`${l.nome} ${saiu && l.chave !== "primeira" ? "no termo de rescisão" : "no holerite"} (R$)`}
                 exemplo="Opcional"
                 valor={valores[l.chave] ?? ""}
                 aoMudar={(valor) => setValores((atuais) => ({ ...atuais, [l.chave]: valor }))}
@@ -161,7 +164,14 @@ export function Conferir13({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 }) {
                 </div>
                 <p className="text-xs leading-5 text-muted">
                   Diferença = valor da empresa − estimativa: &quot;+&quot; quer dizer que a empresa pagou ou descontou mais.
-                  {parcelaUnica && " 1ª parcela 0: a conferência considera o 13º pago de uma vez só e compara tudo na 2ª parcela."}
+                  {/* Na saída no ano, a linha é o 13º da rescisão; e a 1ª maior que o 13º deixa um resto
+                      que a empresa pode compensar (auditoria de 29/12/2026) */}
+                  {parcelaUnica &&
+                    (saiu
+                      ? " 1ª parcela 0: a conferência considera que nada foi adiantado e compara tudo no 13º da rescisão."
+                      : " 1ª parcela 0: a conferência considera o 13º pago de uma vez só e compara tudo na 2ª parcela.")}
+                  {r2 && r2.faltouDescontar > 0 &&
+                    ` A 1ª parcela e os descontos passam do 13º em ${reais(r2.faltouDescontar)}: a empresa pode compensar essa diferença${saiu ? " com outro crédito trabalhista (Lei 4.749/1965, artigo 3º)" : ""}.`}
                 </p>
                 {diferentes.length ? (
                   <div className="rounded-xl border border-border bg-white px-4 py-4 text-sm leading-6">

@@ -4,7 +4,7 @@ tituloSeo: "Calculadora 13º salário 2026: líquido da 1ª e da 2ª parcela"
 descricao: "Calculadora do 13º salário 2026: veja o líquido da 1ª e da 2ª parcela, com INSS e imposto de renda, proporcional e horas extras, e confira o que a empresa pagou."
 categoria: trabalho
 publicadoEm: 2026-10-19
-atualizadoEm: 2026-12-17
+atualizadoEm: 2026-12-29
 faq:
   - pergunta: "Como saber quanto vou receber de 13º salário?"
     resposta: "Use a calculadora no topo desta página com o seu salário bruto, os meses trabalhados em 2026 e, se tiver, a média de horas extras e comissões. O valor exato de cada parcela aparece no holerite (contracheque) que a empresa entrega no pagamento. Para aposentados e pensionistas do INSS a conta e as datas são outras: veja [o 13º dos aposentados em 2026](/artigos/13-salario#13o-dos-aposentados-e-pensionistas-do-inss-em-2026)."

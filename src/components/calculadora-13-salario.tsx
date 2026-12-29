@@ -135,7 +135,7 @@ export function Calculadora13Salario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 
             valor={f.mesDoAdiantamento}
             opcoes={MESES_DO_ADIANTAMENTO}
             aoMudar={(mesDoAdiantamento) => mudarFormulario13({ mesDoAdiantamento })}
-            dica="A empresa pode pagar de fevereiro a novembro. Nas férias, escolha o mês delas."
+            dica="A empresa paga de fevereiro a novembro ou junto com as férias, se você pediu em janeiro (Lei 4.749/1965, artigo 2º). Nas férias de fevereiro a novembro, escolha o mês delas; janeiro ainda não está na lista."
           />
           <Campo
             id={`${id}-recebido`}
