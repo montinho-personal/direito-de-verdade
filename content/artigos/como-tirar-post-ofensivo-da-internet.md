@@ -4,7 +4,7 @@ tituloSeo: "Como tirar post ofensivo da internet: o que mudou com o STF"
 descricao: "Como tirar post ofensivo da internet: guarde o link e as provas, denuncie na rede e, se não sair, peça ao juiz. Veja o que o STF decidiu em 2026 e os prazos."
 categoria: ajuda-juridica
 publicadoEm: 2026-12-27
-atualizadoEm: 2026-12-27
+atualizadoEm: 2026-12-30
 faq:
   - pergunta: "Qual o valor da indenização por difamação na internet?"
     resposta: "Não existe valor fixo. A indenização repara o dano que a ofensa causou; se a vítima não conseguir provar prejuízo material, o juiz fixa o valor de forma equitativa, conforme as circunstâncias do caso (Código Civil, artigo 953). Alcance do post, provas e consequências pesam, e cada caso tem um resultado diferente."
@@ -21,8 +21,10 @@ fontes:
     url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
   - nome: "STF, Tema 987 da repercussão geral (RE 1.037.396): tese sobre o artigo 19 do Marco Civil, fixada em 17/06/2026"
     url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5160549&numeroProcesso=1037396&classeProcesso=RE&numeroTema=987"
-  - nome: "Código Penal, artigos 138 a 141 e 218-C (Planalto)"
+  - nome: "Código Penal, artigos 100, 138 a 141 e 218-C (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+  - nome: "Lei nº 7.716/1989, artigo 2º-A (injúria racial) (Planalto)"
+    url: "https://www.planalto.gov.br/ccivil_03/leis/l7716.htm"
   - nome: "Código de Processo Civil, artigo 384 (ata notarial) (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
   - nome: "Lei nº 9.099/1995, artigos 3º e 9º (Juizado Especial Cível) (Planalto)"
@@ -38,7 +40,7 @@ fontes:
 1. **Guarde as provas antes de qualquer coisa.** Copie o **link exato** do post (não só o do perfil), faça prints que mostrem o texto ou a imagem, a data, o nome do perfil e os comentários, e grave a tela se for vídeo. Post apagado ou editado some, e sem registro fica difícil cobrar depois. Em caso sério, faça uma **ata notarial** no cartório: o tabelião registra o que viu na tela, inclusive imagem e som ([Código de Processo Civil, artigo 384](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm)).
 2. **Denuncie o post na rede social.** Use o botão de denúncia do próprio post, escolha o motivo mais próximo (assédio, ódio, perfil falso, nudez) e guarde o protocolo ou a resposta.
 3. **Peça ao autor que apague**, se ele for conhecido e for seguro fazer isso. Guarde a mensagem.
-4. **Registre um boletim de ocorrência**, se a ofensa for crime (calúnia, difamação, injúria, ameaça, divulgação de imagem íntima). Leve os prints e os links.
+4. **Registre um boletim de ocorrência**, se a ofensa for crime (calúnia, difamação, injúria, ameaça, divulgação de imagem íntima). Leve os prints e os links. Se o xingamento foi por causa da raça, cor, etnia ou procedência nacional, é [injúria racial, crime de racismo](/artigos/injuria-racial): pena de 2 a 5 anos, e quem processa é o Ministério Público, sem depender de queixa da vítima ([Lei 7.716/1989, artigo 2º-A](https://www.planalto.gov.br/ccivil_03/leis/l7716.htm); [Código Penal, artigo 100](https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm)).
 5. **Se o post não sair, peça ao juiz.** O pedido de remoção, junto com o de indenização, pode ir ao **Juizado Especial Cível** quando a ofensa é à honra ou à reputação ([Marco Civil, artigo 19, § 3º](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm)), e o juiz pode mandar tirar o post logo no começo, antes da sentença (§ 4º). O pedido precisa apontar cada post de forma **clara e específica**, por isso o link exato do passo 1 é tão importante (§ 1º).
 
 No Juizado Especial Cível cabem causas de até **40 salários mínimos**; até **20 salários mínimos**, dá para ir sem advogado ([Lei 9.099/1995, artigos 3º e 9º](https://www.planalto.gov.br/ccivil_03/leis/l9099.htm)). Quem não pode pagar advogado pode procurar a Defensoria Pública.

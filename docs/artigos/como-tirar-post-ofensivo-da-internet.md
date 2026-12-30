@@ -50,6 +50,7 @@ sem mapa.
   redação de 2026, então o texto não diz desde quando vale.
 - **Aplicar na próxima revisão:** link para [injúria racial](/artigos/injuria-racial) (publicado em
   27/12/2026) na linha "Outros crimes" da tabela do STF ou no passo do boletim de ocorrência.
+  **Aplicado em 30/12/2026** no passo 4 (boletim de ocorrência), e não na tabela do STF, porque a tese do Tema 987 não cita injúria racial pelo nome: pena de 2 a 5 anos e ação do Ministério Público (Lei 7.716, art. 2º-A, conferido no Planalto hoje; Código Penal, art. 100), com link para /artigos/injuria-racial; Lei 7.716 nas fontes.
 
 ## Decisões
 

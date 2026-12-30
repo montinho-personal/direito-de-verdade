@@ -298,7 +298,7 @@ Só pauta, na ordem em que faria.
    Pesquisar `como apagar meus dados da internet` antes.
 2. **Link para injúria racial no artigo de calúnia: aplicado em 28/12/2026. Link para post ofensivo no artigo de calúnia: aplicado em 29/12/2026.** **Cabe em página existente:** link para injúria racial e para post ofensivo no artigo de calúnia,
    difamação e injúria (anotado no doc dele, "Aplicar na próxima revisão"); link para injúria racial
-   no artigo de post ofensivo, na linha de "outros crimes" da tabela do STF (anotado no doc dele).
+   no artigo de post ofensivo, na linha de "outros crimes" da tabela do STF (anotado no doc dele). **Aplicado em 30/12/2026** (no passo do boletim de ocorrência).
 3. **Não recomendo:** "ferramenta para remover conteúdo desatualizado" (ferramenta do Google, nome de
    marca); "como se afastar das redes sociais" (fora do tema); injúria racial na Argentina e nos EUA
    (outro país); "3 tipos de racismo" (sociologia, sem fonte legal); "injúria racial da cadeia" (sem
