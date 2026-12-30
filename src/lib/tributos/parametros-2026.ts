@@ -55,7 +55,9 @@ export type ParametrosTributarios = {
 
 export const PARAMETROS_2026: ParametrosTributarios = {
   ano: 2026,
-  revisadoEm: "2026-10-19",
+  // Faixas do INSS e do IRRF, dependente, simplificado e redução conferidos de novo no gov.br
+  // (INSS e Receita) na auditoria de 30/12/2026
+  revisadoEm: "2026-12-30",
   inss: [
     { ate: 162100, aliquotaPorMil: 75 },
     { ate: 290284, aliquotaPorMil: 90 },

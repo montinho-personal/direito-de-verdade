@@ -58,6 +58,17 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
           ? "A pensão não pode ser maior que o total de vencimentos. Confira o valor."
           : undefined,
   };
+  // A soma dos descontos também não passa dos vencimentos: cada um sozinho cabia, e a ferramenta
+  // dizia que "batem" com pensão de 6.000 num holerite de 6.000 (auditoria de 30/12/2026)
+  const somaDosDescontos = centavosDe("inss") + centavosDe("ir") + centavosDe("pensao");
+  if (
+    centavosDe("bruto") > 0 &&
+    somaDosDescontos > centavosDe("bruto") &&
+    !erros.inss && !erros.ir && !erros.pensao
+  ) {
+    const campo = centavosDe("pensao") > 0 ? "pensao" : "ir";
+    erros[campo] = "INSS, imposto de renda e pensão somados passam do total de vencimentos. Confira os valores.";
+  }
   const erro = (campo: keyof typeof leituras) => erros[campo];
   const erroDosDependentes =
     leituraDosDependentes.tipo === "invalido" ? leituraDosDependentes.mensagem : undefined;
@@ -104,7 +115,11 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
       ? comErro === 1
         ? "Corrija o campo marcado com erro para comparar."
         : `Corrija os ${comErro} campos marcados com erro para comparar.`
-      : "Digite o total de vencimentos e o INSS do holerite para comparar.";
+      : leituras.bruto.tipo === "valido"
+        ? "Digite o INSS do holerite para comparar."
+        : leituras.inss.tipo === "valido"
+          ? "Digite o total de vencimentos do holerite para comparar."
+          : "Digite o total de vencimentos e o INSS do holerite para comparar.";
 
   return (
     <section
@@ -158,7 +173,7 @@ export function ConferirHolerite({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 | 3 
         />
         <Campo
           id={`${id}-pensao`}
-          rotulo="Pensão alimentícia judicial descontada (R$)"
+          rotulo="Pensão alimentícia descontada (decisão judicial, acordo homologado ou escritura pública) (R$)"
           exemplo="Opcional"
           valor={pensao}
           aoMudar={setPensao}

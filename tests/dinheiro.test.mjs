@@ -16,3 +16,10 @@ test("espaço como separador de milhar e depois de R$ continua valendo", () => {
     assert.deepEqual(lerReais(texto), { tipo: "valido", centavos }, JSON.stringify(texto));
   }
 });
+
+// Auditoria de 30/12/2026: "r$ 6000", com o r minúsculo, dava "use só números".
+test("r$ minúsculo é aceito como R$", () => {
+  for (const [texto, centavos] of [["r$ 6000", 600000], ["r$6.000,00", 600000], ["R$ 6000", 600000]]) {
+    assert.deepEqual(lerReais(texto), { tipo: "valido", centavos }, JSON.stringify(texto));
+  }
+});

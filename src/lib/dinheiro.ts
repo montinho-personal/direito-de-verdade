@@ -14,7 +14,8 @@ export type LeituraDeValor =
 export function lerReais(texto: string): LeituraDeValor {
   // Espaço entre números só vale como separador de milhar ("2 500"): "3200 250", ou dois
   // valores colados em linhas, viravam um número só (auditoria de 26/12/2026)
-  const semReal = texto.replace(/R\$/g, "").trim();
+  // "r$" minúsculo também (auditoria de 30/12/2026)
+  const semReal = texto.replace(/R\$/gi, "").trim();
   if (/\d\s+\d/.test(semReal) && !/^\d{1,3}(\s\d{3})+([.,]\d*)?$/.test(semReal)) {
     return { tipo: "invalido", mensagem: "Digite um valor só, sem espaço entre os números." };
   }

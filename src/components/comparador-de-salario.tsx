@@ -45,10 +45,10 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
   const erroDoValor =
     leituraDoValor.tipo === "invalido"
       ? modo === "percentual"
-        ? valor.trim().startsWith("-")
+        ? /^[-−]/.test(valor.trim())
           ? "Digite o aumento sem sinal. Para simular uma redução, use a opção Novo salário."
           : "Digite só o número do percentual, com até 2 casas depois da vírgula (ex.: 10 ou 10,5)."
-        : valor.trim().startsWith("-")
+        : /^[-−]/.test(valor.trim())
           ? "Digite o aumento sem sinal. Para simular uma redução, use a opção Novo salário."
           : leituraDoValor.mensagem
       : modo === "novo" && leituraDoValor.tipo === "valido" && leituraDoValor.centavos === 0
@@ -75,6 +75,13 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
       : modo === "novo"
         ? "Digite o salário atual e o novo salário para ver quanto sobra de verdade."
         : "Digite o salário atual e o aumento para ver quanto sobra de verdade.";
+  // IR devido de até R$ 10,00 aparece como "Não retido", como na calculadora, e não como R$ 0,00
+  // igual ao isento (auditoria de 30/12/2026)
+  const celula = (valor: unknown) => {
+    if (typeof valor === "number") return reais(valor);
+    const r = valor as { irrf: { imposto: number }; irrfRetido: number };
+    return r.irrf.imposto > 0 && r.irrfRetido === 0 ? "Não retido" : reais(r.irrfRetido);
+  };
   const mudanca = (diferenca: number, nome: string) =>
     diferenca === 0
       ? `${nome} não muda`
@@ -96,7 +103,13 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
       ? `Ganho líquido de ${reais(comparacao.aumentoLiquido)} por mês, de um aumento bruto de ${reais(comparacao.aumentoBruto)}.`
       : comparacao.aumentoBruto === 0
         ? `Sem aumento: o salário líquido continua ${reais(comparacao.atual.liquido)} por mês.`
-        : `O novo salário é menor: o líquido cai ${reais(Math.abs(comparacao.aumentoLiquido))} por mês, de uma redução bruta de ${reais(Math.abs(comparacao.aumentoBruto))}.`
+        : // Redução que faz o IR cair para até R$ 10,00 aumenta o líquido; a frase dizia "cai"
+          // (auditoria de 30/12/2026)
+          comparacao.aumentoLiquido > 0
+          ? `O novo salário é ${reais(Math.abs(comparacao.aumentoBruto))} menor, mas o líquido sobe ${reais(comparacao.aumentoLiquido)} por mês: o imposto de renda fica em até R$ 10,00 e deixa de ser retido (Lei 9.430/1996, art. 67).`
+          : comparacao.aumentoLiquido === 0
+            ? `A redução bruta de ${reais(Math.abs(comparacao.aumentoBruto))} não muda o salário líquido.`
+            : `O novo salário é menor: o líquido cai ${reais(Math.abs(comparacao.aumentoLiquido))} por mês, de uma redução bruta de ${reais(Math.abs(comparacao.aumentoBruto))}.`
     : "";
 
   const rotuloDoValor =
@@ -232,15 +245,15 @@ export function ComparadorDeSalario({ nivelDoTitulo = 3 }: { nivelDoTitulo?: 2 |
                   {[
                     ["Salário bruto", comparacao.atual.bruto, comparacao.novo.bruto],
                     ["INSS", comparacao.atual.inss.total, comparacao.novo.inss.total],
-                    ["Imposto de renda", comparacao.atual.irrfRetido, comparacao.novo.irrfRetido],
+                    ["Imposto de renda", comparacao.atual, comparacao.novo],
                     ["Salário líquido", comparacao.atual.liquido, comparacao.novo.liquido],
                   ].map(([nome, a, n]) => (
                     <tr key={nome as string}>
                       <th scope="row" className="sticky left-0 bg-white px-4 py-3 text-left font-normal text-muted">
-                        {nome}
+                        {nome as string}
                       </th>
-                      <td className="whitespace-nowrap px-2 py-3 text-right">{reais(a as number)}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right">{reais(n as number)}</td>
+                      <td className="whitespace-nowrap px-2 py-3 text-right">{celula(a)}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right">{celula(n)}</td>
                     </tr>
                   ))}
                 </tbody>
