@@ -49,6 +49,11 @@ Revalidação de 21/10/2026 (22/10 UTC), downloads em
 
 ## Pendente
 
+
+- **Auditoria de 31/12/2026 (especialista tributário + QA), aplicado:** "0.001" virava R$ 1,00 (o ponto era lido como milhar) e agora dá erro, em `src/lib/dinheiro.ts`, com teste em `tests/dinheiro.test.mjs` (vale para todas as calculadoras); "," ou "." sozinho na cotação fica neutro, como no valor; "US$" e o número não quebram mais de linha (espaço que não quebra); data da conferência da tabela 19/12 → 31/12/2026 nas duas páginas e "revisadas em" 21/10 → 31/12/2026 no rodapé (Receita, "Novas Regras" e "Tributação", e Portaria MF 1.342/2026, abertas hoje; nenhuma portaria nova no DOU de 01/11 a 31/12); o artigo dizia que a MP 1.357 "reduziu essa alíquota a zero": quem zerou foi a Portaria MF 1.342, do mesmo dia. Contas: 14 casos à mão e 256 mil combinações do QA contra uma referência própria batem centavo a centavo.
+- **Auditoria de 31/12/2026, sem fonte que decida (para o Renato):** a calculadora oficial da Receita (calculadora_compras.js) não arredonda no meio da conta, só na tela; a nossa arredonda cada etapa, e a diferença chega a R$ 0,01 quando o desconto em reais cai em meio centavo (cotação com 5 na 4ª casa) ou na borda de US$ 50 (ex.: R$ 17.629,50 a 5,8765, total R$ 34.606,05 aqui e R$ 34.606,06 na Receita). Não há norma sobre o arredondamento da DIR. CBS e IBS sobre remessas a partir de 01/01/2027 (LC 214/2025, arts. 94 a 97; Ato Conjunto RFB/CGIBS 12/2026): nenhuma página da Receita sobre remessas fala disso nem dá alíquota para 2027; conferir em janeiro.
+- **Auditoria de 31/12/2026, para a próxima:** leitor de tela anuncia o resultado a cada tecla (padrão do site); valor 0 ou cotação 0 sem mensagem enquanto o outro campo está vazio; "3,000.00" recebe "use até 2 casas depois da vírgula"; cotação "5,43210", "005,40" e "US$ 5,40" com mensagens incoerentes; opção do Remessa Conforme cortada na caixa a 320 e 640 px; tabelas do texto sem aviso de arrastar no celular (CSS do site todo); "Compra de US$ 0,00" com R$ 0,01.
+
 - **Auditoria de 19/12/2026, sem fonte que decida:** valores entre US$ 50,00 e US$ 50,01
   (ex.: R$ 271,61 a 5,4321 = US$ 50,0009) pagam R$ 0,01 de II na calculadora; se o sistema
   da Receita arredonda o valor em dólar antes, seria zero. Nenhuma página oficial diz. A

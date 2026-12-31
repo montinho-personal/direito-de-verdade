@@ -9,7 +9,7 @@ import { dividirArredondando } from "./tributos/calculo.ts";
 
 export const IMPORTACAO_2026 = {
   vigenteDesde: "2026-05-12",
-  revisadoEm: "2026-10-21",
+  revisadoEm: "2026-12-31", // tabela reconferida na Receita e no DOU na auditoria de 31/12/2026
   limiteEmDolares: 3000,
   // Sites certificados no Programa Remessa Conforme
   remessaConforme: { ateDolares: 50, aliquotaAtePorMil: 0, aliquotaAcimaPorMil: 600, descontoEmDolares: 30 },

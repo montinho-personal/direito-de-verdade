@@ -90,26 +90,28 @@ test("séries do BC: sem buracos, a partir de mar/2011, pontos conferidos na API
     assert.equal(s.valores.length, meses, codigo);
     for (const v of s.valores) assert.ok(Number.isInteger(v) && v > 0 && v < 100_00, `${codigo} ${v}`);
   }
-  // api.bcb.gov.br em 07/12/2026: 25471 out/2026 = 1,97; 25464 mar/2011 = 4,72 e out/2026 = 6,54;
-  // revisões do BC: 25463 jun e jul/2026 = 7,57 e 7,48; 25466 ago/2026 = 3,78
-  assert.equal(SERIES_BCB[25471].valores.at(-1), 197);
+  // api.bcb.gov.br em 31/12/2026: 25471 ago a nov/2026 = 1,96, 1,94, 1,97 e 2,03 (ago e set
+  // revisados pelo BC); 25464 mar/2011 = 4,72 e nov/2026 = 6,79; 25463 jun a ago/2026 = 7,57,
+  // 7,48 e 7,43 e out/2026 revisado para 7,44; 25466 ago/2026 = 3,78
+  assert.deepEqual(SERIES_BCB[25471].valores.slice(-4), [196, 194, 197, 203]);
   assert.equal(SERIES_BCB[25464].valores[0], 472);
-  assert.equal(SERIES_BCB[25464].valores.at(-1), 654);
-  assert.deepEqual(SERIES_BCB[25463].valores.slice(-5, -2), [757, 748, 743]);
-  assert.equal(SERIES_BCB[25466].valores.at(-3), 378);
-  assert.equal(SERIES_BCB[25477].valores.at(-1), 1519);
+  assert.equal(SERIES_BCB[25464].valores.at(-1), 679);
+  assert.deepEqual(SERIES_BCB[25463].valores.slice(-6, -3), [757, 748, 743]);
+  assert.equal(SERIES_BCB[25463].valores.at(-2), 744);
+  assert.equal(SERIES_BCB[25466].valores.at(-4), 378);
+  assert.equal(SERIES_BCB[25477].valores.at(-1), 1531);
 });
 
 test("referência: mesma modalidade e mês; sem série, antes de 2011 ou longe demais, não compara", () => {
   const r = referencia("veiculo", undefined, { ano: 2026, mes: 8 });
   assert.equal(r.ok, true);
-  assert.deepEqual([r.serie, r.taxaMensal, r.defasada], [25471, 0.0197, false]);
+  assert.deepEqual([r.serie, r.taxaMensal, r.defasada], [25471, 0.0196, false]);
   const marco = referencia("pessoal", undefined, { ano: 2011, mes: 3 });
   assert.equal(marco.taxaMensal, 0.0472);
   // Mês ainda sem média: usa a última, com aviso, até 3 meses
   const out = referencia("veiculo", undefined, { ano: 2026, mes: 12 });
-  assert.deepEqual([out.ok, out.defasada, out.mes.mes], [true, true, 10]);
-  assert.equal(referencia("veiculo", undefined, { ano: 2027, mes: 2 }).motivo, "ainda-nao-divulgada");
+  assert.deepEqual([out.ok, out.defasada, out.mes.mes], [true, true, 11]);
+  assert.equal(referencia("veiculo", undefined, { ano: 2027, mes: 3 }).motivo, "ainda-nao-divulgada");
   assert.equal(referencia("veiculo", undefined, { ano: 2011, mes: 2 }).motivo, "antes-da-serie");
   assert.equal(referencia("outro", undefined, { ano: 2025, mes: 1 }).motivo, "sem-serie");
   assert.equal(referencia("imobiliario", "nao-sei", { ano: 2025, mes: 1 }).motivo, "sem-serie");
@@ -146,10 +148,10 @@ test("modo básico: valor, parcelas, parcela e data dão a taxa, a comparação 
   assert.equal(r.taxa.origem, "calculada-recebido");
   perto(r.taxa.mensal, 0.025, 1e-5);
   assert.equal(r.referencia.serie, 25471);
-  perto(r.comparacao.diferencaPp, 0.53, 1e-3);
+  perto(r.comparacao.diferencaPp, 0.54, 1e-3);
   assert.equal(r.sinais[0].id, "acima-da-media");
   assert.equal(r.cenarioA.total, parcela * 48);
-  assert.equal(r.cenarioB.parcela, prestacaoPrice(5_000_000, 0.0197, 48));
+  assert.equal(r.cenarioB.parcela, prestacaoPrice(5_000_000, 0.0196, 48));
   assert.equal(r.cenarioB.diferencaTotal, r.cenarioA.total - r.cenarioB.total);
   assert.ok(r.cenarioB.diferencaMensal > 0);
   assert.ok(r.memoria.some((l) => l.includes("comparação matemática, não um valor devido")));

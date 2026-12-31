@@ -4,7 +4,7 @@ tituloSeo: "Taxa das blusinhas acabou? Imposto da Shein 2026 e cálculo"
 descricao: "Taxa das blusinhas: desde 12/05/2026, compra de até US$ 50 na Shein não paga imposto federal, só ICMS. Acima disso, 60% menos US$ 30. Calcule a sua."
 categoria: consumidor
 publicadoEm: 2026-10-20
-atualizadoEm: 2026-12-19
+atualizadoEm: 2026-12-31
 faq:
   - pergunta: "A Shein avisa quando o produto é taxado?"
     resposta: "Sim. Sites do Remessa Conforme, como a Shein, mostram e cobram os impostos no fechamento da compra. Se um site do programa não cobrar nada de imposto, a Receita recomenda recusar a compra: o pacote pode ser cobrado na chegada, sem o benefício."
@@ -50,7 +50,7 @@ Sim, a "taxa das blusinhas" acabou: desde **12 de maio de 2026**, compras de **a
 
 ## A taxa das blusinhas acabou?
 
-Acabou a parte federal. A "taxa das blusinhas" era o imposto de importação de **20%** sobre compras de até US$ 50. Em 12 de maio de 2026, o governo publicou a Medida Provisória 1.357 e reduziu essa alíquota a **zero** para sites do Remessa Conforme ([Agência Câmara](https://www.camara.leg.br/noticias/1271806-publicada-a-medida-provisoria-que-permite-eliminar-a-taxa-das-blusinhas)). O Congresso aprovou a MP em 3 de setembro, e ela foi sancionada em 10 de setembro como a **Lei nº 15.502/2026** ([Agência Senado](https://www12.senado.leg.br/noticias/materias/2026/09/11/sancionada-lei-que-autoriza-zerar-taxa-das-blusinhas-ate-us-50)).
+Acabou a parte federal. A "taxa das blusinhas" era o imposto de importação de **20%** sobre compras de até US$ 50. Em 12 de maio de 2026, o governo publicou a Medida Provisória 1.357 e, no mesmo dia, a [Portaria MF nº 1.342](https://www.in.gov.br/web/dou/-/portaria-mf-n-1.342-de-12-de-maio-de-2026-705052210) reduziu essa alíquota a **zero** para sites do Remessa Conforme ([Agência Câmara](https://www.camara.leg.br/noticias/1271806-publicada-a-medida-provisoria-que-permite-eliminar-a-taxa-das-blusinhas)). O Congresso aprovou a MP em 3 de setembro, e ela foi sancionada em 10 de setembro como a **Lei nº 15.502/2026** ([Agência Senado](https://www12.senado.leg.br/noticias/materias/2026/09/11/sancionada-lei-que-autoriza-zerar-taxa-das-blusinhas-ate-us-50)).
 
 O que **não** acabou:
 
@@ -64,7 +64,7 @@ A taxa foi criada pela **Lei nº 14.902/2024**, a mesma lei que criou o Programa
 
 ### A taxa das blusinhas está em vigor? Vai voltar em 2027?
 
-Não está em vigor: vale a alíquota zero, para compras registradas desde 12 de maio de 2026 ([Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/regras-futuras)). A lei **autoriza** o Ministério da Fazenda a reduzir o imposto a zero até US$ 50 e a 30% até US$ 3 mil; o zero em si é fixado pelo ministério, que pode mudar a alíquota. A lei manda a Fazenda avaliar os efeitos da medida a cada seis meses, no máximo. Em 19 de dezembro de 2026, a tabela da Receita continuava com a alíquota zero até US$ 50.
+Não está em vigor: vale a alíquota zero, para compras registradas desde 12 de maio de 2026 ([Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/regras-futuras)). A lei **autoriza** o Ministério da Fazenda a reduzir o imposto a zero até US$ 50 e a 30% até US$ 3 mil; o zero em si é fixado pelo ministério, que pode mudar a alíquota. A lei manda a Fazenda avaliar os efeitos da medida a cada seis meses, no máximo. Em 31 de dezembro de 2026, a tabela da Receita continuava com a alíquota zero até US$ 50.
 
 ## Quanto é a taxa da Shein em 2026?
 

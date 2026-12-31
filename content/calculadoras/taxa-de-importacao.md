@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de Taxa de Importação 2026: Shein e ICMS"
 descricao: "Calculadora de taxa de importação 2026: até US$ 50 na Shein, só ICMS; acima, 60% menos US$ 30. Faça a conta com o ICMS do seu estado e o dólar do dia."
 categoria: consumidor
 publicadoEm: 2026-10-21
-atualizadoEm: 2026-12-19
+atualizadoEm: 2026-12-31
 faq:
   - pergunta: "A calculadora serve para AliExpress, Temu, Shopee e Mercado Livre?"
     resposta: "Serve. As regras são as mesmas para todos os sites do Remessa Conforme, nas compras enviadas do exterior. Produtos de vendedores no Brasil não pagam imposto de importação. Se o site não está no programa, escolha \"Não, ou não sei\": são 60% sem desconto."
@@ -144,14 +144,14 @@ A conta é a mesma. A [calculadora da Receita](https://www.gov.br/receitafederal
 
 ## O imposto da Shein vai acabar?
 
-Não há data para acabar. A [Lei nº 15.502/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15502.htm) **autoriza** o ministro da Fazenda a mudar as alíquotas, até o mínimo de zero até US$ 50 e de **30%** até US$ 3 mil. Os 30% são um piso que o governo pode adotar, **não** a alíquota de hoje. A que vale é a da [Portaria MF nº 1.342/2026](https://www.in.gov.br/web/dou/-/portaria-mf-n-1.342-de-12-de-maio-de-2026-705052210): 60% com desconto de US$ 30 acima de US$ 50. Em 19 de dezembro de 2026, a tabela da Receita continuava a mesma.
+Não há data para acabar. A [Lei nº 15.502/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15502.htm) **autoriza** o ministro da Fazenda a mudar as alíquotas, até o mínimo de zero até US$ 50 e de **30%** até US$ 3 mil. Os 30% são um piso que o governo pode adotar, **não** a alíquota de hoje. A que vale é a da [Portaria MF nº 1.342/2026](https://www.in.gov.br/web/dou/-/portaria-mf-n-1.342-de-12-de-maio-de-2026-705052210): 60% com desconto de US$ 30 acima de US$ 50. Em 31 de dezembro de 2026, a tabela da Receita continuava a mesma.
 
 A lei manda a Fazenda publicar uma avaliação dos efeitos da tributação das remessas: a primeira em três meses, e as seguintes a cada seis meses, no máximo. Como a taxa das blusinhas foi zerada e o que mudou em 2026 está em [a taxa das blusinhas acabou?](/artigos/taxa-compras-internacionais).
 
 ## Como esta calculadora funciona
 
 - **Quem:** compras de **pessoa física**, pelos Correios ou por transportadora, de até **US$ 3 mil**. Acima disso, a importação sai do regime simplificado e tem outras regras.
-- **Regras:** as da Receita Federal para compras registradas desde 12/05/2026, revisadas em 21/10/2026.
+- **Regras:** as da Receita Federal para compras registradas desde 12/05/2026, revisadas em 31/12/2026.
 - **Conta:** em centavos, arredondada a cada etapa, como nos exemplos da Receita. Ela é testada contra todos os exemplos publicados na página "Novas Regras" e em "Quanto vou pagar de impostos?".
 - **Fica de fora:** o IOF do cartão e o câmbio do banco, quando a cobrança vem em dólar; o serviço de despacho dos Correios ou da transportadora; e regras próprias de medicamentos, livros e bagagem.
 

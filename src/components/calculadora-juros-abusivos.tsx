@@ -24,9 +24,15 @@ const botaoPrincipal =
 const nomeDoMes = (m: { ano: number; mes: number }) =>
   `${["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][m.mes - 1]} de ${m.ano}`;
 
-// Máscara de moeda: os dígitos entram pela direita (1 → 0,01)
+// Máscara de moeda: os dígitos entram pela direita (1 → 0,01). Sinal de menos, dois números
+// separados ("3200 250") ou mais de 9 dígitos não passam pela máscara: o texto fica como está
+// e o cálculo mostra o erro (antes, "10.000.000,00" virava R$ 1.000.000,00 e "-500" virava
+// 5,00; auditoria de 31/12/2026)
+const MAXIMO_EM_REAIS = 999_999_999; // R$ 9.999.999,99, em centavos
 function mascararReais(texto: string) {
-  const digitos = texto.replace(/\D/g, "").replace(/^0+/, "").slice(0, 9);
+  const todos = texto.replace(/\D/g, "").replace(/^0+/, "");
+  if (/[-−]/.test(texto) || /\d\s+\d/.test(texto.trim()) || todos.length > 9) return texto.trim();
+  const digitos = todos;
   if (!digitos) return "";
   const cheio = digitos.padStart(3, "0");
   return `${cheio.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${cheio.slice(-2)}`;
@@ -37,9 +43,14 @@ const centavos = (texto: string) => {
   return l.tipo === "valido" ? l.centavos : 0;
 };
 
-// "2,5" ou "2,5%" → 0,025; vazio → null; inválido → NaN
+// "2,5" ou "2,5%" → 0,025; vazio → null; inválido → NaN. "1.000" (ponto de milhar) era lido
+// como 1%; agora o ponto com 3 casas e sem vírgula é recusado, e ",5" e "5," são aceitos
+// (auditoria de 31/12/2026)
 function lerPercentual(texto: string): number | null {
-  const limpo = texto.replace(/%|\s/g, "").replace(",", ".");
+  const semEspaco = texto.replace(/%|\s/g, "");
+  if (!semEspaco.replace(/[.,]/g, "")) return semEspaco ? Number.NaN : null;
+  if (!semEspaco.includes(",") && /\.\d{3}$/.test(semEspaco)) return Number.NaN;
+  const limpo = semEspaco.replace(",", ".").replace(/\.$/, "").replace(/^\./, "0.");
   if (!limpo) return null;
   if (!/^\d+(\.\d{1,4})?$/.test(limpo)) return Number.NaN;
   return Number(limpo) / 100;
@@ -171,6 +182,20 @@ export function CalculadoraJurosAbusivos({ nivelDoTitulo = 3 }: { nivelDoTitulo?
     )
       .filter(([, v]) => v !== null && Number.isNaN(v))
       .map(([campo]) => ({ campo, mensagem: "Use só números, com vírgula: 2,5 para 2,5%." }));
+    const emReais: [CampoDeJuros, string, boolean][] = [
+      ["valorRecebido", d.recebido, !rotativo],
+      ["parcela", d.parcela, !rotativo],
+      ["valorFinanciado", d.financiado, avancado && !rotativo],
+      ["encargosAParte", d.encargos, avancado && !rotativo],
+      ["saldo", d.saldo, rotativo],
+    ];
+    for (const [campo, texto, usado] of emReais) {
+      if (!usado || !texto.trim()) continue;
+      const l = lerReais(texto);
+      if (l.tipo === "invalido") invalidos.push({ campo, mensagem: l.mensagem });
+      else if (l.tipo === "valido" && l.centavos > MAXIMO_EM_REAIS)
+        invalidos.push({ campo, mensagem: "Use valores até R$ 9.999.999,99." });
+    }
     const r = invalidos.length ? null : analisarJuros(e);
     const todos = invalidos.length ? invalidos : r && !r.ok ? r.erros : [];
     if (todos.length) {
@@ -239,6 +264,11 @@ export function CalculadoraJurosAbusivos({ nivelDoTitulo = 3 }: { nivelDoTitulo?
                       onChange={() => {
                         registrar("juros_simulador_iniciado");
                         registrar("juros_modalidade_selecionada", { modalidade: m }, true);
+                        // Taxa do rotativo ou do cheque especial não segue para um crédito parcelado (nem
+                        // o contrário): o campo é o mesmo, e a taxa velha ficava escondida em "Mais
+                        // detalhes" e trocava o resultado (auditoria de 31/12/2026)
+                        if (modalidade && EH_ROTATIVO[m] !== EH_ROTATIVO[modalidade])
+                          setD((atual) => ({ ...atual, taxaMensal: "", taxaAnual: "", cet: "" }));
                         setModalidade(m);
                         setSubtipo("");
                         setAviso("");

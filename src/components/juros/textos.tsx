@@ -80,9 +80,10 @@ export function textoDoSinal(s: Sinal): ReactNode {
       return (
         <>
           A taxa informada passa de 8% ao mês, o limite dos juros do cheque especial para pessoas físicas e MEI desde
-          06/01/2020 (<Fora href={FONTES.chequeEspecial.url}>Resolução CMN 4.765/2019</Fora>, artigo 3º).
+          06/01/2020 (<Fora href={FONTES.chequeEspecial.url}>Resolução CMN 4.765/2019</Fora>, artigos 3º e 6º).
+          {/* A data informada é a da cobrança: antes de 06/01/2020 o limite ainda não existia (auditoria de 31/12/2026) */}
           {s.contaAnterior
-            ? " O limite vale para os juros cobrados desde essa data também nas contas abertas antes dela (artigo 6º). Se essa taxa foi cobrada a partir de 06/01/2020, confira no extrato e peça explicação ao banco."
+            ? " Na data informada, anterior a 06/01/2020, esse limite ainda não existia; desde então, ele vale para os juros de todas as contas, mesmo as abertas antes."
             : " Confira no extrato se a taxa é essa mesmo e, se for, peça explicação ao banco."}
         </>
       );

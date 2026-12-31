@@ -1,10 +1,10 @@
 ---
 titulo: "Calculadora de Juros Abusivos 2026: descubra se você está pagando juros acima da média"
 tituloSeo: "Calculadora de juros abusivos grátis: compare com o BC"
-descricao: "Calculadora de juros abusivos grátis: compare a taxa do empréstimo, consignado ou financiamento com a média do Banco Central (outubro/2026) e veja a diferença."
+descricao: "Calculadora de juros abusivos grátis: compare a taxa do empréstimo, consignado ou financiamento com a média do Banco Central (novembro/2026) e veja a diferença."
 categoria: consumidor
 publicadoEm: 2026-10-27
-atualizadoEm: 2026-12-25
+atualizadoEm: 2026-12-31
 faq:
   - pergunta: "Juros acima da média do Banco Central são ilegais?"
     resposta: "Não automaticamente. Para o STJ, o simples fato de a taxa ser maior que a média de mercado não configura abusividade. A revisão é admitida em situações excepcionais, quando o abuso fica demonstrado no caso concreto. A média é um referencial importante, mas não um limite."
@@ -63,43 +63,43 @@ Alguns créditos têm limite próprio:
 
 ## Qual taxa de juros é considerada abusiva? (2%, 10% ou 15% ao mês)
 
-**Não há um percentual que valha para todo contrato.** O STJ não fixou um limite nem um múltiplo da média: a mesma taxa pode estar perto da média em um tipo de crédito e muito acima dela em outro. O que conta é a comparação com a média da **mesma modalidade**, no **mesmo mês**, e as condições do caso. Com as médias do Banco Central de outubro de 2026:
+**Não há um percentual que valha para todo contrato.** O STJ não fixou um limite nem um múltiplo da média: a mesma taxa pode estar perto da média em um tipo de crédito e muito acima dela em outro. O que conta é a comparação com a média da **mesma modalidade**, no **mesmo mês**, e as condições do caso. Com as médias do Banco Central de novembro de 2026:
 
-- **2% ao mês:** fica perto da média do financiamento de veículos (1,97%) e abaixo da do crédito pessoal (6,54%), mas acima da média do consignado do INSS (1,76%), que ainda tem teto próprio.
-- **10% ao mês:** é cerca de 1,5 vez a média do crédito pessoal e passa do limite de 8% ao mês do cheque especial; no cartão parcelado, a média foi de 9,42%.
-- **15% ao mês:** é próxima da média do rotativo do cartão (15,19%), que tem o teto de 100% do valor da dívida, e é mais que o dobro da média do crédito pessoal.
+- **2% ao mês:** fica perto da média do financiamento de veículos (2,03%) e abaixo da do crédito pessoal (6,79%), mas acima da média do consignado do INSS (1,80%), que ainda tem teto próprio.
+- **10% ao mês:** é cerca de 1,5 vez a média do crédito pessoal e passa do limite de 8% ao mês do cheque especial; no cartão parcelado, a média foi de 9,28%.
+- **15% ao mês:** é próxima da média do rotativo do cartão (15,31%), que tem o teto de 100% do valor da dívida, e é mais que o dobro da média do crédito pessoal.
 
 Ficar acima da média, mesmo muito acima, é um **sinal para olhar o contrato**, não a prova de que os juros são ilegais. Os limites de cheque especial, cartão e consignado do INSS estão na seção acima.
 
 ## Qual a taxa média de juros do Banco Central hoje?
 
-Médias de **outubro de 2026**, as mais recentes usadas pela calculadora (séries do SGS do Banco Central, atualizadas aqui em 07/12/2026). A taxa anual é a efetiva, com juros compostos.
+Médias de **novembro de 2026**, as mais recentes usadas pela calculadora (séries do SGS do Banco Central, atualizadas aqui em 31/12/2026). A taxa anual é a efetiva, com juros compostos.
 
 | Tipo de crédito (pessoa física) | Média ao mês | Equivale ao ano |
 |---|---|---|
-| Financiamento de veículos | 1,97% | 26,38% |
-| Financiamento imobiliário, taxas de mercado | 1,10% | 14,03% |
-| Financiamento imobiliário, taxas reguladas | 0,82% | 10,30% |
-| Crédito pessoal não consignado | 6,54% | 113,87% |
-| Consignado do INSS (aposentados e pensionistas) | 1,76% | 23,29% |
-| Consignado de servidores públicos | 1,77% | 23,43% |
-| Consignado do setor privado (CLT) | 3,72% | 55,01% |
-| Cartão de crédito parcelado | 9,42% | 194,55% |
-| Cartão de crédito rotativo | 15,19% | 445,73% |
-| Cheque especial | 7,42% | 136,06% |
+| Financiamento de veículos | 2,03% | 27,27% |
+| Financiamento imobiliário, taxas de mercado | 1,13% | 14,44% |
+| Financiamento imobiliário, taxas reguladas | 0,83% | 10,43% |
+| Crédito pessoal não consignado | 6,79% | 119,97% |
+| Consignado do INSS (aposentados e pensionistas) | 1,80% | 23,87% |
+| Consignado de servidores públicos | 1,78% | 23,58% |
+| Consignado do setor privado (CLT) | 3,71% | 54,83% |
+| Cartão de crédito parcelado | 9,28% | 190,06% |
+| Cartão de crédito rotativo | 15,31% | 452,59% |
+| Cheque especial | 7,52% | 138,71% |
 
 O financiamento imobiliário costuma ter indexador (TR, IPCA ou poupança) somado à taxa, que a tabela não mostra. As médias de outros meses, desde 2011, estão no [portal de dados abertos do Banco Central](https://dadosabertos.bcb.gov.br/dataset/25471-taxa-media-mensal-de-juros-das-operacoes-de-credito-com-recursos-livres---pessoas-fisicas---a), e a calculadora escolhe sozinha a do mês da sua contratação.
 
 ## Quanto fica 30 mil financiado em 48 vezes?
 
-Depende da taxa. **Exemplo de conta**, pela tabela Price, sem IOF, tarifas nem seguros: R$ 30.000 em 48 parcelas à média do financiamento de veículos de outubro de 2026 (1,97% ao mês) dão parcelas de cerca de **R$ 972,09**, total de R$ 46.660,32 (48 × R$ 972,09), ou seja, R$ 16.660,32 de juros. Se a sua parcela for bem maior que essa para o mesmo valor e prazo, a taxa do contrato está acima da média ou há custos embutidos: a calculadora mostra qual dos dois.
+Depende da taxa. **Exemplo de conta**, pela tabela Price, sem IOF, tarifas nem seguros: R$ 30.000 em 48 parcelas à média do financiamento de veículos de novembro de 2026 (2,03% ao mês) dão parcelas de cerca de **R$ 984,04**, total de R$ 47.233,92 (48 × R$ 984,04), ou seja, R$ 17.233,92 de juros. Se a sua parcela for bem maior que essa para o mesmo valor e prazo, a taxa do contrato está acima da média ou há custos embutidos: a calculadora mostra qual dos dois.
 
 ## Quanto vou pagar de juros em um empréstimo de R$ 20 mil?
 
-Depende do tipo de crédito, mais do que do valor. **Exemplo de conta**, pela tabela Price, em 24 parcelas e às médias de outubro de 2026:
+Depende do tipo de crédito, mais do que do valor. **Exemplo de conta**, pela tabela Price, em 24 parcelas e às médias de novembro de 2026:
 
-- **Crédito pessoal não consignado** (6,54% ao mês): parcela de cerca de R$ 1.673,97 e **R$ 20.175,28 de juros**, mais que o valor emprestado.
-- **Consignado do INSS** (1,76% ao mês): parcela de cerca de R$ 1.028,89 e **R$ 4.693,36 de juros**.
+- **Crédito pessoal não consignado** (6,79% ao mês): parcela de cerca de R$ 1.711,76 e **R$ 21.082,24 de juros**, mais que o valor emprestado.
+- **Consignado do INSS** (1,80% ao mês): parcela de cerca de R$ 1.033,62 e **R$ 4.806,88 de juros**.
 
 Os valores reais mudam com o IOF, as tarifas, os seguros e a data da primeira parcela.
 
@@ -110,7 +110,7 @@ Os valores reais mudam com o IOF, as tarifas, os seguros e a data da primeira pa
 3. **A calculadora descobre a taxa**, se você não souber, a partir das parcelas: é a taxa que faz as parcelas, trazidas a valor presente, igualarem o valor do empréstimo.
 4. **Compara com a média** do Banco Central do mês da contratação e mostra dois cenários: o contrato (A) e o mesmo valor e prazo à taxa média (B).
 
-**Exemplo:** financiamento de veículo de R$ 50.000 em 48 parcelas de R$ 1.800,30, contratado em agosto de 2026. A taxa do contrato é de **2,50% ao mês** (34,49% ao ano). A média do Banco Central para aquisição de veículos naquele mês foi de **1,97% ao mês** (26,38% ao ano): diferença de 0,53 ponto percentual, ou 27% acima da média. À taxa média, a parcela seria de R$ 1.620,16 e o total, de R$ 77.767,68, contra R$ 86.414,40 do contrato. Essa diferença de R$ 8.646,72 é uma **comparação matemática**, não um valor que o banco deva devolver.
+**Exemplo:** financiamento de veículo de R$ 50.000 em 48 parcelas de R$ 1.800,30, contratado em agosto de 2026. A taxa do contrato é de **2,50% ao mês** (34,49% ao ano). A média do Banco Central para aquisição de veículos naquele mês foi de **1,96% ao mês** (26,23% ao ano, valor revisado pelo BC): diferença de 0,54 ponto percentual, ou 28% acima da média. À taxa média, a parcela seria de R$ 1.616,85 e o total, de R$ 77.608,80, contra R$ 86.414,40 do contrato. Essa diferença de R$ 8.805,60 é uma **comparação matemática**, não um valor que o banco deva devolver.
 
 ### Como esta calculadora funciona (fórmulas)
 

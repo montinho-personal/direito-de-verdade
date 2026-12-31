@@ -23,3 +23,14 @@ test("r$ minúsculo é aceito como R$", () => {
     assert.deepEqual(lerReais(texto), { tipo: "valido", centavos }, JSON.stringify(texto));
   }
 });
+
+// Auditoria de 31/12/2026: "0.001" virava R$ 1,00 (o ponto era lido como milhar). Milhar com
+// ponto não começa com zero.
+test("0.001 e 0.500 não viram milhar", () => {
+  for (const texto of ["0.001", "0.500", "00.100"]) {
+    assert.equal(lerReais(texto).tipo, "invalido", JSON.stringify(texto));
+  }
+  for (const [texto, centavos] of [["1.000", 100000], ["10.500", 1050000], ["0.5", 50], ["0,50", 50]]) {
+    assert.deepEqual(lerReais(texto), { tipo: "valido", centavos }, JSON.stringify(texto));
+  }
+});

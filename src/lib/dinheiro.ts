@@ -26,6 +26,10 @@ export function lerReais(texto: string): LeituraDeValor {
   if (!/^[\d.,]+$/.test(limpo)) {
     return { tipo: "invalido", mensagem: "Use só números, com vírgula para os centavos." };
   }
+  // "0.001" não é milhar: virava R$ 1,00 (auditoria de 31/12/2026)
+  if (!limpo.includes(",") && /^0+\.\d{3}(\.|$)/.test(limpo)) {
+    return { tipo: "invalido", mensagem: "Confira o valor: use vírgula para os centavos (ex.: 0,50)." };
+  }
   const normalizado = limpo.includes(",")
     ? limpo.replace(/\./g, "").replace(",", ".")
     : limpo.replace(/\.(?=\d{3}(\.|$))/g, "");

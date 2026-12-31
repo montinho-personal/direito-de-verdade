@@ -42,7 +42,8 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
   const [icms, setIcms] = useState("1700");
 
   const leitura = lerReais(valor);
-  const lida = cotacao.trim() ? lerCotacao(cotacao) : null;
+  // "," ou "." sozinho conta como vazio, como no campo do valor (auditoria de 31/12/2026)
+  const lida = cotacao.replace(/[\s.,]/g, "") ? lerCotacao(cotacao) : null;
   const cot = typeof lida === "number" ? lida : null;
   const errosDeLeitura: Record<string, string> = {};
   if (/US\$/i.test(valor)) errosDeLeitura.valor = "Digite o valor em reais (R$), como aparece no fechamento da compra.";
@@ -92,7 +93,7 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
           valor={cotacao}
           aoMudar={setCotacao}
           erro={erro("cotacao")}
-          dica="A do dia. Ela define se a compra passa de US$ 50."
+          dica="A do dia. Ela define se a compra passa de US$ 50."
         />
         <Escolha
           id={`${id}-programa`}
@@ -136,7 +137,7 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
 
       <p className="mt-4 text-xs leading-5 text-muted">
         Estimativa com as regras da Receita Federal em vigor desde 12/05/2026, revisadas em
-        21/10/2026, para compras de pessoa física até US$ 3 mil. O valor final depende da
+        31/12/2026, para compras de pessoa física até US$ 3 mil. O valor final depende da
         cotação usada na declaração e da alíquota de ICMS do seu estado.
       </p>
     </section>
@@ -145,14 +146,14 @@ export function CalculadoraCompraInternacional({ nivelDoTitulo = 3 }: { nivelDoT
 
 function Resultado({ r, endereco, icms }: { r: ResultadoDaImportacao; endereco: string; icms: number }) {
   const aliquota = `${icms / 100}%`;
-  // Logo acima de US$ 50, o valor arredondado aparece como "US$ 50,00": diz que passou
+  // Logo acima de US$ 50, o valor arredondado aparece como "US$ 50,00": diz que passou
   const compra =
     r.faixa === "acima-de-50" && r.valorEmCentavosDeDolar <= 5000
       ? `pouco mais de ${dolares(5000)}`
       : dolares(r.valorEmCentavosDeDolar);
   const nomeDaFaixa = {
-    "ate-50": "até US$ 50 no Remessa Conforme: imposto federal zero",
-    "acima-de-50": "acima de US$ 50 no Remessa Conforme: 60% menos US$ 30",
+    "ate-50": "até US$ 50 no Remessa Conforme: imposto federal zero",
+    "acima-de-50": "acima de US$ 50 no Remessa Conforme: 60% menos US$ 30",
     "fora-do-programa": "site fora do Remessa Conforme: 60%, sem desconto",
   }[r.faixa];
   return (
@@ -168,7 +169,7 @@ function Resultado({ r, endereco, icms }: { r: ResultadoDaImportacao; endereco: 
         <dl className="divide-y divide-border border-t border-border text-sm sm:text-base">
           <Linha nome="Valor da compra" valor={reais(r.valor)} />
           <Linha
-            nome={`Imposto de importação (${r.aliquotaPorMil / 10}%${r.desconto ? " menos US$ 30" : ""})`}
+            nome={`Imposto de importação (${r.aliquotaPorMil / 10}%${r.desconto ? " menos US$ 30" : ""})`}
             valor={reais(r.impostoDeImportacao)}
           />
           <Linha nome="ICMS (estadual)" valor={reais(r.icms)} />
@@ -182,8 +183,8 @@ function Resultado({ r, endereco, icms }: { r: ResultadoDaImportacao; endereco: 
         </li>
         {r.faixa === "acima-de-50" && (
           <li>
-            Passou de US$ 50: se der para separar em compras menores de verdade, cada uma até
-            US$ 50 paga só o ICMS. A lei permite ao governo barrar a divisão artificial de
+            Passou de US$ 50: se der para separar em compras menores de verdade, cada uma até
+            US$ 50 paga só o ICMS. A lei permite ao governo barrar a divisão artificial de
             pedidos.
           </li>
         )}
@@ -214,7 +215,7 @@ function Resultado({ r, endereco, icms }: { r: ResultadoDaImportacao; endereco: 
           <li>
             <strong>Imposto de importação:</strong>{" "}
             {r.aliquotaPorMil === 0
-              ? "alíquota zero até US$ 50 em site do Remessa Conforme."
+              ? "alíquota zero até US$ 50 em site do Remessa Conforme."
               : r.desconto
                 ? `${r.aliquotaPorMil / 10}% de ${reais(r.valor)} = ${reais(r.impostoDeImportacaoBruto)} − ${reais(r.desconto)} (US$ ${P.remessaConforme.descontoEmDolares}) = ${reais(r.impostoDeImportacao)}.`
                 : `${r.aliquotaPorMil / 10}% de ${reais(r.valor)} = ${reais(r.impostoDeImportacao)}.`}
