@@ -901,7 +901,7 @@ texto oficial (Planalto e DOU).
 - Teto do INSS de 2027: só projeção (cerca de R$ 8.930); esperar a portaria de janeiro.
 - STJ Tema 1264 (dívida prescrita): no site do STJ, "Em Julgamento" em 16/12/2026. O texto de
   `/artigos/nome-sujo` continua certo; na próxima revisão dele, trocar "em outubro de 2026" por
-  "em dezembro de 2026".
+  "em dezembro de 2026". **Aplicado em 31/12/2026** (conferido no STJ hoje: ainda "Em Julgamento").
 - "Nova lei do aluguel" (Crusoé, O Antagonista e VEJA, sites bloqueados na rede da sessão): a Lei
   8.245 compilada no Planalto não tem alteração depois de 2012. Nada a revisar sem a lei
   identificada no Planalto.

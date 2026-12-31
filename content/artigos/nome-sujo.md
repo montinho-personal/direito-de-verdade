@@ -4,6 +4,7 @@ tituloSeo: "Quanto tempo o nome fica sujo? 5 anos e como limpar"
 descricao: "O nome fica sujo por no máximo 5 anos, contados do vencimento da dívida. Veja como limpar o nome, o prazo de 5 dias úteis depois de pagar e a dívida prescrita."
 categoria: consumidor
 publicadoEm: 2026-10-21
+atualizadoEm: 2026-12-31
 faq:
   - pergunta: "Paguei a dívida. Em quanto tempo meu nome sai do Serasa e do SPC?"
     resposta: "Em até 5 dias úteis, contados do pagamento integral. A obrigação de pedir a retirada é do credor, não sua (Súmula 548 do STJ). No protesto em cartório é diferente: quem pede o cancelamento é o devedor."
@@ -115,7 +116,7 @@ O prazo pode ser **interrompido uma vez**, por exemplo por uma ação na Justiç
 
 Para a 3ª Turma do STJ, **não**: depois da prescrição, não cabe cobrança **nem judicial nem extrajudicial**, por ligação ou mensagem ([REsp 2.088.100, 2023](https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2023/22112023-Reconhecimento-da-prescricao-impede-cobranca-judicial-e-extrajudicial-da-divida.aspx)). A mesma Turma decidiu, porém, que a dívida prescrita **pode continuar** numa plataforma de negociação como o Serasa Limpa Nome, porque estar ali não é cobrança nem afeta o score ([REsp 2.103.726, 2024](https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2024/30082024-Prescricao-da-divida-impede-cobranca--mas-nao-inclusao-do-devedor-em-plataforma-de-negociacao-de-debito.aspx)).
 
-Atenção: o assunto **ainda não está fechado**. O STJ vai decidir a questão para todo o país no [Tema 1264](https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1264&cod_tema_final=1264), que em outubro de 2026 estava em julgamento, com os processos sobre o tema suspensos.
+Atenção: o assunto **ainda não está fechado**. O STJ vai decidir a questão para todo o país no [Tema 1264](https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1264&cod_tema_final=1264), que em 31 de dezembro de 2026 continuava em julgamento, com os processos sobre o tema suspensos.
 
 ### Dívida prescrita pode aparecer no Serasa?
 
