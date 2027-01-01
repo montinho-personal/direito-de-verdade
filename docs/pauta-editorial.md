@@ -410,7 +410,7 @@ geral); "tem como uma multa ser anulada?" (multa de trânsito, já coberta pelo 
 - As 4 regras de transição da aposentadoria comum → já estão em `/artigos/aposentadoria-2026-regras`
   (link para a aposentadoria especial anotado no doc dela). **Aplicado em 08/12/2026.**
 - Data do acórdão da ADI 6.309 e lista de agentes por tempo → doc da aposentadoria especial (Pendente).
-- Cinema e consumação mínima como exemplos → doc da venda casada (próxima revisão).
+- Cinema e consumação mínima como exemplos → doc da venda casada (próxima revisão). **Aplicado em 01/01/2027.**
 - Academia e faculdade → doc da multa de fidelidade (próxima revisão, um link). **Aplicado em 24/12/2026.**
 - Lei do Paraná (multa de matrícula até 20%) → doc da multa de academia e faculdade (Pendente).
 - "Consumação mínima pode voltar" (projeto não identificado) → alerta de regra da rotina mensal.

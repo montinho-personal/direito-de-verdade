@@ -4,7 +4,7 @@ tituloSeo: "Venda casada: o que é, exemplos e o artigo 39 do CDC"
 descricao: "Venda casada é condicionar a compra de um produto a outro, e o artigo 39 do CDC proíbe. Veja exemplos, o seguro no empréstimo e o que fazer para reclamar."
 categoria: consumidor
 publicadoEm: 2026-11-16
-atualizadoEm: 2026-11-16
+atualizadoEm: 2027-01-01
 faq:
   - pergunta: "Recebi um produto que não pedi. Preciso pagar?"
     resposta: "Não. O produto entregue ou o serviço prestado sem pedido prévio do consumidor equivale a amostra grátis, sem obrigação de pagamento (CDC, artigo 39, III e parágrafo único)."
@@ -17,6 +17,8 @@ faq:
   - pergunta: "O que diz o artigo 20 do CDC?"
     resposta: "Que o fornecedor responde pelos defeitos do serviço, e o consumidor pode escolher entre refazer o serviço sem custo, receber o dinheiro de volta corrigido ou ter um abatimento proporcional no preço."
 fontes:
+  - nome: "STJ: é prática abusiva impor ao consumidor a exclusiva aquisição de alimentos vendidos em cinemas (REsp 1.331.948), 16/06/2016"
+    url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias-antigas/2016/2016-06-16_19-05_E-pratica-abusiva-impor-ao-consumidor-a-exclusiva-aquisicao-de-alimentos-vendidos-em-cinemas.aspx"
   - nome: "Código de Defesa do Consumidor, artigos 6º, 20, 35, 37, 39 e 56, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-normaatualizada-pl.html"
   - nome: "STJ: Tema repetitivo 972 (seguro em contratos bancários), tese firmada"
@@ -46,6 +48,7 @@ A lista do artigo 39 diz "dentre outras práticas abusivas": é um exemplo, não
 - **Seguro do financiamento da casa própria.** No Sistema Financeiro da Habitação, o seguro habitacional é obrigatório, mas o mutuário não pode ser obrigado a contratá-lo com o próprio banco ou com a seguradora que ele indicar ([Súmula 473 do STJ](https://processo.stj.jus.br/SCON/sumstj/doc.jsp?livre=%22473%22.num.&b=SUMU&p=false&l=10&i=1&operador=E&ordenacao=-%40NUM)).
 - **Título de capitalização, cartão, conta ou outro produto** exigido para liberar crédito ou serviço.
 - **Pacote obrigatório:** internet só com TV, celular só com garantia estendida, produto só com instalação da própria loja, quando não há como comprar separado.
+- **Cinema e consumação mínima.** Obrigar o cliente a comprar pipoca e bebida só na bombonière do cinema "dissimula uma venda casada", decidiu o STJ ([notícia do STJ](https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias-antigas/2016/2016-06-16_19-05_E-pratica-abusiva-impor-ao-consumidor-a-exclusiva-aquisicao-de-alimentos-vendidos-em-cinemas.aspx)), e exigir um gasto mínimo no bar também é prática abusiva: veja [o que o bar e o cinema podem cobrar](/artigos/consumacao-minima).
 
 O que define a venda casada é a **condição**: se você não aceitar o segundo item, não leva o primeiro. Um pacote com desconto, como "leve 2 e pague menos", não é condição quando o produto continua à venda sozinho, pelo preço normal.
 
