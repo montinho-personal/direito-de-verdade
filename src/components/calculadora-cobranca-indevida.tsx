@@ -82,6 +82,8 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
   const [faltando, setFaltando] = useState("");
   const [erros, setErros] = useState<ErroDaCobranca[]>([]);
   const [datasRecusadas, setDatasRecusadas] = useState<ReadonlySet<number>>(new Set());
+  // Data da devolução impossível: dizia "Informe a data." (auditoria de 01/01/2027)
+  const [devolucaoRecusada, setDevolucaoRecusada] = useState(false);
   const botaoDeOutraCobranca = useRef<HTMLButtonElement>(null);
   const proximaChave = useRef(1);
   const tituloDaEtapa = useRef<HTMLHeadingElement>(null);
@@ -158,9 +160,13 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
           ? [{ linha: i, campo: "data" as const, mensagem: "Data incompleta ou impossível. Confira dia, mês e ano." }]
           : [],
       );
+      const devolucaoImpossivel =
+        devolucaoRecusada && !dataDaDevolucao && centavos(devolvido) > 0
+          ? [{ linha: null, campo: "dataDaDevolucao" as const, mensagem: "Data incompleta ou impossível. Confira dia, mês e ano." }]
+          : [];
       // Um erro por campo: o da tela vem antes do motor (que lê valor inválido como zero)
       const vistos = new Set<string>();
-      const todos = [...datasImpossiveis, ...invalidos, ...devolvidoInvalido, ...(r.ok ? [] : r.erros)].filter((e) => {
+      const todos = [...datasImpossiveis, ...devolucaoImpossivel, ...invalidos, ...devolvidoInvalido, ...(r.ok ? [] : r.erros)].filter((e) => {
         const chave = `${e.linha}|${e.campo}`;
         if (vistos.has(chave)) return false;
         vistos.add(chave);
@@ -214,6 +220,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
     setRespostas({ reclamou: "", justificativa: "", continua: "", negativado: "", processo: "" });
     setErros([]);
     setDatasRecusadas(new Set());
+    setDevolucaoRecusada(false);
     irPara(1);
   };
 
@@ -413,6 +420,7 @@ export function CalculadoraCobrancaIndevida({ nivelDoTitulo = 3 }: { nivelDoTitu
                         limparErro(null, "dataDaDevolucao");
                       }}
                       erro={erroDe(null, "dataDaDevolucao")}
+                      aoInvalidarData={setDevolucaoRecusada}
                     />
                   </div>
                 )}
@@ -882,7 +890,7 @@ function proximosPassos(
   else if (r.situacao === "com-excesso")
     passos.push(
       <>
-        Ainda sem solução, o Juizado Especial Cível julga causas de até 20 salários mínimos (R$ 32.420 em 2026) sem
+        Ainda sem solução, o Juizado Especial Cível julga causas de até 20 salários mínimos (R$ 34.860 em 2027) sem
         advogado ({fora(FONTES.juizados, "Lei 9.099/1995")}). A Defensoria Pública pode ajudar quem não pode pagar
         advogado.
       </>,

@@ -161,3 +161,20 @@ test("ano com 2 dígitos (0020) pede para conferir o ano, e percentual ',5' ou '
   assert.deepEqual(lerPercentual(",5"), { porCemMil: 500 });
   assert.deepEqual(lerPercentual("5,"), { porCemMil: 5000 });
 });
+
+// Auditoria de 01/01/2027: "1.000" (mil, com ponto de milhar) virava 1%
+test("percentual com ponto e 3 casas, sem vírgula, é recusado", () => {
+  assert.ok(lerPercentual("1.000").erro);
+  assert.ok(lerPercentual("2.125").erro);
+  assert.equal(lerPercentual("2,125").porCemMil, 2125);
+  assert.equal(lerPercentual("2.5").porCemMil, 2500);
+});
+
+// Auditoria de 01/01/2027: faltava o IGP-M de dez/2026 (0,43%, SGS 189); o atraso de dezembro
+// saía sem correção e com o aviso de índice não divulgado
+test("IGP-M de dez/2026: atraso de 05/12/2026 a 10/01/2027", () => {
+  const r = calcularAtraso({ ...base, indice: "igpm", vencimento: "2026-12-05", pagamento: "2027-01-10" });
+  assert.equal(r.correcaoEmCentavos, 860);
+  assert.equal(r.jurosEmCentavos, 2_410);
+  assert.equal(r.totalEmCentavos, 223_270);
+});

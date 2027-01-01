@@ -52,6 +52,11 @@ JSON em `prints/aluguel-atrasado/`. Celular, São Paulo.
 
 ## Pendente
 
+
+- **Auditoria de 01/01/2027 (especialista em inquilinato e financeira + QA), aplicado:** IGP-M de dez/2026 (0,43%, SGS 189, conferido na API do BC; o portal da FGV é bloqueado daqui) acrescentado em `src/lib/aluguel/igpm.ts`: atraso de 05/12/2026 a 10/01/2027 sobre R$ 2.000 dava R$ 2.224,00, sem correção e com o aviso de índice não divulgado, e agora dá R$ 2.232,70 (correção R$ 8,60, juros R$ 24,10; teste novo); juros "," ou "%" sozinho viravam 0% sem aviso e agora pedem os juros; percentual "1.000" (mil) era lido como 1% e agora pede vírgula (teste novo; "2.125" também passa a pedir "2,125"); valor "2.500.5" era lido como R$ 2.500,50 e agora dá erro (em `src/lib/dinheiro.ts`, para todas as calculadoras). IPCA até nov/2026 confere com o IBGE e o BC. Contas: 13 dos 15 casos à mão batiam; os 2 outros eram o IGP-M de dezembro.
+- **Auditoria de 01/01/2027, sem fonte que decida (para o Renato):** pagamento no futuro é aceito e calculado como projeção sem dizer isso; juros pela taxa legal quando o contrato não fixa juros continuam fora (decisão registrada; séries 29541 a 29543 do SGS são a pista, metadados não conferidos).
+- **Auditoria de 01/01/2027, para a próxima:** enquanto se digita uma data de pagamento impossível ou pela metade, aparece por instantes o resultado calculado até hoje (o navegador não dispara `input`; o erro só vem no `blur`); "Total a pagar" sem juros quando o contrato "Não diz" (trocar por "Total sem os juros"?); a região viva reanuncia o resultado inteiro a cada mudança; ano com 5 dígitos dá "Data impossível"; vencimento anterior ao índice bloqueia mesmo sem atraso; "Correção (IGP-M, 0 meses) R$ 0,00" sem explicação na linha; opção "O contrato não diz (vale o IPCA)" cortada a 320 px. IPCA de dez/2026 sai por volta de 09/01.
+
 - Lei de Usura (Decreto 22.626/1933), arts. 1º e 9º: **lida no Planalto em 20/12/2026.** Art. 9º:
   "Não é valida a clausula penal superior á importância de 10% do valor da divida"; art. 1º:
   juros até o dobro da taxa legal. A Lei 14.905/2024 (art. 3º) só a afasta entre pessoas

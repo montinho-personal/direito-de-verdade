@@ -85,6 +85,11 @@ datas, nomes ou respostas da etapa 4.
 
 ## Pendente (revisão humana especializada)
 
+
+- **Auditoria de 01/01/2027 (especialista em consumidor e financeira + QA), aplicado:** Juizado Especial Cível: "R$ 32.420 em 2026" → "R$ 34.860 em 2027" na FAQ, na seção "E se a empresa se recusar" e nos próximos passos do resultado (salário mínimo de R$ 1.743,00 desde 01/01/2027, Decreto 13.219/2026, art. 1º, aberto no Planalto hoje; Lei 9.099, art. 9º); seção de prazo cita o prazo de 3 anos no reajuste de plano de saúde declarado nulo (Tema repetitivo 610 do STJ, tese lida no site do STJ; CC art. 206, § 3º, IV); link do Decreto 11.034 trocado pelo endereço final (d11034.htm, sem o redirecionamento 301); data da devolução incompleta ou impossível dá "Data incompleta ou impossível" (dizia "Informe a data."); leitor de valores recusa "2.500.5" (teste em tests/dinheiro.test.mjs). IPCA conferido até nov/2026 no IBGE e no BC: sem divergência. Contas: 14 casos à mão batem centavo a centavo.
+- **Auditoria de 01/01/2027, sem fonte que decida (para o Renato):** aviso a partir de 3 anos na calculadora (hoje só 5 e 10) para plano de saúde: não há opção "plano de saúde" nos tipos de cobrança, seria recurso novo; o dobro corrigido é arredondado à parte (R$ 320,25, e não 2 × R$ 160,12 = R$ 320,24; diferença máxima de R$ 0,01 por pagamento), as duas leituras são defensáveis; "nas obrigações de contrato, os juros contam da citação" (art. 405) vem da jurisprudência, não lida.
+- **Auditoria de 01/01/2027, para a próxima:** título, H1 e `<title>` dizem "Calculadora de Cobrança Indevida 2026" (revisar o ano com pesquisa); valor cobrado "0" dá "Informe o valor cobrado."; "1,234.56" com mensagem de "2 casas"; anel de foco `ring-gold/60` com contraste de cerca de 1,67:1 (WCAG pede 3:1; estilo do site todo); campos de data sem `min` e `max`; avisos fora do resumo copiado e total de bilhões sem aviso (já vistos em 08/12). IPCA de dez/2026 sai por volta de 09/01: atualizar a tabela e o exemplo de R$ 150.
+
 - **Auditoria de 20/12/2026:** o Tema 929 do STJ foi julgado em 15/09/2026 e o acórdão saiu
   em 03/11/2026 (página do tema, conferida pelo especialista); a tese bate com o aviso do site
   e não fala em modulação. Revisar o item abaixo na próxima revisão da página. Continua aberto:

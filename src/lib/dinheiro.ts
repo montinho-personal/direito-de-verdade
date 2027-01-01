@@ -30,6 +30,11 @@ export function lerReais(texto: string): LeituraDeValor {
   if (!limpo.includes(",") && /^0+\.\d{3}(\.|$)/.test(limpo)) {
     return { tipo: "invalido", mensagem: "Confira o valor: use vírgula para os centavos (ex.: 0,50)." };
   }
+  // "2.500.5": com mais de um ponto e sem vírgula, todos os pontos têm de ser de milhar
+  // (virava R$ 2.500,50; auditoria de 01/01/2027)
+  if (!limpo.includes(",") && (limpo.match(/\./g) ?? []).length > 1 && !/^\d{1,3}(\.\d{3})+$/.test(limpo)) {
+    return { tipo: "invalido", mensagem: "Confira o valor: use ponto para milhar e vírgula para os centavos (ex.: 2.500,50)." };
+  }
   const normalizado = limpo.includes(",")
     ? limpo.replace(/\./g, "").replace(",", ".")
     : limpo.replace(/\.(?=\d{3}(\.|$))/g, "");

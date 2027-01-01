@@ -88,7 +88,8 @@ export function CalculadoraAluguelAtrasado({ nivelDoTitulo = 2 }: { nivelDoTitul
     juros:
       jurosNoContrato !== "sim"
         ? undefined
-        : !juros.trim()
+        : // "," ou "%" sozinho virava 0% sem aviso (auditoria de 01/01/2027)
+          !juros.replace(/[%\s.,]/g, "")
           ? 'Informe os juros do contrato ou escolha "Não diz".'
           : leituraDosJuros.erro,
   };

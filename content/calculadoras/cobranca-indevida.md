@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de Cobrança Indevida 2026 | Devolução em Dobro"
 descricao: "Calculadora de cobrança indevida: quanto você recebe de volta em dobro, com IPCA, por tarifa bancária, seguro ou conta. Já com a tese do Tema 929 do STJ."
 categoria: consumidor
 publicadoEm: 2026-10-26
-atualizadoEm: 2026-12-20
+atualizadoEm: 2027-01-01
 faq:
   - pergunta: "Fui cobrado, mas não paguei. Tenho direito à devolução em dobro?"
     resposta: "Não. A devolução, simples ou em dobro, é sobre o que você **pagou** a mais (CDC, artigo 42). Sem pagamento, o direito é contestar e ter a cobrança cancelada. Em bancos, telefonia, internet e energia elétrica, o SAC deve suspender a cobrança indevida na hora (Decreto 11.034/2022)."
@@ -13,12 +13,16 @@ faq:
   - pergunta: "A calculadora inclui juros?"
     resposta: "Não. Nas cobranças de contrato, os juros de mora contam, em regra, da citação no processo (Código Civil, artigo 405), e a taxa legal muda todo mês. Sem essa data, a calculadora mostra só o valor pago a mais e a correção pelo IPCA, e diz por que os juros ficaram de fora."
   - pergunta: "Preciso de advogado para pedir a devolução?"
-    resposta: "Não para reclamar no SAC, no Consumidor.gov.br ou no Procon. No Juizado Especial Cível, causas de até 20 salários mínimos (R$ 32.420 em 2026) podem ser feitas sem advogado (Lei 9.099/1995)."
+    resposta: "Não para reclamar no SAC, no Consumidor.gov.br ou no Procon. No Juizado Especial Cível, causas de até 20 salários mínimos (R$ 34.860 em 2027) podem ser feitas sem advogado (Lei 9.099/1995)."
   - pergunta: "Quanto tempo demora para receber a devolução?"
     resposta: "Não há prazo único na lei para a empresa devolver. No SAC de bancos, telefonia, energia e planos de saúde, a resposta deve sair em até 7 dias corridos; no Consumidor.gov.br, a empresa tem até 10 dias para responder. Se não resolver, o Juizado Especial Cível decide."
   - pergunta: "A calculadora guarda os meus dados?"
     resposta: "Não. A conta é feita no seu navegador e nada do que você digita é enviado ou guardado. A calculadora não pede nome, CPF nem número de contrato."
 fontes:
+  - nome: "STJ: Tema repetitivo 610 (prazo de 3 anos para a devolução no reajuste de plano de saúde declarado nulo)"
+    url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=610&cod_tema_final=610"
+  - nome: "Decreto 13.219/2026: salário mínimo de R$ 1.743,00 a partir de 01/01/2027"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm"
   - nome: "Código de Defesa do Consumidor, artigo 42 (Planalto)"
     url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
   - nome: "Código Civil, artigos 205, 389, 405, 406, 876 e 940, com a Lei nº 14.905/2024 (Planalto)"
@@ -38,7 +42,7 @@ fontes:
   - nome: "Banco Central: Calculadora do Cidadão (correção de valores e taxa legal)"
     url: "https://www3.bcb.gov.br/CALCIDADAO/publico/exibirFormCorrecaoValores.do?method=exibirFormCorrecaoValores"
   - nome: "Decreto nº 11.034/2022 (SAC), artigo 13 (Planalto)"
-    url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D11034.htm"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11034.htm"
   - nome: "Anatel: cobrança nas contas de telefone, internet e TV"
     url: "https://www.gov.br/anatel/pt-br/consumidor/conheca-seus-direitos/cobranca"
   - nome: "Aneel: como resolver problemas com a conta de luz"
@@ -118,19 +122,19 @@ Se o problema são **juros altos** no empréstimo ou no financiamento, e não um
 ## Como pedir o dinheiro de volta
 
 1. **Separe as provas:** faturas, comprovantes de pagamento, contrato ou oferta, protocolos e prints.
-2. **Reclame no SAC.** Nos serviços regulados pelo governo federal, como bancos, operadoras de telefonia, internet e TV, distribuidoras de energia elétrica e planos de saúde, a empresa deve **suspender a cobrança indevida na hora** e tem **7 dias corridos** para responder ([Decreto 11.034/2022, artigo 13](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D11034.htm)). Nas compras pela internet, a loja deve responder em até 5 dias (Decreto 7.962/2013, artigo 4º). Peça a devolução em dobro por escrito, citando o artigo 42 do CDC, e anote o protocolo.
+2. **Reclame no SAC.** Nos serviços regulados pelo governo federal, como bancos, operadoras de telefonia, internet e TV, distribuidoras de energia elétrica e planos de saúde, a empresa deve **suspender a cobrança indevida na hora** e tem **7 dias corridos** para responder ([Decreto 11.034/2022, artigo 13](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11034.htm)). Nas compras pela internet, a loja deve responder em até 5 dias (Decreto 7.962/2013, artigo 4º). Peça a devolução em dobro por escrito, citando o artigo 42 do CDC, e anote o protocolo.
 3. **Use o canal do setor:** a Anatel, para telefone, internet e TV; a Aneel, para a conta de luz ([Aneel](https://www.gov.br/aneel/pt-br/consumidores/como-resolver)); a ouvidoria e o Banco Central, para banco e cartão. Compra lançada duas vezes no cartão se contesta na fatura: veja [como pedir o estorno no cartão de crédito](/artigos/estorno-cartao-de-credito).
 4. **Registre no** [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/sobre-servico) **ou no Procon**: o passo a passo está em [como abrir reclamação no Procon](/artigos/como-reclamar-procon).
 
 ## E se a empresa se recusar a devolver?
 
-Guarde a recusa por escrito e procure o **Juizado Especial Cível**: causas de até 20 salários mínimos (R$ 32.420 em 2026) podem ser feitas **sem advogado**, e de 20 a 40 salários mínimos, com advogado ([Lei 9.099/1995](https://www.planalto.gov.br/ccivil_03/leis/l9099.htm)). Quem não pode pagar advogado pode procurar a **Defensoria Pública**. Leve a memória de cálculo da simulação, que dá para imprimir ou salvar em PDF.
+Guarde a recusa por escrito e procure o **Juizado Especial Cível**: causas de até 20 salários mínimos (R$ 34.860 em 2027) podem ser feitas **sem advogado**, e de 20 a 40 salários mínimos, com advogado ([Lei 9.099/1995](https://www.planalto.gov.br/ccivil_03/leis/l9099.htm)). Quem não pode pagar advogado pode procurar a **Defensoria Pública**. Leve a memória de cálculo da simulação, que dá para imprimir ou salvar em PDF.
 
 Se a cobrança levou seu nome ao cadastro de inadimplentes, veja [como limpar o nome sujo](/artigos/nome-sujo). As regras completas, por setor, estão em [cobrança indevida: quando a devolução é em dobro](/artigos/cobranca-indevida).
 
 ## Qual o prazo para pedir a devolução?
 
-Não há um prazo único. Para tarifas de **água e esgoto** e serviços de **telefonia**, o STJ aplica o prazo de **10 anos** do Código Civil ([Súmula 412](https://processo.stj.jus.br/SCON/sumstj/doc.jsp?livre=%22412%22.num.&b=SUMU&p=false&l=10&i=1&operador=E&ordenacao=-%40NUM); EAREsp 676.608). Em outros contratos, o prazo pode ser discutido. A calculadora avisa quando há pagamento com mais de 5 ou de 10 anos; o mais seguro é reclamar assim que notar o erro.
+Não há um prazo único. Para tarifas de **água e esgoto** e serviços de **telefonia**, o STJ aplica o prazo de **10 anos** do Código Civil ([Súmula 412](https://processo.stj.jus.br/SCON/sumstj/doc.jsp?livre=%22412%22.num.&b=SUMU&p=false&l=10&i=1&operador=E&ordenacao=-%40NUM); EAREsp 676.608). No reajuste de **plano de saúde** declarado nulo, o prazo é de **3 anos** ([Tema repetitivo 610 do STJ](https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=610&cod_tema_final=610); Código Civil, artigo 206, § 3º, IV). Em outros contratos, o prazo pode ser discutido. A calculadora avisa quando há pagamento com mais de 5 ou de 10 anos; o mais seguro é reclamar assim que notar o erro.
 
 ## O que a calculadora não faz
 

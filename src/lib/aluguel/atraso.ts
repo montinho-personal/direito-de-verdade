@@ -110,6 +110,9 @@ export function erroDoVencimento(texto: string, indice: Indice): string | undefi
 
 // "10" → 10.000; "2,55%" → 2.550. Vazio = 0. Até 3 casas decimais e no máximo 100%.
 export function lerPercentual(texto: string): { porCemMil: number; erro?: undefined } | { porCemMil?: undefined; erro: string } {
+  // "1.000" (mil, com ponto de milhar) virava 1%: ponto com 3 casas e sem vírgula é ambíguo
+  // (auditoria de 01/01/2027)
+  if (!texto.includes(",") && /\d\.\d{3}\s*%?\s*$/.test(texto)) return { erro: "Use vírgula para as casas decimais, como 2,5." };
   const limpo = texto.replace("%", "").trim().replace(",", ".").replace(/^\./, "0.").replace(/\.$/, "");
   if (!limpo) return { porCemMil: 0 };
   if (!/^\d+(\.\d+)?$/.test(limpo)) return { erro: "Digite só o número, como 10 ou 2,5." };

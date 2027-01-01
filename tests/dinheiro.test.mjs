@@ -34,3 +34,10 @@ test("0.001 e 0.500 não viram milhar", () => {
     assert.deepEqual(lerReais(texto), { tipo: "valido", centavos }, JSON.stringify(texto));
   }
 });
+
+// Auditoria de 01/01/2027: "2.500.5" virava R$ 2.500,50 (o último ponto lido como decimal)
+test("vários pontos sem vírgula só valem como milhar", () => {
+  for (const texto of ["2.500.5", "1.2.3", "1.000.00"]) assert.equal(lerReais(texto).tipo, "invalido", texto);
+  assert.deepEqual(lerReais("1.234.567"), { tipo: "valido", centavos: 123456700 });
+  assert.deepEqual(lerReais("2500.5"), { tipo: "valido", centavos: 250050 });
+});
