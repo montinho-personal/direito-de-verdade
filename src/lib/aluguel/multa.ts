@@ -25,7 +25,7 @@ import { dividirArredondando } from "../tributos/calculo.ts";
 import { reais } from "../dinheiro.ts";
 
 export const REGRAS_DA_MULTA = {
-  revisadoEm: "2026-12-09",
+  revisadoEm: "2027-01-02",
   avisoDias: 30,
   prazoDoArtigo46Meses: 30,
   maximoDeMeses: 600,
@@ -168,7 +168,15 @@ export function periodoRestante(inicio: Data, termino: Data, devolucao: Data): P
     return { meses: 0, dias: total.dias - feito.dias, diasDoMes: total.diasDoMes, fracao };
   if (!feito.dias) return { meses: total.meses - feito.meses, dias: total.dias, diasDoMes: total.diasDoMes, fracao };
   const resto = numeroDoDia(aniversario(inicio, feito.meses + 1)) - numeroDoDia(devolucao);
-  return { meses: total.meses - feito.meses - 1, dias: resto + total.dias, diasDoMes: feito.diasDoMes, fracao };
+  // Dias que passam do tamanho do mês viram mais um mês: "7 meses e 45 dias" no término
+  // inclusivo (auditoria de 02/01/2027). Só o texto muda; a fração já estava certa
+  let meses = total.meses - feito.meses - 1;
+  let dias = resto + total.dias;
+  while (dias >= feito.diasDoMes) {
+    dias -= feito.diasDoMes;
+    meses += 1;
+  }
+  return { meses, dias, diasDoMes: feito.diasDoMes, fracao };
 }
 
 const diasEmTexto = (n: number) => `${n} ${n === 1 ? "dia" : "dias"}`;
@@ -177,7 +185,14 @@ export const periodoEmTexto = (p: Periodo) =>
     ? diasEmTexto(p.dias)
     : `${p.meses} ${p.meses === 1 ? "mês" : "meses"}${p.dias ? ` e ${diasEmTexto(p.dias)}` : ""}`;
 
+// "1 mês" ou "1 dia" sozinhos pedem o singular (QA de 02/01/2027)
+const umSo = (p: Periodo) => (p.meses === 1 && !p.dias) || (!p.meses && p.dias === 1);
+const meses = (x: number) => (x === 1 ? "mês" : "meses");
+
 const fracaoEmTexto = (x: number) => x.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+// Na conta da multa, 6 casas: com 2, quem refazia a conta pela memória chegava a outro valor
+// (auditoria de 02/01/2027)
+const fracaoDaConta = (x: number) => x.toLocaleString("pt-BR", { maximumFractionDigits: 6 });
 
 function validar(e: EntradaDaMulta) {
   const erros: ErroDaMulta[] = [];
@@ -198,8 +213,10 @@ function validar(e: EntradaDaMulta) {
   let termino = ler(e.termino, "termino", false);
   const devolucao = ler(e.devolucao, "devolucao", true);
   if (!e.termino) {
-    if (!Number.isInteger(e.prazoMeses) || e.prazoMeses < 1)
+    if (e.prazoMeses === 0)
       erros.push({ campo: "prazoMeses", mensagem: "Informe a data de término ou o prazo em meses." });
+    else if (!Number.isInteger(e.prazoMeses) || e.prazoMeses < 1)
+      erros.push({ campo: "prazoMeses", mensagem: `Use um número inteiro de meses, de 1 a ${REGRAS_DA_MULTA.maximoDeMeses}.` });
     else if (e.prazoMeses > REGRAS_DA_MULTA.maximoDeMeses)
       erros.push({ campo: "prazoMeses", mensagem: `Use um prazo de 1 a ${REGRAS_DA_MULTA.maximoDeMeses} meses.` });
     // CC, art. 132, § 3º: sem o mesmo dia no mês final, o prazo termina no dia seguinte
@@ -236,7 +253,7 @@ export function calcularMultaDoAluguel(e: EntradaDaMulta): ResultadoDaMulta {
 
   memoria.push(
     `Contrato de ${formatarData(inicio)} a ${formatarData(termino)}: prazo de ${periodoEmTexto(prazoTotal)}.`,
-    `Devolução em ${formatarData(devolucao)}: ${periodoEmTexto(cumprido)} cumpridos; ${restante.fracao > 0 ? `faltam ${periodoEmTexto(restante)}` : "o prazo já terminou"}.`,
+    `Devolução em ${formatarData(devolucao)}: ${periodoEmTexto(cumprido)} ${umSo(cumprido) ? "cumprido" : "cumpridos"}; ${restante.fracao > 0 ? `${umSo(restante) ? "falta" : "faltam"} ${periodoEmTexto(restante)}` : "o prazo já terminou"}.`,
   );
 
   const multaIntegral =
@@ -251,15 +268,22 @@ export function calcularMultaDoAluguel(e: EntradaDaMulta): ResultadoDaMulta {
         ? `Multa integral do contrato: ${fracaoEmTexto(e.alugueisDeMultaDecimos / 10)} × ${reais(e.aluguel)} = ${reais(multaIntegral)}.`
         : `Multa integral do contrato (valor fixo): ${reais(multaIntegral)}.`,
     );
-  if (multaIntegral !== null && e.forma === "alugueis" && e.alugueisDeMultaDecimos > 30) avisos.push("multa-alta");
+  // Valor fixo acima de 3 aluguéis também (QA de 02/01/2027)
+  if (multaIntegral !== null && (e.forma === "alugueis" ? e.alugueisDeMultaDecimos > 30 : e.aluguel > 0 && multaIntegral > 3 * e.aluguel))
+    avisos.push("multa-alta");
   if (e.tipo !== "residencial") avisos.push("locacao-nao-residencial");
 
   const proporcional = () => {
     if (multaIntegral === null) return null;
-    // Uma divisão só, com as frações exatas; arredonda o resultado final ao centavo
-    const valor = Math.round((multaIntegral * restante.fracao) / prazoTotal.fracao);
+    // Uma divisão só, com as frações exatas; arredonda o resultado final ao centavo. A multa
+    // em aluguéis parte do valor exato (aluguel × décimos ÷ 10), não do integral já arredondado
+    // (auditoria de 02/01/2027)
+    const integralExata = e.forma === "alugueis" ? (e.aluguel * e.alugueisDeMultaDecimos) / 10 : multaIntegral;
+    // toFixed(6) antes de arredondar: em ponto flutuante, o meio centavo exato vinha como
+    // 0,4999… e arredondava para baixo (QA de 02/01/2027)
+    const valor = Math.round(Number(((integralExata * restante.fracao) / prazoTotal.fracao).toFixed(6)));
     memoria.push(
-      `Multa proporcional: ${reais(multaIntegral)} × ${fracaoEmTexto(restante.fracao)} ÷ ${fracaoEmTexto(prazoTotal.fracao)} meses = ${reais(valor)}.`,
+      `Multa proporcional: ${reais(multaIntegral)} × ${fracaoDaConta(restante.fracao)} ÷ ${fracaoDaConta(prazoTotal.fracao)} ${meses(prazoTotal.fracao)} = ${reais(valor)}.`,
     );
     if (restante.dias || prazoTotal.dias)
       memoria.push("Meses incompletos entram como fração: os dias que sobram divididos pelos dias daquele mês do contrato.");

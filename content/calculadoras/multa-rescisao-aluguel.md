@@ -4,7 +4,7 @@ tituloSeo: "Calculadora de multa de rescisão de aluguel proporcional"
 descricao: "Calculadora de multa de rescisão de aluguel: multa × meses que faltam ÷ prazo. Conta com as datas e os meses incompletos, e mostra quando não há multa."
 categoria: moradia
 publicadoEm: 2026-10-27
-atualizadoEm: 2026-12-21
+atualizadoEm: 2027-01-02
 faq:
   - pergunta: "Como calcular a multa de 3 aluguéis proporcional?"
     resposta: "Multiplique o aluguel por 3 para ter a multa integral e depois multiplique pelo tempo que falta, dividido pelo prazo do contrato. Com aluguel de R$ 2.000, 30 meses de contrato e 10 meses faltando: R$ 6.000 × 10 ÷ 30 = **R$ 2.000**."
@@ -82,7 +82,7 @@ O STJ confirma o abatimento proporcional ao período cumprido ([REsp 1.906.869](
 
 ## Quando o inquilino pode sair sem multa?
 
-- **Transferência de trabalho** pelo empregador, com aviso escrito de 30 dias (veja abaixo).
+- **Transferência de trabalho** pelo empregador para outra localidade, com aviso escrito de 30 dias (veja abaixo).
 - **Depois do fim do prazo** do contrato.
 - **Acordo** com o proprietário, por escrito (artigo 9º, I).
 
@@ -90,7 +90,7 @@ Na locação **não residencial sob medida** (built to suit), a regra é outra: 
 
 ## O que acontece após o término do contrato?
 
-Depois do prazo, a locação passa a valer **por prazo indeterminado**: no contrato residencial de menos de 30 meses, automaticamente (artigo 47); no de 30 meses ou mais e no não residencial, se o inquilino ficar mais de 30 dias no imóvel sem oposição do proprietário (artigos 46, § 1º, e 56, parágrafo único). Antes disso, o contrato de 30 meses ou mais e o não residencial simplesmente acabam no fim do prazo, sem aviso. Aí não há multa por sair: basta **avisar por escrito com 30 dias** de antecedência. Sem o aviso, o proprietário pode exigir **um mês de aluguel e encargos** (artigo 6º). Se o contrato foi **renovado por escrito** com novo prazo, a multa proporcional volta a valer durante esse novo prazo.
+Depois do prazo, a locação passa a valer **por prazo indeterminado**: no contrato residencial de menos de 30 meses, automaticamente (artigo 47); no de 30 meses ou mais e no não residencial, se o inquilino ficar mais de 30 dias no imóvel sem oposição do proprietário (artigos 46, § 1º, e 56, parágrafo único). Na locação por prazo indeterminado, não há multa por sair: basta **avisar por escrito com 30 dias** de antecedência. Sem o aviso, o proprietário pode exigir **um mês de aluguel e encargos** (artigo 6º). Já o contrato de 30 meses ou mais e o não residencial que não foram prorrogados simplesmente acabam no fim do prazo, sem precisar de aviso (artigos 46 e 56). Se o contrato foi **renovado por escrito** com novo prazo, a multa proporcional volta a valer durante esse novo prazo.
 
 ## O proprietário pode encerrar o contrato antes do prazo?
 
@@ -122,4 +122,4 @@ Mais detalhes sobre aviso, vistoria, caução e fiador estão em [multa por queb
 - Não calcula danos ao imóvel nem desconta a caução automaticamente.
 - Não aplica a fórmula da multa do inquilino ao proprietário que pede o imóvel.
 
-Regras revisadas em 09/12/2026. Esta simulação é informativa: o valor devido depende das cláusulas do contrato e das circunstâncias de cada caso.
+Regras revisadas em 02/01/2027. Esta simulação é informativa: o valor devido depende das cláusulas do contrato e das circunstâncias de cada caso.

@@ -237,3 +237,62 @@ test("mensagens claras: prazo acima do máximo, aluguéis com duas casas e menos
   assert.equal(periodoEmTexto({ meses: 0, dias: 15, diasDoMes: 30, fracao: 0.5 }), "15 dias");
   assert.equal(periodoEmTexto({ meses: 2, dias: 1, diasDoMes: 30, fracao: 2 }), "2 meses e 1 dia");
 });
+
+// Auditoria de 02/01/2027
+test("prazo restante nunca mostra mais dias do que o mês tem (término inclusivo)", () => {
+  const rs = periodoRestante(lerData("2026-01-10"), lerData("2027-01-09"), lerData("2026-04-25"));
+  assert.ok(rs.dias < rs.diasDoMes, JSON.stringify(rs));
+  // 25/04/2026 + 8 meses = 25/12/2026; até 09/01/2027, mais 15 dias
+  assert.equal(periodoEmTexto(rs), "8 meses e 15 dias");
+  const r = calc({ inicio: "2026-01-10", termino: "2027-01-09", devolucao: "2026-04-25", aluguel: 200_000 });
+  assert.equal(r.multaEstimada, 424_528);
+});
+
+test("meio aluguel com centavo ímpar: arredonda só no fim", () => {
+  const r = calc({ aluguel: 100_001, alugueisDeMultaDecimos: 25, inicio: "2026-01-10", termino: "2027-01-10", devolucao: "2026-07-10" });
+  assert.equal(r.multaEstimada, 125_001);
+});
+
+test("a memória de cálculo reproduz o valor da multa", () => {
+  const r = calc({ inicio: "2026-01-02", termino: "2027-01-02", devolucao: "2027-01-01", aluguel: 200_000 });
+  assert.equal(r.multaEstimada, 1_613);
+  const linha = r.memoria.find((l) => l.startsWith("Multa proporcional"));
+  const [, fr, pz] = linha.match(/× ([\d,]+) ÷ ([\d,]+) meses/);
+  const num = (s) => Number(s.replace(",", "."));
+  assert.equal(Math.round((600_000 * num(fr)) / num(pz)), 1_613, linha);
+});
+
+test("prazo restante: término na véspera, devolução em março (QA de 02/01/2027)", () => {
+  const rs = periodoRestante(lerData("2026-01-10"), lerData("2027-01-09"), lerData("2026-03-20"));
+  assert.ok(rs.dias < rs.diasDoMes, JSON.stringify(rs));
+  // 20/03/2026 + 9 meses = 20/12/2026; até 09/01/2027, mais 20 dias
+  assert.equal(periodoEmTexto(rs), "9 meses e 20 dias");
+});
+
+test("concordância na memória: 1 mês cumprido, falta 1 dia, ÷ 1 mês", () => {
+  const um = calc({ inicio: "2026-01-10", termino: "2027-01-10", devolucao: "2026-02-10" });
+  assert.ok(um.memoria.some((l) => l.includes("1 mês cumprido;")), um.memoria.join("\n"));
+  const fim = calc({ inicio: "2026-01-10", termino: "2027-01-10", devolucao: "2027-01-09" });
+  assert.ok(fim.memoria.some((l) => l.includes("falta 1 dia")), fim.memoria.join("\n"));
+  const mes = calc({ inicio: "2026-01-31", termino: "", prazoMeses: 1, devolucao: "2026-02-15" });
+  assert.ok(!mes.memoria.some((l) => l.includes("÷ 1 meses")), mes.memoria.join("\n"));
+});
+
+test("prazo em meses com vírgula ou ponto é recusado", () => {
+  for (const prazoMeses of [12.5, Number.NaN]) {
+    const r = calc({ termino: "", prazoMeses });
+    assert.equal(r.ok, false);
+    assert.match(r.erros.find((e) => e.campo === "prazoMeses").mensagem, /inteiro/);
+  }
+});
+
+test("meio centavo exato arredonda para cima (ponto flutuante)", () => {
+  const r = calc({ forma: "fixa", multaFixa: 500_001, inicio: "2026-06-15", termino: "2026-11-08", devolucao: "2026-08-27" });
+  assert.equal(r.multaEstimada, 250_001);
+});
+
+test("multa em valor fixo acima de 3 aluguéis também leva o aviso de multa alta", () => {
+  const r = calc({ forma: "fixa", multaFixa: 10_000_000, aluguel: 200_000 });
+  assert.ok(r.avisos.includes("multa-alta"));
+  assert.ok(!calc({ forma: "fixa", multaFixa: 600_000, aluguel: 200_000 }).avisos.includes("multa-alta"));
+});

@@ -134,6 +134,15 @@ pergunta; eventos sem dados pessoais.
   - loja que oferece crédito ou vale em vez do dinheiro: sem pergunta nem texto (arrependimento e art. 35, III / 18, § 1º, II dão direito ao dinheiro);
   - produto comprado no exterior: o Procon-SP (item 26) diz que o representante da marca no Brasil conserta em 30 dias; o simulador não trata;
   - ano "0020" dá "Data inválida" em vez de "Confira o ano"; o total de perguntas muda com as respostas; em "a loja não quer trocar" com defeito, o plano manda reclamar por escrito sem perguntar se a pessoa já reclamou.
+- **Auditoria de 02/01/2027 (especialista em consumidor, 40 execuções; QA, 158 execuções), aplicado:**
+  - defeito já reclamado ("esperando", "conserto", "mais de 30 dias", "recusou") e diferente já reclamado por escrito: o prazo de reclamar deixou de aparecer como "Já passou" e diz que o que vale é a data da reclamação (CDC, art. 26, § 2º, I, lido no Planalto);
+  - defeito e diferente: nova pergunta "Onde a compra foi feita?", só enquanto os 7 dias estão abertos; na loja física, sem título, alternativa nem prazo de desistência (art. 49; a auditoria de 21/12 tinha corrigido só a "loja não quer trocar");
+  - desistência pedida e recusada (ou sem resposta), respondida depois dos 7 dias: título "confira a data do seu pedido", com a regra de que conta a data do pedido (art. 49), no lugar de "o prazo já passou";
+  - plano do defeito segue a resposta "já tentou resolver?"; golpe com o banco já avisado não manda "avise o banco agora";
+  - produto essencial com prazo de reclamar possivelmente vencido: o título manda conferir o prazo, em vez de garantir a escolha;
+  - "chegou há menos de 7 dias" trocado por "ainda está no prazo de 7 dias" (o prazo pode ter sido adiado pelo feriado).
+- **Auditoria de 02/01/2027, sem fonte que decida (para o Renato):** 30 ou 90 dias que terminam em feriado nacional (hoje, 01/01/2027) dão "já passou", enquanto o 7º dia passa para o dia útil (CC 132, § 1º, fala em feriado; nenhuma fonte lida diz se vale para a decadência do CDC).
+- **Auditoria de 02/01/2027, para a próxima:** "a loja não quer trocar" por gosto, pela internet, fora dos 7 dias, não pergunta quando a troca foi pedida (mesma lógica da desistência); "a loja não quer trocar" com defeito não pergunta se o produto é essencial nem marketplace; cancelado há 40 dias repete "responder em até 5 dias"; entrega no prazo com Pix ou boleto leva o aviso de golpe; rastreio "entregue" com a entrega no prazo mantém o título "no prazo"; quem não pagou recebe "comprovante de pagamento" nos documentos; golpe com cartão ou boleto pergunta a data do pagamento sem usá-la; o erro de data impossível só aparece ao sair do campo inteiro; o anel de foco (`ring-gold/60`) fica em cerca de 1,7:1 de contraste (WCAG 1.4.11 pede 3:1; vale para o site todo); valores do Juizado em reais de 2027 (R$ 34.860 e R$ 69.720) poderiam entrar no texto.
 - **Marketplace:** citado o Procon-SP; não há tese repetitiva do STJ lida.
 - **AdSense:** só anúncios automáticos; sem espaço manual reservado (mesma limitação das
   outras calculadoras).

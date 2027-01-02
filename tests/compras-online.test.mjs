@@ -90,7 +90,7 @@ test("defeito oculto: o prazo conta de quando apareceu; sem a data, avisa", () =
 });
 
 test("defeito: 7 dias de arrependimento, conserto de 30 dias, escolha imediata e prazo vencido", () => {
-  const recente = d("defeito", { ...defeito, recebimento: "2026-10-20" });
+  const recente = d("defeito", { ...defeito, recebimento: "2026-10-20", onde: "internet" });
   assert.equal(recente.situacao, "dentro-dos-7-dias");
   assert.equal(prazo(recente, "arrependimento").ate, "2026-10-27");
   assert.deepEqual(recente.alternativas.map((a) => a.id), ["arrependimento", "conserto-30-dias", "troca-reembolso-abatimento"]);
@@ -115,7 +115,7 @@ test("diferente do anunciado: oferta, falsificado e quantidade", () => {
   assert.ok(temId(diag.avisos, "falsificado") && temId(diag.avisos, "marketplace"));
   assert.ok(temId(diag.alternativas, "cancelar-com-reembolso"));
   assert.ok(temId(d("diferente", { ...r, oQue: "quantidade" }).avisos, "quantidade"));
-  assert.equal(d("diferente", { ...r, recebimento: "2026-10-24" }).situacao, "dentro-dos-7-dias");
+  assert.equal(d("diferente", { ...r, recebimento: "2026-10-24", onde: "internet" }).situacao, "dentro-dos-7-dias");
 });
 
 test("desistir: loja física não tem os 7 dias; pela internet, 7 dias corridos do recebimento", () => {
@@ -344,4 +344,63 @@ test("produto essencial: a alternativa não manda esperar 30 dias", () => {
   const alt = e.alternativas.find((a) => a.id === "troca-reembolso-abatimento");
   assert.doesNotMatch(alt.texto, /Sem conserto em 30 dias/);
   assert.match(alt.texto, /18, § 3º/);
+});
+
+// Auditoria de 02/01/2027
+test("defeito já reclamado: o prazo de reclamar não aparece como vencido (CDC, art. 26, § 2º, I)", () => {
+  for (const tentativa of ["aguardando", "conserto", "passou-30", "recusou"]) {
+    const p = prazo(d("defeito", { durabilidade: "duravel", recebimento: "2026-06-01", quando: "logo", tentativa, essencial: "nao", marketplace: "nao" }), "reclamacao");
+    assert.equal(p.passou, false, tentativa);
+    assert.match(p.texto, /já reclamou/, tentativa);
+  }
+  const p = prazo(d("defeito", { durabilidade: "duravel", recebimento: "2026-06-01", quando: "logo", tentativa: "nao-reclamei", essencial: "nao", marketplace: "nao" }), "reclamacao");
+  assert.equal(p.passou, true);
+});
+
+test("defeito e diferente: nos 7 dias, pergunta onde comprou; na loja física, sem arrependimento (CDC, art. 49)", () => {
+  const base = { durabilidade: "duravel", recebimento: "2026-10-24", quando: "logo", tentativa: "nao-reclamei", essencial: "nao", marketplace: "nao" };
+  assert.ok(ids("defeito", base).includes("onde"));
+  assert.ok(!ids("defeito", { ...base, recebimento: "2026-09-01" }).includes("onde"));
+  const loja = d("defeito", { ...base, onde: "loja" });
+  assert.notEqual(loja.situacao, "dentro-dos-7-dias");
+  assert.ok(!prazo(loja, "arrependimento"));
+  assert.ok(!loja.alternativas.some((a) => /7 dias/.test(a.nome ?? a.texto ?? "")));
+  assert.equal(d("defeito", { ...base, onde: "internet" }).situacao, "dentro-dos-7-dias");
+  const dif = { oQue: "modelo", recebimento: "2026-10-24", contato: "nao", marketplace: "nao" };
+  assert.ok(ids("diferente", dif).includes("onde"));
+  const difLoja = d("diferente", { ...dif, onde: "loja" });
+  assert.equal(difLoja.situacao, "oferta");
+  assert.ok(!prazo(difLoja, "arrependimento"));
+  assert.equal(d("diferente", { ...dif, onde: "internet" }).situacao, "dentro-dos-7-dias");
+});
+
+test("desistência pedida e recusada, respondida depois dos 7 dias: o que vale é a data do pedido (CDC, art. 49)", () => {
+  const r = d("desistir", { onde: "internet", tipo: "produto", chegou: "sim", recebimento: "2026-10-10", especial: "nao", pedido: "recusado" });
+  assert.notEqual(r.titulo, "O prazo de 7 dias para desistir já passou");
+  assert.match(r.resumo, /data em que você pediu/);
+  assert.equal(d("desistir", { onde: "internet", tipo: "produto", chegou: "sim", recebimento: "2026-10-10", especial: "nao", pedido: "nao" }).titulo, "O prazo de 7 dias para desistir já passou");
+});
+
+test("diferente já reclamado por escrito: o prazo de reclamar não aparece como vencido", () => {
+  const p = prazo(d("diferente", { oQue: "modelo", recebimento: "2026-08-01", contato: "sim", marketplace: "nao" }), "reclamacao");
+  assert.equal(p.passou, false);
+  assert.equal(prazo(d("diferente", { oQue: "modelo", recebimento: "2026-08-01", contato: "nao", marketplace: "nao" }), "reclamacao").passou, true);
+});
+
+test("plano e resumo seguem o que a pessoa já fez (defeito reclamado, banco avisado)", () => {
+  const def = d("defeito", { durabilidade: "duravel", recebimento: "2026-09-01", quando: "logo", tentativa: "aguardando", essencial: "nao", marketplace: "nao" });
+  assert.ok(!def.plano.some((l) => l.startsWith("Reclame com a loja por escrito")));
+  const golpe = d("golpe", { meio: "pix", pagamento: "2026-10-25", avisouBanco: "sim" });
+  assert.ok(!golpe.plano.some((l) => l.startsWith("Avise o banco agora")));
+  assert.ok(d("golpe", { meio: "pix", pagamento: "2026-10-25", avisouBanco: "nao" }).plano.some((l) => l.startsWith("Avise o banco agora")));
+});
+
+test("produto essencial com prazo de reclamar vencido: o título manda conferir o prazo", () => {
+  const r = d("defeito", { durabilidade: "nao-duravel", recebimento: "2026-08-01", quando: "logo", tentativa: "nao-reclamei", essencial: "sim", marketplace: "nao" });
+  assert.equal(r.situacao, "prazo-a-verificar");
+});
+
+test("nos 7 dias adiados pelo feriado, o resumo não diz 'há menos de 7 dias'", () => {
+  const r = d("defeito", { durabilidade: "duravel", recebimento: "2026-10-24", onde: "internet", quando: "logo", tentativa: "nao-reclamei", essencial: "nao", marketplace: "nao" });
+  assert.doesNotMatch(r.resumo, /há menos de 7 dias/);
 });

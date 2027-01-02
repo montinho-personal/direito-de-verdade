@@ -89,6 +89,24 @@ const DURABILIDADE: Pergunta = {
 };
 const recebimento = (texto = "Em que dia o produto chegou?"): Pergunta => ({ id: "recebimento", texto, tipo: "data" });
 
+// Defeito e diferença: o direito de desistir em 7 dias só vale fora da loja (CDC, art. 49).
+// A pergunta só aparece enquanto os 7 dias estão abertos (auditoria de 02/01/2027)
+function dentroDos7Dias(r: Respostas, hoje: Data) {
+  const chegou = r.recebimento ? lerData(r.recebimento) : null;
+  return !!chegou && compararDatas(chegou, hoje) <= 0 && !prazoDoArrependimento(chegou, hoje).passou;
+}
+const ONDE_NOS_7_DIAS: Pergunta = {
+  id: "onde",
+  texto: "Onde a compra foi feita?",
+  ajuda: "O direito de desistir em 7 dias só vale para compra fora da loja física.",
+  tipo: "opcoes",
+  opcoes: [
+    { valor: "internet", nome: "Pela internet, telefone ou rede social" },
+    { valor: "loja", nome: "Dentro da loja física" },
+  ],
+  visivel: dentroDos7Dias,
+};
+
 const FLUXOS: Record<Problema, Pergunta[]> = {
   "nao-chegou": [
     { id: "pagou", texto: "Você já pagou a compra?", tipo: "opcoes", opcoes: SIM_NAO },
@@ -135,6 +153,7 @@ const FLUXOS: Record<Problema, Pergunta[]> = {
   defeito: [
     DURABILIDADE,
     recebimento(),
+    ONDE_NOS_7_DIAS,
     {
       id: "quando",
       texto: "Quando o defeito apareceu?",
@@ -186,6 +205,7 @@ const FLUXOS: Record<Problema, Pergunta[]> = {
       ],
     },
     recebimento(),
+    ONDE_NOS_7_DIAS,
     CONTATO,
     MARKETPLACE,
   ],
@@ -657,13 +677,17 @@ function diagnosticoDefeito(r: Respostas, hoje: Data): Diagnostico {
   const avisos: Item[] = [];
   const prazos: Prazo[] = [];
 
-  const arrependimento = prazoDoArrependimento(chegou, hoje);
+  const arrependimento = foraDaLoja(prazoDoArrependimento(chegou, hoje), r);
   if (!arrependimento.passou) prazos.push(arrependimento);
 
   let reclamacaoPassou = false;
   if (inicio) {
-    const p = prazoDeReclamacao(r.durabilidade, inicio, hoje, oculto);
+    let p = prazoDeReclamacao(r.durabilidade, inicio, hoje, oculto);
     reclamacaoPassou = !!p.passou && r.tentativa === "nao-reclamei";
+    // Já reclamou: a reclamação comprovada obsta a decadência até a resposta negativa
+    // (CDC, art. 26, § 2º, I); sem a data dela, não dá para dizer que venceu (auditoria de 02/01/2027)
+    if (p.passou && r.tentativa && r.tentativa !== "nao-reclamei")
+      p = { ...p, passou: false, texto: `${p.texto} Como você já reclamou, o que vale é a data da reclamação: se ela foi feita até essa data, o prazo ficou parado.` };
     prazos.push(p);
   } else
     avisos.push({
@@ -701,7 +725,9 @@ function diagnosticoDefeito(r: Respostas, hoje: Data): Diagnostico {
     });
   if (r.marketplace === "sim") avisos.push(AVISO_MARKETPLACE);
 
-  const situacao = !arrependimento.passou ? "dentro-dos-7-dias" : venceu30 || imediato ? "pode-escolher" : reclamacaoPassou ? "prazo-a-verificar" : "conserto";
+  // Prazo de reclamar possivelmente vencido vem antes do "pode escolher": o título não pode
+  // garantir o direito que o aviso põe em dúvida (auditoria de 02/01/2027)
+  const situacao = !arrependimento.passou ? "dentro-dos-7-dias" : reclamacaoPassou ? "prazo-a-verificar" : venceu30 || imediato ? "pode-escolher" : "conserto";
   const titulo =
     situacao === "dentro-dos-7-dias"
       ? "Produto com defeito: você ainda está nos 7 dias"
@@ -712,7 +738,7 @@ function diagnosticoDefeito(r: Respostas, hoje: Data): Diagnostico {
           : "Produto com defeito: a empresa tem 30 dias para consertar";
   const resumo =
     situacao === "dentro-dos-7-dias"
-      ? `Se a compra foi pela internet, por telefone ou fora da loja e o produto chegou há menos de 7 dias, você pode simplesmente desistir e receber tudo de volta. Se preferir ficar com o produto, vale a garantia contra defeitos: ${
+      ? `Se a compra foi pela internet, por telefone ou fora da loja, você ainda está no prazo de 7 dias e pode simplesmente desistir e receber tudo de volta. Se preferir ficar com o produto, vale a garantia contra defeitos: ${
           venceu30 || imediato
             ? "pelas suas respostas, você pode escolher entre a troca, o dinheiro de volta ou o abatimento no preço, sem esperar o conserto (CDC, artigo 18)."
             : "a loja e o fabricante têm 30 dias para consertar."
@@ -729,7 +755,7 @@ function diagnosticoDefeito(r: Respostas, hoje: Data): Diagnostico {
     alternativas,
     prazos,
     documentos: [...DOCUMENTOS_DA_COMPRA, "fotos ou vídeo do defeito;", "a ordem de serviço, com a data de entrada no conserto."],
-    plano: plano(r, ["Fotografe ou filme o defeito.", "Se mandar para o conserto, peça a ordem de serviço com a data."]),
+    plano: plano({ ...r, contato: r.tentativa && r.tentativa !== "nao-reclamei" ? "sim" : "nao" }, ["Fotografe ou filme o defeito.", "Se mandar para o conserto, peça a ordem de serviço com a data."]),
     canais: canais(r),
     avisos,
     links: [
@@ -744,7 +770,7 @@ function diagnosticoDefeito(r: Respostas, hoje: Data): Diagnostico {
 
 function diagnosticoDiferente(r: Respostas, hoje: Data): Diagnostico {
   const chegou = dataDa(r, "recebimento")!;
-  const arrependimento = prazoDoArrependimento(chegou, hoje);
+  const arrependimento = foraDaLoja(prazoDoArrependimento(chegou, hoje), r);
   const avisos: Item[] = [];
   if (r.oQue === "falsificado")
     avisos.push({
@@ -761,17 +787,19 @@ function diagnosticoDiferente(r: Respostas, hoje: Data): Diagnostico {
   if (r.marketplace === "sim") avisos.push(AVISO_MARKETPLACE);
   const prazos: Prazo[] = [];
   if (!arrependimento.passou) prazos.push(arrependimento);
-  prazos.push(
-    prazoAte(
-      "reclamacao",
-      (ate) =>
-        `Reclamar da diferença: a partir da entrega, 30 dias para produto não durável e 90 para durável (CDC, artigo 26). Pelo prazo menor, até ${ate}.`,
-      chegou,
-      R.reclamacaoNaoDuravelDias,
-      hoje,
-      ["cdc"],
-    ),
+  let reclamacao = prazoAte(
+    "reclamacao",
+    (ate) =>
+      `Reclamar da diferença: a partir da entrega, 30 dias para produto não durável e 90 para durável (CDC, artigo 26). Pelo prazo menor, até ${ate}.`,
+    chegou,
+    R.reclamacaoNaoDuravelDias,
+    hoje,
+    ["cdc"],
   );
+  // Já reclamou por escrito: a reclamação obsta a decadência (CDC, art. 26, § 2º, I)
+  if (reclamacao.passou && r.contato === "sim")
+    reclamacao = { ...reclamacao, passou: false, texto: `${reclamacao.texto} Como você já reclamou por escrito, o que vale é a data da reclamação: se ela foi feita até essa data, o prazo ficou parado até a resposta da loja (artigo 26, § 2º, I).` };
+  prazos.push(reclamacao);
   return {
     problema: "diferente",
     situacao: arrependimento.passou ? "oferta" : "dentro-dos-7-dias",
@@ -845,12 +873,17 @@ function diagnosticoDesistir(r: Respostas, hoje: Data): Diagnostico {
     });
 
   const dentro = naoChegou || (prazo && !prazo.passou);
+  // Já pediu e a loja recusou ou não respondeu: o que conta é a data do pedido, que o
+  // simulador não pergunta (CDC, art. 49; auditoria de 02/01/2027)
+  const pediu = !dentro && (r.pedido === "recusado" || r.pedido === "sem-resposta");
   return {
     problema: "desistir",
-    situacao: naoChegou ? "antes-de-chegar" : dentro ? "dentro-dos-7-dias" : "fora-dos-7-dias",
-    titulo: dentro ? "Você pode desistir da compra" : "O prazo de 7 dias para desistir já passou",
+    situacao: naoChegou ? "antes-de-chegar" : dentro ? "dentro-dos-7-dias" : pediu ? "pedido-a-conferir" : "fora-dos-7-dias",
+    titulo: dentro ? "Você pode desistir da compra" : pediu ? "Desistência: confira a data do seu pedido" : "O prazo de 7 dias para desistir já passou",
     resumo: naoChegou
       ? "O prazo de 7 dias conta do recebimento, então você ainda pode desistir. Peça o cancelamento por escrito agora; se o produto chegar, recuse ou devolva sem custo."
+      : pediu
+        ? `Os 7 dias para desistir terminaram em ${prazo ? dataBr(lerData(prazo.ate!)!) : "data já passada"}. O que vale é a data em que você pediu a desistência: se o pedido foi feito até esse dia, numa compra fora da loja, a loja não podia recusar e deve devolver o que você pagou (CDC, artigo 49). Guarde a prova da data do pedido. Se ele foi feito depois, a devolução depende da política da loja, salvo defeito ou diferença do anúncio.`
       : dentro
         ? `Na compra feita fora da loja, você pode desistir em até 7 dias ${r.tipo === "servico" ? "da contratação" : "do recebimento"}, sem dar motivo e sem pagar nada, com a devolução imediata do que pagou, corrigido (CDC, artigo 49).`
         : "Pelo artigo 49 do CDC, a desistência sem motivo vale por 7 dias. Depois disso, a devolução depende da política da loja, salvo se houver defeito ou se o produto for diferente do anunciado: aí valem a garantia e a oferta.",
@@ -890,7 +923,9 @@ function diagnosticoDesistir(r: Respostas, hoje: Data): Diagnostico {
       "Reúna os comprovantes da compra.",
       dentro
         ? "Peça o cancelamento pelo mesmo canal em que comprou, dentro do prazo, e guarde a confirmação (a loja deve confirmar na hora)."
-        : "Pergunte à loja a política de devolução, por escrito.",
+        : pediu
+          ? "Cobre a loja por escrito, com a prova da data do seu pedido de desistência."
+          : "Pergunte à loja a política de devolução, por escrito.",
       // Fora dos 7 dias não há devolução por arrependimento; serviço não tem produto a devolver
       ...(dentro && r.tipo !== "servico" ? ["Devolva o produto como recebeu; o frete da devolução por arrependimento é da loja."] : []),
       ...(dentro ? ["Confira o estorno nas próximas faturas ou no extrato."] : []),
@@ -987,6 +1022,11 @@ function diagnosticoCancelei(r: Respostas, hoje: Data): Diagnostico {
     ],
     integracoesFuturas: ["gerador-de-reclamacao"],
   };
+}
+
+// Compra na loja física: o prazo de desistir não existe (CDC, art. 49)
+function foraDaLoja(p: Prazo, r: Respostas): Prazo {
+  return r.onde === "loja" ? { ...p, passou: true } : p;
 }
 
 // Compra na loja física: sem o direito de desistir em 7 dias (CDC, art. 49)
@@ -1199,12 +1239,14 @@ function diagnosticoGolpe(r: Respostas, hoje: Data): Diagnostico {
     situacao: r.meio === "pix" ? (med?.passou ? "pix-fora-do-med" : "pix") : r.meio ?? "outro",
     titulo: "Possível golpe: aja rápido",
     resumo:
-      "Em golpe, o tempo conta mais que tudo. O primeiro passo é avisar o banco pelo qual você pagou; depois, registrar boletim de ocorrência e guardar todas as provas.",
+      r.avisouBanco === "sim"
+        ? "Em golpe, o tempo conta mais que tudo. Você já avisou o banco: guarde o protocolo, registre boletim de ocorrência e guarde todas as provas."
+        : "Em golpe, o tempo conta mais que tudo. O primeiro passo é avisar o banco pelo qual você pagou; depois, registrar boletim de ocorrência e guardar todas as provas.",
     alternativas,
     prazos,
     documentos: ["comprovante do pagamento;", "prints da conversa, do anúncio ou do site, com o endereço da página;", "protocolo do banco."],
     plano: [
-      "Avise o banco agora e anote o protocolo.",
+      r.avisouBanco === "sim" ? "Guarde o protocolo do aviso ao banco e acompanhe a resposta." : "Avise o banco agora e anote o protocolo.",
       "Registre boletim de ocorrência.",
       "Guarde prints da conversa, do anúncio e do site.",
       "Se o banco não resolver, reclame na ouvidoria do banco e no Banco Central.",

@@ -220,7 +220,8 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
     aluguel: centavos(d.aluguel, true),
     inicio: d.inicio,
     termino: d.usarMeses ? "" : d.termino,
-    prazoMeses: d.usarMeses && /^\d+$/.test(d.prazoMeses) ? Number(d.prazoMeses) : 0,
+    // "12.5" virava 125 sem aviso: agora vai ao motor, que pede um número inteiro (QA de 02/01/2027)
+    prazoMeses: d.usarMeses && d.prazoMeses ? (/^\d+$/.test(d.prazoMeses) ? Number(d.prazoMeses) : Number.NaN) : 0,
     devolucao: d.devolucao,
     forma: retomada ? "sem-multa" : d.forma,
     alugueisDeMultaDecimos: d.forma === "alugueis" ? decimosDeAluguel(d.alugueis) : 0,
@@ -434,7 +435,7 @@ export function CalculadoraMultaAluguel({ nivelDoTitulo = 3 }: { nivelDoTitulo?:
                   modo="numeric"
                   exemplo="Ex.: 30"
                   valor={d.prazoMeses}
-                  aoMudar={(v) => mudar("prazoMeses", v.replace(/\D/g, "").slice(0, 3))}
+                  aoMudar={(v) => mudar("prazoMeses", v.replace(/\s/g, "").slice(0, 5))}
                   erro={erroDe("prazoMeses")}
                 />
               ) : (
