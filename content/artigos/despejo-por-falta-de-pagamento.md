@@ -4,7 +4,7 @@ tituloSeo: "Despejo por falta de pagamento: quantos meses e prazos"
 descricao: "Despejo por falta de pagamento: a lei não exige meses de atraso, e o inquilino tem 15 dias após a citação para pagar e evitar. Veja todos os prazos da lei."
 categoria: moradia
 publicadoEm: 2026-11-16
-atualizadoEm: 2026-11-16
+atualizadoEm: 2027-01-02
 faq:
   - pergunta: "O proprietário precisa notificar antes de entrar com a ação de despejo?"
     resposta: "A Lei do Inquilinato não exige notificação prévia na ação por falta de pagamento: o atraso já é motivo para pedir o fim da locação (artigo 9º, III). O aviso é exigido em outros casos, como o pedido do imóvel no contrato prorrogado (artigo 46, § 2º)."
@@ -15,9 +15,9 @@ faq:
   - pergunta: "O que diz o artigo 42 da Lei do Inquilinato?"
     resposta: "Que, se a locação não tem nenhuma garantia (fiador, caução, seguro-fiança ou outra), o proprietário pode exigir o aluguel adiantado, até o sexto dia útil do mês que vai começar. Fora desse caso e da locação por temporada, a cobrança antecipada é proibida (artigo 20)."
   - pergunta: "Quanto custa uma ação de despejo?"
-    resposta: "As custas do processo variam de estado para estado. Se o inquilino pagar a dívida para evitar o despejo, entram no depósito as custas e os honorários do advogado do proprietário, de 10% do valor devido, salvo outro percentual no contrato (artigo 62, II, d). Quem não pode pagar advogado pode procurar a Defensoria Pública."
+    resposta: "As custas variam de estado para estado. Em São Paulo, a taxa judiciária para entrar com a ação é de 1,5% do valor da causa, que no despejo corresponde a 12 meses de aluguel: com aluguel de R$ 2.000, a causa vale R$ 24.000 e a taxa fica em R$ 360. Há um mínimo de 5 UFESPs (R$ 200,35 em 2027) e um máximo de 3.000, e despesas à parte, como a citação (Lei estadual 11.608/2003, artigo 4º, I; Lei do Inquilinato, artigo 58, III; TJSP). Se o inquilino pagar a dívida para evitar o despejo, entram no depósito as custas e os honorários do advogado do proprietário, de 10% do valor devido, salvo outro percentual no contrato (artigo 62, II, d). Quem não pode pagar tem direito à justiça gratuita (CPC, artigo 98) e pode procurar a Defensoria Pública."
 fontes:
-  - nome: "Lei nº 8.245/1991 (Lei do Inquilinato), artigos 9º, 20, 23, 42, 46, 47 e 59 a 66, texto atualizado (Câmara dos Deputados)"
+  - nome: "Lei nº 8.245/1991 (Lei do Inquilinato), artigos 9º, 20, 23, 42, 46, 47, 58 e 59 a 66, texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8245-18-outubro-1991-322506-normaatualizada-pl.html"
   - nome: "STJ: pagamento da dívida que motivou ação de despejo não impede rescisão por atrasos durante o processo, REsp 2.225.450 (19/06/2026)"
     url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/19062026-Pagamento-da-divida-que-motivou-acao-de-despejo-nao-impede-rescisao-por-atrasos-durante-o-processo.aspx"
@@ -27,6 +27,12 @@ fontes:
     url: "https://www2.camara.leg.br/legin/fed/lei/1995/lei-9099-26-setembro-1995-348608-normaatualizada-pl.html"
   - nome: "Código Penal, artigo 345 (exercício arbitrário das próprias razões), texto atualizado (Câmara dos Deputados)"
     url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+  - nome: "Lei estadual de SP nº 11.608/2003 (taxa judiciária), artigo 4º, I e § 1º, texto compilado (Assembleia Legislativa de SP)"
+    url: "https://www.al.sp.gov.br/repositorio/legislacao/lei/2003/lei-11608-29.12.2003.html"
+  - nome: "TJSP: taxa judiciária (1,5% desde 03/01/2024; UFESP de 2027 = R$ 40,07)"
+    url: "https://www.tjsp.jus.br/IndicesTaxasJudiciarias/DespesasProcessuais/TaxaJudiciaria"
+  - nome: "Código de Processo Civil (Lei nº 13.105/2015), artigo 98 (gratuidade da justiça)"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
 ---
 
 No **despejo por falta de pagamento**, a lei **não exige um número mínimo de aluguéis atrasados**: o atraso do aluguel ou dos encargos já permite ao proprietário pedir na Justiça o fim da locação ([Lei do Inquilinato, artigos 9º e 62](https://www2.camara.leg.br/legin/fed/lei/1991/lei-8245-18-outubro-1991-322506-normaatualizada-pl.html)). Só o juiz pode mandar o inquilino sair. Depois de citado, o inquilino tem **15 dias para pagar toda a dívida** e evitar o despejo, o que só vale uma vez a cada 24 meses. Se o despejo for decretado por falta de pagamento, o prazo para sair é de **15 dias**.

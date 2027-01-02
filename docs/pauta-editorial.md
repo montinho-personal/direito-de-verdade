@@ -767,6 +767,7 @@ Lembrar o Renato desta lista a cada entrega.
 
 ## Revisão anual (valores que mudam)
 
+- Despejo (`/artigos/despejo-por-falta-de-pagamento`): UFESP do ano na FAQ do custo (R$ 40,07 em 2027, mínimo de 5 UFESPs = R$ 200,35; página de taxa judiciária do TJSP), em janeiro.
 - Calculadora do auxílio-doença e consignado do BPC: salário mínimo e teto do INSS em `src/lib/tributos/parametros-<ano>.ts` (a calculadora lê de lá), valores do texto (R$ 1.621, R$ 7.712,75, R$ 486,30) e a taxa média do consignado do BC.
 - Calendário do BPC (`/artigos/calendario-bpc-2026`): quando o INSS publicar a tabela de 2027, criar `/artigos/calendario-bpc-2027` (ou trocar o ano) e atualizar o link do BPC/LOAS; valor do mínimo. Condomínio atrasado: taxa legal (art. 406) e notícia do STF de 05/2026 sobre a prescrição.
 - Auxílio-reclusão (`/artigos/auxilio-reclusao`): valor (um salário mínimo) e limite de baixa renda na portaria de janeiro.
@@ -913,7 +914,7 @@ texto oficial (Planalto e DOU).
    - `/artigos/cobranca-indevida`: "O que a Súmula 162 do STJ determina?" (correção monetária
      desde o pagamento indevido), só com o texto da súmula lido no STJ (**aplicado em 26/12/2026**, no item do IPTU: a súmula é de tributo);
    - `/artigos/despejo-por-falta-de-pagamento`: "Quanto custa um processo de despejo?" (custas do
-     TJSP e honorários; sem prometer valor);
+     TJSP e honorários; sem prometer valor; **Aplicado em 02/01/2027**);
    - `/artigos/auxilio-doenca`: "Qual o valor do auxílio-doença para quem ganha R$ 3.000?" (exemplo
      com número, conta da calculadora; **aplicado em 27/12/2026**).
 2. **Não recomendo:** "Quanto se ganha em um processo por cobrança indevida?" (promessa de valor,

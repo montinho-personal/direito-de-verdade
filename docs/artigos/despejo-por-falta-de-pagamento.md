@@ -47,7 +47,7 @@ JSON de cada busca em `prints/despejo-por-falta-de-pagamento/`.
 
 ## Pendente
 
-- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** "Quanto custa um processo de despejo por falta de pagamento?" (As pessoas também perguntam): custas iniciais do TJSP e honorários em linhas gerais, com a tabela de custas do TJSP, sem prometer valor.
+- **Aplicar na próxima revisão (16/12/2026, rotina mensal de SEO):** "Quanto custa um processo de despejo por falta de pagamento?" (As pessoas também perguntam): custas iniciais do TJSP e honorários em linhas gerais, com a tabela de custas do TJSP, sem prometer valor. **Aplicado em 02/01/2027:** na FAQ "Quanto custa uma ação de despejo?", a taxa judiciária de SP (1,5% do valor da causa na distribuição, mínimo de 5 e máximo de 3.000 UFESPs: Lei estadual 11.608/2003, art. 4º, I e § 1º, redação da Lei 17.785/2023, texto compilado da Alesp lido hoje), o valor da causa de 12 aluguéis (Lei 8.245, art. 58, III, lido no Planalto), o exemplo de R$ 2.000 de aluguel (R$ 24.000 de causa, R$ 360 de taxa) e a justiça gratuita (CPC, art. 98). UFESP de 2027 = R$ 40,07 (página de taxa judiciária do TJSP, lida hoje, que confirma também 1,5% para ações peticionadas desde 03/01/2024): mínimo de R$ 200,35, abaixo dos R$ 360 do exemplo. Valor anual: entra na revisão de janeiro de 2028.
 
 - Prazo da contestação (CPC, arts. 335 e 219): não conferido nesta pesquisa; o texto diz só "a defesa é feita por advogado".
 - Valor da causa (art. 58, III, e CPC): não conferido; fora.
